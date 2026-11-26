@@ -1,0 +1,104 @@
+{
+  "mcpServers": {
+    "virustotal": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@burtthecoder/mcp-virustotal"
+      ],
+      "env": {
+        "VIRUSTOTAL_API_KEY": "${VIRUSTOTAL_API_KEY}"
+      }
+    },
+    "gti": {
+      "command": "uvx",
+      "args": [
+        "gti_mcp"
+      ],
+      "env": {
+        "VT_APIKEY": "${VIRUSTOTAL_API_KEY}"
+      }
+    },
+    "shodan": {
+      "command": "node",
+      "args": [
+        "./vendor/shodan-mcp-server/build/index.js"
+      ],
+      "env": {
+        "SHODAN_API_KEY": "${SHODAN_API_KEY}"
+      }
+    },
+    "misp": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "./vendor/misp-mcp/server/",
+        "run",
+        "--python",
+        "3.12",
+        "server.py"
+      ]
+    },
+    "dnstwist": {
+      "command": "mcp-dnstwist"
+    },
+    "mitreattack": {
+      "command": "uvx",
+      "args": [
+        "--with",
+        "mcp<2",
+        "mitre-mcp"
+      ]
+    },
+    "cti-extra": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "./vendor/cti-extra-mcp",
+        "run",
+        "server.py"
+      ],
+      "env": {
+        "CENSYS_API_KEY": "${CENSYS_API_KEY}",
+        "URLSCAN_API_KEY": "${URLSCAN_API_KEY}",
+        "WHOISXMLAPI_KEY": "${WHOISXMLAPI_KEY}"
+      }
+    },
+    "darknet": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "darknet-mcp-server"
+      ],
+      "env": {
+        "HIBP_API_KEY": "${HIBP_API_KEY}",
+        "INTELX_API_KEY": "${INTELX_API_KEY}",
+        "OTX_API_KEY": "${OTX_API_KEY}",
+        "ABUSEIPDB_API_KEY": "${ABUSEIPDB_API_KEY}",
+        "ABUSECH_AUTH_KEY": "${ABUSECH_AUTH_KEY}",
+        "PULSEDIVE_API_KEY": "${PULSEDIVE_API_KEY}",
+        "HUDSONROCK_API_KEY": "${HUDSONROCK_API_KEY}",
+        "VULNERS_API_KEY": "${VULNERS_API_KEY}",
+        "HYBRID_API_KEY": "${HYBRID_API_KEY}",
+        "PHISHTANK_API_KEY": "${PHISHTANK_API_KEY}",
+        "TOR_SOCKS_HOST": "${TOR_SOCKS_HOST:-127.0.0.1}",
+        "TOR_SOCKS_PORT": "${TOR_SOCKS_PORT:-9050}"
+      }
+    },
+    "osint": {
+      "command": "node",
+      "args": [
+        "./osint-agent-skills/tools/mcp-server.js"
+      ],
+      "env": {
+        "SHODAN_KEY": "${SHODAN_API_KEY:-}",
+        "VT_API_KEY": "${VIRUSTOTAL_API_KEY:-}",
+        "HIBP_KEY": "${HIBP_API_KEY:-}",
+        "GITHUB_TOKEN": "${GITHUB_TOKEN:-}",
+        "HUNTER_KEY": "${HUNTER_API_KEY:-}",
+        "ETHERSCAN_KEY": "${ETHERSCAN_API_KEY:-}",
+        "SECURITYTRAILS_KEY": "${SECURITYTRAILS_API_KEY:-}"
+      }
+    }
+  }
+}

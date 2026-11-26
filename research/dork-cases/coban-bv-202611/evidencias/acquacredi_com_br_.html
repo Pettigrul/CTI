@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google Tag Manager -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KTD7X23Q');</script>
+<!-- End Google Tag Manager -->
+<title>Acqua Credi</title>
+<meta name="description" content="Acqua Credi: financiamento de veículos e empréstimo com garantia de veículo ou imóvel. Simule grátis e receba sua proposta pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap">
+<style>
+/* Layout: faixa escura no hero com as "fitas" do símbolo Acqua; seções claras alternadas; simulador ao lado do título */
+:root{
+  --orange:#EA5B0C; --gold:#F9B000; --graphite:#424241;
+  --bg:#FFFFFF; --bg-alt:#F6F4F2; --fg:#2B2B2A; --muted:#6B6966; --line:#E6E1DC;
+  --card:#FFFFFF; --hero:#2F2F2E; --hero-fg:#FFFFFF; --hero-muted:#C9C5C1;
+  --ph-bg:#FFF4D6; --ph-fg:#7A4A00;
+  --font:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1C1C1B; --bg-alt:#242423; --fg:#F1EEEA; --muted:#B3AEA8; --line:#3A3937;
+  --card:#2A2A29; --hero:#121212; --hero-fg:#FFFFFF; --hero-muted:#B9B4AE;
+  --ph-bg:#3D2E0A; --ph-fg:#FFD27A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1C1C1B; --bg-alt:#242423; --fg:#F1EEEA; --muted:#B3AEA8; --line:#3A3937;
+  --card:#2A2A29; --hero:#121212; --hero-fg:#FFFFFF; --hero-muted:#B9B4AE;
+  --ph-bg:#3D2E0A; --ph-fg:#FFD27A; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+.ph{background:var(--ph-bg);color:var(--ph-fg);padding:0 .3em;border-radius:4px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-family:var(--font);font-weight:700;font-size:15px;
+  padding:14px 26px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--orange));color:#fff;box-shadow:0 6px 18px rgba(234,91,12,.3)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(234,91,12,.38)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+
+/* Header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hero)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--hero);color:var(--hero-fg);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--hero-fg)}
+.logo img{height:38px;width:auto}
+.logo span{font-size:22px;letter-spacing:.02em;white-space:nowrap}
+.logo b{font-weight:800}
+.logo i{font-style:normal;font-weight:300}
+.menu{display:flex;gap:28px;font-size:14px;font-weight:600}
+.menu a{text-decoration:none;color:var(--hero-muted)}
+.menu a:hover{color:#fff}
+.nav .btn{padding:10px 20px;font-size:14px}
+@media (max-width:860px){.menu{display:none}}
+@media (max-width:420px){.nav .btn{display:none}}
+
+/* Hero */
+.hero{background:var(--hero);color:var(--hero-fg);position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:999px;pointer-events:none}
+.hero::before{width:180px;height:900px;right:30%;top:-260px;transform:rotate(36deg);background:linear-gradient(180deg,var(--gold),var(--orange));opacity:.16}
+.hero::after{width:180px;height:700px;right:46%;top:-120px;transform:rotate(-36deg);background:linear-gradient(180deg,#cfcfcf,#6e6e6e);opacity:.1}
+.hero-grid{position:relative;z-index:1;padding-block:96px 104px}
+.hero-grid > div{max-width:680px}
+.hero-cta{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+.btn-ghost{background:transparent;color:var(--hero-fg);border:1.5px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero h1{font-size:clamp(34px,5vw,56px);font-weight:800;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin-top:20px;font-size:18px;color:var(--hero-muted);max-width:52ch}
+.hero-points{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:600}
+.hero-points span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:middle}
+@media (max-width:900px){.hero-grid{padding-block:56px 64px}}
+
+/* Simulator card */
+.sim{background:var(--card);color:var(--fg);border-radius:20px;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.35);min-width:0}
+.sim h2{font-size:22px;font-weight:800}
+.sim .sub{color:var(--muted);font-size:14px;margin-top:4px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:18px;background:var(--bg-alt);padding:5px;border-radius:12px}
+.tabs button{font-family:var(--font);font-size:12.5px;font-weight:700;border:0;background:transparent;color:var(--muted);padding:9px 6px;border-radius:9px;cursor:pointer;line-height:1.25}
+.tabs button[aria-selected="true"]{background:var(--card);color:var(--orange);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.field{display:grid;gap:6px;margin-top:16px}
+.field label{font-size:13px;font-weight:700}
+.field input,.field select{font-family:var(--font);font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);width:100%}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.row output{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+input[type=range]{padding:0;border:0;accent-color:var(--orange);height:28px;background:transparent}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:var(--bg-alt);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.result small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.result strong{font-size:26px;font-weight:800;color:var(--orange);font-variant-numeric:tabular-nums}
+.sim .btn{width:100%;margin-top:16px}
+.fine{font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:420px){.two{grid-template-columns:1fr}.sim{padding:22px}}
+
+/* Sections */
+section{padding-block:88px}
+.alt{background:var(--bg-alt)}
+.head{max-width:640px;margin-bottom:44px}
+.head h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin-top:10px}
+.head p{color:var(--muted);margin-top:12px;font-size:17px}
+@media (max-width:600px){section{padding-block:60px}}
+
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.prod .tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--bg-alt);color:var(--muted)}
+.prod h3{font-size:21px;font-weight:800}
+.prod .big{font-size:15px;color:var(--muted)}
+.prod .big b{color:var(--fg)}
+.prod ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14.5px}
+.prod li{padding-left:22px;position:relative}
+.prod li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--orange))}
+.prod a{margin-top:auto;font-weight:700;color:var(--orange);text-decoration:none;font-size:14px}
+.prod.feature{border:2px solid var(--orange)}
+.prod.feature .tag{background:var(--orange);color:#fff}
+@media (max-width:900px){.products{grid-template-columns:1fr}}
+
+.uses{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.use{background:var(--bg-alt);padding:26px;display:flex;gap:16px;align-items:flex-start;min-width:0}
+.use svg{flex:none;width:34px;height:34px}
+.use h3{font-size:16px;font-weight:700}
+.use p{font-size:14px;color:var(--muted);margin-top:4px}
+@media (max-width:900px){.uses{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.uses{grid-template-columns:1fr}}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s}
+.step{position:relative;padding-top:64px;min-width:0}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;
+  display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;background:linear-gradient(135deg,var(--gold),var(--orange))}
+.step:not(:last-child)::after{content:"";position:absolute;top:23px;left:60px;right:-16px;height:2px;background:var(--line)}
+.step h3{font-size:17px;font-weight:800}
+.step p{font-size:14.5px;color:var(--muted);margin-top:8px}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}.step::after{display:none}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+.band{background:var(--hero);color:var(--hero-fg);border-radius:22px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;width:140px;height:600px;right:12%;top:-200px;transform:rotate(36deg);border-radius:999px;background:linear-gradient(180deg,var(--gold),var(--orange));opacity:.25}
+.band > *{position:relative;z-index:1}
+.band h2{font-size:clamp(24px,3vw,34px);font-weight:800;max-width:20ch}
+.band p{color:var(--hero-muted);margin-top:8px}
+@media (max-width:600px){.band{padding:30px}}
+
+.partners{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.partner{border:1px solid var(--line);background:var(--card);border-radius:12px;height:76px;display:grid;place-items:center;font-size:16px;font-weight:800;color:var(--fg);text-align:center;padding:8px;letter-spacing:.01em}
+.partner img{max-width:88%;max-height:40px;width:auto;height:auto;object-fit:contain}
+.partner img[src*="c6"]{max-height:28px}
+.partner img[src*="bv"]{max-height:44px}
+.partner img[src*="omni"]{max-height:42px}
+.partner img[src*="daycoval"]{max-width:min(88%,180px)}
+.partner:has(img) span{display:none}
+.partner:has(img){background:#fff;border-color:#E6E1DC}
+@media (max-width:760px){.partners{grid-template-columns:repeat(2,1fr)}.partner:last-child:nth-child(odd){grid-column:1 / -1}}
+
+.faq{display:grid;gap:12px;max-width:820px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 22px}
+summary{cursor:pointer;font-weight:700;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--orange);font-size:22px;line-height:1;font-weight:600}
+details[open] summary::after{content:"–"}
+details p{padding-bottom:20px;color:var(--muted);font-size:15px}
+
+footer{background:var(--hero);color:var(--hero-muted);padding-block:64px 32px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+footer h4{color:#fff;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+.alert{margin-top:44px;padding:16px 18px;border-radius:12px;border:1px solid rgba(249,176,0,.35);background:rgba(249,176,0,.08);color:#fff;font-weight:600}
+.legal{margin-top:24px;font-size:12.5px;line-height:1.7;border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:grid;gap:10px}
+@media (max-width:860px){.fgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.fgrid{grid-template-columns:1fr}}
+/* Formulário (modal em etapas) */
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(18,18,18,.62);
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sheet{background:var(--card);color:var(--fg);width:100%;max-width:560px;max-height:100%;overflow-y:auto;border-radius:20px;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.sheet-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.sheet h2{font-size:21px;font-weight:800}
+.sheet .sub{color:var(--muted);font-size:14px;margin-top:4px}
+.x{border:0;background:var(--bg-alt);color:var(--fg);width:36px;height:36px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer;flex:none}
+.prog{margin-top:18px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.prog i{height:5px;border-radius:5px;background:var(--line)}
+.prog i.on{background:linear-gradient(90deg,var(--gold),var(--orange))}
+.prog-lbl{margin-top:8px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.sheet .field input,.sheet .field select,.sheet .field textarea{font-family:var(--font);font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);width:100%}
+.field .hint{font-size:12px;color:var(--muted);font-weight:500}
+.field.bad input,.field.bad select,.q.bad .opts{border-color:#D64545}
+.field.bad label,.q.bad > span{color:#D64545}
+.mods{display:grid;gap:8px;margin-top:14px}
+.mods label{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:700;font-size:14.5px}
+.mods label small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.mods input{accent-color:var(--orange);width:18px;height:18px;flex:none}
+.mods label:has(input:checked){border-color:var(--orange);background:var(--bg-alt)}
+.q{margin-top:16px;display:grid;gap:8px}
+.q > span{font-size:13px;font-weight:700}
+.opts{display:flex;gap:8px;border-radius:10px}
+.opts label{flex:1;text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;font-weight:700;font-size:14px}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label:has(input:checked){border-color:var(--orange);color:var(--orange);background:var(--bg-alt)}
+.opts label:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.note{margin-top:12px;font-size:13px;padding:10px 12px;border-radius:10px;background:var(--ph-bg);color:var(--ph-fg);font-weight:600}
+.checks{display:grid;gap:12px;margin-top:16px}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;cursor:pointer}
+.checks input{accent-color:var(--orange);width:18px;height:18px;margin-top:1px;flex:none}
+.checks label.bad{color:#D64545}
+.checks b{font-weight:700}
+.summary{margin-top:14px;background:var(--bg-alt);border-radius:12px;padding:14px 16px;font-size:13.5px;display:grid;gap:4px}
+.summary div{display:flex;justify-content:space-between;gap:12px}
+.summary span{color:var(--muted)}
+.summary b{text-align:right;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+.lgpd{margin-top:14px;font-size:12.5px;color:var(--muted)}
+.nav-btns{display:flex;gap:10px;margin-top:22px}
+.nav-btns .btn{flex:1}
+.btn-back{background:var(--bg-alt);color:var(--fg)}
+.err{color:#D64545;font-size:13px;font-weight:600;margin-top:12px}
+.wa{background:#1FA855;color:#fff;box-shadow:0 6px 18px rgba(31,168,85,.3)}
+.wa:hover{transform:translateY(-1px)}
+.wa svg{width:20px;height:20px}
+.ok{margin-top:14px;font-size:13px;color:var(--muted)}
+@media (max-width:420px){.sheet{padding:22px}.opts{flex-direction:column}}
+.step-pane{border:0;padding:0;margin:0;min-width:0}
+.stop{margin-top:12px;padding:14px 16px;border-radius:12px;border:1.5px solid #D64545;background:rgba(214,69,69,.08);font-size:13.5px;line-height:1.5;display:grid;gap:4px}
+.stop b{color:#D64545;font-weight:800}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.vh{position:absolute;left:-9999px}
+.fmsg{color:#D64545;font-size:12.5px;font-weight:600;line-height:1.35}
+.cep-st{font-size:12.5px;line-height:1.35;color:var(--muted);font-weight:500}
+.cep-st.load{color:var(--orange);font-weight:600}
+.cep-st.ok{color:#1F8A4C;font-weight:600}
+.cep-st.warn{color:#B26B00;font-weight:600}
+.three{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}
+.three > *,.two > *{min-width:0}
+.sec-lbl{margin-top:22px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.lgpd a,.checks a{color:var(--orange);font-weight:700}
+@media (max-width:520px){.three{grid-template-columns:1fr}}
+
+.fipe{margin-top:4px;padding:16px;border-radius:14px;background:var(--bg-alt);border:1px solid var(--line);display:grid;gap:0}
+.fipe .field:first-of-type{margin-top:12px}
+.fipe-tit{font-size:14px;font-weight:800;margin:0}
+.fipe-sub{font-size:12.5px;color:var(--muted);margin:2px 0 0}
+.fipe select:disabled,.fipe input:disabled{opacity:.6}
+#fipeFiltro{margin-bottom:6px}
+.fipe-res{margin:14px 0 0;font-size:13px;font-weight:600;color:#1F8A4C;line-height:1.45}
+
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fail{margin-top:16px;padding:14px 16px;border-radius:12px;border:1.5px solid #D64545;background:rgba(214,69,69,.08);display:grid;gap:8px;font-size:13.5px;line-height:1.45}
+.fail b{color:#D64545}
+.done{text-align:center;padding:12px 4px 4px;display:grid;gap:10px;justify-items:center}
+.done-ico{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:32px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--gold),var(--orange))}
+.done h3{font-size:22px;font-weight:800;margin:4px 0 0}
+.done p{margin:0;font-size:14.5px;color:var(--muted);max-width:42ch}
+.done p b{color:var(--fg)}
+#fProt{font-size:18px;letter-spacing:.04em;color:var(--orange)}
+.done-warn{font-size:12.5px!important;padding:8px 12px;border-radius:10px;background:var(--bg-alt)}
+.done .nav-btns{width:100%}
+.btn.is-loading{opacity:.7;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<style>body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KTD7X23Q" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#topo" aria-label="Acqua Credi, início">
+      <img src="data:image/png;base64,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" alt="">
+      <span><b>ACQUA</b><i>CREDI</i></span>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#produtos">Produtos</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#parceiros">Parceiros</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn btn-primary" href="#simulacao">Simular grátis</a>
+  </div>
+</header>
+
+<main id="topo">
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Crédito com garantia e financiamento</p>
+      <h1 style="margin-top:14px">O crédito certo para <em>acelerar</em> seus planos.</h1>
+      <p class="lead">Comparamos as condições de bancos e financeiras parceiras e levamos a melhor proposta até você, pelo WhatsApp. Sem fila, sem agência e sem custo para simular.</p>
+      <div class="hero-points"><span>Simulação gratuita</span><span>Resposta pelo WhatsApp</span><span>Várias instituições, uma proposta</span></div>
+      <div class="hero-cta"><a class="btn btn-primary" href="#simulacao">Simular grátis</a><a class="btn btn-ghost" href="#produtos">Conhecer os produtos</a></div>
+    </div>
+
+  </div>
+</div>
+
+<section id="produtos">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Produtos</p>
+      <h2>Escolha a modalidade que combina com você</h2>
+      <p>Três caminhos de crédito, com análise feita por especialistas e acompanhamento até o dinheiro cair na conta.</p>
+    </div>
+    <div class="products">
+      <article class="prod feature">
+        <span class="tag">Mais procurado</span>
+        <h3>Empréstimo com garantia de veículo</h3>
+        <p class="big">Use seu carro quitado como garantia e <b>continue rodando com ele</b>.</p>
+        <ul><li>Taxas menores que o crédito pessoal</li><li>Dinheiro livre para qualquer objetivo</li><li>Veículo segue no seu nome</li></ul>
+        <a href="#simulacao" data-go="gv">Simular empréstimo →</a>
+      </article>
+      <article class="prod">
+        <span class="tag">Compra de veículo</span>
+        <h3>Financiamento de veículo</h3>
+        <p class="big">Carro, moto ou utilitário <b>novo ou seminovo</b>, de loja ou de particular.</p>
+        <ul><li>Entrada flexível</li><li>Prazos de até 60 meses</li><li>Aprovação com vários bancos ao mesmo tempo</li></ul>
+        <a href="#simulacao" data-go="fin">Simular financiamento →</a>
+      </article>
+      <article class="prod">
+        <span class="tag">Home equity</span>
+        <h3>Empréstimo com garantia de imóvel</h3>
+        <p class="big">Casa, apartamento ou sala comercial viram <b>crédito de longo prazo</b>.</p>
+        <ul><li>As menores taxas do mercado de crédito</li><li>Prazos longos e parcelas leves</li><li>Você continua morando no imóvel</li></ul>
+        <a href="#simulacao" data-go="gi">Simular empréstimo →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Para que serve</p>
+      <h2>Um crédito, muitos destinos</h2>
+    </div>
+    <div class="uses">
+      <div class="use"><svg viewBox="0 0 34 34" fill="none" stroke="var(--orange)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h24M8 22l3-8h12l3 8M9 26v-4M25 26v-4"/><circle cx="11" cy="22" r="0.5"/></svg><div><h3>Trocar de carro</h3><p>Novo ou seminovo, com a parcela que cabe no mês.</p></div></div>
+      <div class="use"><svg viewBox="0 0 34 34" fill="none" stroke="var(--orange)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16l11-9 11 9M9 14v13h16V14"/></svg><div><h3>Reformar ou construir</h3><p>Dê vida nova à casa ou tire o projeto do papel.</p></div></div>
+      <div class="use"><svg viewBox="0 0 34 34" fill="none" stroke="var(--orange)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 25l7-7 5 5 8-10M22 13h5v5"/></svg><div><h3>Quitar dívidas caras</h3><p>Troque juros de cartão e cheque especial por uma taxa menor.</p></div></div>
+      <div class="use"><svg viewBox="0 0 34 34" fill="none" stroke="var(--orange)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="22" height="16" rx="2"/><path d="M13 10V7h8v3"/></svg><div><h3>Capital de giro</h3><p>Fôlego para estoque, equipamentos e crescimento da empresa.</p></div></div>
+      <div class="use"><svg viewBox="0 0 34 34" fill="none" stroke="var(--orange)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="17" r="10"/><path d="M17 11v6l4 3"/></svg><div><h3>Investir no futuro</h3><p>Curso, viagem ou um novo negócio, no seu tempo.</p></div></div>
+      <div class="use"><svg viewBox="0 0 34 34" fill="none" stroke="var(--orange)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 27s-9-5.5-9-12a5 5 0 019-3 5 5 0 019 3c0 6.5-9 12-9 12z"/></svg><div><h3>Saúde e bem-estar</h3><p>Tratamentos e procedimentos sem apertar o orçamento.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="como-funciona">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Como funciona</p>
+      <h2>Do pedido ao dinheiro na conta em 4 passos</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Simule e envie seus dados</h3><p>Escolha a modalidade, ajuste valor e prazo e deixe seu contato. Leva menos de um minuto.</p></div>
+      <div class="step"><h3>Buscamos a melhor condição</h3><p>Nossa equipe consulta as instituições parceiras e apresenta sua proposta pelo WhatsApp.</p></div>
+      <div class="step"><h3>Formalização</h3><p>Com a proposta aceita, enviamos seus documentos ao banco e cuidamos de cada etapa da contratação.</p></div>
+      <div class="step"><h3>Crédito liberado</h3><p>Contrato assinado, o valor é depositado pela instituição diretamente na sua conta.</p></div>
+    </div>
+    <div class="band" style="margin-top:64px">
+      <div><h2>Sem filas e sem gerente. Só a proposta certa.</h2><p>Atendimento humano do primeiro contato até a liberação.</p></div>
+      <a class="btn btn-primary" href="#simulacao">Simular meu crédito</a>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="parceiros">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Parceiros</p>
+      <h2>Instituições com quem trabalhamos</h2>
+      <p>Comparamos as condições destas instituições para encontrar a melhor proposta para você.</p>
+    </div>
+    <div class="partners">
+      <div class="partner"><img src="logos/c6.png" alt="Banco C6" loading="lazy" onerror="this.remove()"><span>Banco C6</span></div><div class="partner"><img src="logos/bv.png" alt="Banco BV" loading="lazy" onerror="this.remove()"><span>Banco BV</span></div><div class="partner"><img src="logos/santander.png" alt="Santander" loading="lazy" onerror="this.remove()"><span>Santander</span></div><div class="partner"><img src="logos/omni.png" alt="Omni" loading="lazy" onerror="this.remove()"><span>Omni</span></div><div class="partner"><img src="logos/daycoval.png" alt="Daycoval" loading="lazy" onerror="this.remove()"><span>Daycoval</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Dúvidas frequentes</p>
+      <h2>Antes de simular</h2>
+    </div>
+    <div class="faq">
+      <details><summary>A Acqua Credi cobra alguma taxa para liberar o crédito?</summary><p>Não. Nunca pedimos depósito, boleto ou qualquer pagamento antecipado para aprovar ou liberar empréstimo ou financiamento. Se alguém pedir em nosso nome, não pague e fale conosco.</p></details>
+      <details><summary>A Acqua Credi é um banco?</summary><p>Não. Atuamos como correspondente das instituições financeiras parceiras: encontramos a melhor condição, cuidamos da documentação e acompanhamos o processo. O crédito é concedido e depositado pela instituição.</p></details>
+      <details><summary>Fico sem o carro ou o imóvel dado em garantia?</summary><p>Não. Você continua usando o bem normalmente. Ele fica alienado à instituição até a quitação do contrato.</p></details>
+      <details><summary>Quem está negativado pode simular?</summary><p>No financiamento de veículo e no empréstimo com garantia de veículo, não. Essas modalidades só são analisadas para CPF sem restrição no SPC ou Serasa. Regularize sua situação e volte a simular. No empréstimo com garantia de imóvel, cada caso é avaliado pela instituição financeira.</p></details>
+      <details><summary>Quanto tempo leva para o dinheiro cair na conta?</summary><p>Depende da modalidade e da instituição. Financiamentos de veículo costumam ser concluídos em poucos dias; operações com imóvel exigem avaliação e registro em cartório e levam mais tempo.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <form class="sheet" id="leadForm" novalidate>
+    <div class="sheet-top">
+      <div><h2 id="mTitle">Simulação gratuita</h2><p class="sub">Leva cerca de 4 minutos. No fim, você fala direto com nosso especialista no WhatsApp.</p></div>
+      <button type="button" class="x" id="mClose" aria-label="Fechar">×</button>
+    </div>
+    <div class="prog" id="prog" aria-hidden="true"></div>
+    <p class="prog-lbl" id="progLbl"></p>
+
+    <!-- ETAPA 1 · Modalidade -->
+    <fieldset class="step-pane" data-title="Modalidade">
+      <legend class="vh">Modalidade e pré-análise</legend>
+      <div class="mods">
+        <label><input type="radio" name="mod" value="gv" checked><span>Empréstimo com garantia de veículo<small>Usar seu carro quitado como garantia</small></span></label>
+        <label><input type="radio" name="mod" value="fin"><span>Financiamento de veículo<small>Comprar carro, moto ou utilitário</small></span></label>
+        <label><input type="radio" name="mod" value="gi"><span>Empréstimo com garantia de imóvel<small>Usar casa, apartamento ou sala como garantia</small></span></label>
+      </div>
+      <div class="q" data-for="fin,gv" data-req="restricao"><span>Possui restrição no SPC ou Serasa?</span>
+        <div class="opts"><label><input type="radio" name="restricao" value="Sim">Sim</label><label><input type="radio" name="restricao" value="Não">Não</label></div></div>
+      <div class="stop" id="restrStop" role="alert" hidden><b>Não é possível seguir com restrição no SPC ou Serasa.</b><span id="restrTxt"></span></div>
+      <div class="q" data-for="fin" data-req="achou"><span>Já escolheu o veículo que quer financiar?</span>
+        <div class="opts"><label><input type="radio" name="achou" value="Sim">Sim</label><label><input type="radio" name="achou" value="Ainda não">Ainda não</label></div></div>
+      <p class="note" data-for="gv">Aceitamos automóveis. Ainda não trabalhamos com motocicleta como garantia.</p>
+      <div class="q" data-for="gi" data-req="renda4k"><span>A renda bruta familiar passa de R$ 4.000 por mês?</span>
+        <div class="opts"><label><input type="radio" name="renda4k" value="Sim">Sim</label><label><input type="radio" name="renda4k" value="Não">Não</label></div></div>
+      <div class="q" data-for="gi" data-req="matricula"><span>Você tem a matrícula atualizada do imóvel?</span>
+        <div class="opts"><label><input type="radio" name="matricula" value="Sim">Sim</label><label><input type="radio" name="matricula" value="Não">Não</label></div></div>
+      <p class="note" data-for="gi">Empréstimo com imóvel a partir de R$ 50 mil, para imóveis de no mínimo R$ 150 mil. A matrícula é necessária para a análise.</p>
+    </fieldset>
+
+    <!-- ETAPA 2 · Dados pessoais -->
+    <fieldset class="step-pane" data-title="Dados pessoais" hidden>
+      <legend class="vh">Dados pessoais</legend>
+      <p class="note">Preencha exatamente como está nos seus documentos, sem abreviar. Dados diferentes atrasam ou impedem a análise do banco.</p>
+      <div class="field"><label for="fNome">Nome completo</label><input id="fNome" autocomplete="name" data-req></div>
+      <div class="two">
+        <div class="field"><label for="fCpf">CPF</label><input id="fCpf" inputmode="numeric" placeholder="000.000.000-00" data-req data-check="cpf"></div>
+        <div class="field"><label for="fNasc">Data de nascimento</label><input id="fNasc" type="date" data-req data-check="idade"></div>
+      </div>
+      <div class="three">
+        <div class="field"><label for="fRg">RG / RNE</label><input id="fRg" data-req></div>
+        <div class="field"><label for="fRgOrg">Órgão expedidor</label><input id="fRgOrg" placeholder="SSP" data-req style="text-transform:uppercase"></div>
+        <div class="field"><label for="fRgUf">UF do RG</label><select id="fRgUf" class="uf" data-req></select></div>
+      </div>
+      <div class="field"><label for="fMae">Nome completo da mãe</label><input id="fMae" data-req></div>
+      <div class="two">
+        <div class="field"><label for="fGenero">Gênero</label><select id="fGenero" data-req><option value="">Selecione</option><option>Feminino</option><option>Masculino</option><option>Prefiro não informar</option></select></div>
+        <div class="field"><label for="fCivil">Estado civil</label><select id="fCivil" data-req><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a)</option><option>União estável</option><option>Divorciado(a)</option><option>Separado(a)</option><option>Viúvo(a)</option></select></div>
+      </div>
+      <div class="three">
+        <div class="field"><label for="fNac">Nacionalidade</label><input id="fNac" value="Brasileira" data-req></div>
+        <div class="field"><label for="fNatUf">UF de nascimento</label><select id="fNatUf" class="uf" data-req></select></div>
+        <div class="field"><label for="fNatCid">Cidade de nascimento</label><input id="fNatCid" data-req></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="fFone">Celular com DDD</label><input id="fFone" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" data-req data-check="fone"></div>
+        <div class="field"><label for="fFone2">Confirme o celular</label><input id="fFone2" inputmode="tel" placeholder="(11) 91234-5678" data-req data-check="fone2"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="fTipoFone">Tipo de telefone</label><select id="fTipoFone" data-req><option value="">Selecione</option><option>Celular com WhatsApp</option><option>Celular sem WhatsApp</option></select></div>
+        <div class="field"><label for="fEmail">E-mail</label><input id="fEmail" type="email" autocomplete="email" placeholder="voce@email.com" data-req data-check="email"></div>
+      </div>
+    </fieldset>
+
+    <!-- ETAPA 3 · Endereço -->
+    <fieldset class="step-pane" data-title="Endereço" hidden>
+      <legend class="vh">Endereço residencial</legend>
+      <div class="two">
+        <div class="field"><label for="fCep">CEP</label><input id="fCep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" data-req data-check="cep"><span class="hint" id="cepHint">Preenchemos o endereço pelo CEP quando possível.</span></div>
+        <div class="field"><label for="fTempoRes">Mora no endereço há</label><select id="fTempoRes" data-req><option value="">Selecione</option><option>Menos de 1 ano</option><option>1 a 3 anos</option><option>3 a 5 anos</option><option>Mais de 5 anos</option></select></div>
+      </div>
+      <div class="field"><label for="fRua">Logradouro</label><input id="fRua" autocomplete="address-line1" placeholder="Rua, avenida…" data-req></div>
+      <div class="two">
+        <div class="field"><label for="fNum">Número</label><input id="fNum" data-req></div>
+        <div class="field"><label for="fCompl">Complemento <span class="hint">(opcional)</span></label><input id="fCompl" autocomplete="address-line2"></div>
+      </div>
+      <div class="three">
+        <div class="field"><label for="fBairro">Bairro</label><input id="fBairro" data-req></div>
+        <div class="field"><label for="fCidade">Cidade</label><input id="fCidade" autocomplete="address-level2" data-req></div>
+        <div class="field"><label for="fUf">Estado</label><select id="fUf" class="uf" data-req></select></div>
+      </div>
+      <div class="field"><label for="fMoradia">Tipo de moradia</label><select id="fMoradia" data-req><option value="">Selecione</option><option>Própria quitada</option><option>Própria financiada</option><option>Alugada</option><option>Mora com familiares</option><option>Outro</option></select></div>
+    </fieldset>
+
+    <!-- ETAPA 4 · Bem e crédito -->
+    <fieldset class="step-pane" data-title="Bem e crédito" hidden>
+      <legend class="vh">Bem e crédito</legend>
+      <!-- Tabela FIPE -->
+      <div class="fipe" data-for="fin,gv">
+        <p class="fipe-tit">Encontre o veículo na tabela FIPE</p>
+        <p class="fipe-sub" id="fipeSub">Escolha marca, modelo e ano. Preenchemos o valor de referência para você.</p>
+        <div class="field" id="fipeTipoBox"><label for="fipeTipo">Tipo de veículo</label>
+          <select id="fipeTipo"><option value="carros">Carro ou utilitário</option><option value="motos">Moto</option><option value="caminhoes">Caminhão</option></select></div>
+        <div class="field"><label for="fipeMarca">Marca</label><select id="fipeMarca" disabled><option value="">Carregando marcas…</option></select></div>
+        <div class="field"><label for="fipeModelo">Modelo e versão</label>
+          <input id="fipeFiltro" placeholder="Digite para filtrar, ex.: corolla xei" disabled autocomplete="off">
+          <select id="fipeModelo" disabled><option value="">Escolha a marca primeiro</option></select></div>
+        <div class="field"><label for="fipeAno">Ano do modelo</label><select id="fipeAno" disabled><option value="">Escolha o modelo primeiro</option></select></div>
+        <p class="fipe-res" id="fipeRes" aria-live="polite" hidden></p>
+      </div>
+      <!-- Financiamento -->
+      <div class="field" data-for="fin"><label for="fVeic">Marca, modelo e versão</label><input id="fVeic" placeholder="Ex.: Hyundai HB20 Comfort 1.0" data-req></div>
+      <div class="two" data-for="fin">
+        <div class="field"><label for="fAno">Ano do modelo</label><input id="fAno" inputmode="numeric" placeholder="2023" data-req></div>
+        <div class="field"><label for="fPlacaFin">Placa <span class="hint">(se souber)</span></label><input id="fPlacaFin" maxlength="8" placeholder="ABC1D23" style="text-transform:uppercase"></div>
+      </div>
+      <div class="two" data-for="fin">
+        <div class="field"><label for="fValorBem">Valor do veículo</label><input id="fValorBem" inputmode="numeric" placeholder="R$ 70.000" data-money data-req></div>
+        <div class="field"><label for="fEntrada">Valor de entrada <span class="hint">(opcional)</span></label><input id="fEntrada" inputmode="numeric" placeholder="R$ 20.000" data-money></div>
+      </div>
+      <!-- Garantia veículo -->
+      <div class="two" data-for="gv">
+        <div class="field"><label for="fPlaca">Placa</label><input id="fPlaca" placeholder="ABC1D23" maxlength="8" data-req style="text-transform:uppercase"></div>
+        <div class="field"><label for="fAnoGv">Ano do modelo</label><input id="fAnoGv" inputmode="numeric" placeholder="2020" data-req></div>
+      </div>
+      <div class="field" data-for="gv"><label for="fVeicGv">Marca, modelo e versão</label><input id="fVeicGv" placeholder="Ex.: Toyota Corolla XEi 2.0" data-req></div>
+      <div class="field" data-for="gv"><label for="fValorGv">Valor do veículo (FIPE)</label><input id="fValorGv" inputmode="numeric" placeholder="R$ 90.000" data-money data-req></div>
+      <div class="q" data-for="gv" data-req="gvNome"><span>O veículo está no seu nome?</span>
+        <div class="opts"><label><input type="radio" name="gvNome" value="Sim">Sim</label><label><input type="radio" name="gvNome" value="Não">Não</label></div></div>
+      <div class="field" data-for="gv" id="donoBox" hidden><label for="fDono">Nome de quem consta no documento</label><input id="fDono" data-req></div>
+      <div class="q" data-for="gv" data-req="gvQuitado"><span>O veículo está quitado?</span>
+        <div class="opts"><label><input type="radio" name="gvQuitado" value="Sim">Sim</label><label><input type="radio" name="gvQuitado" value="Não">Não</label></div></div>
+      <div class="field" data-for="gv" id="gvSaldoBox" hidden><label for="fGvSaldo">Quanto falta para quitar?</label><input id="fGvSaldo" inputmode="numeric" placeholder="R$ 15.000" data-money data-req></div>
+      <p class="note" id="gvNote" hidden>Para usar o carro como garantia, ele precisa estar quitado e no seu nome. Siga mesmo assim: avaliamos se dá para quitar o saldo com o novo crédito.</p>
+      <!-- Garantia imóvel -->
+      <div class="two" data-for="gi">
+        <div class="field"><label for="fTipoImovel">Tipo de imóvel</label><select id="fTipoImovel" data-req><option value="">Selecione</option><option>Casa residencial</option><option>Apartamento residencial</option><option>Sala ou loja comercial</option><option>Terreno</option></select></div>
+        <div class="field"><label for="fValorImovel">Valor aproximado</label><input id="fValorImovel" inputmode="numeric" placeholder="R$ 600.000" data-money data-req data-min="150000"></div>
+      </div>
+      <div class="two" data-for="gi">
+        <div class="field"><label for="fDonoImovel">Em nome de quem está?</label><select id="fDonoImovel" data-req><option value="">Selecione</option><option>No meu nome</option><option>No nome do cônjuge</option><option>Meu e do cônjuge</option><option>Outra pessoa</option></select></div>
+        <div class="field"><label for="fResideImovel">É onde você mora?</label><select id="fResideImovel" data-req><option value="">Selecione</option><option>Sim</option><option>Não</option></select></div>
+      </div>
+      <div class="q" data-for="gi" data-req="imovelQuitado"><span>O imóvel está quitado?</span>
+        <div class="opts"><label><input type="radio" name="imovelQuitado" value="Sim">Sim</label><label><input type="radio" name="imovelQuitado" value="Não">Não</label></div></div>
+      <div class="field" data-for="gi" id="saldoBox" hidden><label for="fSaldo">Quanto falta para quitar?</label><input id="fSaldo" inputmode="numeric" placeholder="R$ 80.000" data-money data-req></div>
+      <div id="endImovel" data-for="gi" hidden>
+        <p class="sec-lbl">Endereço do imóvel em garantia</p>
+        <div class="two">
+          <div class="field"><label for="fGiCep">CEP</label><input id="fGiCep" inputmode="numeric" placeholder="00000-000" data-req data-check="cep"></div>
+          <div class="field"><label for="fGiNum">Número</label><input id="fGiNum" data-req></div>
+        </div>
+        <div class="field"><label for="fGiRua">Logradouro e complemento</label><input id="fGiRua" data-req></div>
+        <div class="two">
+          <div class="field"><label for="fGiCidade">Cidade</label><input id="fGiCidade" data-req></div>
+          <div class="field"><label for="fGiUf">Estado</label><select id="fGiUf" class="uf" data-req></select></div>
+        </div>
+      </div>
+      <div class="field" data-for="gi"><label for="fMotivo">Para que vai usar o crédito?</label><select id="fMotivo" data-req><option value="">Selecione</option><option>Quitar ou trocar dívidas</option><option>Reforma ou construção</option><option>Investir no negócio</option><option>Comprar um bem</option><option>Outro</option></select></div>
+      <!-- Comum -->
+      <div class="two">
+        <div class="field"><label for="fValor" id="fValorLbl">Valor a financiar</label><input id="fValor" inputmode="numeric" placeholder="R$ 50.000" data-money data-req></div>
+        <div class="field"><label for="fPrazo">Prazo</label><select id="fPrazo" data-req></select></div>
+      </div>
+    </fieldset>
+
+    <!-- ETAPA 5 · Renda -->
+    <fieldset class="step-pane" data-title="Renda e profissão" hidden>
+      <legend class="vh">Renda e profissão</legend>
+      <div class="two">
+        <div class="field"><label for="fOcup">Situação profissional</label><select id="fOcup" data-req><option value="">Selecione</option><option>Assalariado (CLT)</option><option>Servidor público</option><option>Autônomo ou profissional liberal</option><option>Empresário</option><option>Aposentado ou pensionista</option></select></div>
+        <div class="field"><label for="fProf">Profissão</label><input id="fProf" placeholder="Ex.: Motorista" data-req></div>
+      </div>
+      <div class="two">
+        <div class="field" id="empBox" hidden><label for="fEmpresa">Empresa ou órgão</label><input id="fEmpresa" data-req></div>
+        <div class="field" id="cnpjBox" hidden><label for="fCnpj">CNPJ <span class="hint">(se tiver)</span></label><input id="fCnpj" inputmode="numeric" placeholder="00.000.000/0000-00"></div>
+        <div class="field" id="desdeBox"><label for="fDesde">Na atividade desde</label><input id="fDesde" inputmode="numeric" placeholder="Ano, ex.: 2018" data-req></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="fRenda">Renda mensal bruta</label><input id="fRenda" inputmode="numeric" placeholder="R$ 6.000" data-money data-req></div>
+        <div class="field"><label for="fComprova">Como comprova a renda?</label><select id="fComprova" data-req><option value="">Selecione</option><option>Holerite</option><option>Extrato bancário</option><option>Pró-labore ou DECORE</option><option>Extrato do INSS</option><option>Imposto de renda</option><option>Não comprova</option></select></div>
+      </div>
+      <div id="conjBox" hidden>
+        <p class="sec-lbl">Dados do cônjuge</p>
+        <div class="field"><label for="fCjNome">Nome completo do cônjuge</label><input id="fCjNome" data-req></div>
+        <div class="two">
+          <div class="field"><label for="fCjCpf">CPF do cônjuge</label><input id="fCjCpf" inputmode="numeric" placeholder="000.000.000-00" data-req data-check="cpf"></div>
+          <div class="field"><label for="fCjNasc">Nascimento do cônjuge</label><input id="fCjNasc" type="date" data-req></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="fCjFone">Celular do cônjuge</label><input id="fCjFone" inputmode="tel" placeholder="(11) 91234-5678" data-req data-check="fone"></div>
+          <div class="field"><label for="fCjRenda">Renda do cônjuge <span class="hint">(se compõe)</span></label><input id="fCjRenda" inputmode="numeric" placeholder="R$ 0" data-money></div>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ETAPA 6 · Autorizações -->
+    <fieldset class="step-pane" data-title="Autorizações" hidden>
+      <legend class="vh">Autorizações</legend>
+      <div class="summary" id="resumo"></div>
+      <div class="checks">
+        <label data-req><input type="checkbox" id="cTermos"><span>Li e aceito os <a href='/termos-de-uso' rel='noopener' target='_blank'>Termos de Uso</a> e a <a href='/politica-de-privacidade' rel='noopener' target='_blank'>Política de Privacidade</a> da Acqua Credi.</span></label>
+        <label data-req><input type="checkbox" id="cScr"><span>Autorizo a Acqua Credi e as instituições financeiras parceiras a <b>consultar meus dados no SCR do Banco Central</b> e em birôs de crédito (como Serasa, SPC e Boa Vista) para analisar esta solicitação.</span></label>
+        <label data-req><input type="checkbox" id="cCompart"><span>Autorizo o <b>compartilhamento dos meus dados</b> com as instituições financeiras parceiras para obter propostas de crédito.</span></label>
+        <label data-req><input type="checkbox" id="cContato"><span>Autorizo o <b>contato por WhatsApp</b>, telefone e e-mail sobre esta solicitação.</span></label>
+        <label data-req><input type="checkbox" id="cVerdade"><span>Declaro que as informações enviadas são verdadeiras e conferem com meus documentos.</span></label>
+        <label><input type="checkbox" id="cOfertas"><span>Quero receber ofertas da Acqua Credi e da Acqua Motors. <span class="hint">(opcional)</span></span></label>
+      </div>
+      <p class="lgpd">Tratamos seus dados conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018). Veja os detalhes na <a href='/politica-de-privacidade' rel='noopener' target='_blank'>Política de Privacidade</a>. Nunca pedimos pagamento antecipado para liberar crédito.</p>
+    </fieldset>
+
+    <div class="hp" aria-hidden="true"><label for="fSite">Não preencha</label><input id="fSite" tabindex="-1" autocomplete="off"></div>
+    <p class="err" id="fErr" role="alert" hidden></p>
+    <div class="nav-btns" id="navBtns">
+      <button type="button" class="btn btn-back" id="bBack" hidden>Voltar</button>
+      <button type="submit" class="btn btn-primary" id="bNext">Continuar</button>
+      <button type="button" class="btn btn-primary" id="bSend" hidden>Enviar solicitação</button>
+    </div>
+    <div class="fail" id="fFail" hidden>
+      <b>Não conseguimos registrar seu pedido agora.</b>
+      <span>Envie os mesmos dados pelo WhatsApp e seguimos por lá.</span>
+      <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>Enviar pelo WhatsApp</a>
+    </div>
+    <div class="done" id="fDone" hidden>
+      <div class="done-ico" aria-hidden="true">✓</div>
+      <h3>Pedido recebido!</h3>
+      <p id="fProtLine">Seu número de protocolo é <b id="fProt"></b>.</p>
+      <p>Um especialista da Acqua Credi vai analisar as condições com os bancos parceiros e falar com você pelo WhatsApp <b id="fDoneFone"></b> em horário comercial.</p>
+      <p id="fDoneMail">Enviamos uma confirmação para <b id="fDoneEmail"></b>. Se não encontrar, confira a caixa de spam.</p>
+      <p class="done-warn">Nunca pedimos depósito ou pagamento antecipado para liberar crédito.</p>
+      <div class="nav-btns">
+        <a class="btn wa" id="waDone" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>Falar agora no WhatsApp</a>
+        <button type="button" class="btn btn-back" id="bDoneClose">Fechar</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#topo"><img src="data:image/png;base64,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" alt=""><span><b>ACQUA</b><i>CREDI</i></span></a>
+        <p style="margin-top:16px;max-width:34ch">Crédito com garantia e financiamento de veículos, uma marca da Acqua Motors.</p>
+      </div>
+      <div><h4>Produtos</h4><ul><li><a href="#produtos">Financiamento de veículo</a></li><li><a href="#produtos">Garantia de veículo</a></li><li><a href="#produtos">Garantia de imóvel</a></li></ul></div>
+      <div><h4>Institucional</h4><ul><li><a href="#como-funciona">Como funciona</a></li><li><a href="#duvidas">Dúvidas frequentes</a></li><li><a href='/termos-de-uso'>Termos de uso</a></li><li><a href='/politica-de-privacidade'>Política de privacidade</a></li></ul></div>
+      <div><h4>Atendimento</h4><ul><li>contato@acquamotors.com.br</li><li>WhatsApp (11) 91534-9650</li><li><a href="https://www.instagram.com/acqua_motors_/" target="_blank" rel="noopener">Instagram @acqua_motors_</a></li></ul></div>
+    </div>
+    <p class="alert">A Acqua Credi nunca solicita taxas, depósitos ou pagamentos antecipados para liberar crédito. Desconfie de qualquer contato que peça isso.</p>
+    <div class="legal">
+      <p>Acqua Credi é uma marca da Acqua Motors Ltda, CNPJ 63.802.446/0001-50, com sede na Avenida das Nações Unidas, 22939, Interlagos, São Paulo/SP, CEP 04696-000.</p>
+      <p>Atuamos como correspondente no País de instituições financeiras, nos termos da Resolução CMN nº 4.935/2021. Não somos instituição financeira e não concedemos crédito diretamente. Instituições parceiras: Banco C6, Banco BV, Santander, Omni e Daycoval.</p>
+      <p>Taxas, prazos e condições variam conforme a análise de crédito e a política de cada instituição. O CET será informado antes da contratação.</p>
+      <p>© 2026 Acqua Credi. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ===== Configuração ===== */
+  /* URL do Apps Script (Implantar > App da Web), termina em /exec.
+     Enquanto estiver vazia, o formulário envia pelo WhatsApp como antes. */
+  const PLANILHA_URL = "https://script.google.com/macros/s/AKfycbzTA2PldV7Qrp_K0qanH-5mwvvUaS_4SftTVo3fe38-a9emxVOkckU16ojYnGZnb1iN/exec";
+  const WHATS = "5511915349650"; // WhatsApp da loja (reserva, se a planilha falhar)
+  const NOMES = {fin:"Financiamento de veículo", gv:"Empréstimo com garantia de veículo", gi:"Empréstimo com garantia de imóvel"};
+  const PRAZOS = {fin:[12,18,24,36,48,60], gv:[6,12,18,24,36,48,60], gi:[60,90,120,150,180,210,240]};
+  const UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ");
+
+  const $ = id => document.getElementById(id);
+  /* Eventos para o Google Tag Manager (sem dados pessoais) */
+  const dl=(event,extra)=>{ try{ (window.dataLayer=window.dataLayer||[]).push(Object.assign({event},extra||{})); }catch(e){} };
+  const form=$("leadForm"), modal=$("modal"), wa=$("waBtn"), bSend=$("bSend"), bNext=$("bNext"), bBack=$("bBack"), err=$("fErr");
+  const panes=[...form.querySelectorAll(".step-pane")], N=panes.length;
+  let step=1;
+  const mod = () => form.querySelector('input[name="mod"]:checked').value;
+  const radio = n => (form.querySelector('input[name="'+n+'"]:checked')||{}).value || "";
+  const val = id => $(id).value.trim();
+  const digits = s => String(s).replace(/\D/g,"");
+  const isShown = el => !el.closest("[hidden]");
+  const dataBR = v => v ? v.split("-").reverse().join("/") : "";
+  $("prog").innerHTML = "<i></i>".repeat(N);
+  form.querySelectorAll("select.uf").forEach(s=>{ s.innerHTML='<option value="">UF</option>'+UFS.map(u=>"<option>"+u+"</option>").join(""); });
+
+  /* ===== Máscaras ===== */
+  const money = v => { const d=digits(v); return d ? "R$ "+(+d).toLocaleString("pt-BR") : ""; };
+  form.querySelectorAll("[data-money]").forEach(i=>i.addEventListener("input",()=>{ i.value=money(i.value); }));
+  const maskCpf = e => { const d=digits(e.target.value).slice(0,11);
+    e.target.value=[d.slice(0,3),d.slice(3,6),d.slice(6,9)].filter(Boolean).join(".")+(d.length>9?"-"+d.slice(9):""); };
+  const maskFone = e => { const d=digits(e.target.value).slice(0,11);
+    e.target.value = d.length<=2 ? d : "("+d.slice(0,2)+") "+(d.length>10 ? d.slice(2,7)+"-"+d.slice(7) : d.length>6 ? d.slice(2,6)+"-"+d.slice(6) : d.slice(2)); };
+  const maskCep = e => { const d=digits(e.target.value).slice(0,8); e.target.value=d.length>5?d.slice(0,5)+"-"+d.slice(5):d; };
+  ["fCpf","fCjCpf"].forEach(id=>$(id).addEventListener("input",maskCpf));
+  ["fFone","fFone2","fCjFone"].forEach(id=>$(id).addEventListener("input",maskFone));
+  ["fCep","fGiCep"].forEach(id=>$(id).addEventListener("input",maskCep));
+  $("fCnpj").addEventListener("input",e=>{ const d=digits(e.target.value).slice(0,14);
+    e.target.value=d.replace(/^(\d{2})(\d)/,"$1.$2").replace(/^(\d{2})\.(\d{3})(\d)/,"$1.$2.$3").replace(/\.(\d{3})(\d)/,".$1/$2").replace(/(\d{4})(\d)/,"$1-$2"); });
+
+  /* ===== Busca CEP: ViaCEP, com BrasilAPI de reserva ===== */
+  async function consultaCep(c){
+    const tenta=async(url,conv)=>{ const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),6000);
+      try{ const r=await fetch(url,{signal:ctl.signal}); if(!r.ok) return r.status===404?{erro:true}:null; return conv(await r.json()); }
+      catch(e){ return null; } finally{ clearTimeout(t); } };
+    let d=await tenta("https://viacep.com.br/ws/"+c+"/json/", j=>j.erro?{erro:true}:{rua:j.logradouro,bairro:j.bairro,cidade:j.localidade,uf:j.uf});
+    if(!d) d=await tenta("https://brasilapi.com.br/api/cep/v1/"+c, j=>({rua:j.street,bairro:j.neighborhood,cidade:j.city,uf:j.state}));
+    return d;
+  }
+  function buscaCep(cepId, map, focoId){
+    const inp=$(cepId), box=inp.closest(".field");
+    let st=box.querySelector(".cep-st"); if(!st){ st=document.createElement("span"); st.className="cep-st"; st.setAttribute("aria-live","polite"); box.append(st); }
+    const old=box.querySelector(".hint"); if(old) old.remove();
+    let ultimo="";
+    const show=(t,cls)=>{ st.textContent=t; st.className="cep-st"+(cls?" "+cls:""); };
+    show("Digite o CEP para preencher o endereço.");
+    inp.addEventListener("input",async()=>{
+      const c=digits(inp.value);
+      if(c.length!==8){ ultimo=""; show("Digite o CEP para preencher o endereço."); return; }
+      if(c===ultimo) return; ultimo=c;
+      show("Buscando endereço…","load");
+      const d=await consultaCep(c);
+      if(digits(inp.value)!==c) return;
+      if(!d){ show("Não foi possível buscar agora. Preencha o endereço abaixo.","warn"); return; }
+      if(d.erro){ show("CEP não encontrado. Confira o número ou preencha o endereço abaixo.","warn"); return; }
+      Object.entries(map).forEach(([id,k])=>{ const v=d[k]||""; if(v || !$(id).value){ $(id).value=v; const f=$(id).closest(".field"); f.classList.remove("bad"); const m=f.querySelector(".fmsg"); if(m) m.remove(); } });
+      show("✓ Endereço encontrado: "+[d.rua,d.bairro,d.cidade+"/"+d.uf].filter(Boolean).join(", "),"ok");
+      setTimeout(()=>$(d.rua?focoId:Object.keys(map)[0]).focus(),50);
+    });
+  }
+  buscaCep("fCep",{fRua:"rua",fBairro:"bairro",fCidade:"cidade",fUf:"uf"},"fNum");
+  buscaCep("fGiCep",{fGiRua:"rua",fGiCidade:"cidade",fGiUf:"uf"},"fGiNum");
+
+  /* ===== Tabela FIPE (API pública parallelum) ===== */
+  const FIPE="https://parallelum.com.br/fipe/api/v1/", fcache={};
+  const fget=async path=>{ if(fcache[path]) return fcache[path];
+    const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),8000);
+    try{ const r=await fetch(FIPE+path,{signal:ctl.signal}); if(!r.ok) throw 0; return fcache[path]=await r.json(); } finally{ clearTimeout(t); } };
+  let fipeData=null, fipeModelos=[];
+  const fSel=(id,html,dis)=>{ $(id).innerHTML=html; $(id).disabled=!!dis; };
+  const opt=(v,t)=>'<option value="'+v+'">'+t.replace(/</g,"&lt;")+'</option>';
+  const fipeTipo=()=> mod()==="gv" ? "carros" : $("fipeTipo").value;
+  const alvo=()=> mod()==="gv" ? {veic:"fVeicGv",ano:"fAnoGv",valor:"fValorGv"} : {veic:"fVeic",ano:"fAno",valor:"fValorBem"};
+  function fipeFalhou(){
+    $("fipeSub").textContent="A tabela FIPE não respondeu agora. Preencha os dados do veículo abaixo.";
+    ["fipeMarca","fipeFiltro","fipeModelo","fipeAno","fipeTipo"].forEach(id=>$(id).closest(".field").hidden=true);
+  }
+  function fipeLimpa(nivel){
+    fipeData=null; $("fipeRes").hidden=true;
+    if(nivel<=1){ fSel("fipeModelo",opt("","Escolha a marca primeiro"),1); $("fipeFiltro").value=""; $("fipeFiltro").disabled=true; fipeModelos=[]; }
+    if(nivel<=2) fSel("fipeAno",opt("","Escolha o modelo primeiro"),1);
+  }
+  let fipeTipoAtual="";
+  async function fipeMarcas(){
+    const tipo=fipeTipo(); if(tipo===fipeTipoAtual) return; fipeTipoAtual=tipo;
+    fSel("fipeMarca",opt("","Carregando marcas…"),1); fipeLimpa(1);
+    try{ const m=await fget(tipo+"/marcas"); if(tipo!==fipeTipo()) return;
+      fSel("fipeMarca",opt("","Selecione a marca")+m.map(x=>opt(x.codigo,x.nome)).join(""));
+    }catch(e){ fipeTipoAtual=""; fipeFalhou(); }
+  }
+  function fipeRenderModelos(){
+    const q=$("fipeFiltro").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const lst=fipeModelos.filter(x=>q.every(w=>x.nome.toLowerCase().includes(w)));
+    fSel("fipeModelo",opt("",lst.length?"Selecione o modelo ("+lst.length+")":"Nenhum modelo com esse filtro")+lst.map(x=>opt(x.codigo,x.nome)).join(""), !lst.length);
+  }
+  $("fipeTipo").addEventListener("change",()=>{ fipeMarcas(); });
+  $("fipeMarca").addEventListener("change",async()=>{
+    fipeLimpa(1); const mc=$("fipeMarca").value; if(!mc) return;
+    fSel("fipeModelo",opt("","Carregando modelos…"),1);
+    try{ const r=await fget(fipeTipo()+"/marcas/"+mc+"/modelos"); if(mc!==$("fipeMarca").value) return;
+      fipeModelos=r.modelos||[]; $("fipeFiltro").disabled=false; fipeRenderModelos();
+    }catch(e){ fipeFalhou(); }
+  });
+  $("fipeFiltro").addEventListener("input",()=>{ fipeLimpa(2); fipeRenderModelos(); });
+  $("fipeModelo").addEventListener("change",async()=>{
+    fipeLimpa(2); const mc=$("fipeMarca").value, mo=$("fipeModelo").value; if(!mo) return;
+    fSel("fipeAno",opt("","Carregando anos…"),1);
+    try{ const a=await fget(fipeTipo()+"/marcas/"+mc+"/modelos/"+mo+"/anos"); if(mo!==$("fipeModelo").value) return;
+      a.sort((x,y)=>parseInt(y.codigo)-parseInt(x.codigo));
+      fSel("fipeAno",opt("","Selecione o ano")+a.map(x=>opt(x.codigo, x.nome.replace(/^32000/,"0 km"))).join(""));
+    }catch(e){ fipeFalhou(); }
+  });
+  $("fipeAno").addEventListener("change",async()=>{
+    fipeData=null; $("fipeRes").hidden=true;
+    const mc=$("fipeMarca").value, mo=$("fipeModelo").value, an=$("fipeAno").value; if(!an) return;
+    $("fipeRes").hidden=false; $("fipeRes").textContent="Consultando valor FIPE…";
+    try{ const v=await fget(fipeTipo()+"/marcas/"+mc+"/modelos/"+mo+"/anos/"+an); if(an!==$("fipeAno").value) return;
+      fipeData=v; const t=alvo(), ano=v.AnoModelo===32000?"0 km":String(v.AnoModelo);
+      $(t.veic).value=v.Marca+" "+v.Modelo;
+      $(t.ano).value=ano;
+      $(t.valor).value=money(String(Math.round(parseFloat(v.Valor.replace(/[^\d,]/g,"").replace(",",".")))));
+      [t.veic,t.ano,t.valor].forEach(id=>{ const f=$(id).closest(".field"); f.classList.remove("bad"); const m=f.querySelector(".fmsg"); if(m) m.remove(); });
+      $("fipeRes").textContent="✓ Valor FIPE ("+v.MesReferencia+"): "+v.Valor+" · Código "+v.CodigoFipe+". Confira os dados preenchidos abaixo.";
+    }catch(e){ $("fipeRes").textContent="Não foi possível consultar o valor agora. Preencha o valor abaixo."; }
+  });
+  function fipeSync(){
+    const m=mod(); if(m!=="fin" && m!=="gv") return;
+    $("fipeTipoBox").hidden = m==="gv";
+    if(m==="gv" && $("fipeTipo").value!=="carros") $("fipeTipo").value="carros";
+    fipeMarcas();
+  }
+
+  /* ===== Validações ===== */
+  function cpfOk(c){ c=digits(c); if(c.length!==11||/^(\d)\1+$/.test(c)) return false;
+    for(let t=9;t<11;t++){ let s=0; for(let i=0;i<t;i++) s+=c[i]*(t+1-i); if(((s*10)%11)%10!=c[t]) return false; } return true; }
+  /* E-mail: formato válido e correção de erros comuns de digitação */
+  const DOM_OK=["gmail.com","hotmail.com","outlook.com","yahoo.com","yahoo.com.br","icloud.com","live.com","uol.com.br","bol.com.br","terra.com.br","globo.com","msn.com","hotmail.com.br","outlook.com.br"];
+  const TYPO={"gmial.com":"gmail.com","gmai.com":"gmail.com","gamil.com":"gmail.com","gmal.com":"gmail.com","gmail.co":"gmail.com","gmail.con":"gmail.com","gmail.cm":"gmail.com","gmail.com.br":"gmail.com","gnail.com":"gmail.com","gmaill.com":"gmail.com",
+    "hotmal.com":"hotmail.com","hotmial.com":"hotmail.com","hotmai.com":"hotmail.com","hotmil.com":"hotmail.com","hotmail.co":"hotmail.com","hotmail.con":"hotmail.com","homail.com":"hotmail.com","hotamil.com":"hotmail.com",
+    "outlok.com":"outlook.com","outllok.com":"outlook.com","outlook.con":"outlook.com","yaho.com":"yahoo.com","yahooo.com":"yahoo.com","yahoo.com.b":"yahoo.com.br","icloud.con":"icloud.com","iclod.com":"icloud.com"};
+  function emailCheck(v){
+    v=v.trim().toLowerCase();
+    if(/\s/.test(v)) return "O e-mail não pode ter espaços.";
+    const m=v.match(/^([a-z0-9._%+-]+)@([a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,})$/);
+    if(!m || /\.\./.test(v) || /^\.|\.@/.test(v)) return "E-mail inválido. Use o formato nome@provedor.com.";
+    const dom=m[2];
+    if(TYPO[dom]) return "Confira o e-mail. Você quis dizer "+m[1]+"@"+TYPO[dom]+"?";
+    if(/\.(con|cmo|ocm|cm|vom|xom)$/.test(dom)) return "Confira o final do e-mail. O certo costuma ser .com ou .com.br.";
+    return true;
+  }
+  const CHECK = {
+    cpf: v => cpfOk(v) || "CPF inválido. Confira os números.",
+    fone: v => digits(v).length>=10 || "Informe o celular com DDD.",
+    fone2: v => digits(v)===digits(val("fFone")) || "Os números não são iguais. Digite o mesmo celular nos dois campos.",
+    email: v => emailCheck(v),
+    cep: v => digits(v).length===8 || "O CEP tem 8 números.",
+    idade: v => { const d=new Date(v+"T00:00"); if(isNaN(d)||d.getFullYear()<1900||d>new Date()) return "Data de nascimento inválida.";
+      const a=new Date(); a.setFullYear(a.getFullYear()-18); return d<=a || "É preciso ter 18 anos ou mais para solicitar crédito."; }
+  };
+  /* Mensagem embaixo do campo, mostrada assim que o cliente sai do campo */
+  function fieldMsg(el, m){
+    const box=el.closest(".field"); if(!box) return;
+    let s=box.querySelector(".fmsg");
+    if(!m){ box.classList.remove("bad"); if(s) s.remove(); return; }
+    box.classList.add("bad");
+    if(!s){ s=document.createElement("span"); s.className="fmsg"; s.setAttribute("role","alert"); box.append(s); }
+    s.textContent=m;
+  }
+  function liveCheck(el){
+    const v=el.value.trim(); if(!v){ fieldMsg(el,""); return; }
+    const r=CHECK[el.dataset.check](v); fieldMsg(el, r===true ? "" : r);
+  }
+  form.querySelectorAll("[data-check]").forEach(el=>{
+    el.addEventListener("blur",()=>liveCheck(el));
+    el.addEventListener("change",()=>liveCheck(el));
+    el.addEventListener("input",()=>{
+      if(el.dataset.check==="cpf" && digits(el.value).length===11) liveCheck(el);
+      else if(el.id==="fFone2" && digits(el.value).length>=digits(val("fFone")).length && digits(el.value).length>=10) liveCheck(el);
+      else if(el.closest(".field").classList.contains("bad")) liveCheck(el);
+    });
+  });
+  $("fEmail").addEventListener("blur",()=>{ $("fEmail").value=$("fEmail").value.trim().toLowerCase(); liveCheck($("fEmail")); });
+  /* Se o primeiro celular mudar, confere de novo a confirmação */
+  $("fFone").addEventListener("input",()=>{ if(val("fFone2")) liveCheck($("fFone2")); });
+  $("fFone").addEventListener("blur",()=>{ if(val("fFone2")) liveCheck($("fFone2")); });
+  (function(){ const t=new Date(), m=new Date(t); m.setFullYear(t.getFullYear()-18);
+    const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    $("fNasc").max=iso(m); $("fNasc").min="1900-01-01"; })();
+  function validate(n){
+    if(n===1 && !$("restrStop").hidden){ $("restrStop").focus(); return false; }
+    const pane=panes[n-1]; let first=null, msg="";
+    pane.querySelectorAll(".bad").forEach(e=>e.classList.remove("bad"));
+    pane.querySelectorAll(".fmsg").forEach(e=>e.remove());
+    const fail=(box,focusEl,m)=>{ box.classList.add("bad"); if(!first){first=focusEl;msg=m;} };
+    pane.querySelectorAll("[data-req]").forEach(el=>{
+      if(!isShown(el)) return;
+      if(el.classList.contains("q")){ if(!radio(el.dataset.req)) fail(el, el.querySelector("input"), "Responda às perguntas marcadas."); return; }
+      if(el.tagName==="LABEL"){ const c=el.querySelector("input"); if(!c.checked) fail(el,c,"Para continuar, marque as autorizações obrigatórias."); return; }
+      const box=el.closest(".field"), v=el.value.trim();
+      if(!v){ fail(box,el,"Preencha os campos marcados."); return; }
+      if(el.dataset.check){ const r=CHECK[el.dataset.check](v); if(r!==true){ fail(box,el,r); fieldMsg(el,r); } }
+      if(el.dataset.min && +digits(v)<+el.dataset.min) fail(box,el,"O valor mínimo do imóvel é "+money(el.dataset.min)+".");
+    });
+    if(pane.contains($("fValor")) && mod()==="gi" && !first && +digits(val("fValor"))<50000)
+      fail($("fValor").closest(".field"),$("fValor"),"O empréstimo com imóvel começa em R$ 50.000.");
+    err.hidden=!first; err.textContent=msg; if(first) first.focus();
+    return !first;
+  }
+
+  /* ===== Campos condicionais ===== */
+  function applyRules(){
+    const m=mod(), ocup=val("fOcup"), civil=val("fCivil");
+    form.querySelectorAll("[data-for]").forEach(el=>{ el.hidden = !el.dataset.for.split(",").includes(m); });
+    $("donoBox").hidden = !(m==="gv" && radio("gvNome")==="Não");
+    $("gvSaldoBox").hidden = !(m==="gv" && radio("gvQuitado")==="Não");
+    $("gvNote").hidden = !(m==="gv" && (radio("gvNome")==="Não" || radio("gvQuitado")==="Não"));
+    const bloq = m!=="gi" && radio("restricao")==="Sim";
+    $("restrStop").hidden = !bloq;
+    $("restrTxt").textContent = (m==="fin" ? "O financiamento de veículo" : "O empréstimo com garantia de veículo")+" só pode ser analisado para CPF sem restrição. Regularize sua situação e volte a simular, ficaremos felizes em ajudar.";
+    if(step===1) bNext.disabled = bloq;
+    $("saldoBox").hidden = !(m==="gi" && radio("imovelQuitado")==="Não");
+    $("endImovel").hidden = !(m==="gi" && val("fResideImovel")==="Não");
+    $("empBox").hidden = !/CLT|Servidor/.test(ocup);
+    $("cnpjBox").hidden = !/Autônomo|Empresário/.test(ocup);
+    $("desdeBox").querySelector("label").textContent = /Aposentado/.test(ocup) ? "Aposentado desde" : "Na atividade desde";
+    $("conjBox").hidden = !/Casado|União/.test(civil);
+    $("fValorLbl").textContent = m==="fin" ? "Valor a financiar" : "Valor do empréstimo";
+    const p=$("fPrazo"), keep=p.value;
+    if(p.dataset.m!==m){ p.dataset.m=m;
+      p.innerHTML='<option value="">Selecione</option>'+PRAZOS[m].map(x=>'<option value="'+x+'">'+x+' meses</option>').join("");
+      if(PRAZOS[m].includes(+keep)) p.value=keep; }
+  }
+  form.addEventListener("change",applyRules);
+
+  /* ===== Mensagem do WhatsApp ===== */
+  function blocos(){
+    const m=mod(), B=[]; let cur;
+    const sec=t=>{ cur={t,L:[]}; B.push(cur); };
+    const add=(k,v)=>{ if(v) cur.L.push([k,v]); };
+    sec("SOLICITAÇÃO"); add("Modalidade",NOMES[m]);
+    if(m!=="gi"){ add("Restrição SPC/Serasa",radio("restricao")); }
+    if(m==="fin") add("Já escolheu o veículo",radio("achou"));
+    if(m==="gi"){ add("Renda familiar acima de R$ 4 mil",radio("renda4k")); add("Tem matrícula",radio("matricula")); }
+    add(m==="fin"?"Valor a financiar":"Valor do empréstimo",val("fValor")); add("Prazo",val("fPrazo")?val("fPrazo")+" meses":"");
+    sec("DADOS PESSOAIS");
+    add("Nome",val("fNome")); add("CPF",val("fCpf")); add("Nascimento",dataBR(val("fNasc")));
+    add("RG",val("fRg")+(val("fRgOrg")?" "+val("fRgOrg").toUpperCase():"")+(val("fRgUf")?"/"+val("fRgUf"):""));
+    add("Mãe",val("fMae")); add("Gênero",val("fGenero")); add("Estado civil",val("fCivil"));
+    add("Nacionalidade",val("fNac")); add("Naturalidade",val("fNatCid")+(val("fNatUf")?"/"+val("fNatUf"):""));
+    add("Celular",val("fFone")+(val("fTipoFone")?" ("+val("fTipoFone")+")":"")); add("E-mail",val("fEmail"));
+    sec("ENDEREÇO");
+    add("Endereço",[val("fRua"),val("fNum"),val("fCompl")].filter(Boolean).join(", "));
+    add("Bairro",val("fBairro")); add("Cidade",val("fCidade")+(val("fUf")?"/"+val("fUf"):"")); add("CEP",val("fCep"));
+    add("Tempo no endereço",val("fTempoRes")); add("Moradia",val("fMoradia"));
+    if(m==="fin"){ sec("VEÍCULO"); add("Veículo",val("fVeic")); add("Ano",val("fAno")); add("Placa",val("fPlacaFin").toUpperCase());
+      if(fipeData){ add("Código FIPE",fipeData.CodigoFipe); add("Valor FIPE ("+fipeData.MesReferencia+")",fipeData.Valor); }
+      add("Valor do veículo",val("fValorBem")); add("Entrada",val("fEntrada")); }
+    if(m==="gv"){ sec("VEÍCULO EM GARANTIA"); add("Placa",val("fPlaca").toUpperCase()); add("Veículo",val("fVeicGv")); add("Ano",val("fAnoGv"));
+      if(fipeData){ add("Código FIPE",fipeData.CodigoFipe); add("Valor FIPE ("+fipeData.MesReferencia+")",fipeData.Valor); }
+      add("Valor (FIPE)",val("fValorGv")); add("No nome do cliente",radio("gvNome"));
+      if(radio("gvNome")==="Não") add("Proprietário",val("fDono"));
+      add("Quitado",radio("gvQuitado")); if(radio("gvQuitado")==="Não") add("Saldo a quitar",val("fGvSaldo")); }
+    if(m==="gi"){ sec("IMÓVEL EM GARANTIA"); add("Tipo",val("fTipoImovel")); add("Valor",val("fValorImovel"));
+      add("Em nome de",val("fDonoImovel")); add("Cliente mora no imóvel",val("fResideImovel"));
+      add("Quitado",radio("imovelQuitado")); if(radio("imovelQuitado")==="Não") add("Saldo a quitar",val("fSaldo"));
+      if(val("fResideImovel")==="Não"){ add("Endereço",[val("fGiRua"),val("fGiNum")].filter(Boolean).join(", "));
+        add("Cidade",val("fGiCidade")+(val("fGiUf")?"/"+val("fGiUf"):"")); add("CEP",val("fGiCep")); }
+      add("Finalidade",val("fMotivo")); }
+    sec("RENDA"); add("Situação",val("fOcup")); add("Profissão",val("fProf"));
+    if(!$("empBox").hidden) add("Empresa",val("fEmpresa")); if(!$("cnpjBox").hidden) add("CNPJ",val("fCnpj"));
+    add($("desdeBox").querySelector("label").textContent,val("fDesde"));
+    add("Renda mensal",val("fRenda")); add("Comprovação",val("fComprova"));
+    if(!$("conjBox").hidden){ sec("CÔNJUGE"); add("Nome",val("fCjNome")); add("CPF",val("fCjCpf")); add("Nascimento",dataBR(val("fCjNasc")));
+      add("Celular",val("fCjFone")); add("Renda",val("fCjRenda")); }
+    return B.filter(b=>b.L.length);
+  }
+  function msg(){
+    const corpo=blocos().map(b=>"*"+b.t+"*\n"+b.L.map(([k,v])=>k+": "+v).join("\n")).join("\n\n");
+    const aut=["Termos de Uso e Política de Privacidade aceitos","Autoriza consulta ao SCR e birôs de crédito","Autoriza compartilhamento com instituições parceiras","Autoriza contato por WhatsApp, telefone e e-mail","Declara que as informações são verdadeiras"];
+    if($("cOfertas").checked) aut.push("Aceita receber ofertas");
+    return "Olá, Acqua Credi! Quero uma simulação de crédito.\n\n"+corpo+"\n\n*AUTORIZAÇÕES*\n"+aut.map(a=>"✓ "+a).join("\n")+"\nEnviado pelo site em "+new Date().toLocaleString("pt-BR");
+  }
+  function resumo(){
+    const all=Object.fromEntries(blocos().flatMap(b=>b.L.map(([k,v])=>[b.t+"|"+k,v])));
+    const pick=[["Modalidade","SOLICITAÇÃO|Modalidade"],["Cliente","DADOS PESSOAIS|Nome"],["CPF","DADOS PESSOAIS|CPF"],
+      ["Valor",Object.keys(all).find(k=>/SOLICITAÇÃO\|Valor/.test(k))],["Prazo","SOLICITAÇÃO|Prazo"],["Renda mensal","RENDA|Renda mensal"]];
+    const box=$("resumo"); box.innerHTML="";
+    pick.forEach(([lbl,key])=>{ if(!all[key]) return; const r=document.createElement("div"), s=document.createElement("span"), b=document.createElement("b");
+      s.textContent=lbl; b.textContent=all[key]; r.append(s,b); box.append(r); });
+  }
+
+  /* ===== Dados para a planilha (uma coluna por campo) ===== */
+  const UTM=(()=>{ try{ const q=new URLSearchParams(location.search);
+    return ["utm_source","utm_medium","utm_campaign","utm_content"].map(k=>q.get(k)).filter(Boolean).join(" / "); }catch(e){ return ""; } })();
+  let tOpen=Date.now();
+  function dados(){
+    const m=mod(), d={};
+    const put=(k,v)=>{ if(v!==undefined && v!==null && String(v).trim()!=="") d[k]=String(v).trim(); };
+    const nums=v=>digits(v);
+    put("Modalidade",NOMES[m]); put("Valor solicitado",val("fValor")); put("Prazo (meses)",val("fPrazo"));
+    put("Nome",val("fNome")); put("CPF",val("fCpf")); put("Nascimento",dataBR(val("fNasc")));
+    put("RG",val("fRg")); put("Órgão/UF do RG",val("fRgOrg").toUpperCase()+(val("fRgUf")?"/"+val("fRgUf"):""));
+    put("Nome da mãe",val("fMae")); put("Gênero",val("fGenero")); put("Estado civil",val("fCivil"));
+    put("Nacionalidade",val("fNac")); put("Naturalidade",val("fNatCid")+(val("fNatUf")?"/"+val("fNatUf"):""));
+    put("Celular",val("fFone")); put("Tipo de telefone",val("fTipoFone")); put("E-mail",val("fEmail"));
+    put("CEP",val("fCep")); put("Logradouro",val("fRua")); put("Número",val("fNum")); put("Complemento",val("fCompl"));
+    put("Bairro",val("fBairro")); put("Cidade",val("fCidade")); put("UF",val("fUf"));
+    put("Tempo no endereço",val("fTempoRes")); put("Moradia",val("fMoradia"));
+    if(m!=="gi") put("Restrição SPC/Serasa",radio("restricao"));
+    if(m==="fin"){ put("Já escolheu o veículo",radio("achou")); put("Veículo",val("fVeic")); put("Ano do modelo",val("fAno"));
+      put("Placa",val("fPlacaFin").toUpperCase()); put("Valor do veículo",val("fValorBem")); put("Entrada",val("fEntrada")); }
+    if(m==="gv"){ put("Placa",val("fPlaca").toUpperCase()); put("Veículo",val("fVeicGv")); put("Ano do modelo",val("fAnoGv"));
+      put("Valor do veículo",val("fValorGv")); put("Veículo no nome do cliente",radio("gvNome"));
+      if(radio("gvNome")==="Não") put("Proprietário do veículo",val("fDono"));
+      put("Veículo quitado",radio("gvQuitado")); if(radio("gvQuitado")==="Não") put("Saldo do veículo",val("fGvSaldo")); }
+    if((m==="fin"||m==="gv") && fipeData){ put("Código FIPE",fipeData.CodigoFipe); put("Valor FIPE",fipeData.Valor); put("Mês FIPE",fipeData.MesReferencia); }
+    if(m==="gi"){ put("Renda familiar > R$ 4 mil",radio("renda4k")); put("Tem matrícula",radio("matricula"));
+      put("Tipo de imóvel",val("fTipoImovel")); put("Valor do imóvel",val("fValorImovel")); put("Imóvel em nome de",val("fDonoImovel"));
+      put("Cliente mora no imóvel",val("fResideImovel")); put("Imóvel quitado",radio("imovelQuitado"));
+      if(radio("imovelQuitado")==="Não") put("Saldo do imóvel",val("fSaldo"));
+      if(val("fResideImovel")==="Não") put("Endereço do imóvel",[val("fGiRua"),val("fGiNum"),val("fGiCidade")+(val("fGiUf")?"/"+val("fGiUf"):""),val("fGiCep")].filter(Boolean).join(", "));
+      put("Finalidade",val("fMotivo")); }
+    put("Situação profissional",val("fOcup")); put("Profissão",val("fProf"));
+    if(!$("empBox").hidden) put("Empresa",val("fEmpresa")); if(!$("cnpjBox").hidden) put("CNPJ",val("fCnpj"));
+    put("Na atividade desde",val("fDesde")); put("Renda mensal",val("fRenda")); put("Comprovação de renda",val("fComprova"));
+    if(!$("conjBox").hidden){ put("Cônjuge - nome",val("fCjNome")); put("Cônjuge - CPF",val("fCjCpf"));
+      put("Cônjuge - nascimento",dataBR(val("fCjNasc"))); put("Cônjuge - celular",val("fCjFone")); put("Cônjuge - renda",val("fCjRenda")); }
+    put("Autorizações","Termos e Política de Privacidade; consulta SCR e birôs; compartilhamento com instituições parceiras; contato por WhatsApp/telefone/e-mail; declaração de veracidade · aceito em "+new Date().toLocaleString("pt-BR"));
+    put("Aceita ofertas",$("cOfertas").checked?"Sim":"Não");
+    put("Origem",location.origin+location.pathname); put("Campanha (UTM)",UTM);
+    d._hp=$("fSite").value; d._t=Math.round((Date.now()-tOpen)/1000);
+    return d;
+  }
+  function fimOk(prot){
+    $("fProt").textContent=prot; $("fProtLine").hidden = prot==="—"; $("fDoneFone").textContent=val("fFone");
+    $("fDoneEmail").textContent=val("fEmail"); $("fDoneMail").hidden = !PLANILHA_URL;
+    const nome=val("fNome").split(" ")[0];
+    $("waDone").href="https://wa.me/"+WHATS+"?text="+encodeURIComponent("Olá, Acqua Credi! Sou "+nome+" e acabei de enviar um pedido de simulação pelo site. Protocolo "+prot+".");
+    panes.forEach(p=>p.hidden=true); $("navBtns").hidden=true; $("fFail").hidden=true; err.hidden=true;
+    $("prog").hidden=true; $("progLbl").hidden=true; form.querySelector(".sheet-top .sub").hidden=true;
+    $("fDone").hidden=false; enviado=true; form.scrollTop=0;
+    /* Evento de lead na camada de dados (uma vez por protocolo, sem dados pessoais) */
+    if(prot && prot!=="—" && dl.ultimo!==prot){ dl.ultimo=prot;
+      const lead={modalidade:NOMES[mod()],valor:+digits(val("fValor"))||0,prazo:+val("fPrazo")||0,protocolo:prot,canal:PLANILHA_URL?"planilha":"whatsapp"};
+      dl("generate_lead",{currency:"BRL",value:lead.valor,lead_id:prot,lead_source:"site_simulacao",form_name:"simulacao_acqua_credi",modalidade:lead.modalidade,prazo:lead.prazo});
+      dl("acqua_lead",lead);
+    }
+  }
+  function fimFalha(){
+    wa.href="https://wa.me/"+WHATS+"?text="+encodeURIComponent(msg());
+    $("fFail").hidden=false; dl("acqua_lead_erro",{modalidade:NOMES[mod()]}); const ff=$("fFail"); if(ff.scrollIntoView) ff.scrollIntoView({block:"nearest"});
+  }
+  let enviado=false;
+  bSend.addEventListener("click",async()=>{
+    if(!validate(N)) return;
+    if(!PLANILHA_URL){ window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(msg()),"_blank","noopener"); fimOk("—"); return; }
+    bSend.classList.add("is-loading"); bSend.textContent="Enviando…"; $("fFail").hidden=true;
+    try{
+      const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),20000);
+      const r=await fetch(PLANILHA_URL,{method:"POST",body:JSON.stringify(dados()),signal:ctl.signal});
+      clearTimeout(t);
+      const j=await r.json();
+      if(j && j.ok) fimOk(j.protocolo);
+      else { fimFalha(); if(j && j.erro){ err.hidden=false; err.textContent=j.erro; } }
+    }catch(e){ fimFalha(); }
+    finally{ bSend.classList.remove("is-loading"); bSend.textContent="Enviar solicitação"; }
+  });
+
+  /* ===== Navegação ===== */
+  function showStep(n){
+    step=n; panes.forEach((p,i)=>p.hidden = i!==n-1);
+    dl("acqua_form_etapa",{etapa:n,etapa_nome:panes[n-1].dataset.title,modalidade:NOMES[mod()]});
+    form.querySelectorAll(".prog i").forEach((b,i)=>b.classList.toggle("on",i<n));
+    $("progLbl").textContent="Etapa "+n+" de "+N+" · "+panes[n-1].dataset.title;
+    bBack.hidden = n===1; bNext.hidden = n===N; bSend.hidden = n!==N;
+    bNext.disabled = n===1 && !$("restrStop").hidden;
+    err.hidden=true; $("fFail").hidden=true;
+    if(n===N) resumo();
+    if(panes[n-1].contains($("fipeMarca"))) fipeSync();
+    form.scrollTop=0;
+  }
+  form.addEventListener("submit",e=>{ e.preventDefault(); if(step<N && validate(step)) showStep(step+1); });
+  bBack.addEventListener("click",()=>showStep(step-1));
+
+  /* ===== Abrir e fechar ===== */
+  function resetForm(){
+    form.reset(); enviado=false; fipeData=null; $("fipeRes").hidden=true;
+    form.querySelectorAll(".bad").forEach(e=>e.classList.remove("bad")); form.querySelectorAll(".fmsg").forEach(e=>e.remove());
+    $("fDone").hidden=true; $("navBtns").hidden=false; $("prog").hidden=false; $("progLbl").hidden=false; form.querySelector(".sheet-top .sub").hidden=false;
+  }
+  function openForm(k){ abre(k,true); }
+  function abre(k, novoHash){
+    if(enviado) resetForm();
+    tOpen=Date.now();
+    const r=form.querySelector('input[name="mod"][value="'+(k||"gv")+'"]'); if(r) r.checked=true;
+    applyRules(); dl("acqua_form_aberto",{modalidade:NOMES[mod()]}); showStep(1);
+    if(novoHash) marcaHash(k); else dl("acqua_popup_aberto",{page_path:location.pathname+location.hash,modalidade:NOMES[mod()]});
+    modal.hidden=false; document.body.style.overflow="hidden";
+    setTimeout(()=>form.querySelector('input[name="mod"]:checked').focus(),30);
+  }
+  function closeForm(){
+    modal.hidden=true; document.body.style.overflow="";
+    /* tira o #simulacao do endereço ao fechar */
+    if(/^#simulacao/.test(location.hash)){
+      if(history.state && history.state.acquaModal) history.back();
+      else history.replaceState(null,"",location.pathname+location.search);
+    }
+  }
+  /* ===== #simulacao no endereço =====
+     Abrir o popup coloca #simulacao na URL (o botão Voltar do celular fecha o popup).
+     Links diretos também abrem o popup já na modalidade certa:
+     #simulacao  ·  #simulacao-garantia-veiculo  ·  #simulacao-financiamento  ·  #simulacao-imovel */
+  const HASH_MOD={"simulacao-garantia-veiculo":"gv","simulacao-financiamento":"fin","simulacao-imovel":"gi"};
+  function marcaHash(k){
+    const h="#simulacao";
+    if(location.hash!==h){ try{ history.pushState({acquaModal:true},"",location.pathname+location.search+h); }catch(e){ location.hash=h; } }
+    dl("acqua_popup_aberto",{page_path:location.pathname+h,modalidade:NOMES[k||mod()]});
+  }
+  function hashAbre(){
+    const h=location.hash.replace("#","");
+    if(h==="simulacao" || HASH_MOD[h]){ if(modal.hidden) abre(HASH_MOD[h], false); return true; }
+    if(!modal.hidden){ modal.hidden=true; document.body.style.overflow=""; }
+    return false;
+  }
+  window.addEventListener("popstate",hashAbre);
+  window.addEventListener("hashchange",hashAbre);
+  document.querySelectorAll('a[href="#simulacao"]').forEach(a=>a.addEventListener("click",e=>{ e.preventDefault(); openForm(a.dataset.go); }));
+  $("mClose").addEventListener("click",closeForm);
+  $("bDoneClose").addEventListener("click",closeForm);
+  modal.addEventListener("click",e=>{ if(e.target===modal) closeForm(); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !modal.hidden) closeForm(); });
+  applyRules();
+  hashAbre(); /* abre direto se a página carregar com #simulacao */
+})();
+</script>
+
+</body>
+</html>

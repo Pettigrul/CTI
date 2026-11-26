@@ -1,0 +1,17 @@
+# Clones de referência (3,4 GB) — reclonáveis, ver refs.txt
+refs/
+
+# Artefatos grandes/reprodutíveis
+.terraform/
+node_modules/
+__pycache__/
+*.log
+
+# Git original dos clones (renomeado p/ o conteúdo entrar neste repo)
+.git.upstream/
+
+# Dados de runtime do MISP (root-only)
+vendor/misp-docker/files/
+vendor/misp-docker/gnupg/
+vendor/misp-docker/configs/
+vendor/misp-docker/logs/

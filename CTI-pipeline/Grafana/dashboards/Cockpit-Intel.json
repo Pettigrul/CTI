@@ -1,0 +1,659 @@
+{
+  "uid": "cti-pipeline-cockpit",
+  "title": "Cockpit de CTI",
+  "tags": [
+    "cti",
+    "threat-intel"
+  ],
+  "timezone": "America/Sao_Paulo",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15m",
+  "time": {
+    "from": "now-30d",
+    "to": "now"
+  },
+  "editable": true,
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "🔥 CVE explorada em ativo nosso",
+      "datasource": {
+        "type": "postgres",
+        "uid": "cti-pipeline-rds"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "cti-pipeline-rds"
+          },
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM cti.v_pir_vuln_exposta WHERE kev",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 3
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "🎣 Typosquat vivo",
+      "datasource": {
+        "type": "postgres",
+        "uid": "cti-pipeline-rds"
+      },
+      "gridPos": {
+        "x": 5,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "cti-pipeline-rds"
+          },
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM cti.v_pir_typosquat_vivo",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 3
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "🔑 Vazamento / stealer",
+      "datasource": {
+        "type": "postgres",
+        "uid": "cti-pipeline-rds"
+      },
+      "gridPos": {
+        "x": 10,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "cti-pipeline-rds"
+          },
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM cti.v_pir_credencial_vazada WHERE first_seen > now() - interval '30 days'",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 3
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "🚨 IOC apontando pra nós",
+      "datasource": {
+        "type": "postgres",
+        "uid": "cti-pipeline-rds"
+      },
+      "gridPos": {
+        "x": 15,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "cti-pipeline-rds"
+          },
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM cti.v_pir_ioc_proprio",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 3
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "🧊 Fontes sem coletar há 48h",
+      "datasource": {
+        "type": "postgres",
+        "uid": "cti-pipeline-rds"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "cti-pipeline-rds"
+          },
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM cti.v_saude_fontes WHERE ativo AND (ultima_coleta IS NULL OR atraso > interval '48 hours')",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1
+              },
+              {
+                "color": "orange",
+                "value": 10
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "type": "table",
+      "title": "PIR-1 · Vulnerabilidade explorada ativamente em tecnologia exposta nossa",
+      "datasource": {
+        "type": "postgres",
+        "uid": "cti-pipeline-rds"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "cti-pipeline-rds"
+          },
+          "format": "table",
+          "rawSql": "\nSELECT cve AS \"CVE\", host AS \"Host\", kev AS \"KEV\", kev_due_date AS \"Prazo CISA\",\n       round(epss::numeric, 3) AS \"EPSS\", cvss AS \"CVSS\",\n       score AS \"Score\", score_ia AS \"IA\", motivo AS \"Por que casou\",\n       acao_sugerida AS \"Ação sugerida\", last_seen AS \"Visto em\"\nFROM cti.v_pir_vuln_exposta\nORDER BY kev DESC, coalesce(score_ia, score) DESC\nLIMIT 100\n",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "sortBy": [],
+        "cellHeight": "sm"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": []
+      },
+      "description": "O cruzamento CVE × inventário do ASM. `Score` é determinístico e auditável (ver correlate/asm_join.py); `IA` é anotação aditiva — ausente significa que a IA não rodou, nunca que o item é irrelevante."
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "PIR-2 · Typosquat vivo (resolve + MX/cert)",
+      "datasource": {
+        "type": "postgres",
+        "uid": "cti-pipeline-rds"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "cti-pipeline-rds"
+          },
+          "format": "table",
+          "rawSql": "\nSELECT dominio AS \"Domínio\", marca AS \"Marca\", tem_mx AS \"MX\", tem_cert AS \"Cert\",\n       first_seen AS \"Detectado\"\nFROM cti.v_pir_typosquat_vivo ORDER BY first_seen DESC LIMIT 50\n",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "sortBy": [],
+        "cellHeight": "sm"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": []
+      },
+      "description": "Só domínio que RESOLVE e tem MX ou certificado. Permutação registrada e parada fica no banco (histórico) mas fora do painel — senão vira lista de milhares."
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "PIR-3 · Credencial / dado nosso vazado",
+      "datasource": {
+        "type": "postgres",
+        "uid": "cti-pipeline-rds"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 14,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "cti-pipeline-rds"
+          },
+          "format": "table",
+          "rawSql": "\nSELECT tipo AS \"Tipo\", valor AS \"Onde\", fonte AS \"Fonte\",\n       detalhe->>'total' AS \"Máquinas\", first_seen AS \"Detectado\"\nFROM cti.v_pir_credencial_vazada ORDER BY first_seen DESC LIMIT 50\n",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "sortBy": [],
+        "cellHeight": "sm"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": []
+      },
+      "description": "Infostealer entrega cookie de sessão além de senha — contorna MFA por roubo de sessão. Resposta é invalidar sessão, não só trocar senha."
+    },
+    {
+      "id": 9,
+      "type": "table",
+      "title": "PIR-4 · Ransomware ativo no nosso setor",
+      "datasource": {
+        "type": "postgres",
+        "uid": "cti-pipeline-rds"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 23,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "cti-pipeline-rds"
+          },
+          "format": "table",
+          "rawSql": "\nSELECT grupo AS \"Grupo\", vitima AS \"Vítima\", setor AS \"Setor\", pais AS \"País\",\n       publicado_em AS \"Publicado\", url AS \"Post\"\nFROM cti.v_pir_ransomware_setor\nWHERE publicado_em > now() - interval '90 days'\nORDER BY publicado_em DESC LIMIT 50\n",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "sortBy": [],
+        "cellHeight": "sm"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "PIR-5 · IOC apontando para infraestrutura nossa",
+      "datasource": {
+        "type": "postgres",
+        "uid": "cti-pipeline-rds"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 23,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "cti-pipeline-rds"
+          },
+          "format": "table",
+          "rawSql": "\nSELECT ioc AS \"IOC\", tipo AS \"Tipo\", ativo AS \"Ativo nosso\", n_fontes AS \"Fontes\",\n       motivo AS \"Contexto\", last_seen AS \"Visto em\"\nFROM cti.v_pir_ioc_proprio ORDER BY last_seen DESC LIMIT 50\n",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "sortBy": [],
+        "cellHeight": "sm"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": []
+      },
+      "description": "Isto não é inteligência externa: é indício de INCIDENTE. Escalar, não só anotar."
+    },
+    {
+      "id": 11,
+      "type": "table",
+      "title": "PIR-6 · TTPs emergentes entre atores do nosso setor",
+      "datasource": {
+        "type": "postgres",
+        "uid": "cti-pipeline-rds"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "cti-pipeline-rds"
+          },
+          "format": "table",
+          "rawSql": "\nSELECT tech_id AS \"Técnica\", nome AS \"Nome\", tatica AS \"Tática\",\n       n_atores AS \"Atores\", array_to_string(atores, ', ') AS \"Quem\", visto_em AS \"Visto em\"\nFROM cti.v_pir_ttp_emergente ORDER BY visto_em DESC LIMIT 40\n",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "sortBy": [],
+        "cellHeight": "sm"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "Eventos coletados por dia",
+      "datasource": {
+        "type": "postgres",
+        "uid": "cti-pipeline-rds"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 40,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "cti-pipeline-rds"
+          },
+          "format": "time_series",
+          "rawSql": "\nSELECT date_trunc('day', time_observed) AS time, count(*) AS \"eventos\"\nFROM cti.events WHERE time_observed > now() - interval '30 days'\nGROUP BY 1 ORDER BY 1\n",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 60
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 13,
+      "type": "table",
+      "title": "Saúde das fontes",
+      "datasource": {
+        "type": "postgres",
+        "uid": "cti-pipeline-rds"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 40,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "cti-pipeline-rds"
+          },
+          "format": "table",
+          "rawSql": "\nSELECT nome AS \"Fonte\", missao AS \"Missão\", eventos_7d AS \"Eventos 7d\",\n       ultima_coleta AS \"Última coleta\", atraso AS \"Atraso\", ultimo_erro AS \"Erro\"\nFROM cti.v_saude_fontes\n",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "sortBy": [],
+        "cellHeight": "sm"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": []
+      },
+      "description": "Feed morto é o modo de falha silencioso do CTI: ninguém nota que parou de chegar dado, só que 'anda calmo'. Fonte com 0 eventos por vários dias é suspeita."
+    },
+    {
+      "id": 14,
+      "type": "text",
+      "title": "",
+      "gridPos": {
+        "x": 0,
+        "y": 47,
+        "w": 24,
+        "h": 3
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "Gerado por `Grafana/gen_intel.py`. Edite o script, não o painel — alteração feita na interface se perde na próxima geração. Os PIRs vêm de `config/pirs.yaml`; as views, de `src/ingester/schema.sql`."
+      }
+    }
+  ]
+}

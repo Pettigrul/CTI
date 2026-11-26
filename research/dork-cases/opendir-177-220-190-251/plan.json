@@ -1,0 +1,408 @@
+{
+ "case": "opendir-177-220-190-251",
+ "mode": "hunt",
+ "scope_note": "Host indexado com listagem citando BV Financeira; achado paralelo da auditoria coban-bv-202611; somente o que o Google já indexou",
+ "created": "2026-11-07",
+ "queries": [
+  {
+   "id": "Q001",
+   "q": "site:177.220.190.251",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q002",
+   "q": "site:177.220.190.251 intitle:\"index of\"",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+intitle%3A%22index+of%22&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q003",
+   "q": "site:177.220.190.251 \"BALANCETE\"",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+%22BALANCETE%22&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q004",
+   "q": "site:177.220.190.251 \"BV FINANCEIRA\"",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+%22BV+FINANCEIRA%22&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q005",
+   "q": "site:177.220.190.251 \"BANCO\"",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+%22BANCO%22&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q006",
+   "q": "site:177.220.190.251 \"LTDA\"",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+%22LTDA%22&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q007",
+   "q": "site:177.220.190.251 \"S A\"",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+%22S+A%22&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q008",
+   "q": "site:177.220.190.251 filetype:pdf",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+filetype%3Apdf&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q009",
+   "q": "site:177.220.190.251 filetype:xls",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+filetype%3Axls&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q010",
+   "q": "site:177.220.190.251 filetype:xlsx",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+filetype%3Axlsx&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q011",
+   "q": "site:177.220.190.251 filetype:doc",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+filetype%3Adoc&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q012",
+   "q": "site:177.220.190.251 filetype:txt",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+filetype%3Atxt&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q013",
+   "q": "site:177.220.190.251 filetype:zip",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+filetype%3Azip&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q014",
+   "q": "site:177.220.190.251 filetype:sql",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+filetype%3Asql&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q015",
+   "q": "site:177.220.190.251 filetype:csv",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+filetype%3Acsv&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q016",
+   "q": "site:177.220.190.251 inurl:2007",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+inurl%3A2007&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q017",
+   "q": "site:177.220.190.251 inurl:2008",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+inurl%3A2008&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q018",
+   "q": "site:177.220.190.251 inurl:2010",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+inurl%3A2010&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q019",
+   "q": "site:177.220.190.251 inurl:2015",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+inurl%3A2015&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q020",
+   "q": "site:177.220.190.251 inurl:2020",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+inurl%3A2020&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q021",
+   "q": "site:177.220.190.251 inurl:2025",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+inurl%3A2025&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q022",
+   "q": "site:177.220.190.251 \"folha\"",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+%22folha%22&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q023",
+   "q": "site:177.220.190.251 \"contabil\"",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+%22contabil%22&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q024",
+   "q": "site:177.220.190.251 \"CNPJ\"",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+%22CNPJ%22&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q025",
+   "q": "site:177.220.190.251 \"senha\"",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+%22senha%22&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q026",
+   "q": "site:177.220.190.251 \"backup\"",
+   "sev": "medium",
+   "why": "inventário indexado",
+   "fp": "Índice do Google pode estar desatualizado",
+   "pack": "opendir",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+%22backup%22&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q027",
+   "q": "\"177.220.190.251\"",
+   "sev": "medium",
+   "why": "titularidade e dados",
+   "fp": "",
+   "pack": "opendir2",
+   "url": "https://www.google.com/search?q=%22177.220.190.251%22&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q028",
+   "q": "\"177.220.190.251:20246\"",
+   "sev": "medium",
+   "why": "titularidade e dados",
+   "fp": "",
+   "pack": "opendir2",
+   "url": "https://www.google.com/search?q=%22177.220.190.251%3A20246%22&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q029",
+   "q": "\"177.220.190.251:20245\"",
+   "sev": "medium",
+   "why": "titularidade e dados",
+   "fp": "",
+   "pack": "opendir2",
+   "url": "https://www.google.com/search?q=%22177.220.190.251%3A20245%22&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q030",
+   "q": "site:marialva.pr.gov.br \"177.220.190.251\"",
+   "sev": "medium",
+   "why": "titularidade e dados",
+   "fp": "",
+   "pack": "opendir2",
+   "url": "https://www.google.com/search?q=site%3Amarialva.pr.gov.br+%22177.220.190.251%22&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q031",
+   "q": "site:marialva.pr.gov.br transparência balancete",
+   "sev": "medium",
+   "why": "titularidade e dados",
+   "fp": "",
+   "pack": "opendir2",
+   "url": "https://www.google.com/search?q=site%3Amarialva.pr.gov.br+transpar%C3%AAncia+balancete&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q032",
+   "q": "site:marialva.pr.gov.br empenhos licitações portal transparência",
+   "sev": "medium",
+   "why": "titularidade e dados",
+   "fp": "",
+   "pack": "opendir2",
+   "url": "https://www.google.com/search?q=site%3Amarialva.pr.gov.br+empenhos+licita%C3%A7%C3%B5es+portal+transpar%C3%AAncia&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q033",
+   "q": "site:177.220.190.251 \"FOLHA DE PAGAMENTO\"",
+   "sev": "medium",
+   "why": "titularidade e dados",
+   "fp": "",
+   "pack": "opendir2",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+%22FOLHA+DE+PAGAMENTO%22&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q034",
+   "q": "site:177.220.190.251 \"C.P.F.\"",
+   "sev": "medium",
+   "why": "titularidade e dados",
+   "fp": "",
+   "pack": "opendir2",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+%22C.P.F.%22&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q035",
+   "q": "site:177.220.190.251 \"BANCO VOTORANTIM\"",
+   "sev": "medium",
+   "why": "titularidade e dados",
+   "fp": "",
+   "pack": "opendir2",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+%22BANCO+VOTORANTIM%22&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q036",
+   "q": "site:177.220.190.251 \"BV FINANCEIRA\" 2008",
+   "sev": "medium",
+   "why": "titularidade e dados",
+   "fp": "",
+   "pack": "opendir2",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+%22BV+FINANCEIRA%22+2008&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q037",
+   "q": "site:177.220.190.251 \"BV\" consignado",
+   "sev": "medium",
+   "why": "titularidade e dados",
+   "fp": "",
+   "pack": "opendir2",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+%22BV%22+consignado&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q038",
+   "q": "site:177.220.190.251 \"CONSIGNADO\"",
+   "sev": "medium",
+   "why": "titularidade e dados",
+   "fp": "",
+   "pack": "opendir2",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+%22CONSIGNADO%22&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q039",
+   "q": "site:177.220.190.251 \"ANEXO\" \"SAUDE\"",
+   "sev": "medium",
+   "why": "titularidade e dados",
+   "fp": "",
+   "pack": "opendir2",
+   "url": "https://www.google.com/search?q=site%3A177.220.190.251+%22ANEXO%22+%22SAUDE%22&filter=0",
+   "lint": []
+  },
+  {
+   "id": "Q040",
+   "q": "site:*.marialva.pr.gov.br -site:www.marialva.pr.gov.br",
+   "sev": "medium",
+   "why": "titularidade e dados",
+   "fp": "",
+   "pack": "opendir2",
+   "url": "https://www.google.com/search?q=site%3A%2A.marialva.pr.gov.br+-site%3Awww.marialva.pr.gov.br&filter=0",
+   "lint": []
+  }
+ ]
+}

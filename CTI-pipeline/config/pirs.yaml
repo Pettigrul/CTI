@@ -1,0 +1,53 @@
+# =============================================================================
+# config/pirs.yaml — Priority Intelligence Requirements.
+#
+# PIR é a pergunta que a liderança precisa ver respondida. Cada PIR vira:
+#   1 painel no Grafana  +  1 regra de alerta  +  1 seção do digest semanal.
+#
+# Isto é o que separa "dashboard de CTI" de "mural de números". Se um dado coletado
+# não serve a nenhum PIR, ele existe no banco mas NÃO ocupa espaço no painel.
+# =============================================================================
+
+pirs:
+  - id: PIR-1
+    pergunta: "Alguma vulnerabilidade explorada ativamente atinge tecnologia exposta nossa?"
+    missao: vuln_intel
+    # query resolvida por correlate/asm_join.py -> view cti.v_pir_vuln_exposta
+    view: v_pir_vuln_exposta
+    severidade: critica
+    alerta: imediato
+
+  - id: PIR-2
+    pergunta: "Nossa marca está sendo usada em domínio fraudulento vivo?"
+    missao: brand
+    view: v_pir_typosquat_vivo
+    severidade: alta
+    alerta: diario
+
+  - id: PIR-3
+    pergunta: "Credencial ou dado nosso apareceu em vazamento / stealer log?"
+    missao: brand
+    view: v_pir_credencial_vazada
+    severidade: critica
+    alerta: imediato
+
+  - id: PIR-4
+    pergunta: "Grupo de ransomware ativo no nosso setor/país fez vítima nova?"
+    missao: adversary
+    view: v_pir_ransomware_setor
+    severidade: media
+    alerta: diario
+
+  - id: PIR-5
+    pergunta: "Algum IOC observado aponta para infraestrutura nossa?"
+    missao: ioc_reputation
+    view: v_pir_ioc_proprio
+    severidade: critica
+    alerta: imediato
+
+  - id: PIR-6
+    pergunta: "Que TTPs os atores relevantes ao nosso setor passaram a usar?"
+    missao: adversary
+    view: v_pir_ttp_emergente
+    severidade: media
+    alerta: semanal

@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Financiamento - Jacobina Automóveis - Seminovos de Qualidade
+    </title>
+    <meta name="description"
+        content="Simule o financiamento do seu proximo carro. Calcule parcelas e descubra as melhores condicoes.">
+<!-- Meta Pixel Code -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+
+  fbq('init', '1266586348889162');
+  fbq('track', 'PageView');
+  fbq('track', 'Contact');
+</script>
+<noscript>
+  <img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1266586348889162&ev=PageView&noscript=1"/>
+</noscript>
+<!-- End Meta Pixel Code -->
+
+    <link rel="icon" type="image/png" href="https://jacobinaautomoveis.com.br/uploads/logo/favicon.png?1794024322">
+    <link rel="shortcut icon" type="image/png" href="https://jacobinaautomoveis.com.br/uploads/logo/favicon.png?1794024322">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS - Via CDN para desenvolvimento -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Suprimir aviso de produção do Tailwind (usar CLI em produção)
+        if (typeof Proxy !== 'undefined') {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Inter', 'sans-serif'],
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://jacobinaautomoveis.com.br/assets/css/seminovos-theme.css">
+    <link rel="stylesheet" href="https://jacobinaautomoveis.com.br/assets/css/site-localiza.css">
+    <link rel="stylesheet" href="https://jacobinaautomoveis.com.br/assets/css/z-index.css">
+    <link rel="stylesheet" href="https://jacobinaautomoveis.com.br/assets/css/style.css">
+
+    <!-- Responsive fixes -->
+    <link rel="stylesheet" href="https://jacobinaautomoveis.com.br/assets/css/responsive.css">
+
+    <!-- AOS - Animate On Scroll -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+    <!-- Swiper - Carousel -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- Swiper Script -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+    <!-- Alpine.js para funcionalidades interativas -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- VW/Leapmotor Custom Styles -->
+    <style>
+        .site-header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e6e9ef;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+        }
+
+
+
+        .header-nav-link {
+            color: #0f172a !important;
+            font-weight: 600;
+            border-radius: 999px;
+        }
+
+        .header-nav-link:hover {
+            color: #e8192c !important;
+            background-color: rgba(232, 25, 44, 0.08) !important;
+        }
+
+        .header-nav-link:focus-visible {
+            outline: 2px solid #e8192c;
+            outline-offset: 2px;
+        }
+
+
+        .inputbuscaheader:focus,
+        .inputcidadeheader:focus {
+            border-color: #e8192c !important;
+            box-shadow: 0 0 0 3px rgba(232, 25, 44, 0.12) !important;
+        }
+
+        .buttonpesquisaheader {
+            background: #111827 !important;
+        }
+
+        .header-dropdown a {
+            color: #1f2937 !important;
+        }
+
+        .header-dropdown a:hover {
+            color: #e8192c !important;
+            background-color: #fff5f5 !important;
+        }
+
+        .header-dropdown svg {
+            color: #e8192c !important;
+        }
+
+        /* Top bar */
+        .site-topbar {
+            background: #111827;
+            height: 36px;
+        }
+        .site-topbar a:hover { color: #e8192c; }
+
+        /* Search pill */
+        .search-pill {
+            background: #f8fafc;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 999px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            /* deixa a barra visualmente mais longa em desktop */
+            min-width: 420px;
+            max-width: 640px;
+            margin-left: 12px;
+        }
+        .search-pill:focus-within {
+            border-color: #e8192c;
+            box-shadow: 0 0 0 3px rgba(232,25,44,0.10);
+            background: #fff;
+        }
+        .search-pill-divider {
+            width: 1px;
+            background: #e5e7eb;
+            height: 22px;
+            flex-shrink: 0;
+        }
+        .search-pill input,
+        .search-pill button[type="button"] {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            outline: none !important;
+        }
+        .search-pill input:focus,
+        .search-pill button[type="button"]:focus {
+            border: none !important;
+            box-shadow: none !important;
+            ring: none !important;
+        }
+        .search-pill-submit {
+            background: #111827;
+            border-radius: 999px;
+            width: 38px; height: 38px;
+            flex-shrink: 0;
+            transition: background 0.2s;
+        }
+        .search-pill-submit:hover { background: #e8192c; }
+
+        /* Nav CTA */
+        .nav-cta {
+            background: #e8192c;
+            color: #fff !important;
+            border-radius: 999px;
+            padding: 8px 20px;
+            font-weight: 700;
+            font-size: 0.875rem;
+            white-space: nowrap;
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+        .nav-cta:hover {
+            background: #b91c1c !important;
+            box-shadow: 0 4px 16px rgba(232,25,44,0.25);
+        }
+
+        /* Mobile hamburger */
+        .hamburger-line {
+            display: block;
+            width: 22px; height: 2px;
+            background: #111827;
+            border-radius: 2px;
+            transition: transform 0.25s, opacity 0.25s;
+        }
+        .mobile-nav-toggle {
+            display: flex;
+        }
+        @media (min-width: 1024px) {
+            .mobile-nav-toggle { display: none !important; }
+            /* em telas grandes, garante espaço para a pill ocupar bem o header */
+            .site-header .flex-1 {
+                max-width: 760px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div class="site-topbar fixed left-0 right-0" style="z-index: 100001; top: 0;">
+        <div class="max-w-[1354px] mx-auto px-4 h-full flex items-center justify-between">
+            <!-- Left: phone + hours -->
+            <div class="flex items-center gap-5">
+                                <a href="tel:7431980000"
+                   class="flex items-center gap-1.5 text-gray-400 hover:text-white text-xs font-medium transition-colors"
+                   onclick="if(typeof fbq!=='undefined'){fbq('track','Contact');}">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.308 1.154a11.034 11.034 0 005.52 5.52l1.154-2.308a1 1 0 011.21-.502l4.493 1.498A1 1 0 0121 15.72V19a2 2 0 01-2 2h-1C9.163 21 3 14.837 3 7V5z"/>
+                    </svg>
+                    (74) 3198-0000                </a>
+                <a href="https://wa.me/557431980000?text=Ol%C3%A1%2C+vim+pelo+site%21"
+                   target="_blank" rel="noopener"
+                   class="flex items-center gap-1.5 text-gray-400 hover:text-white text-xs font-medium transition-colors"
+                   onclick="if(typeof fbq!=='undefined'){fbq('track','Contact');}">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.2 2 11.4c0 2.02.7 3.89 1.88 5.4L2 22l5.43-1.72A10.27 10.27 0 0012 20.8c5.52 0 10-4.2 10-9.4C22 6.2 17.52 2 12 2zm0 17.1a8.3 8.3 0 01-4.22-1.14l-.3-.18-3.22 1.02 1.05-3.02-.2-.32A8.1 8.1 0 013.7 11.4C3.7 7.1 7.43 3.7 12 3.7s8.3 3.4 8.3 7.7-3.73 7.7-8.3 7.7zm4.4-5.5c-.24-.12-1.42-.68-1.64-.76-.22-.08-.38-.12-.54.12-.16.24-.62.76-.76.92-.14.16-.28.18-.52.06-.24-.12-1.02-.36-1.95-1.14-.72-.6-1.2-1.34-1.34-1.58-.14-.24-.02-.36.1-.48.1-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.24-.74-1.7-.2-.48-.4-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.62 4.12 3.56.58.24 1.04.38 1.4.48.58.16 1.1.14 1.52.08.46-.06 1.42-.56 1.62-1.1.2-.54.2-1 .14-1.1-.06-.1-.22-.16-.46-.28z"/>
+                    </svg>
+                    WhatsApp
+                </a>
+                <span class="hidden sm:flex items-center gap-1.5 text-gray-500 text-xs">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    Seg a Sex: 8h às 18h | Sáb: 8h às 12h                </span>
+            </div>
+            <!-- Right: tagline -->
+            <span class="hidden md:block text-gray-500 text-xs">
+                Seminovos com procedência &amp; garantia
+            </span>
+        </div>
+    </div>
+
+    <!-- HEADER PRINCIPAL -->
+    <header class="site-header fixed left-0 right-0 z-50" style="z-index: 100000 !important; top: 36px;"
+        x-data="{ mobileMenuOpen: false, comprarOpen: false, servicosOpen: false }">
+        <div class="max-w-[1354px] mx-auto px-4">
+            <div class="flex items-center justify-between gap-4 h-20">
+                <!-- Logo -->
+                <a href="https://jacobinaautomoveis.com.br/" class="flex items-center gap-3 group flex-shrink-0">
+                                            <img src="https://jacobinaautomoveis.com.br/uploads/logo/logo.png?v=1794024322"
+                            alt="Jacobina Automóveis" style="height: 48px; width: auto;"
+                            class="transition-transform duration-300 group-hover:scale-105">
+                                    </a>
+
+                <!-- Buscador ao lado da Logo - Pill Unificado -->
+                <div class="hidden lg:flex flex-1 relative" style="min-width:0;" x-data="{ buscaOpen: false }" @click.outside="buscaOpen = false">
+                                                <form action="https://jacobinaautomoveis.com.br/veiculos.php" method="GET" class="w-full"
+                    id="formBuscaHeader">
+                    <div class="search-pill flex items-center w-full px-2 gap-1">
+                        <!-- Texto -->
+                        <div class="flex items-center flex-1 min-w-0 px-2">
+                            <svg class="w-4 h-4 text-gray-400 flex-shrink-0 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                            <input type="text" name="busca" placeholder="Marca, modelo, ano..."
+                                class="inputbuscaheader w-full py-2.5 text-sm text-gray-900 placeholder-gray-400"
+                                style="background:transparent;border:none;outline:none;box-shadow:none;"
+                                @focus="buscaOpen = true"
+                                value=""
+                                autocomplete="off">
+                        </div>
+
+                        <div class="search-pill-divider"></div>
+
+                        <!-- Cidade (ícone compacto) -->
+                        <div class="relative flex-shrink-0" x-data="{ cidadeOpen: false }">
+                            <button type="button" @click="cidadeOpen = !cidadeOpen" @click.away="cidadeOpen = false"
+                                title="Filtrar por cidade"
+                                class="inputcidadeheader flex items-center gap-1 px-2 py-2.5 text-sm font-medium text-gray-500 hover:text-red-600 whitespace-nowrap transition-colors rounded-lg hover:bg-red-50">
+                                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                <span id="cidadeSelecionadaHeader">Todas as cidades</span>
+                                <svg class="w-3 h-3 text-gray-400 transition-transform flex-shrink-0"
+                                    :class="{ 'rotate-180': cidadeOpen }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+
+                            <!-- Dropdown de Cidades -->
+                            <div x-show="cidadeOpen"
+                                x-transition:enter="transition ease-out duration-200"
+                                x-transition:enter-start="opacity-0 scale-95"
+                                x-transition:enter-end="opacity-100 scale-100"
+                                x-transition:leave="transition ease-in duration-150"
+                                x-transition:leave-start="opacity-100 scale-100"
+                                x-transition:leave-end="opacity-0 scale-95"
+                                class="header-dropdown absolute z-50 w-64 mt-2 bg-white rounded-xl shadow-2xl border border-gray-200 overflow-hidden right-0"
+                                style="display: none;">
+                                <!-- Header -->
+                                <div class="p-3 bg-red-50 border-b border-gray-200">
+                                    <div class="flex items-center gap-2">
+                                        <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                        </svg>
+                                        <span class="text-sm font-bold text-gray-900">Selecione a cidade</span>
+                                    </div>
+                                </div>
+
+                                <!-- Lista de Cidades -->
+                                <div class="max-h-64 overflow-y-auto scrollbar-thin">
+                                    <a href="#" onclick="selecionarCidadeHeader(event, '')"
+                                        class="flex items-center gap-2 px-3 py-2 text-sm hover:bg-red-50 text-gray-700 hover:text-red-600 transition-all">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <span class="font-medium">Todas as cidades</span>
+                                    </a>
+                                                                    </div>
+                            </div>
+
+                            <input type="hidden" name="cidade" id="inputCidadeHeader" value="">
+                        </div>
+
+                        <!-- Submit dentro da pill -->
+                        <button type="submit" class="search-pill-submit flex items-center justify-center mr-1 flex-shrink-0" title="Pesquisar">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- ── Dropdown de Sugestões de Busca ── -->
+                <div x-show="buscaOpen"
+                    x-transition:enter="transition ease-out duration-200"
+                    x-transition:enter-start="opacity-0 translate-y-1"
+                    x-transition:enter-end="opacity-100 translate-y-0"
+                    x-transition:leave="transition ease-in duration-150"
+                    x-transition:leave-start="opacity-100 translate-y-0"
+                    x-transition:leave-end="opacity-0 translate-y-1"
+                    class="absolute top-full left-0 right-0 mt-2 bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden"
+                    style="display:none; z-index: 99999;">
+
+                                        <!-- Marcas mais buscadas -->
+                    <div class="px-4 pt-4 pb-3">
+                        <div class="flex items-center gap-2 mb-3">
+                            <svg class="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                            </svg>
+                            <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">Marcas mais vendidas</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                                                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?busca=Fiat"
+                               @click="buscaOpen = false"
+                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-600 bg-gray-50 border border-gray-200 text-gray-700 hover:bg-red-50 hover:border-red-300 hover:text-red-700 transition-all">
+                                Fiat                                <span class="text-xs text-gray-400">(20)</span>
+                            </a>
+                                                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?busca=Volkswagen"
+                               @click="buscaOpen = false"
+                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-600 bg-gray-50 border border-gray-200 text-gray-700 hover:bg-red-50 hover:border-red-300 hover:text-red-700 transition-all">
+                                Volkswagen                                <span class="text-xs text-gray-400">(15)</span>
+                            </a>
+                                                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?busca=Chevrolet"
+                               @click="buscaOpen = false"
+                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-600 bg-gray-50 border border-gray-200 text-gray-700 hover:bg-red-50 hover:border-red-300 hover:text-red-700 transition-all">
+                                Chevrolet                                <span class="text-xs text-gray-400">(14)</span>
+                            </a>
+                                                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?busca=Toyota"
+                               @click="buscaOpen = false"
+                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-600 bg-gray-50 border border-gray-200 text-gray-700 hover:bg-red-50 hover:border-red-300 hover:text-red-700 transition-all">
+                                Toyota                                <span class="text-xs text-gray-400">(10)</span>
+                            </a>
+                                                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?busca=Hyundai"
+                               @click="buscaOpen = false"
+                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-600 bg-gray-50 border border-gray-200 text-gray-700 hover:bg-red-50 hover:border-red-300 hover:text-red-700 transition-all">
+                                Hyundai                                <span class="text-xs text-gray-400">(10)</span>
+                            </a>
+                                                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?busca=Jeep"
+                               @click="buscaOpen = false"
+                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-600 bg-gray-50 border border-gray-200 text-gray-700 hover:bg-red-50 hover:border-red-300 hover:text-red-700 transition-all">
+                                Jeep                                <span class="text-xs text-gray-400">(8)</span>
+                            </a>
+                                                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?busca=Renault"
+                               @click="buscaOpen = false"
+                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-600 bg-gray-50 border border-gray-200 text-gray-700 hover:bg-red-50 hover:border-red-300 hover:text-red-700 transition-all">
+                                Renault                                <span class="text-xs text-gray-400">(8)</span>
+                            </a>
+                                                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?busca=Honda"
+                               @click="buscaOpen = false"
+                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-600 bg-gray-50 border border-gray-200 text-gray-700 hover:bg-red-50 hover:border-red-300 hover:text-red-700 transition-all">
+                                Honda                                <span class="text-xs text-gray-400">(6)</span>
+                            </a>
+                                                    </div>
+                    </div>
+                    
+                                        <!-- Categorias -->
+                    <div class="px-4 py-3 border-t border-gray-100">
+                        <div class="flex items-center gap-2 mb-3">
+                            <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+                            </svg>
+                            <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">Categorias</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                                                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?categoria=4"
+                               @click="buscaOpen = false"
+                               class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 bg-gray-50 hover:bg-red-50 hover:text-red-700 transition-all border border-transparent hover:border-red-200">
+                                <svg class="w-4 h-4 text-red-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                                </svg>
+                                <span class="truncate">Hatch</span>
+                            </a>
+                                                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?categoria=3"
+                               @click="buscaOpen = false"
+                               class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 bg-gray-50 hover:bg-red-50 hover:text-red-700 transition-all border border-transparent hover:border-red-200">
+                                <svg class="w-4 h-4 text-red-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                                </svg>
+                                <span class="truncate">SUV</span>
+                            </a>
+                                                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?categoria=5"
+                               @click="buscaOpen = false"
+                               class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 bg-gray-50 hover:bg-red-50 hover:text-red-700 transition-all border border-transparent hover:border-red-200">
+                                <svg class="w-4 h-4 text-red-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                                </svg>
+                                <span class="truncate">Pickup</span>
+                            </a>
+                                                    </div>
+                    </div>
+                    
+                    <!-- Busca rápida / Atalhos -->
+                    <div class="px-4 py-3 border-t border-gray-100">
+                        <div class="flex items-center gap-2 mb-3">
+                            <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                            <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">Pesquisas rápidas</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="https://jacobinaautomoveis.com.br/veiculos.php?ordem=preco_asc" @click="buscaOpen = false"
+                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium bg-green-50 border border-green-200 text-green-700 hover:bg-green-100 transition-all">
+                                💰 Menor preço
+                            </a>
+                            <a href="https://jacobinaautomoveis.com.br/veiculos.php?ordem=km_asc" @click="buscaOpen = false"
+                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium bg-blue-50 border border-blue-200 text-blue-700 hover:bg-blue-100 transition-all">
+                                🔢 Menor KM
+                            </a>
+                            <a href="https://jacobinaautomoveis.com.br/veiculos.php?destaque=1" @click="buscaOpen = false"
+                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium bg-yellow-50 border border-yellow-200 text-yellow-700 hover:bg-yellow-100 transition-all">
+                                ⭐ Destaques
+                            </a>
+                            <a href="https://jacobinaautomoveis.com.br/veiculos.php?ordem=recente" @click="buscaOpen = false"
+                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium bg-purple-50 border border-purple-200 text-purple-700 hover:bg-purple-100 transition-all">
+                                🆕 Recém chegados
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Rodapé do dropdown -->
+                    <div class="px-4 py-3 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+                        <span class="text-xs text-gray-400">Pressione Enter para buscar</span>
+                        <a href="https://jacobinaautomoveis.com.br/veiculos.php" @click="buscaOpen = false"
+                           class="text-sm font-bold text-red-600 hover:text-red-700 flex items-center gap-1 transition-colors">
+                            Ver todo o estoque
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                </div><!-- /.buscador wrapper -->
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <!-- Comprar -->
+                    <div class="relative" @mouseenter="comprarOpen = true" @mouseleave="comprarOpen = false">
+                        <button
+                            class="flex items-center gap-2 px-4 py-2 font-semibold transition-colors rounded-lg header-nav-link">
+                            Comprar
+                            <svg class="w-4 h-4 transition-transform" :class="comprarOpen ? 'rotate-180' : ''"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+
+                        <!-- Dropdown Comprar -->
+                        <div x-show="comprarOpen" x-transition:enter="transition ease-out duration-200"
+                            x-transition:enter-start="opacity-0 translate-y-1"
+                            x-transition:enter-end="opacity-100 translate-y-0"
+                            x-transition:leave="transition ease-in duration-150"
+                            x-transition:leave-start="opacity-100 translate-y-0"
+                            x-transition:leave-end="opacity-0 translate-y-1"
+                            class="header-dropdown absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-2xl border border-gray-100 py-2 z-50"
+                            style="display: none;">
+                            <a href="https://jacobinaautomoveis.com.br/veiculos.php"
+                                class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors group">
+                                <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                                </svg>
+                                <span class="font-semibold">Todos os Veículos</span>
+                            </a>
+                            <div class="border-t border-gray-100 my-2"></div>
+                                                                <a href="https://jacobinaautomoveis.com.br/veiculos.php?categoria=1"
+                                        class="flex items-center gap-3 px-4 py-2 text-gray-600 hover:bg-red-50 hover:text-red-600 transition-colors">
+                                        <svg class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" fill="none"
+                                            stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M9 5l7 7-7 7" />
+                                        </svg>
+                                        Econômico                                    </a>
+                                                                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?categoria=2"
+                                        class="flex items-center gap-3 px-4 py-2 text-gray-600 hover:bg-red-50 hover:text-red-600 transition-colors">
+                                        <svg class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" fill="none"
+                                            stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M9 5l7 7-7 7" />
+                                        </svg>
+                                        Sedã                                    </a>
+                                                                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?categoria=3"
+                                        class="flex items-center gap-3 px-4 py-2 text-gray-600 hover:bg-red-50 hover:text-red-600 transition-colors">
+                                        <svg class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" fill="none"
+                                            stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M9 5l7 7-7 7" />
+                                        </svg>
+                                        SUV                                    </a>
+                                                                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?categoria=4"
+                                        class="flex items-center gap-3 px-4 py-2 text-gray-600 hover:bg-red-50 hover:text-red-600 transition-colors">
+                                        <svg class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" fill="none"
+                                            stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M9 5l7 7-7 7" />
+                                        </svg>
+                                        Hatch                                    </a>
+                                                                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?categoria=5"
+                                        class="flex items-center gap-3 px-4 py-2 text-gray-600 hover:bg-red-50 hover:text-red-600 transition-colors">
+                                        <svg class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" fill="none"
+                                            stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M9 5l7 7-7 7" />
+                                        </svg>
+                                        Pickup                                    </a>
+                                                                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?categoria=6"
+                                        class="flex items-center gap-3 px-4 py-2 text-gray-600 hover:bg-red-50 hover:text-red-600 transition-colors">
+                                        <svg class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" fill="none"
+                                            stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M9 5l7 7-7 7" />
+                                        </svg>
+                                        Esportivo                                    </a>
+                                                                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?categoria=7"
+                                        class="flex items-center gap-3 px-4 py-2 text-gray-600 hover:bg-red-50 hover:text-red-600 transition-colors">
+                                        <svg class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" fill="none"
+                                            stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M9 5l7 7-7 7" />
+                                        </svg>
+                                        Luxo                                    </a>
+                                                                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?categoria=8"
+                                        class="flex items-center gap-3 px-4 py-2 text-gray-600 hover:bg-red-50 hover:text-red-600 transition-colors">
+                                        <svg class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" fill="none"
+                                            stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M9 5l7 7-7 7" />
+                                        </svg>
+                                        Para aplicativos                                    </a>
+                                                            </div>
+                    </div>
+
+                    <!-- Serviços -->
+                    <div class="relative" @mouseenter="servicosOpen = true" @mouseleave="servicosOpen = false">
+                        <button
+                            class="flex items-center gap-2 px-4 py-2 font-semibold transition-colors rounded-lg header-nav-link">
+                            Serviços
+                            <svg class="w-4 h-4 transition-transform" :class="servicosOpen ? 'rotate-180' : ''"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+
+                        <!-- Dropdown Serviços -->
+                        <div x-show="servicosOpen" x-transition:enter="transition ease-out duration-200"
+                            x-transition:enter-start="opacity-0 translate-y-1"
+                            x-transition:enter-end="opacity-100 translate-y-0"
+                            x-transition:leave="transition ease-in duration-150"
+                            x-transition:leave-start="opacity-100 translate-y-0"
+                            x-transition:leave-end="opacity-0 translate-y-1"
+                            class="header-dropdown absolute left-0 mt-2 w-56 bg-white rounded-xl shadow-2xl border border-gray-100 py-2 z-50"
+                            style="display: none;">
+                            <a href="https://jacobinaautomoveis.com.br/agendar-test-drive.php"
+                                class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors">
+                                <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                                Agendar Test Drive
+                            </a>
+                            <a href="https://jacobinaautomoveis.com.br/avaliar-veiculo.php"
+                                class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors">
+                                <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                                </svg>
+                                Avaliar Seu Veículo
+                            </a>
+                            <div class="border-t border-gray-100 my-2"></div>
+                            <a href="https://jacobinaautomoveis.com.br/simular-financiamento.php"
+                                class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors">
+                                <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                                </svg>
+                                Simulador Financiamento
+                            </a>
+                            <a href="https://jacobinaautomoveis.com.br/carro-na-troca.php"
+                                class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors">
+                                <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                                </svg>
+                                Carro na Troca
+                            </a>
+                            <a href="https://jacobinaautomoveis.com.br/garantia.php"
+                                class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors">
+                                <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                </svg>
+                                Garantia
+                            </a>
+                            <a href="https://jacobinaautomoveis.com.br/consorcio.php"
+                                class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors">
+                                <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                Consórcio
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Links Diretos -->
+                    <a href="https://jacobinaautomoveis.com.br/sobre.php"
+                        class="flex items-center gap-2 px-4 py-2 font-semibold transition-colors rounded-lg header-nav-link">
+                        Sobre
+                    </a>
+
+                    <a href="https://jacobinaautomoveis.com.br/contato.php"
+                        class="flex items-center gap-2 px-4 py-2 font-semibold transition-colors rounded-lg header-nav-link">
+                        Contato
+                    </a>
+
+                    <!-- Favoritos -->
+                    <div class="relative" x-data="{ favOpen: false }" @click.outside="favOpen = false">
+                        <button @click="favOpen = !favOpen"
+                            class="relative flex items-center justify-center w-10 h-10 text-red-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all"
+                            title="Favoritos">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                            </svg>
+                            <span id="favoritos-count"
+                                class="hidden absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                        </button>
+
+                        <!-- Popup de favoritos -->
+                        <div x-show="favOpen"
+                            x-transition:enter="transition ease-out duration-200"
+                            x-transition:enter-start="opacity-0 translate-y-1 scale-95"
+                            x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                            x-transition:leave="transition ease-in duration-150"
+                            x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                            x-transition:leave-end="opacity-0 translate-y-1 scale-95"
+                            class="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden"
+                            style="display:none; z-index:99999; top:100%;">
+
+                            <!-- Header do popup -->
+                            <div class="flex items-center justify-between px-4 py-3 border-b border-gray-100">
+                                <div class="flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span class="text-sm font-800 text-gray-900 font-bold">Meus Favoritos</span>
+                                    <span id="fav-popup-count-badge" class="text-xs font-bold bg-red-100 text-red-600 px-2 py-0.5 rounded-full"></span>
+                                </div>
+                                <a href="https://jacobinaautomoveis.com.br/favoritos.php" @click="favOpen=false"
+                                   class="text-xs font-bold text-red-600 hover:text-red-700 transition-colors">
+                                    Ver todos →
+                                </a>
+                            </div>
+
+                            <!-- Lista de favoritos -->
+                            <div id="fav-popup-list" class="max-h-72 overflow-y-auto divide-y divide-gray-50">
+                                <!-- preenchido por JS -->
+                            </div>
+
+                            <!-- Vazio -->
+                            <div id="fav-popup-empty" class="hidden px-4 py-8 text-center">
+                                <svg class="w-10 h-10 text-gray-200 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                                <p class="text-sm font-semibold text-gray-400">Nenhum favorito ainda</p>
+                                <p class="text-xs text-gray-300 mt-1">Clique no ❤ em qualquer veículo</p>
+                            </div>
+
+                            <!-- Rodapé -->
+                            <div id="fav-popup-footer" class="hidden px-4 py-3 bg-gray-50 border-t border-gray-100">
+                                <a href="https://jacobinaautomoveis.com.br/favoritos.php" @click="favOpen=false"
+                                   class="flex items-center justify-center gap-2 w-full py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-bold rounded-xl transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                    </svg>
+                                    Ver todos os favoritos
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTA: Ver Estoque -->
+                    <a href="https://jacobinaautomoveis.com.br/veiculos.php" class="nav-cta flex items-center gap-1.5 ml-1">
+                        Ver Estoque
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </a>
+
+                    <!-- Mobile menu toggle -->
+                </nav>
+
+                <!-- Mobile: hamburguer -->
+                <div class="mobile-nav-toggle items-center gap-2 lg:hidden">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen"
+                        class="flex flex-col items-center justify-center w-10 h-10 rounded-lg hover:bg-gray-100 transition-colors gap-1.5"
+                        aria-label="Menu">
+                        <span class="hamburger-line" :class="mobileMenuOpen ? 'translate-y-[7px] rotate-45' : ''"></span>
+                        <span class="hamburger-line" :class="mobileMenuOpen ? 'opacity-0' : ''"></span>
+                        <span class="hamburger-line" :class="mobileMenuOpen ? '-translate-y-[7px] -rotate-45' : ''"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu Mobile -->
+            <div x-show="mobileMenuOpen" x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2"
+                class="lg:hidden border-t border-gray-200 py-4" style="display: none;">
+
+                <!-- Mobile Search Bar -->
+                <form action="https://jacobinaautomoveis.com.br/veiculos.php" method="GET" class="px-4 pb-3">
+                    <div class="flex items-center gap-2 bg-gray-100 rounded-xl px-3 py-2">
+                        <svg class="w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input type="text" name="busca" placeholder="Buscar marca, modelo, ano..."
+                            value=""
+                            class="flex-1 bg-transparent text-sm text-gray-900 placeholder-gray-400 outline-none border-none">
+                        <button type="submit"
+                            class="flex items-center justify-center w-8 h-8 bg-gray-900 rounded-lg flex-shrink-0 transition-colors hover:bg-red-600">
+                            <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="space-y-2">
+                    <a href="https://jacobinaautomoveis.com.br/veiculos.php"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                        </svg>
+                        Comprar Veículo
+                    </a>
+
+                    <!-- Novas Funcionalidades -->
+                    <div class="border-t border-gray-200 my-2"></div>
+                    <div class="px-4 py-2 text-xs font-bold text-gray-500 uppercase tracking-wider">Novos Serviços</div>
+
+                    <a href="https://jacobinaautomoveis.com.br/agendar-test-drive.php"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        Agendar Test Drive
+                    </a>
+
+                    <a href="https://jacobinaautomoveis.com.br/avaliar-veiculo.php"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                        </svg>
+                        Avaliar Seu Veículo
+                    </a>
+
+                    <a href="https://jacobinaautomoveis.com.br/simular-financiamento.php"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                        </svg>
+                        Simulador Financiamento
+                    </a>
+
+                    <a href="https://jacobinaautomoveis.com.br/carro-na-troca.php"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                        </svg>
+                        Carro na Troca
+                    </a>
+
+                    <a href="https://jacobinaautomoveis.com.br/garantia.php"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                        Garantia
+                    </a>
+
+                    <a href="https://jacobinaautomoveis.com.br/consorcio.php"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        Consórcio
+                    </a>
+
+                    <a href="https://jacobinaautomoveis.com.br/favoritos.php"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                        Meus Favoritos
+                    </a>
+
+                    <a href="https://jacobinaautomoveis.com.br/comparar.php"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                        </svg>
+                        Comparar Veículos
+                    </a>
+
+                    <div class="border-t border-gray-200 my-2"></div>
+
+                    <a href="https://jacobinaautomoveis.com.br/sobre.php"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Sobre Nós
+                    </a>
+                    <a href="https://jacobinaautomoveis.com.br/contato.php"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        Contato
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Inicializar contadores de Favoritos e Comparação -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Atualizar contador de favoritos
+            function atualizarContadorFavoritos() {
+                const favoritos = JSON.parse(localStorage.getItem('favoritos') || '[]');
+                ['favoritos-count'].forEach(function(id) {
+                    const contador = document.getElementById(id);
+                    if (contador) {
+                        if (favoritos.length > 0) {
+                            contador.textContent = favoritos.length;
+                            contador.classList.remove('hidden');
+                        } else {
+                            contador.classList.add('hidden');
+                        }
+                    }
+                });
+                // Atualiza badge do popup
+                const badge = document.getElementById('fav-popup-count-badge');
+                if (badge) badge.textContent = favoritos.length > 0 ? favoritos.length : '';
+            }
+
+            // ── Popup de Favoritos ──────────────────────────────
+            const SITE_URL = 'https://jacobinaautomoveis.com.br';
+            let favPopupCarregado = false;
+
+            function carregarFavPopup() {
+                const ids = (function() {
+                    try { return JSON.parse(localStorage.getItem('favoritos') || '[]'); } catch(e) { return []; }
+                })();
+
+                const list  = document.getElementById('fav-popup-list');
+                const empty = document.getElementById('fav-popup-empty');
+                const footer = document.getElementById('fav-popup-footer');
+                if (!list) return;
+
+                if (ids.length === 0) {
+                    list.innerHTML = '';
+                    empty.classList.remove('hidden');
+                    footer.classList.add('hidden');
+                    return;
+                }
+
+                empty.classList.add('hidden');
+                footer.classList.remove('hidden');
+                list.innerHTML = '<div class="px-4 py-3 text-xs text-gray-400 text-center">Carregando...</div>';
+
+                fetch(SITE_URL + '/api/favoritos.php?action=por_ids', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ids: ids })
+                })
+                .then(function(r) { return r.json(); })
+                .then(function(data) {
+                    list.innerHTML = '';
+                    if (!data.success || !data.veiculos || !data.veiculos.length) {
+                        empty.classList.remove('hidden');
+                        footer.classList.add('hidden');
+                        return;
+                    }
+                    data.veiculos.forEach(function(v) {
+                        const img = v.imagem_principal
+                            ? SITE_URL + '/uploads/veiculos/' + v.imagem_principal
+                            : SITE_URL + '/assets/images/semfotocarro.png';
+                        const preco = 'R$ ' + Number(v.preco).toLocaleString('pt-BR', {minimumFractionDigits:0, maximumFractionDigits:0});
+                        const item = document.createElement('a');
+                        item.href = SITE_URL + '/veiculo.php?id=' + v.id;
+                        item.className = 'flex items-center gap-3 px-4 py-3 hover:bg-red-50 transition-colors group';
+                        item.innerHTML = '<div style="width:52px;height:42px;border-radius:8px;overflow:hidden;flex-shrink:0;background:#f1f5f9;">'
+                            + '<img src="' + img + '" style="width:100%;height:100%;object-fit:cover;" loading="lazy" onerror="this.style.display=\'none\'">'
+                            + '</div>'
+                            + '<div style="min-width:0;flex:1;">'
+                            + '<div style="font-size:11px;font-weight:800;color:#e8192c;text-transform:uppercase;letter-spacing:.06em;">' + v.marca + '</div>'
+                            + '<div style="font-size:13px;font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + v.modelo + '</div>'
+                            + '<div style="font-size:11px;color:#94a3b8;">' + v.ano_fabricacao + '/' + v.ano_modelo + '</div>'
+                            + '</div>'
+                            + '<div style="font-size:13px;font-weight:900;color:#0f172a;white-space:nowrap;flex-shrink:0;">' + preco + '</div>';
+                        list.appendChild(item);
+                    });
+                })
+                .catch(function() {
+                    list.innerHTML = '<div class="px-4 py-3 text-xs text-red-400 text-center">Erro ao carregar</div>';
+                });
+            }
+
+            // Carrega ao abrir o popup
+            document.addEventListener('click', function(e) {
+                const btn = e.target.closest('[title="Favoritos"]');
+                if (btn) {
+                    setTimeout(carregarFavPopup, 50);
+                }
+            });
+
+            // Recarrega ao atualizar favoritos
+            window.addEventListener('favoritosAtualizados', function() {
+                favPopupCarregado = false;
+                atualizarContadorFavoritos();
+                carregarFavPopup();
+            });
+            }
+
+            // Atualizar contador de comparação
+            function atualizarContadorComparacao() {
+                const comparar = JSON.parse(localStorage.getItem('comparar_veiculos') || '[]');
+                const contador = document.getElementById('comparar-count');
+                if (contador) {
+                    if (comparar.length > 0) {
+                        contador.textContent = comparar.length;
+                        contador.classList.remove('hidden');
+                    } else {
+                        contador.classList.add('hidden');
+                    }
+                }
+            }
+
+            // Atualizar contadores
+            atualizarContadorFavoritos();
+            atualizarContadorComparacao();
+
+            // Escutar mudanças no localStorage
+            window.addEventListener('storage', function (e) {
+                if (e.key === 'favoritos') {
+                    atualizarContadorFavoritos();
+                }
+                if (e.key === 'comparar_veiculos') {
+                    atualizarContadorComparacao();
+                }
+            });
+
+            // Escutar eventos customizados
+            window.addEventListener('favoritosAtualizados', atualizarContadorFavoritos);
+            window.addEventListener('comparacaoAtualizada', atualizarContadorComparacao);
+        });
+
+        // Função para selecionar cidade no header
+        function selecionarCidadeHeader(event, cidade) {
+            event.preventDefault();
+            const btnTexto = document.getElementById('cidadeSelecionadaHeader');
+            const inputCidade = document.getElementById('inputCidadeHeader');
+
+            if (cidade === '') {
+                btnTexto.textContent = 'Todas as cidades';
+                inputCidade.value = '';
+            } else {
+                btnTexto.textContent = cidade;
+                inputCidade.value = cidade;
+            }
+        }
+    </script>
+    <!-- Espaçador para o header fixo + topbar -->
+    <div style="height: calc(36px + 40px);"></div>
+
+<style>
+/* ========================================================
+   SIMULADOR FINANCIAMENTO (prefixo sf-)
+======================================================== */
+.sf-hero { background:#0f172a; padding:56px 0 48px; border-bottom:1px solid #1e293b; }
+.sf-breadcrumb { display:flex; align-items:center; gap:6px; font-size:12px; color:#64748b; margin-bottom:20px; }
+.sf-breadcrumb a { color:#64748b; text-decoration:none; }
+.sf-breadcrumb a:hover { color:#e8192c; }
+.sf-breadcrumb svg { width:12px; height:12px; }
+.sf-hero-title { font-size:clamp(28px,4vw,42px); font-weight:800; color:#f1f5f9; line-height:1.15; margin:0 0 10px; }
+.sf-hero-sub { font-size:15px; color:#94a3b8; margin:0; }
+.sf-accent { color:#e8192c; }
+
+.sf-wrap { max-width:1100px; margin:0 auto; padding:0 20px; }
+.sf-grid { display:grid; grid-template-columns:1fr 360px; gap:40px; padding:56px 0 72px; align-items:start; }
+@media (max-width:900px) { .sf-grid { grid-template-columns:1fr; } .sf-sidebar { order:-1; } }
+
+/* Result card */
+.sf-result-card {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border-radius:16px;
+    padding:28px 32px;
+    color:#f1f5f9;
+    margin-bottom:28px;
+    border:1px solid #334155;
+}
+.sf-result-title { font-size:12px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:.7px; margin:0 0 18px; }
+.sf-result-parcela { font-size:40px; font-weight:900; color:#fff; margin:0 0 4px; line-height:1; }
+.sf-result-sub { font-size:13px; color:#94a3b8; margin:0 0 20px; }
+.sf-result-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.sf-result-item { background:rgba(255,255,255,.07); border-radius:10px; padding:12px; }
+.sf-result-item-label { font-size:11px; color:#64748b; font-weight:600; text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
+.sf-result-item-val { font-size:15px; font-weight:700; color:#f1f5f9; }
+.sf-result-disclaimer { font-size:11px; color:#475569; margin-top:14px; border-top:1px solid #1e293b; padding-top:12px; }
+
+/* Live calculator preview */
+.sf-calc-preview {
+    background:#fff7f7;
+    border:1.5px dashed #fca5a5;
+    border-radius:12px;
+    padding:16px 20px;
+    margin-bottom:20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+}
+.sf-calc-label { font-size:12px; color:#64748b; font-weight:600; }
+.sf-calc-val { font-size:22px; font-weight:900; color:#e8192c; }
+.sf-calc-detail { font-size:11px; color:#94a3b8; }
+
+/* Cards */
+.sf-card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:32px 36px; box-shadow:0 1px 3px rgba(0,0,0,.06); margin-bottom:24px; }
+.sf-card:last-child { margin-bottom:0; }
+@media (max-width:600px) { .sf-card { padding:22px 18px; } }
+.sf-card-title { font-size:15px; font-weight:700; color:#0f172a; margin:0 0 22px; padding-bottom:14px; border-bottom:2px solid #f1f5f9; display:flex; align-items:center; gap:10px; }
+.sf-card-title svg { color:#e8192c; flex-shrink:0; }
+
+.sf-section-title { font-size:11px; font-weight:700; color:#e8192c; text-transform:uppercase; letter-spacing:.7px; margin:26px 0 14px; padding-bottom:8px; border-bottom:1px solid #fee2e2; }
+.sf-section-title:first-child { margin-top:0; }
+.sf-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.sf-row-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+@media (max-width:640px) { .sf-row-2, .sf-row-3 { grid-template-columns:1fr; } }
+.sf-field { display:flex; flex-direction:column; gap:5px; margin-bottom:16px; }
+.sf-field:last-child { margin-bottom:0; }
+.sf-label { font-size:13px; font-weight:600; color:#374151; }
+.sf-opt { font-weight:400; color:#94a3b8; font-size:12px; }
+.sf-input, .sf-select {
+    width:100%; padding:11px 14px; border:1.5px solid #e2e8f0; border-radius:8px;
+    font-size:14px; color:#0f172a; background:#fff; transition:border-color .2s, box-shadow .2s;
+    box-sizing:border-box; font-family:inherit;
+}
+.sf-input:focus, .sf-select:focus { outline:none; border-color:#e8192c; box-shadow:0 0 0 3px rgba(232,25,44,.1); }
+.sf-hint { font-size:11px; color:#94a3b8; }
+
+/* Parcelas range */
+.sf-parcelas-wrap { display:flex; flex-direction:column; gap:8px; }
+.sf-range { width:100%; accent-color:#e8192c; }
+.sf-parcelas-display { text-align:center; font-size:22px; font-weight:800; color:#e8192c; }
+
+/* Radio groups */
+.sf-radio-group { display:flex; gap:8px; flex-wrap:wrap; }
+.sf-radio-opt { display:none; }
+.sf-radio-btn { padding:8px 14px; border:1.5px solid #e2e8f0; border-radius:8px; font-size:12px; font-weight:600; color:#64748b; cursor:pointer; transition:all .15s; user-select:none; }
+.sf-radio-opt:checked + .sf-radio-btn { border-color:#e8192c; background:#fff1f2; color:#e8192c; }
+
+/* Submit */
+.sf-submit-btn { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:14px 24px; background:#e8192c; color:#fff; font-size:15px; font-weight:700; border:none; border-radius:10px; cursor:pointer; margin-top:28px; transition:background .2s, transform .15s, box-shadow .2s; box-shadow:0 4px 14px rgba(232,25,44,.3); font-family:inherit; }
+.sf-submit-btn:hover { background:#c0111f; transform:translateY(-1px); box-shadow:0 6px 20px rgba(232,25,44,.4); }
+.sf-submit-btn:active { transform:translateY(0); }
+.sf-back-link { display:block; text-align:center; margin-top:14px; font-size:13px; color:#64748b; text-decoration:none; }
+.sf-back-link:hover { color:#e8192c; }
+
+/* Sidebar */
+.sf-sidebar-box { background:#fff; border:1px solid #e2e8f0; border-radius:16px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.06); margin-bottom:20px; }
+.sf-sidebar-header { background:#0f172a; color:#f1f5f9; padding:16px 22px; font-size:13px; font-weight:700; display:flex; align-items:center; gap:8px; letter-spacing:.3px; }
+.sf-sidebar-header svg { color:#e8192c; flex-shrink:0; }
+.sf-sidebar-body { padding:6px 22px 20px; }
+.sf-info-item { display:flex; align-items:flex-start; gap:12px; padding:13px 0; border-bottom:1px solid #f1f5f9; }
+.sf-info-item:last-child { border-bottom:none; }
+.sf-info-icon { width:36px; height:36px; border-radius:8px; background:#fee2e2; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+.sf-info-icon svg { width:18px; height:18px; color:#e8192c; }
+.sf-info-text strong { display:block; font-size:13px; font-weight:700; color:#0f172a; margin-bottom:2px; }
+.sf-info-text span { font-size:12px; color:#64748b; line-height:1.5; }
+.sf-bank-logos { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.sf-bank-pill { background:#f1f5f9; border:1px solid #e2e8f0; border-radius:6px; padding:6px 12px; font-size:11px; font-weight:700; color:#475569; }
+.sf-whatsapp-btn { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:13px; background:#16a34a; color:#fff; font-size:14px; font-weight:700; border-radius:10px; text-decoration:none; margin-top:16px; transition:background .2s; }
+.sf-whatsapp-btn:hover { background:#15803d; }
+.sf-whatsapp-btn svg { width:20px; height:20px; flex-shrink:0; }
+
+/* Benefits */
+.sf-benefits { background:#f8fafc; border-top:1px solid #e2e8f0; padding:48px 0 56px; }
+.sf-benefits-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+@media (max-width:700px) { .sf-benefits-grid { grid-template-columns:1fr; } }
+.sf-benefit-item { text-align:center; padding:28px 20px; background:#fff; border:1px solid #e2e8f0; border-radius:14px; }
+.sf-benefit-icon { width:60px; height:60px; border-radius:14px; display:flex; align-items:center; justify-content:center; margin:0 auto 16px; }
+.sf-benefit-item h3 { font-size:15px; font-weight:700; color:#0f172a; margin:0 0 8px; }
+.sf-benefit-item p  { font-size:13px; color:#64748b; margin:0; line-height:1.6; }
+
+/* Popup */
+.sf-popup-overlay { position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:9999; display:flex; align-items:center; justify-content:center; padding:20px; }
+.sf-popup-box { background:#fff; border-radius:20px; padding:40px 36px; max-width:420px; width:100%; text-align:center; position:relative; box-shadow:0 24px 60px rgba(0,0,0,.25); animation:sfPopIn .25s ease; }
+@keyframes sfPopIn { from { transform:scale(.9); opacity:0; } to { transform:scale(1); opacity:1; } }
+.sf-popup-close { position:absolute; top:14px; right:14px; background:none; border:none; cursor:pointer; color:#94a3b8; padding:4px; line-height:1; }
+.sf-popup-close:hover { color:#0f172a; }
+.sf-popup-icon { width:72px; height:72px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; }
+.sf-popup-title { font-size:22px; font-weight:800; color:#0f172a; margin:0 0 10px; }
+.sf-popup-text  { font-size:14px; color:#64748b; margin:0 0 24px; line-height:1.6; }
+.sf-popup-btn { padding:12px 32px; border-radius:10px; font-size:14px; font-weight:700; color:#fff; border:none; cursor:pointer; transition:opacity .2s; font-family:inherit; }
+.sf-popup-btn:hover { opacity:.85; }
+</style>
+
+<!-- HERO -->
+<section class="sf-hero">
+    <div class="sf-wrap">
+        <nav class="sf-breadcrumb">
+            <a href="index.php">Home</a>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            <span>Simulador de Financiamento</span>
+        </nav>
+        <h1 class="sf-hero-title">Simule seu <span class="sf-accent">Financiamento</span></h1>
+        <p class="sf-hero-sub">Calcule parcelas, descubra o valor ideal de entrada e encontre as melhores condicoes.</p>
+    </div>
+</section>
+
+<!-- MAIN -->
+<div class="sf-wrap">
+    <div class="sf-grid" id="resultado">
+
+        <!-- FORM + RESULT -->
+        <div>
+
+            
+            <!-- FORM -->
+            <div class="sf-card">
+                <h2 class="sf-card-title">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                    Preencha os dados para simular
+                </h2>
+
+                <!-- Live preview -->
+                <div class="sf-calc-preview" id="sf-live-preview">
+                    <div>
+                        <p class="sf-calc-label">Parcela estimada</p>
+                        <p class="sf-calc-val" id="sf-live-parcela">R$ 0,00</p>
+                    </div>
+                    <div style="text-align:right;">
+                        <p class="sf-calc-label">Total a pagar</p>
+                        <p class="sf-calc-detail" id="sf-live-total">—</p>
+                    </div>
+                </div>
+                <p style="font-size:11px;color:#94a3b8;margin:0 0 18px;display:flex;align-items:flex-start;gap:6px;line-height:1.5;">
+                    <svg width="13" height="13" style="flex-shrink:0;margin-top:1px;color:#fbbf24;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>Simulação estimada com taxa de 2,5% a.m. Os valores finais podem variar de acordo com o perfil de crédito, instituição financeira e condições negociadas.</span>
+                </p>
+
+                <form method="POST" action="processar-financiamento.php" id="sf-form">
+                    
+                    <p class="sf-section-title">Veiculo</p>
+                                        <div class="sf-row-2">
+                        <div class="sf-field">
+                            <label class="sf-label">Valor do veiculo *</label>
+                            <input type="text" name="valor_veiculo" id="sf-valor-veiculo" required class="sf-input"
+                                   placeholder="R$ 0,00"
+                                   value="">
+                        </div>
+                        <div class="sf-field">
+                            <label class="sf-label">Valor de entrada <span class="sf-opt">(opcional)</span></label>
+                            <input type="text" name="valor_entrada" id="sf-valor-entrada" class="sf-input" placeholder="R$ 0,00">
+                            <span class="sf-hint">Deixe em branco para simular sem entrada</span>
+                        </div>
+                    </div>
+
+                    <p class="sf-section-title">Parcelamento</p>
+                    <div class="sf-field">
+                        <label class="sf-label">Numero de parcelas: <strong id="sf-parcelas-label" style="color:#e8192c;">36x</strong></label>
+                        <div class="sf-parcelas-wrap">
+                            <input type="range" name="numero_parcelas" id="sf-parcelas-range" min="6" max="60" step="6" value="36" class="sf-range">
+                            <div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;">
+                                <span>6x</span><span>12x</span><span>24x</span><span>36x</span><span>48x</span><span>60x</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="sf-section-title">Seus dados</p>
+                    <div class="sf-row-3">
+                        <div class="sf-field">
+                            <label class="sf-label">Nome completo *</label>
+                            <input type="text" name="nome" required class="sf-input" placeholder="Seu nome">
+                        </div>
+                        <div class="sf-field">
+                            <label class="sf-label">E-mail *</label>
+                            <input type="email" name="email" required class="sf-input" placeholder="seu@email.com">
+                        </div>
+                        <div class="sf-field">
+                            <label class="sf-label">Telefone *</label>
+                            <input type="tel" name="telefone" required class="sf-input" placeholder="(00) 00000-0000" maxlength="15" id="sf-tel">
+                        </div>
+                    </div>
+                    <div class="sf-row-2">
+                        <div class="sf-field">
+                            <label class="sf-label">CPF <span class="sf-opt">(opcional)</span></label>
+                            <input type="text" name="cpf" class="sf-input" placeholder="000.000.000-00" maxlength="14" id="sf-cpf">
+                        </div>
+                        <div class="sf-field">
+                            <label class="sf-label">Renda mensal <span class="sf-opt">(opcional)</span></label>
+                            <input type="text" name="renda_mensal" id="sf-renda" class="sf-input" placeholder="R$ 0,00">
+                        </div>
+                    </div>
+
+                    <p class="sf-section-title">Perfil de credito</p>
+                    <div class="sf-row-2">
+                        <div class="sf-field">
+                            <label class="sf-label">Possui restricao no CPF?</label>
+                            <div class="sf-radio-group">
+                                <input type="radio" name="possui_restricao" value="nao" id="sf-rst-nao" class="sf-radio-opt" checked>
+                                <label for="sf-rst-nao" class="sf-radio-btn">Nao</label>
+                                <input type="radio" name="possui_restricao" value="sim" id="sf-rst-sim" class="sf-radio-opt">
+                                <label for="sf-rst-sim" class="sf-radio-btn">Sim</label>
+                                <input type="radio" name="possui_restricao" value="nao_sei" id="sf-rst-ns" class="sf-radio-opt">
+                                <label for="sf-rst-ns" class="sf-radio-btn">Nao sei</label>
+                            </div>
+                        </div>
+                        <div class="sf-field">
+                            <label class="sf-label">Tipo de renda</label>
+                            <div class="sf-radio-group">
+                                <input type="radio" name="tipo_documento" value="clt" id="sf-td-clt" class="sf-radio-opt" checked>
+                                <label for="sf-td-clt" class="sf-radio-btn">CLT</label>
+                                <input type="radio" name="tipo_documento" value="autonomo" id="sf-td-aut" class="sf-radio-opt">
+                                <label for="sf-td-aut" class="sf-radio-btn">Autonomo</label>
+                                <input type="radio" name="tipo_documento" value="aposentado" id="sf-td-apo" class="sf-radio-opt">
+                                <label for="sf-td-apo" class="sf-radio-btn">Aposent.</label>
+                                <input type="radio" name="tipo_documento" value="outros" id="sf-td-out" class="sf-radio-opt">
+                                <label for="sf-td-out" class="sf-radio-btn">Outros</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="sf-submit-btn" id="sf-submit">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Simular financiamento
+                    </button>
+                    <a href="veiculos.php" class="sf-back-link">&larr; Ver veiculos a venda</a>
+                </form>
+            </div>
+        </div>
+
+        <!-- SIDEBAR -->
+        <aside class="sf-sidebar">
+
+            <div class="sf-sidebar-box">
+                <div class="sf-sidebar-header">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Condicoes gerais
+                </div>
+                <div class="sf-sidebar-body">
+                    <div class="sf-info-item">
+                        <div class="sf-info-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <div class="sf-info-text">
+                            <strong>Taxa a partir de 2,5% a.m.</strong>
+                            <span>Sujeito a analise de credito e perfil do cliente.</span>
+                        </div>
+                    </div>
+                    <div class="sf-info-item">
+                        <div class="sf-info-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                        </div>
+                        <div class="sf-info-text">
+                            <strong>Prazo de 6 a 60 meses</strong>
+                            <span>Escolha o numero de parcelas ideal para o seu bolso.</span>
+                        </div>
+                    </div>
+                    <div class="sf-info-item">
+                        <div class="sf-info-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <div class="sf-info-text">
+                            <strong>Resposta em ate 24h</strong>
+                            <span>Nossa equipe de credito entra em contato rapidamente.</span>
+                        </div>
+                    </div>
+                                        <div class="sf-info-item">
+                        <div class="sf-info-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        </div>
+                        <div class="sf-info-text">
+                            <strong>Horario de atendimento</strong>
+                            <span>Seg a Sex: 8h às 18h | Sáb: 8h às 12h</span>
+                        </div>
+                    </div>
+                                    </div>
+            </div>
+
+            <div class="sf-sidebar-box">
+                <div class="sf-sidebar-header">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                    Bancos parceiros
+                </div>
+                <div class="sf-sidebar-body" style="padding-bottom:20px;padding-top:16px;">
+                    <div class="sf-bank-logos">
+                        <span class="sf-bank-pill">Bradesco</span>
+                        <span class="sf-bank-pill">Santander</span>
+                        <span class="sf-bank-pill">BV Financeira</span>
+                        <span class="sf-bank-pill">Itau</span>
+                        <span class="sf-bank-pill">Banco do Brasil</span>
+                        <span class="sf-bank-pill">Caixa</span>
+                        <span class="sf-bank-pill">Porto Seguro</span>
+                        <span class="sf-bank-pill">Sicoob</span>
+                    </div>
+                                                                    <a href="https://wa.me/557431980000?text=Ola!%20Quero%20simular%20um%20financiamento."
+                           target="_blank" rel="noopener noreferrer" class="sf-whatsapp-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.121 1.533 5.855L.057 23.882a.5.5 0 00.607.61l6.174-1.619A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 01-5.003-1.375l-.358-.213-3.714.975.99-3.618-.233-.372A9.79 9.79 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+                            Falar pelo WhatsApp
+                        </a>
+                                    </div>
+            </div>
+
+        </aside>
+    </div>
+</div>
+
+<!-- BENEFITS -->
+<section class="sf-benefits">
+    <div class="sf-wrap">
+        <div class="sf-benefits-grid">
+            <div class="sf-benefit-item">
+                <div class="sf-benefit-icon" style="background:#dcfce7;">
+                    <svg width="28" height="28" fill="none" stroke="#16a34a" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+                <h3>Aprovacao facilitada</h3>
+                <p>Trabalhamos com varios bancos para encontrar a melhor opcao para o seu perfil.</p>
+            </div>
+            <div class="sf-benefit-item">
+                <div class="sf-benefit-icon" style="background:#dbeafe;">
+                    <svg width="28" height="28" fill="none" stroke="#2563eb" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8v-1m0 9v1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h3>Sem taxa de simulacao</h3>
+                <p>Simule quantas vezes quiser. A simulacao e totalmente gratuita e sem compromisso.</p>
+            </div>
+            <div class="sf-benefit-item">
+                <div class="sf-benefit-icon" style="background:#fff7ed;">
+                    <svg width="28" height="28" fill="none" stroke="#ea580c" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <h3>Processo rapido</h3>
+                <p>Do envio da simulacao ate a aprovacao final em poucos dias uteis.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- POPUP -->
+
+<script>
+(function(){
+    // Helpers
+    function parseMoney(s){ return parseFloat(s.replace(/[^\d,]/g,'').replace(',','.'))||0; }
+    function fmtBRL(v){ return 'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+    function maskMoney(el){
+        el.addEventListener('input',function(){
+            var raw=this.value.replace(/\D/g,'');
+            if(!raw){this.value='';return;}
+            var n=parseInt(raw,10)/100;
+            this.value=fmtBRL(n);
+        });
+    }
+
+    // Live calculator
+    function calcular(){
+        var vv = parseMoney(document.getElementById('sf-valor-veiculo').value);
+        var ve = parseMoney(document.getElementById('sf-valor-entrada').value);
+        var n  = parseInt(document.getElementById('sf-parcelas-range').value)||36;
+        var taxa = 0.025;
+        var vf = Math.max(0, vv - ve);
+        var parcela = 0;
+        if(vf > 0){
+            var fator=Math.pow(1+taxa,n);
+            parcela = vf*(taxa*fator)/(fator-1);
+        }
+        document.getElementById('sf-live-parcela').textContent = parcela>0 ? fmtBRL(parcela) : 'R$ 0,00';
+        document.getElementById('sf-live-total').textContent = parcela>0 ? 'Total: '+fmtBRL(ve+(parcela*n)) : '—';
+    }
+
+    // Parcelas range
+    var range = document.getElementById('sf-parcelas-range');
+    var rangeLabel = document.getElementById('sf-parcelas-label');
+    range.addEventListener('input',function(){
+        rangeLabel.textContent = this.value+'x';
+        calcular();
+    });
+
+    // Money masks
+    maskMoney(document.getElementById('sf-valor-veiculo'));
+    maskMoney(document.getElementById('sf-valor-entrada'));
+    maskMoney(document.getElementById('sf-renda'));
+    document.getElementById('sf-valor-veiculo').addEventListener('input',calcular);
+    document.getElementById('sf-valor-entrada').addEventListener('input',calcular);
+
+    // Before submit: convert money to raw numbers
+    document.getElementById('sf-form').addEventListener('submit',function(){
+        ['sf-valor-veiculo','sf-valor-entrada','sf-renda'].forEach(function(id){
+            var el=document.getElementById(id);
+            if(el) el.value = parseMoney(el.value)||'';
+        });
+        var btn=document.getElementById('sf-submit');
+        btn.disabled=true; btn.style.opacity='.7';
+        btn.innerHTML='<svg width="18" height="18" style="animation:sfSpin 1s linear infinite" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12a8 8 0 018-8v4"/></svg>\u00a0Simulando...';
+    });
+
+    // Tel mask
+    var tel=document.getElementById('sf-tel');
+    if(tel) tel.addEventListener('input',function(){
+        var v=this.value.replace(/\D/g,'');
+        if(v.length>11)v=v.slice(0,11);
+        if(v.length>6)      v='('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);
+        else if(v.length>2) v='('+v.slice(0,2)+') '+v.slice(2);
+        else if(v.length)   v='('+v;
+        this.value=v;
+    });
+
+    // CPF mask
+    var cpf=document.getElementById('sf-cpf');
+    if(cpf) cpf.addEventListener('input',function(){
+        var v=this.value.replace(/\D/g,'').slice(0,11);
+        if(v.length>9)      v=v.slice(0,3)+'.'+v.slice(3,6)+'.'+v.slice(6,9)+'-'+v.slice(9);
+        else if(v.length>6) v=v.slice(0,3)+'.'+v.slice(3,6)+'.'+v.slice(6);
+        else if(v.length>3) v=v.slice(0,3)+'.'+v.slice(3);
+        this.value=v;
+    });
+
+    // Initial calc
+    calcular();
+})();
+</script>
+<style>@keyframes sfSpin{to{transform:rotate(360deg)}}</style>
+
+
+
+<style>
+    /* ═══════════════════════════════════════════════════════════════ */
+    /* FOOTER - VW/LEAPMOTOR STYLE */
+    /* ═══════════════════════════════════════════════════════════════ */
+
+    footer {
+        background: linear-gradient(180deg, #111827 0%, #030712 100%) !important;
+        border-top: 1px solid #1f2937 !important;
+    }
+
+    footer h4 {
+        color: #e8192c !important;
+        font-size: 0.95rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.3px !important;
+        margin-bottom: 16px !important;
+    }
+
+    footer a {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        color: #FFFFFF !important;
+        text-decoration: none !important;
+    }
+
+    footer a:hover {
+        color: #e8192c !important;
+        transform: translateX(2px) !important;
+    }
+
+    footer p {
+        color: #FFFFFF !important;
+        font-size: 0.95rem !important;
+        line-height: 1.6 !important;
+    }
+
+    footer .border-t {
+        border-color: #374151 !important;
+        margin: 32px 0 !important;
+    }
+
+    /* SVG Icons */
+    footer svg {
+        transition: all 0.3s ease !important;
+    }
+
+    footer a:hover svg {
+        transform: rotate(6deg) !important;
+    }
+
+    /* Social Icons */
+    footer .w-8.h-8 {
+        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+        border: 1px solid #374151 !important;
+    }
+
+    footer .w-8.h-8:hover {
+        transform: translateY(-4px) scale(1.1) !important;
+        border-color: #e8192c !important;
+    }
+
+    /* Logo */
+    footer img {
+        transition: transform 0.4s ease !important;
+    }
+
+    footer img:hover {
+        transform: scale(1.08) !important;
+    }
+
+    /* Text Colors */
+    footer .text-gray-900 {
+        color: #FFFFFF !important;
+        font-weight: 500 !important;
+    }
+
+    footer .text-gray-600 {
+        color: #6b7280 !important;
+    }
+
+    footer .text-gray-500 {
+        color: #9ca3af !important;
+    }
+
+    /* Responsive Grid */
+    @media (max-width: 768px) {
+        footer h4 {
+            font-size: 0.85rem !important;
+        }
+
+        footer a {
+            font-size: 0.85rem !important;
+        }
+    }
+</style>
+
+<!-- BARRA DE MARCAS -->
+<div style="background-color:#efefef; border-top: 1px solid rgba(255,255,255,0.08);">
+    <div class="max-w-[1354px] mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Topo: label -->
+        <div class="flex justify-between items-center py-2" style="border-bottom:1px solid #d1d5db;">
+            <span style="color:#374151;font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:500;">Trabalhamos com as melhores marcas do mercado</span>
+        </div>
+        <!-- Logos das marcas -->
+        <div class="flex flex-wrap items-center justify-around gap-2 py-4">
+                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?marca=Chevrolet"
+               style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 14px;opacity:.8;transition:opacity .2s;text-decoration:none;"
+               onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='.8'">
+                <img src="https://jacobinaautomoveis.com.br/uploads/marcas/chevrolet.webp"
+                     alt="Chevrolet"
+                     style="height:36px;width:72px;object-fit:contain;">
+                <span style="color:#1f2937;font-size:10px;letter-spacing:.12em;font-weight:600;text-transform:uppercase;">Chevrolet</span>
+            </a>
+                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?marca=Fiat"
+               style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 14px;opacity:.8;transition:opacity .2s;text-decoration:none;"
+               onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='.8'">
+                <img src="https://jacobinaautomoveis.com.br/uploads/marcas/fiat.webp"
+                     alt="Fiat"
+                     style="height:36px;width:72px;object-fit:contain;">
+                <span style="color:#1f2937;font-size:10px;letter-spacing:.12em;font-weight:600;text-transform:uppercase;">Fiat</span>
+            </a>
+                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?marca=Ford"
+               style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 14px;opacity:.8;transition:opacity .2s;text-decoration:none;"
+               onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='.8'">
+                <img src="https://jacobinaautomoveis.com.br/uploads/marcas/ford.webp"
+                     alt="Ford"
+                     style="height:36px;width:72px;object-fit:contain;">
+                <span style="color:#1f2937;font-size:10px;letter-spacing:.12em;font-weight:600;text-transform:uppercase;">Ford</span>
+            </a>
+                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?marca=Honda"
+               style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 14px;opacity:.8;transition:opacity .2s;text-decoration:none;"
+               onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='.8'">
+                <img src="https://jacobinaautomoveis.com.br/uploads/marcas/honda.webp"
+                     alt="Honda"
+                     style="height:36px;width:72px;object-fit:contain;">
+                <span style="color:#1f2937;font-size:10px;letter-spacing:.12em;font-weight:600;text-transform:uppercase;">Honda</span>
+            </a>
+                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?marca=Hyundai"
+               style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 14px;opacity:.8;transition:opacity .2s;text-decoration:none;"
+               onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='.8'">
+                <img src="https://jacobinaautomoveis.com.br/uploads/marcas/hyundai.webp"
+                     alt="Hyundai"
+                     style="height:36px;width:72px;object-fit:contain;">
+                <span style="color:#1f2937;font-size:10px;letter-spacing:.12em;font-weight:600;text-transform:uppercase;">Hyundai</span>
+            </a>
+                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?marca=Mitsubishi"
+               style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 14px;opacity:.8;transition:opacity .2s;text-decoration:none;"
+               onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='.8'">
+                <img src="https://jacobinaautomoveis.com.br/uploads/marcas/mitsubishi.webp"
+                     alt="Mitsubishi"
+                     style="height:36px;width:72px;object-fit:contain;">
+                <span style="color:#1f2937;font-size:10px;letter-spacing:.12em;font-weight:600;text-transform:uppercase;">Mitsubishi</span>
+            </a>
+                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?marca=Renault"
+               style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 14px;opacity:.8;transition:opacity .2s;text-decoration:none;"
+               onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='.8'">
+                <img src="https://jacobinaautomoveis.com.br/uploads/marcas/renault.webp"
+                     alt="Renault"
+                     style="height:36px;width:72px;object-fit:contain;">
+                <span style="color:#1f2937;font-size:10px;letter-spacing:.12em;font-weight:600;text-transform:uppercase;">Renault</span>
+            </a>
+                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?marca=Toyota"
+               style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 14px;opacity:.8;transition:opacity .2s;text-decoration:none;"
+               onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='.8'">
+                <img src="https://jacobinaautomoveis.com.br/uploads/marcas/toyota.webp"
+                     alt="Toyota"
+                     style="height:36px;width:72px;object-fit:contain;">
+                <span style="color:#1f2937;font-size:10px;letter-spacing:.12em;font-weight:600;text-transform:uppercase;">Toyota</span>
+            </a>
+                        <a href="https://jacobinaautomoveis.com.br/veiculos.php?marca=Volkswagen"
+               style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 14px;opacity:.8;transition:opacity .2s;text-decoration:none;"
+               onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='.8'">
+                <img src="https://jacobinaautomoveis.com.br/uploads/marcas/volkswagen.webp"
+                     alt="Volkswagen"
+                     style="height:36px;width:72px;object-fit:contain;">
+                <span style="color:#1f2937;font-size:10px;letter-spacing:.12em;font-weight:600;text-transform:uppercase;">Volkswagen</span>
+            </a>
+                    </div>
+    </div>
+</div>
+
+<!-- Footer Principal -->
+<footer style="background-color: #001053; border-top: 3px solid #e8192c;">
+    <div class="max-w-[1354px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Main Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 py-16">
+
+            <!-- Col 1: Marca + Contato -->
+            <div class="lg:col-span-1">
+                <!-- Logo -->
+                                    <img src="https://jacobinaautomoveis.com.br/uploads/logo/logo.png?v=1794024322"
+                        alt="Jacobina automóveis"
+                        style="height: 56px; width: auto;" class="mb-4 brightness-0 invert">
+                
+                <p class="text-white/50 text-sm leading-relaxed mb-6">Encontre o seminovo ideal com qualidade garantida
+                    e as melhores condições de financiamento.</p>
+
+                <!-- Redes Sociais -->
+                <div class="flex gap-2">
+                                            <a href="https://instagram.com/jacobinaautomoveis" target="_blank" rel="noopener noreferrer"
+                            title="Instagram"
+                            class="w-9 h-9 flex items-center justify-center rounded-lg transition-all duration-200 hover:scale-110"
+                            style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);">
+                            <svg class="w-4 h-4 text-white/70" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                                                                <a href="https://facebook.com/jacobinaautomoveis" target="_blank" rel="noopener noreferrer"
+                            title="Facebook"
+                            class="w-9 h-9 flex items-center justify-center rounded-lg transition-all duration-200 hover:scale-110"
+                            style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);">
+                            <svg class="w-4 h-4 text-white/70" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </a>
+                                                                <a href="https://youtube.com/jacobinaautomoveis" target="_blank" rel="noopener noreferrer"
+                            title="YouTube"
+                            class="w-9 h-9 flex items-center justify-center rounded-lg transition-all duration-200 hover:scale-110"
+                            style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);">
+                            <svg class="w-4 h-4 text-white/70" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                            </svg>
+                        </a>
+                                                                            </div>
+            </div>
+
+            <!-- Col 2: Serviços -->
+            <div>
+                <h5 style="color: rgba(255,255,255,0.4); font-size: 11px; letter-spacing: 0.15em;"
+                    class="font-semibold uppercase mb-5">Serviços</h5>
+                <ul class="space-y-3">
+                                            <li>
+                            <a href="https://jacobinaautomoveis.com.br/simular-financiamento.php"
+                                class="text-white/55 text-sm hover:text-white transition-colors duration-150 flex items-center gap-2 group">
+                                <span
+                                    class="w-1 h-1 rounded-full bg-white/20 group-hover:bg-[#e8192c] transition-colors duration-150 flex-shrink-0"></span>
+                                Simular Financiamento                            </a>
+                        </li>
+                                            <li>
+                            <a href="https://jacobinaautomoveis.com.br/consorcio.php"
+                                class="text-white/55 text-sm hover:text-white transition-colors duration-150 flex items-center gap-2 group">
+                                <span
+                                    class="w-1 h-1 rounded-full bg-white/20 group-hover:bg-[#e8192c] transition-colors duration-150 flex-shrink-0"></span>
+                                Consórcio                            </a>
+                        </li>
+                                            <li>
+                            <a href="https://jacobinaautomoveis.com.br/carro-na-troca.php"
+                                class="text-white/55 text-sm hover:text-white transition-colors duration-150 flex items-center gap-2 group">
+                                <span
+                                    class="w-1 h-1 rounded-full bg-white/20 group-hover:bg-[#e8192c] transition-colors duration-150 flex-shrink-0"></span>
+                                Carro na Troca                            </a>
+                        </li>
+                                            <li>
+                            <a href="https://jacobinaautomoveis.com.br/agendar-test-drive.php"
+                                class="text-white/55 text-sm hover:text-white transition-colors duration-150 flex items-center gap-2 group">
+                                <span
+                                    class="w-1 h-1 rounded-full bg-white/20 group-hover:bg-[#e8192c] transition-colors duration-150 flex-shrink-0"></span>
+                                Agendar Test Drive                            </a>
+                        </li>
+                                            <li>
+                            <a href="https://jacobinaautomoveis.com.br/avaliar-veiculo.php"
+                                class="text-white/55 text-sm hover:text-white transition-colors duration-150 flex items-center gap-2 group">
+                                <span
+                                    class="w-1 h-1 rounded-full bg-white/20 group-hover:bg-[#e8192c] transition-colors duration-150 flex-shrink-0"></span>
+                                Avaliar Seu Veículo                            </a>
+                        </li>
+                                            <li>
+                            <a href="https://jacobinaautomoveis.com.br/garantia.php"
+                                class="text-white/55 text-sm hover:text-white transition-colors duration-150 flex items-center gap-2 group">
+                                <span
+                                    class="w-1 h-1 rounded-full bg-white/20 group-hover:bg-[#e8192c] transition-colors duration-150 flex-shrink-0"></span>
+                                Garantia                            </a>
+                        </li>
+                                    </ul>
+            </div>
+
+            <!-- Col 3: Empresa -->
+            <div>
+                <h5 style="color: rgba(255,255,255,0.4); font-size: 11px; letter-spacing: 0.15em;"
+                    class="font-semibold uppercase mb-5">Empresa</h5>
+                <ul class="space-y-3">
+                                            <li>
+                            <a href="https://jacobinaautomoveis.com.br/sobre.php"
+                                class="text-white/55 text-sm hover:text-white transition-colors duration-150 flex items-center gap-2 group">
+                                <span
+                                    class="w-1 h-1 rounded-full bg-white/20 group-hover:bg-[#e8192c] transition-colors duration-150 flex-shrink-0"></span>
+                                Quem somos                            </a>
+                        </li>
+                                            <li>
+                            <a href="https://jacobinaautomoveis.com.br/duvidas-frequentes.php"
+                                class="text-white/55 text-sm hover:text-white transition-colors duration-150 flex items-center gap-2 group">
+                                <span
+                                    class="w-1 h-1 rounded-full bg-white/20 group-hover:bg-[#e8192c] transition-colors duration-150 flex-shrink-0"></span>
+                                Dúvidas frequentes                            </a>
+                        </li>
+                                            <li>
+                            <a href="https://jacobinaautomoveis.com.br/trabalhe-conosco.php"
+                                class="text-white/55 text-sm hover:text-white transition-colors duration-150 flex items-center gap-2 group">
+                                <span
+                                    class="w-1 h-1 rounded-full bg-white/20 group-hover:bg-[#e8192c] transition-colors duration-150 flex-shrink-0"></span>
+                                Trabalhe conosco                            </a>
+                        </li>
+                                    </ul>
+            </div>
+
+            <!-- Col 4: Contato -->
+            <div>
+                <h5 style="color: rgba(255,255,255,0.4); font-size: 11px; letter-spacing: 0.15em;"
+                    class="font-semibold uppercase mb-5">Fale Conosco</h5>
+                <div class="space-y-4">
+
+                    <!-- Telefone -->
+                    <a href="tel:7431980000"
+                        class="flex items-center gap-3 group">
+                        <div class="w-8 h-8 flex items-center justify-center rounded-lg flex-shrink-0"
+                            style="background: rgba(232,25,44,0.15);">
+                            <svg class="w-3.5 h-3.5" style="color: #e8192c;" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p style="font-size: 10px; color: rgba(255,255,255,0.35);"
+                                class="uppercase tracking-wider mb-0.5">Telefone</p>
+                            <p class="text-white/75 text-sm group-hover:text-white transition-colors">
+                                (74) 3198-0000                            </p>
+                        </div>
+                    </a>
+
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/557431980000" target="_blank"
+                        class="flex items-center gap-3 group">
+                        <div class="w-8 h-8 flex items-center justify-center rounded-lg flex-shrink-0"
+                            style="background: rgba(0,200,100,0.18);">
+                            <svg class="w-3.5 h-3.5" style="color: #25D366;" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p style="font-size: 10px; color: rgba(255,255,255,0.35);"
+                                class="uppercase tracking-wider mb-0.5">WhatsApp</p>
+                            <p class="text-white/75 text-sm group-hover:text-white transition-colors">
+                                557431980000                            </p>
+                        </div>
+                    </a>
+
+                                            <!-- Email -->
+                        <a href="/cdn-cgi/l/email-protection#10737f7e6471647f507a71737f72797e717165647f7d7f667579633e737f7d3e7262" class="flex items-center gap-3 group">
+                            <div class="w-8 h-8 flex items-center justify-center rounded-lg flex-shrink-0"
+                                style="background: rgba(232,25,44,0.15);">
+                                <svg class="w-3.5 h-3.5" style="color: #e8192c;" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p style="font-size: 10px; color: rgba(255,255,255,0.35);"
+                                    class="uppercase tracking-wider mb-0.5">E-mail</p>
+                                <p class="text-white/75 text-sm group-hover:text-white transition-colors">
+                                    <span class="__cf_email__" data-cfemail="62010d0c1603160d220803010d000b0c030317160d0f0d14070b114c010d0f4c0010">[email&#160;protected]</span>                                </p>
+                            </div>
+                        </a>
+                    
+                                            <!-- Endereço -->
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 flex items-center justify-center rounded-lg flex-shrink-0 mt-0.5"
+                                style="background: rgba(232,25,44,0.15);">
+                                <svg class="w-3.5 h-3.5" style="color: #e8192c;" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p style="font-size: 10px; color: rgba(255,255,255,0.35);"
+                                    class="uppercase tracking-wider mb-0.5">Endereço</p>
+                                <p class="text-white/75 text-sm leading-snug">
+                                    R. Rosa Valois, nº 21 - Nazaré                                    , Jacobina                                    /Ba                                </p>
+                            </div>
+                        </div>
+                                    </div>
+            </div>
+
+        </div><!-- /grid -->
+
+        <!-- Bottom Bar -->
+        <div style="border-top: 1px solid rgba(255,255,255,0.07);"
+            class="py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p style="color: rgba(255,255,255,0.3); font-size: 12px;">© 2026                Jacobina automóveis — Todos os direitos reservados.
+                &nbsp;|&nbsp; Powered by <a href="https://wa.me/5579988630142" target="_blank" rel="noopener noreferrer" style="color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Racing Agência</a>
+            </p>
+            <div class="flex items-center gap-6">
+                <a href="https://jacobinaautomoveis.com.br/termos-de-uso.php" style="color: rgba(255,255,255,0.3); font-size: 12px;"
+                    class="hover:text-white transition-colors">Termos de uso</a>
+                <span style="color: rgba(255,255,255,0.15);">·</span>
+                <a href="https://jacobinaautomoveis.com.br/politica-de-privacidade.php" style="color: rgba(255,255,255,0.3); font-size: 12px;"
+                    class="hover:text-white transition-colors">Política de privacidade</a>
+                <span style="color: rgba(255,255,255,0.15);">·</span>
+                <a href="https://jacobinaautomoveis.com.br/cookies.php" style="color: rgba(255,255,255,0.3); font-size: 12px;"
+                    class="hover:text-white transition-colors">Cookies</a>
+            </div>
+        </div>
+
+    </div>
+</footer>
+<!-- Botão WhatsApp Flutuante -->
+<style>
+.wf-wrap {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+.wf-tooltip {
+    background: #111827;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity .2s, transform .2s;
+    pointer-events: none;
+}
+.wf-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #111827;
+}
+.wf-wrap:hover .wf-tooltip {
+    opacity: 1;
+    transform: translateY(0);
+}
+.wf-btn {
+    width: 58px;
+    height: 58px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,.45);
+    transition: transform .2s, box-shadow .2s;
+    position: relative;
+    text-decoration: none;
+}
+.wf-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 28px rgba(37,211,102,.6);
+}
+.wf-btn::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid rgba(37,211,102,.4);
+    animation: wf-ping 2s ease-out infinite;
+}
+@keyframes wf-ping {
+    0%   { transform: scale(1); opacity: .7; }
+    100% { transform: scale(1.6); opacity: 0; }
+}
+@media (max-width: 600px) {
+    .wf-wrap { bottom: 18px; right: 16px; }
+    .wf-btn { width: 52px; height: 52px; }
+    .wf-tooltip { display: none; }
+}
+</style>
+<div class="wf-wrap">
+    <span class="wf-tooltip">Fale pelo WhatsApp</span>
+    <a href="https://wa.me/557431980000?text=Olá! Gostaria de mais informações."
+       target="_blank" rel="noopener noreferrer"
+       class="wf-btn"
+       title="Fale pelo WhatsApp">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+</div>
+
+<!-- Scripts do Sistema -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://jacobinaautomoveis.com.br/assets/js/seminovos-app.js?v=1794024322"></script>
+<script src="https://jacobinaautomoveis.com.br/assets/js/main.js"></script>
+
+<!-- IA de Sugestões de Carros (Groq / LLaMA) -->
+<script src="https://jacobinaautomoveis.com.br/assets/js/ai-sugestoes.js" defer></script>
+
+<!-- Tracking de Acessos (anônimo, sem dados pessoais) -->
+<script>
+(function(){
+    var ua = navigator.userAgent;
+    var dev = /Mobi|Android/i.test(ua) ? 'mobile' : (/iPad|Tablet/i.test(ua) ? 'tablet' : 'desktop');
+    var path = location.pathname;
+    var pagina = 'outro';
+    if (path === '/' || /index\.php$/.test(path)) pagina = 'home';
+    else if (/veiculo\.php/.test(path)) pagina = 'veiculo';
+    else if (/veiculos\.php/.test(path)) pagina = 'veiculos';
+    else if (/contato\.php/.test(path)) pagina = 'contato';
+    else if (/sobre\.php/.test(path)) pagina = 'sobre';
+    else if (/favoritos\.php/.test(path)) pagina = 'favoritos';
+    else if (/comparar\.php/.test(path)) pagina = 'comparar';
+    var vidMatch = location.search.match(/[?&]id=(\d+)/);
+    var payload = JSON.stringify({
+        pagina: pagina,
+        titulo: document.title,
+        url: path + location.search,
+        referrer: document.referrer || '',
+        dispositivo: dev,
+        veiculo_id: vidMatch ? vidMatch[1] : ''
+    });
+    if (navigator.sendBeacon) {
+        navigator.sendBeacon('https://jacobinaautomoveis.com.br/api/track.php', payload);
+    }
+})();
+</script>
+
+<script>
+    // Initialize AOS
+    AOS.init({
+        duration: 800,
+        once: true,
+        offset: 100
+    });
+
+    // Initialize Destaque Slider
+    if (document.querySelector('.populareSwiper')) {
+        new Swiper('.populareSwiper', {
+            slidesPerView: 1.2,
+            spaceBetween: 20,
+            loop: false,
+            autoHeight: true,
+            navigation: { nextEl: '.pb-next', prevEl: '.pb-prev' },
+            pagination: { el: '.pb-pagination', clickable: true },
+            breakpoints: {
+                540:  { slidesPerView: 2,   spaceBetween: 20 },
+                768:  { slidesPerView: 3,   spaceBetween: 20 },
+                1024: { slidesPerView: 4,   spaceBetween: 24 }
+            }
+        });
+    }
+    if (document.querySelector('.vd-relSwiper')) {
+        new Swiper('.vd-relSwiper', {
+            slidesPerView: 1.2,
+            spaceBetween: 18,
+            loop: false,
+            autoHeight: true,
+            pagination: { el: '.vd-rel-pagination', clickable: true },
+            breakpoints: {
+                540:  { slidesPerView: 2,   spaceBetween: 18 },
+                768:  { slidesPerView: 3,   spaceBetween: 20 },
+                1024: { slidesPerView: 4,   spaceBetween: 22 }
+            }
+        });
+    }
+    if (document.querySelector('.destaqueSwiper')) {
+        new Swiper('.destaqueSwiper', {
+            slidesPerView: 1.15,
+            spaceBetween: 16,
+            loop: false,
+            navigation: {
+                nextEl: '.destaque-next',
+                prevEl: '.destaque-prev',
+            },
+            pagination: {
+                el: '.destaque-pagination',
+                clickable: true,
+            },
+            breakpoints: {
+                540:  { slidesPerView: 2,   spaceBetween: 18 },
+                1024: { slidesPerView: 3,   spaceBetween: 22 },
+                1280: { slidesPerView: 4,   spaceBetween: 24 },
+            }
+        });
+    }
+
+    // Initialize Ofertas Header Swiper
+    if (document.querySelector('.ofertasHeaderSwiper')) {
+        const ofertasSwiper = new Swiper('.ofertasHeaderSwiper', {
+            slidesPerView: 1,
+            spaceBetween: 0,
+            loop: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next-ofertas',
+                prevEl: '.swiper-button-prev-ofertas',
+            },
+            effect: 'fade',
+            fadeEffect: {
+                crossFade: true
+            }
+        });
+    }
+</script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e85a5220080444a38bea7468ebc06c63","r":1,"spa":2}' crossorigin="anonymous"></script>

@@ -1,0 +1,1211 @@
+[
+ {
+  "setor": "veiculos",
+  "url": "https://abraaocar.com.br/financie",
+  "ts": "2026-11-07T04:04:57Z",
+  "status": 200,
+  "final": "https://abraaocar.com.br/financie",
+  "arquivo": "abraaocar_com_br_financie.html",
+  "sha256": "b502b856eb82c3d61375965d6943ede6870d1e4538d376df93cf6fb4f2466ddf",
+  "title": "Financiamento de veículos — Abraão Car",
+  "imgs_bv": [],
+  "n_mencoes": 1,
+  "trechos": [
+   "endimento pelo WhatsApp Solicitar simulação Bancos parceiros Banco Pan Bradesco BV Financeira Itaú Santander Como funciona 1. Você envia seus dados pelo formulário. 2. Envia"
+  ],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "veiculos",
+  "url": "https://automaisveiculos.net/financie",
+  "ts": "2026-11-07T04:04:59Z",
+  "status": 522
+ },
+ {
+  "setor": "veiculos",
+  "url": "https://globalveiculosp.com.br/financie",
+  "ts": "2026-11-07T04:05:20Z",
+  "status": 200,
+  "final": "https://globalveiculosp.com.br/financie",
+  "arquivo": "globalveiculosp_com_br_financie.html",
+  "sha256": "1d476c10ec24494328a4ddd4662ae41db175056404fd5523c38788109e5f1001",
+  "title": "Financiamento de veículos | Global Veículos | Global Veículos",
+  "imgs_bv": [
+   "BV"
+  ],
+  "n_mencoes": 1,
+  "trechos": [
+   "obal Veículos tem parceria com as principais financiadoras do mercado. Bradesco BV Creditas Itaú Pan Santander Nossos consultores avaliam qual é a melhor taxa de "
+  ],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "veiculos",
+  "url": "https://jacobinaautomoveis.com.br/simular-financiamento.php",
+  "ts": "2026-11-07T04:05:22Z",
+  "status": 200,
+  "final": "https://jacobinaautomoveis.com.br/simular-financiamento.php",
+  "arquivo": "jacobinaautomoveis_com_br_simular_financiamento_php.html",
+  "sha256": "48bd7cf4d49fff562de13e2fa186260a26f1779a5b8b67fea49b882390c78a8b",
+  "title": "Simulador de Financiamento - Jacobina Automóveis - Seminovos de Qualidade",
+  "imgs_bv": [],
+  "n_mencoes": 1,
+  "trechos": [
+   "mento Seg a Sex: 8h às 18h | Sáb: 8h às 12h Bancos parceiros Bradesco Santander BV Financeira Itau Banco do Brasil Caixa Porto Seguro Sicoob Falar pelo WhatsApp Aprovacao fa"
+  ],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "veiculos",
+  "url": "https://www.ledautomoveis.com.br/financiamento",
+  "ts": "2026-11-07T04:05:23Z",
+  "status": 200,
+  "final": "https://www.ledautomoveis.com.br/financiamento",
+  "arquivo": "www_ledautomoveis_com_br_financiamento.html",
+  "sha256": "155f6da22d0146a3f699fdede9d90a36d6f13d0bd8c6439cd7f014d84b02ae8c",
+  "title": "Financiamento de Veículos em Itaim Paulista | Led Automóveis",
+  "imgs_bv": [],
+  "n_mencoes": 1,
+  "trechos": [
+   " e a maior chance de aprovação. Entre os parceiros: Carbank (VW) Itaú Santander BV Financeira Bradesco C6 Bank Mercado Livre Banco Pan BBC Safra Sicoob Omni i9 Auto Porto Se"
+  ],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "veiculos",
+  "url": "https://www.lojacarneiroveiculos.com.br/financiamento",
+  "ts": "2026-11-07T04:05:25Z",
+  "status": 200,
+  "final": "https://www.lojacarneiroveiculos.com.br/financiamento",
+  "arquivo": "www_lojacarneiroveiculos_com_br_financiamento.html",
+  "sha256": "7bfcd12e8e8f0ac1214f914eea19f366a6fa7162158ef5656a7819ec6a04ae35",
+  "title": "Financiamento | Carneiro Veículos",
+  "imgs_bv": [
+   "https://static.wixstatic.com/media/fb7c74_bf5fb1cb533d40efb36430b1912dd85e~mv2.png/v1/fill"
+  ],
+  "n_mencoes": 0,
+  "trechos": [],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "veiculos",
+  "url": "https://www.nacionalveiculosabc.com.br/financiamento",
+  "ts": "2026-11-07T04:05:26Z",
+  "status": 200,
+  "final": "https://www.nacionalveiculosabc.com.br/financiamento",
+  "arquivo": "www_nacionalveiculosabc_com_br_financiamento.html",
+  "sha256": "06ec75719ecb20e290b20c23cc756f9bd4af3a5c14fb6f72c9916002252f7d57",
+  "title": "FINANCIAMENTO | Nacional Veículos",
+  "imgs_bv": [
+   "https://static.wixstatic.com/media/9ee565_3fa16622a25a4809b1462bd09fe199e5~mv2.png/v1/fill"
+  ],
+  "n_mencoes": 0,
+  "trechos": [],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [
+   "30.062.953/0001-45",
+   "39.402.551/0001-17"
+  ],
+  "bcb_match": []
+ },
+ {
+  "setor": "veiculos",
+  "url": "https://www.osmarzinhoveiculos.com.br/financiamentos",
+  "ts": "2026-11-07T04:05:27Z",
+  "status": 200,
+  "final": "https://www.osmarzinhoveiculos.com.br/financiamentos",
+  "arquivo": "www_osmarzinhoveiculos_com_br_financiamentos.html",
+  "sha256": "dc67ce61d261e9040da6929c6e9f7f0c7f7c33e14fe183049cbbf2c3ee0ec95f",
+  "title": "FINANCIAMENTOS | OSMARZINHO VEICULOS",
+  "imgs_bv": [
+   "https://static.wixstatic.com/media/101342_672048a7738a4f7798ff70d8c09763fb~mv2.png/v1/fill"
+  ],
+  "n_mencoes": 0,
+  "trechos": [],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [
+   "07.935.105/0001-81"
+  ],
+  "bcb_match": []
+ },
+ {
+  "setor": "veiculos",
+  "url": "https://pemavel.com.br/financiar/",
+  "ts": "2026-11-07T04:05:29Z",
+  "status": 200,
+  "final": "https://pemavel.com.br/financiar/",
+  "arquivo": "pemavel_com_br_financiar_.html",
+  "sha256": "cf716566a325518d394ac4c81b991bb9994e7dfbf37b1ab5a812861e1ff0aac1",
+  "title": "Financiar - Pemavel",
+  "imgs_bv": [],
+  "n_mencoes": 2,
+  "trechos": [
+   "os com os principais bancos e financeiras, incluindo Bradesco, Santander, Itaú, BV Financeira, Banco Pan e outros. Informações pessoais Nome Telefone Email CPF Carro de inte",
+   "os com os principais bancos e financeiras, incluindo Bradesco, Santander, Itaú, BV Financeira, Banco Pan e outros.*Condição válida para carros a partir do ano 2010 com até 1"
+  ],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "veiculos",
+  "url": "https://valcarmulti.com.br/empresa",
+  "ts": "2026-11-07T04:05:30Z",
+  "status": 200,
+  "final": "https://valcarmulti.com.br/empresa",
+  "arquivo": "valcarmulti_com_br_empresa.html",
+  "sha256": "5dafc5e3897bf50d86cec8280d674cd8846104c584d04b428509b79720f4cdbb",
+  "title": "Verificando Navegador",
+  "imgs_bv": [],
+  "n_mencoes": 0,
+  "trechos": [],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "veiculos",
+  "url": "https://navesseminovos.com.br/feirao-bv-conheca-as-condicoes-para-financiar-seu-veiculo/",
+  "ts": "2026-11-07T04:05:32Z",
+  "status": 200,
+  "final": "https://navesseminovos.com.br/feirao-bv-conheca-as-condicoes-para-financiar-seu-veiculo/",
+  "arquivo": "navesseminovos_com_br_feirao_bv_conheca_as_condicoes_para_financiar_se.html",
+  "sha256": "52071cc9aca0fbe36490a4b3e418b76261b90978b920bb24474a6a3a41dfbbc3",
+  "title": "Feirão BV: conheça as condições para financiar seu veículo! - Naves Seminovos",
+  "imgs_bv": [
+   "Feirão BV: conheça as condições para financiar seu veículo!"
+  ],
+  "n_mencoes": 13,
+  "trechos": [
+   " Feirão BV: conheça as condições para financiar seu veículo! - Naves Seminovos Seg a Sex d",
+   "uem somos Veículos Compramos seu veículo Depoimentos Blog Fale conosco 0 Feirão BV: conheça as condições para financiar seu veículo! Home Blog Sem categoria Feirã",
+   "conheça as condições para financiar seu veículo! Home Blog Sem categoria Feirão BV: conheça as condições para financiar seu veículo! 3 de novembro de 2025 Ter um "
+  ],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [
+   "11.610.886/0001-01"
+  ],
+  "bcb_match": []
+ },
+ {
+  "setor": "veiculos",
+  "url": "https://nsacreditoefinanciamento.com.br/",
+  "ts": "2026-11-07T04:05:35Z",
+  "status": 200,
+  "final": "https://www.nsacreditoefinanciamento.com.br/",
+  "arquivo": "nsacreditoefinanciamento_com_br_.html",
+  "sha256": "96ef8fa483302ef30cb64af0a3b23bf1c23e6d504af2050d2b91b28b49563647",
+  "title": "NSA Crédito | Financiamento aprovado em múltiplos bancos",
+  "imgs_bv": [],
+  "n_mencoes": 1,
+  "trechos": [
+   " 4935/21 — BACEN LGPD PLD-FT Bancos parceiros: Santander / Aymoré Itaú Bradesco BV Omni Daycoval Portocred © 2026 NSA Crédito e Financiamentos. Correspondente Ban"
+  ],
+  "correspondente": true,
+  "ouvidoria": false,
+  "res4935": true,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "solar",
+  "url": "https://inovacare.solar/",
+  "ts": "2026-11-07T04:05:37Z",
+  "status": 200,
+  "final": "https://inovacare.solar/",
+  "arquivo": "inovacare_solar_.html",
+  "sha256": "545f35940f382eee0866692a4a3a9cc883dda89b0a12978421a46ac750f57f02",
+  "title": "Energia Solar Residencial e Comercial | Inovacare SOLAR",
+  "imgs_bv": [
+   "Somos correspondentes BV e Santander",
+   "https://inovacare.solar/images/bv_correspondente.png"
+  ],
+  "n_mencoes": 1,
+  "trechos": [
+   "mpa e renovável, que não gera prejuízos ao meio ambiente. Somos correspondentes BV e Santander. Simule seu financiamento SOLAR! Nome * : E-mail * : Telefone * : E"
+  ],
+  "correspondente": true,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "solar",
+  "url": "https://www.solarpainel.com.br/",
+  "ts": "2026-11-07T04:05:39Z",
+  "status": 200,
+  "final": "https://www.solarpainel.com.br/",
+  "arquivo": "www_solarpainel_com_br_.html",
+  "sha256": "eb8075d098b8e32c8c993cdb2234922cbea3ff1b441498ecf697501a86df00a5",
+  "title": "SolarPainel",
+  "imgs_bv": [],
+  "n_mencoes": 0,
+  "trechos": [],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "solar",
+  "url": "https://csservicosrj.com.br/pagamento/",
+  "ts": "2026-11-07T04:05:41Z",
+  "status": 200,
+  "final": "https://csservicosrj.com.br/pagamento/",
+  "arquivo": "csservicosrj_com_br_pagamento_.html",
+  "sha256": "eb0e9a50fbec3f0042063c19655104ea682a7328763bdf2f82ff30e88644e2e9",
+  "title": "Financiamento Energia Solar BV Financeira | CS Serviços RJ",
+  "imgs_bv": [
+   "../imagens/bv-financeira-logo.webp"
+  ],
+  "n_mencoes": 8,
+  "trechos": [
+   "﻿ Financiamento Energia Solar BV Financeira | CS Serviços RJ Início Quem Somos Soluções Obras Realizadas Clientes Formas de",
+   "Cartão de Crédito Em até 21x *Tarifas sob Consulta Mais Popular 🏦 Financiamento BV De 12x a 96x com taxas competitivas; Análise de crédito simplificada; Aprovação",
+   "paga com a economia mensal! ✓ Parceiro Oficial Financie seu Sistema Solar com a BV Financeira Como associados da BV Financeira, oferecemos condições exclusivas de financiame"
+  ],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "solar",
+  "url": "https://bydenergia.com/financiamento/",
+  "ts": "2026-11-07T04:05:42Z",
+  "status": 200,
+  "final": "https://bydenergia.com/financiamento/",
+  "arquivo": "bydenergia_com_financiamento_.html",
+  "sha256": "a3224aa227adb5a8405fa5f893d62f2b007a94f549aa78f5062e6a38306964a6",
+  "title": "Financiamento de Energia Solar | BYD (BV e BTG)",
+  "imgs_bv": [
+   "Sistema de energia solar financiado pela BV",
+   "https://bydenergia.com/wp-content/uploads/2026/07/icon-financing-bv.webp"
+  ],
+  "n_mencoes": 2,
+  "trechos": [
+   " Financiamento de Energia Solar | BYD (BV e BTG) Energy Início Sobre Produtos Módulos Fotovoltaicos Armazenamento Carrega",
+   "idade para equilibrar o valor da conta de luz com a parcela do financiamento. A BV oferece financiamento para energia solar com opções de parcelamento e um períod"
+  ],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "solar",
+  "url": "https://ecosunpower.eng.br/financiamento/",
+  "ts": "2026-11-07T04:05:44Z",
+  "status": 200,
+  "final": "https://ecosunpower.eng.br/financiamento/",
+  "arquivo": "ecosunpower_eng_br_financiamento_.html",
+  "sha256": "6329cf3e774583b57b15f51acdb11995f6cce8cfdcbe75c2ed0a1537f8f5ce9a",
+  "title": "Financiamento de energia solar — Solfácil, BV, Sol Agora e BelCred | EcoSunPower",
+  "imgs_bv": [
+   "/logos/financiamento/bv.svg"
+  ],
+  "n_mencoes": 2,
+  "trechos": [
+   " Financiamento de energia solar — Solfácil, BV, Sol Agora e BelCred | EcoSunPower do pixel: ele disparava sem consentimento — ",
+   "m para empresas Financia também baterias e sistemas híbridos Pedir proposta com banco BV Parcelas até 84× 1ª parcela até 150 dias Valor da parcela Fixa do começo ao fim"
+  ],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [
+   "33.020.459/0001-06"
+  ],
+  "bcb_match": []
+ },
+ {
+  "setor": "solar",
+  "url": "https://agsolar.com.br/",
+  "ts": "2026-11-07T04:05:45Z",
+  "status": 200,
+  "final": "https://www.agsolar.com.br/",
+  "arquivo": "agsolar_com_br_.html",
+  "sha256": "16d2620dae6142c9092c495dd07bd473f87a6952a2bc78c9699bbed8c34f4e4f",
+  "title": "AG Solar — Energia Solar Fotovoltaica em Minas Gerais",
+  "imgs_bv": [
+   "/__l5e/assets-v1/5c88c03b-b462-452b-8aa8-e9dc00453f93/bv-logo.png"
+  ],
+  "n_mencoes": 0,
+  "trechos": [],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [
+   "00.000.000/0001-00"
+  ],
+  "bcb_match": []
+ },
+ {
+  "setor": "solar",
+  "url": "https://zonneenergie.com.br/cotacao-solar/bv-financeira-solar.html",
+  "ts": "2026-11-07T04:05:48Z",
+  "status": 521
+ },
+ {
+  "setor": "solar",
+  "url": "https://auraenergypalmas.com/industria",
+  "ts": "2026-11-07T04:05:49Z",
+  "status": 200,
+  "final": "https://auraenergypalmas.com/industria",
+  "arquivo": "auraenergypalmas_com_industria.html",
+  "sha256": "3010c791a8c06e0950bf990fd670c4c795db1e1a56a37a707279cdcb8852155a",
+  "title": "Energia solar industrial em Tocantins | Aura Energy",
+  "imgs_bv": [],
+  "n_mencoes": 2,
+  "trechos": [
+   "luz cai 85-95% e o sistema se paga rápido. Financiamento sem entrada · 6 bancos BV Financeira (preferido) + Solfácil, Sicredi, Sicoob, Santander, BB Programa Agro Energia. P",
+   " certificados Conformidade ANEEL REN 1.000/2021 e 1.059/2023 6 bancos parceiros BV Financeira preferido · Solfácil · Sicredi · Sicoob · Santander · BB Agro Manifesto Aura En"
+  ],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "solar",
+  "url": "https://www.bvsol.com.br/",
+  "ts": "2026-11-07T04:05:52Z",
+  "status": 200,
+  "final": "https://www.bvsol.com.br/",
+  "arquivo": "www_bvsol_com_br_.html",
+  "sha256": "9a6b3d5d62101438ebba1966327172068945314d46a588a0a986ea7387333fb7",
+  "title": "BV SOL - Energia Solar",
+  "imgs_bv": [
+   "Logo BV SOL"
+  ],
+  "n_mencoes": 4,
+  "trechos": [
+   " BV SOL - Energia Solar Início Serviços Endereço Sobre Já tem uma conta? --> Energi",
+   "antindo suporte total em dúvidas e manutenção. Garantia & Marcas Certificadas A BV SOL oferece 1 ano de garantia em todos os serviços . Além disso, todos os equip",
+   "instituições financeiras do país para facilitar o seu acesso à energia solar. A BV SOL oferece suporte completo com os bancos parceiros para garantir um financiam"
+  ],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "solar",
+  "url": "https://conheca.sgvsolar.com.br/financiamento.html",
+  "ts": "2026-11-07T04:05:53Z",
+  "status": 200,
+  "final": "https://conheca.sgvsolar.com.br/financiamento.html",
+  "arquivo": "conheca_sgvsolar_com_br_financiamento_html.html",
+  "sha256": "bbfec2df5dc20e93c1905c765231150366e517d7c909d4d659d26ae419aa9df7",
+  "title": "SGV Solar - Financie seu Sistema de Energia Solar",
+  "imgs_bv": [
+   "https://fortlevsolar.com.br/wp-content/uploads/bv.png"
+  ],
+  "n_mencoes": 1,
+  "trechos": [
+   "a solicitação de financiamento simplificada Conheça as linhas de financiamento: Banco BV Tipo Financiamento de Kit Gerador Fotovoltaico (PJ/PF). Linha CDC Energia Solar"
+  ],
+  "correspondente": true,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "solar",
+  "url": "https://limax.com.br/blog/financiamento-energia-solar-qual-banco",
+  "ts": "2026-11-07T04:05:54Z",
+  "status": 200,
+  "final": "https://limax.com.br/blog/financiamento-energia-solar-qual-banco",
+  "arquivo": "limax_com_br_blog_financiamento_energia_solar_qual_banco.html",
+  "sha256": "b18d5505ab9eac8d82351019036773505f7947d39c30470ab5a8cb601584f706",
+  "title": "Financiamento de energia solar: qual banco escolher?",
+  "imgs_bv": [],
+  "n_mencoes": 3,
+  "trechos": [
+   "al banco escolher? Publicado em 15/01/2026 • Por Equipe Limax Comparativo entre BV, Santander, Sicredi, Sicoob, Banco do Brasil, Bradesco e Caixa para financiar s",
+   "reais por mês. Veja o resumo das principais linhas. Resumo dos bancos parceiros BV — Aprovação rápida, sem entrada, prazo até 84 meses Santander — Linha CDC Solar",
+   "Limax simula as melhores opções gratuitamente conforme seu perfil. Geralmente o BV e o Santander têm aprovação mais rápida; Sicredi e BB são melhores para rural. "
+  ],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://acquacredi.com.br/",
+  "ts": "2026-11-07T04:05:58Z",
+  "status": 200,
+  "final": "https://acquacredi.com.br/",
+  "arquivo": "acquacredi_com_br_.html",
+  "sha256": "2bb85d3e93c50c4abdf615d52f9e09c2f1dcb60024a0de16ac82b9663f8caf0f",
+  "title": "Acqua Credi",
+  "imgs_bv": [
+   "logos/bv.png"
+  ],
+  "n_mencoes": 2,
+  "trechos": [
+   "dições destas instituições para encontrar a melhor proposta para você. Banco C6 Banco BV Santander Omni Daycoval Dúvidas frequentes Antes de simular A Acqua Credi cobra",
+   "anceira e não concedemos crédito diretamente. Instituições parceiras: Banco C6, Banco BV, Santander, Omni e Daycoval. Taxas, prazos e condições variam conforme a anális"
+  ],
+  "correspondente": true,
+  "ouvidoria": false,
+  "res4935": true,
+  "cnpjs": [
+   "63.802.446/0001-50"
+  ],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://act360.com.br/",
+  "ts": "2026-11-07T04:06:00Z",
+  "status": 200,
+  "final": "https://act360.com.br/",
+  "arquivo": "act360_com_br_.html",
+  "sha256": "e3302a870865ee48a5b4047e3b2df934c97cf7e5e10ed4661e6f2f567b06f31f",
+  "title": "ACT360 — Crédito do Trabalhador | Consignado CLT",
+  "imgs_bv": [],
+  "n_mencoes": 1,
+  "trechos": [
+   "anto Antônio, São Paulo – SP, CEP 04794-000. Instituições e empresas parceiras: Banco BV S.A. — CNPJ 01.858.774/0001-10; Bull Tecnologia de Crédito LTDA — CNPJ 61.016.2"
+  ],
+  "correspondente": true,
+  "ouvidoria": true,
+  "res4935": true,
+  "cnpjs": [
+   "01.858.774/0001-10",
+   "07.798.810/0001-84",
+   "15.581.638/0001-30",
+   "18.188.384/0001-83",
+   "31.872.495/0001-72"
+  ],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://euro17.com.br/institucional/unidades-de-negocios",
+  "ts": "2026-11-07T04:06:02Z",
+  "status": 200,
+  "final": "https://euro17.com.br/institucional/unidades-de-negocios",
+  "arquivo": "euro17_com_br_institucional_unidades_de_negocios.html",
+  "sha256": "3857d4221697479b2ca6eb7478d22189cd7d08ec5350b3d83d8f3e4d94d2d62a",
+  "title": "Conheça a Euro17 Crédito o seu correspondente bancário - Unidades de negócios",
+  "imgs_bv": [],
+  "n_mencoes": 1,
+  "trechos": [
+   " realizar empréstimos de quaisquer naturezas, ofertar serviços financeiros pelo BV Financeira S/A (CNPJ nº 01.149.953/0003-40), FACTA Financeira S/A (CNPJ nº 15.581.638/0001"
+  ],
+  "correspondente": true,
+  "ouvidoria": true,
+  "res4935": false,
+  "cnpjs": [
+   "01.149.953/0003-40",
+   "15.581.638/0001-30",
+   "28.924.327/0001-79",
+   "31.105.806/0001-78"
+  ],
+  "bcb_match": [
+   "EURO17 EMPRESARIAL GESTAO DE NEGOCIOS &  (BANCO VOTORANTIM )"
+  ]
+ },
+ {
+  "setor": "credito",
+  "url": "https://fazeremprestimo.com.br/",
+  "ts": "2026-11-07T04:06:04Z",
+  "status": 200,
+  "final": "https://fazeremprestimo.com.br/",
+  "arquivo": "fazeremprestimo_com_br_.html",
+  "sha256": "f2a09cd9c25d61eb02ca0cbfe959d69a91a8a78158666c08876385c517e714da",
+  "title": "Empréstimos, Cartão de Crédito e Empréstimo com | FazerEmpréstimo",
+  "imgs_bv": [
+   "https://cdn2.easycredito.com.br/assets/main/partners/bv-ccee0715c0b6d8e94c68b2fc3b095c4d0d"
+  ],
+  "n_mencoes": 1,
+  "trechos": [
+   "J 33.603.457/0001-40), BANCO SANTANDER BRASIL S.A. – (CNPJ 90.400.888/0001-42), BANCO VOTORANTIM S.A. – (CNPJ/ME 59.588.111/0001-03), BX NEGOCIOS INTELIGENTES LTDA - (CNPJ 22.5"
+  ],
+  "correspondente": true,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [
+   "00.148.007/0001-55",
+   "01.800.019/0002-66",
+   "05.503.849/0001-00",
+   "07.707.650/0001-10",
+   "10.664.513/0001-50"
+  ],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://finanzero.com.br/parceiros-banco-bv/",
+  "ts": "2026-11-07T04:06:05Z",
+  "status": 200,
+  "final": "https://finanzero.com.br/parceiros-banco-bv/",
+  "arquivo": "finanzero_com_br_parceiros_banco_bv_.html",
+  "sha256": "b7ee0a4b07a7dbc2e6862d1bb96f5030d1f81d0afea7456d0225f1061afb3a31",
+  "title": "BV Financeira: Refinanciamento de Veículo Online - FinanZero",
+  "imgs_bv": [
+   "bv_banco_ok"
+  ],
+  "n_mencoes": 13,
+  "trechos": [
+   "nças Pessoais Impostos Mercado Negócios Crédito Benefícios do Governo PARCEIROS BV CREDITAS JBCRED OMNI NOVERDE SUPER SIM SIMPLIC CREFAZ Outros parceiros FinanZer",
+   "-02; Rebel tecnologia e correspondente bancário LTDA – CNPJ 23.563.189/0001-26; Banco Votorantim S.A. – CNPJ/ME 59.588.111/0001-03; Noverde tecnologia e pagamentos S/A: CNPJ 07",
+   "para festas Revenda de Consórcios Seguros Seguro de Automóvel Blog Ajuda Entrar Banco BV: mais uma parceria FinanZero Empréstimo com garantia de veículo sem sair de cas"
+  ],
+  "correspondente": true,
+  "ouvidoria": true,
+  "res4935": true,
+  "cnpjs": [
+   "00.556.603/0001-74",
+   "01.800.019/0001-85",
+   "07.652.226/0001-16",
+   "07.707.650/0001-10",
+   "14.511.781/0001-93"
+  ],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://easycredito.com.br/parceiros/bv",
+  "ts": "2026-11-07T04:06:07Z",
+  "status": 200,
+  "final": "https://easycredito.com.br/parceiros/bv",
+  "arquivo": "easycredito_com_br_parceiros_bv.html",
+  "sha256": "a1208205d39c7eba4d106c542898fd55905b6cbffced7190e4f953b0780c33b0",
+  "title": "Empréstimo Pessoal Online Banco BV | EasyCrédito",
+  "imgs_bv": [
+   "https://cdn2.easycredito.com.br/assets/main/partners/lp_lenders_logos/bv-ccee0715c0b6d8e94"
+  ],
+  "n_mencoes": 18,
+  "trechos": [
+   " Empréstimo Pessoal Online Banco BV | EasyCrédito Atenção! NÃO solicitamos depósito antecipado para a liberação de ",
+   "odutos ☰ Soluções B2B White Label API Caas Como funciona Parceiros Ajuda Entrar Banco BV Empréstimo com Garantia de Veículo O empréstimo com garantia de veículo do Banc",
+   "o BV Empréstimo com Garantia de Veículo O empréstimo com garantia de veículo do Banco BV é uma opção rápida, simples e segura de ter crédito para você poder realizar se"
+  ],
+  "correspondente": true,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [
+   "00.148.007/0001-55",
+   "01.800.019/0002-66",
+   "05.503.849/0001-00",
+   "07.707.650/0001-10",
+   "10.664.513/0001-50"
+  ],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://jmsedae.com.br/",
+  "ts": "2026-11-07T04:06:08Z",
+  "status": 200,
+  "final": "https://jmsedae.com.br/",
+  "arquivo": "jmsedae_com_br_.html",
+  "sha256": "73b317101de85238fdeb56828c54135e22fb8ae9c028988b2c94153bc723dfb6",
+  "title": "JM Promotora de Vendas – Consultoria de Crédito Consignado e Pessoal",
+  "imgs_bv": [
+   "Banco BV"
+  ],
+  "n_mencoes": 1,
+  "trechos": [
+   " veículos, antecipação de saque-aniversário do FGTS e crédito pessoal flexível. Banco BV Referência nacional em financiamento de veículos e crédito pessoal. Veículos & "
+  ],
+  "correspondente": true,
+  "ouvidoria": true,
+  "res4935": false,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://querofinanciar.com/sobre/relacao-de-bancos-parceiros/",
+  "ts": "2026-11-07T04:06:11Z",
+  "status": 200,
+  "final": "https://querofinanciar.com/sobre/relacao-de-bancos-parceiros/",
+  "arquivo": "querofinanciar_com_sobre_relacao_de_bancos_parceiros_.html",
+  "sha256": "e44041861801142c206b2f36aeb22f2e6234e9d7afe9a4e6a449a002fa56b9f6",
+  "title": "Conheça nossa Relação de bancos parceiros - Quero Financiar",
+  "imgs_bv": [],
+  "n_mencoes": 3,
+  "trechos": [
+   "1495040582858{margin-top: -45px !important;}”][vc_column_inner][vc_column_text] Banco BV Banco Votorantim S.A. – CNPJ/ ME: 59.588.111/0001-03 Serviço de Atendimento ao ",
+   "2858{margin-top: -45px !important;}”][vc_column_inner][vc_column_text] Banco BV Banco Votorantim S.A. – CNPJ/ ME: 59.588.111/0001-03 Serviço de Atendimento ao Consumidor – SAC:",
+   " Central do Brasil. Somos Correspondentes Bancários das seguintes instituições: Banco Votorantim S.A. (CNPJ 59.588.111/0001-03), OMNI S/A – Crédito, Financiamento e Investiment"
+  ],
+  "correspondente": true,
+  "ouvidoria": true,
+  "res4935": false,
+  "cnpjs": [
+   "07.707.650/0001-10",
+   "14.439.116/0001-36",
+   "17.184.037/0001-10",
+   "17.770.708/0001-24",
+   "18.249.116/0001-24"
+  ],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://www.somasoluciona.com.br/informacoes-regulatorias",
+  "ts": "2026-11-07T04:06:13Z",
+  "status": 200,
+  "final": "https://www.somasoluciona.com.br/informacoes-regulatorias",
+  "arquivo": "www_somasoluciona_com_br_informacoes_regulatorias.html",
+  "sha256": "00157278d73c5c87f4658533b47acd4090d4c1ec5aaaf3caf75894ea714f4e42",
+  "title": "Transparência e Informações Regulatórias | Soma Soluções",
+  "imgs_bv": [
+   "/assets/partners/banco-bv.webp"
+  ],
+  "n_mencoes": 4,
+  "trechos": [
+   "Creditas (abre em nova aba) Ouvidoria dos parceiros Creditas (abre em nova aba) Banco BV SAC — empréstimos e financiamentos 0800 770 3335 Ouvidoria 0800 707 0083 Canais",
+   "timos e financiamentos 0800 770 3335 Ouvidoria 0800 707 0083 Canais oficiais do Banco BV (abre em nova aba) C6 Bank — C6 Auto SAC 0800 660 0060 Ouvidoria 0800 660 6060 ",
+   "veículos Relacionamentos comerciais confirmados para financiamento de veículos. Banco BV SAC — empréstimos e financiamentos 0800 770 3335 Ouvidoria 0800 707 0083 Canais"
+  ],
+  "correspondente": true,
+  "ouvidoria": true,
+  "res4935": true,
+  "cnpjs": [
+   "20.512.611/0001-26"
+  ],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://www.upsolucoesemcredito.com.br/",
+  "ts": "2026-11-07T04:06:14Z",
+  "status": 200,
+  "final": "https://www.upsolucoesemcredito.com.br/",
+  "arquivo": "www_upsolucoesemcredito_com_br_.html",
+  "sha256": "c6fb388aa8602516984345f39b4d1e8080fa272b69505edad9f8435f8c10a168",
+  "title": "Up! Soluções em Crédito | Correspondente Bancário Digital — FGTS, CLT, Veículo, ",
+  "imgs_bv": [],
+  "n_mencoes": 1,
+  "trechos": [
+   "s pelo Banco Central do Brasil para o seu perfil. BMG Itaú Consignado Banco Pan Banco BV C6 Bank BRB + fintechs parceiras: V8, Novo Saque, Icred, Happy, Presença Bank, "
+  ],
+  "correspondente": true,
+  "ouvidoria": false,
+  "res4935": true,
+  "cnpjs": [
+   "29.237.139/0001-35"
+  ],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://www.mrcred.com.br/",
+  "ts": "2026-11-07T04:06:15Z",
+  "status": 200,
+  "final": "https://www.mrcred.com.br/",
+  "arquivo": "www_mrcred_com_br_.html",
+  "sha256": "71800f153b6fb235a2bb26a8d632fe504fe0f1f744771b7be33e2f998543712f",
+  "title": "MRCRED Promotora | Soluções para Correspondentes Bancários",
+  "imgs_bv": [],
+  "n_mencoes": 1,
+  "trechos": [
+   "Mais informações >  Banco BMG Mais informações >  BTW LECCA Mais informações >  Banco BV Mais informações >  C6 Bank Mais informações >  CDC Mais informações >  CREFAZ "
+  ],
+  "correspondente": true,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://bertolazzisolucoes.com.br/",
+  "ts": "2026-11-07T04:06:16Z",
+  "status": 200,
+  "final": "https://www.bertolazzisolucoes.com.br/",
+  "arquivo": "bertolazzisolucoes_com_br_.html",
+  "sha256": "538dee4e9011884440c24c4fab7239636c9a0a76f83a9ac1f8cc4d265c370b6a",
+  "title": "Bertolazzi Soluções | Renegocie Sua Dívida Bancária",
+  "imgs_bv": [],
+  "n_mencoes": 0,
+  "trechos": [],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://grupoamp.com.br/emprestimo-consignado/banco-bv-financeira",
+  "ts": "2026-11-07T04:06:18Z",
+  "status": 200,
+  "final": "https://grupoamp.com.br/emprestimo-consignado/banco-bv-financeira",
+  "arquivo": "grupoamp_com_br_emprestimo_consignado_banco_bv_financeira.html",
+  "sha256": "717721ca8fdfb4d43fa56117bb42bac157273f0689a6023bf0eb1fa96e329b87",
+  "title": "Crédito Consignado - BV Financeira | Grupo AMP",
+  "imgs_bv": [
+   "/../img/banco-bv-financeira-logo.png",
+   "Por que contratar o Crédito Consignado BV Financeira?",
+   "Quais são as taxas do crédito consignado da BV financeira?",
+   "Quem pode solicitar o crédito consignado da BV financeira?"
+  ],
+  "n_mencoes": 20,
+  "trechos": [
+   " Crédito Consignado - BV Financeira | Grupo AMP simular Button collapse mobile Início Portal do consignado --> Serv",
+   "gnado Banco Daycoval As melhores taxas e condições de Crédito Consignado para a BV Financeira você encontra aqui no GrupoAMP. Dúvidas? saiba tudo sobre crédito consignado aq",
+   "ue mais adequado para suas necessidades. Por que contratar o Crédito Consignado BV Financeira? Surgiu um imprevisto e agora você precisa de dinheiro urgente? A BV financeira"
+  ],
+  "correspondente": true,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [
+   "13.554.821/0001-11"
+  ],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://jurosbaixos.com.br/negociar-dividas/bv",
+  "ts": "2026-11-07T04:06:19Z",
+  "status": 200,
+  "final": "https://jurosbaixos.com.br/negociar-dividas/bv",
+  "arquivo": "jurosbaixos_com_br_negociar_dividas_bv.html",
+  "sha256": "cfe4bbf8bdfafddb1404f27cbb6f6c3f3a9ddcd5872b03deb323685608675b05",
+  "title": "Como negociar sua dívida no BV | Juros Baixos",
+  "imgs_bv": [
+   "/assets/img/neg-dividas-logos/bank_logos/bv.svg"
+  ],
+  "n_mencoes": 14,
+  "trechos": [
+   " Como negociar sua dívida no BV | Juros Baixos Atenção! A Juros Baixos não cobra nenhum depósito antecipado par",
+   "Cartão de crédito Negociação de dívidas A empresa Blog Menu Acessar Criar conta BV Negocie sua dívida no BV Pague os seus débitos com descontos de até 90% sem sai",
+   "ção de dívidas A empresa Blog Menu Acessar Criar conta BV Negocie sua dívida no BV Pague os seus débitos com descontos de até 90% sem sair de casa Quero negociar "
+  ],
+  "correspondente": true,
+  "ouvidoria": false,
+  "res4935": true,
+  "cnpjs": [
+   "18.188.384/0001-83",
+   "28.812.324/0001-43",
+   "36.947.229/0001-85",
+   "39.625.760/0001-20",
+   "59.285.411/0001-13"
+  ],
+  "bcb_match": [
+   "JB - AGENCIAMENTO DE SERVICOS E NEGOCIOS (BANCO VOTORANTIM )"
+  ]
+ },
+ {
+  "setor": "credito",
+  "url": "https://www.queroquitar.com.br/bv/",
+  "ts": "2026-11-07T04:06:20Z",
+  "status": 200,
+  "final": "https://www.queroquitar.com.br/bv/",
+  "arquivo": "www_queroquitar_com_br_bv_.html",
+  "sha256": "b7014b553947a62e76e3d3a713d3c7030cacb97a52dd1154a26cea1cbdff63ad",
+  "title": "Negociação BV: confira a oferta com desconto de até 90%",
+  "imgs_bv": [
+   "/assets/images/optimized/creditor-start/bv.png",
+   "/assets/images/optimized/hero_lp-bv-tp.png",
+   "/assets/images/creditors/bv_imgs-1.png",
+   "/assets/images/creditors/bv_imgs-2.png"
+  ],
+  "n_mencoes": 26,
+  "trechos": [
+   " Negociação BV: confira a oferta com desconto de até 90% Parceiro oficial Entrar Dívidas Crédi",
+   "juda Consulte grátis *]:text-[var(--text-color)] [&>*]:font-normal\"> Negociação BV : confira a oferta com desconto de até 90% Acordo simples e com as melhores con",
+   "acordo com tempo e valor da dívida. Consulte agora mesmo. Consulte grátis Com o BV, acordo bom, é na QueroQuitar Na QueroQuitar você decide como pagar débitos e c"
+  ],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [
+   "54.042.668/0001-20"
+  ],
+  "bcb_match": [
+   "QUERO QUITAR S.A. (BANCO VOTORANTIM )"
+  ]
+ },
+ {
+  "setor": "credito",
+  "url": "https://www.pagoufacil.com.br/parceiros/bvfinanceira/",
+  "ts": "2026-11-07T04:06:21Z",
+  "status": 200,
+  "final": "https://www.pagoufacil.com.br/parceiros/bvfinanceira/",
+  "arquivo": "www_pagoufacil_com_br_parceiros_bvfinanceira_.html",
+  "sha256": "eb487d70e03c0ae69f9e5d278c1b25b26fc5a194080980883d7f6bd6c6adc503",
+  "title": "BV Financeira - Se Pagou Fácil, é Paschoalotto",
+  "imgs_bv": [],
+  "n_mencoes": 21,
+  "trechos": [
+   " BV Financeira - Se Pagou Fácil, é Paschoalotto --> --> End Google Tag Manager (noscript)--> M",
+   "imo Imóvel Empréstimo Pessoal Parceiros Blog Consultar dívidas Negociar Dívidas BV Financeira: Solução rápida com descontos de até 99% Se você está procurando uma solução pa",
+   "de até 99% Se você está procurando uma solução para negociação de dívidas com a BV Financeira, o Pagou Fácil pode te ajudar. Aproveite esta oportunidade exclusiva para reorg"
+  ],
+  "correspondente": false,
+  "ouvidoria": true,
+  "res4935": false,
+  "cnpjs": [
+   "00.416.968/0001-01",
+   "60.701.190/0001-04",
+   "60.746.948/0001-12",
+   "61.186.680/0001-74",
+   "62.307.848/0001-15"
+  ],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://cotecompare.com.br/parceiro/banco-bv",
+  "ts": "2026-11-07T04:06:24Z",
+  "status": 200,
+  "final": "https://cotecompare.com.br/parceiro/banco-bv",
+  "arquivo": "cotecompare_com_br_parceiro_banco_bv.html",
+  "sha256": "033d9b5245bbaa531a699c13ce738af90fd447c511048704c9e773134f1c8254",
+  "title": "Banco BV: Crédito e Investimentos Confiáveis",
+  "imgs_bv": [
+   "https://cotecompare.com.br/public/upload/img/parceiros_paginas/logo_interno/Banco-BV_7.web",
+   "https://cotecompare.com.br/modules/files/home2/bv.webp"
+  ],
+  "n_mencoes": 42,
+  "trechos": [
+   " Banco BV: Crédito e Investimentos Confiáveis Início produtos financeiros Empréstimo Empr",
+   "lusivos Perguntas Frequentes Sobre Área Logada Área Logada Início - Parceiros - Banco BV Banco BV BANCO BV - CONHEÇA NOSSO PARCEIRO O Banco BV é uma entidade financeira",
+   "erguntas Frequentes Sobre Área Logada Área Logada Início - Parceiros - Banco BV Banco BV BANCO BV - CONHEÇA NOSSO PARCEIRO O Banco BV é uma entidade financeira privada "
+  ],
+  "correspondente": true,
+  "ouvidoria": true,
+  "res4935": false,
+  "cnpjs": [
+   "11.321.934/0001-41",
+   "23.802.728/0001-32",
+   "59.285.411/0001-13",
+   "59.588.111/0001-03",
+   "61.186.680/0001-74"
+  ],
+  "bcb_match": [
+   "CENARIO CAPITAL LTDA (BANCO VOTORANTIM )"
+  ]
+ },
+ {
+  "setor": "credito",
+  "url": "https://www.plmseguros.com/single-post/banco-bv-corretora-ozanan-plm",
+  "ts": "2026-11-07T04:06:26Z",
+  "status": 200,
+  "final": "https://www.plmseguros.com/single-post/banco-bv-corretora-ozanan-plm",
+  "arquivo": "www_plmseguros_com_single_post_banco_bv_corretora_ozanan_plm.html",
+  "sha256": "372054d8f7aa3d44687ed5f973825daed0befd6d549eae7cd78a0bd677a8d1c0",
+  "title": "Banco BV + Corretora Ozanan/PLM",
+  "imgs_bv": [
+   "OZANAN + BANCO BV_edited.jpg",
+   "Banco BV + Corretora Ozanan/PLM"
+  ],
+  "n_mencoes": 9,
+  "trechos": [
+   " --> Banco BV + Corretora Ozanan/PLM top of page PLM SEGUROS CORRETORA OZANAN plmseguros@gmai",
+   "ora@ozanan.com.br (37) 9 8871-1388 RESIDENCIAL PREVIDÊNCIA FINANCIAMENTO VIAGEM Banco BV + Corretora Ozanan/PLM 27 de abr. de 2022 1 min de leitura Prezado(a), Temos um",
+   "tura Prezado(a), Temos uma novidade para você! Somos correspondente bancário da BV FINANCEIRA para FINANCIAMENTO DE VEÍCULOS, através da PLM/Corretora OZANAN. Você pretende "
+  ],
+  "correspondente": true,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://www.fivecred.com.br/veiculo-fivecred/index.html",
+  "ts": "2026-11-07T04:06:29Z",
+  "status": 200,
+  "final": "https://www.fivecred.com.br/veiculo-fivecred/index.html",
+  "arquivo": "www_fivecred_com_br_veiculo_fivecred_index_html.html",
+  "sha256": "f3269a062b1ef27dfa89654bc8b685667b79a3f8a0a690004b1ab84a8b08c26c",
+  "title": "Empréstimo com garantia de veículo | FiveCred",
+  "imgs_bv": [
+   "../shared/assets/partners/bv.svg"
+  ],
+  "n_mencoes": 0,
+  "trechos": [],
+  "correspondente": true,
+  "ouvidoria": false,
+  "res4935": true,
+  "cnpjs": [
+   "50.267.345/0001-84"
+  ],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://www.felizcred.com.br/blog/emprestimo-garantia-veiculo-bv",
+  "ts": "2026-11-07T04:06:30Z",
+  "status": 200,
+  "final": "https://www.felizcred.com.br/blog/emprestimo-garantia-veiculo-bv",
+  "arquivo": "www_felizcred_com_br_blog_emprestimo_garantia_veiculo_bv.html",
+  "sha256": "bb72417884a2fd254610ce3814753a076c113f3308a9e91aa4f73962425a58a3",
+  "title": "Empréstimo com Garantia de Veículo do Banco BV | FelizCred",
+  "imgs_bv": [],
+  "n_mencoes": 35,
+  "trechos": [
+   " Empréstimo com Garantia de Veículo do Banco BV | FelizCred Feliz Cred 💬 Falar no WhatsApp Início › Blog › Empréstimo com garan",
+   " Cred 💬 Falar no WhatsApp Início › Blog › Empréstimo com garantia de veículo do banco BV 🚛 Garantia de Veículo · Banco BV Empréstimo com garantia de veículo do banco BV",
+   "› Blog › Empréstimo com garantia de veículo do banco BV 🚛 Garantia de Veículo · Banco BV Empréstimo com garantia de veículo do banco BV : carro, ônibus ou caminhão O ba"
+  ],
+  "correspondente": true,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [
+   "27.963.662/0001-13"
+  ],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://bext.vc/warren",
+  "ts": "2026-11-07T04:06:32Z",
+  "status": 200,
+  "final": "https://bext.vc/warren",
+  "arquivo": "bext_vc_warren.html",
+  "sha256": "c36dda248c5c9b8748510918cbe2c550f5685b402734938f2d27cbc2f4b45012",
+  "title": "Bext: Construindo e movimentando o seu patrimônio.",
+  "imgs_bv": [],
+  "n_mencoes": 0,
+  "trechos": [],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://concede.vc/",
+  "ts": "2026-11-07T04:06:33Z",
+  "status": 200,
+  "final": "https://concede.vc/",
+  "arquivo": "concede_vc_.html",
+  "sha256": "5e7373555f4143c0940760a759fc6ac6f10f55c0e631a774f09471818bcc64f5",
+  "title": "Concede — Crédito com Garantia de Imóvel (Home Equity)",
+  "imgs_bv": [],
+  "n_mencoes": 1,
+  "trechos": [
+   "anco · Banco C6 · Banco Inter · CrediBlue Soluções Financeiras e Imobiliárias · Banco BV · Banco RNX · Oxy Companhia Hipotecária. A Concede não é uma instituição financ"
+  ],
+  "correspondente": true,
+  "ouvidoria": false,
+  "res4935": true,
+  "cnpjs": [
+   "14.666.094/0001-47"
+  ],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://somosopenbanking.com/",
+  "ts": "2026-11-07T04:06:34Z",
+  "status": 200,
+  "final": "https://somosopenbanking.com/",
+  "arquivo": "somosopenbanking_com_.html",
+  "sha256": "0dd5ef5012b2eae07169ead4d769ec81b4d091dd4edfc72d4b66ef70b55d58ed",
+  "title": "SOMOS OpenBanking | Vários bancos, uma só simulação",
+  "imgs_bv": [
+   "assets/img/parceiros/banco-bv.svg"
+  ],
+  "n_mencoes": 1,
+  "trechos": [
+   "Banco Itaú Unibanco Banco Santander Caixa Econômica Federal C6 Bank Banco Inter Banco BV Banco Bari Banco PAN Banrisul Banco Safra Banco Daycoval Banco BMG Banco Citiba"
+  ],
+  "correspondente": true,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://avantiopenbanking.com.br/credito-com-garantia-de-imovel-home-equity/",
+  "ts": "2026-11-07T04:06:36Z",
+  "status": 200,
+  "final": "https://avantiopenbanking.com.br/credito-com-garantia-de-imovel-home-equity/",
+  "arquivo": "avantiopenbanking_com_br_credito_com_garantia_de_imovel_home_equity_.html",
+  "sha256": "2daad6313c7f05316d078f588ee41fde0ff757857ee6a262e7ecbf480e1ec354",
+  "title": "Crédito com garantia de imóvel Home Equity – Avanti Open Banking",
+  "imgs_bv": [
+   "https://avantiopenbanking.com.br/wp-content/uploads/2026/06/BANCO-BV.svg"
+  ],
+  "n_mencoes": 0,
+  "trechos": [],
+  "correspondente": true,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [
+   "41.698.581/0001-64",
+   "43.103.922/0001-37"
+  ],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://aprovabancarios.com/correspondentes/correspondente-bv/",
+  "ts": "2026-11-07T04:06:37Z",
+  "status": 200,
+  "final": "https://aprovabancarios.com/correspondentes/correspondente-bv/",
+  "arquivo": "aprovabancarios_com_correspondentes_correspondente_bv_.html",
+  "sha256": "98a6d8cd5966d34f00a58d054731fcf4e75036714ef454b97b1dc3a80b604994",
+  "title": "Como ser Correspondente BV Financeira em 3 passos",
+  "imgs_bv": [
+   "Correspondente bv aprovabancários tudo sobre correspondentes bancários",
+   "https://aprovabancarios.com/wp-content/uploads/2022/02/correspondente-BV-300x169.png"
+  ],
+  "n_mencoes": 43,
+  "trechos": [
+   " Como ser Correspondente BV Financeira em 3 passos (11) 94586-4425 [email protected] Quem somos Consultoria",
+   "iday até 30/11 Área do aluno Menu Tudo sobre Correspondentes Bancários COMO SER CORRESPONDENTE BV FINANCEIRA Por Prof. Jefferson Ribeiro Nesse artigo completo você vai saber  o ",
+   "CEIRA Por Prof. Jefferson Ribeiro Nesse artigo completo você vai saber  o que é Correspondente BV CORBAN , como ser um, as certificações exigidas e outras informações para seu s"
+  ],
+  "correspondente": true,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [
+   "28.415.485/0001-01"
+  ],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://consultadeplaca.net/blog/financiamento-carro-bv",
+  "ts": "2026-11-07T04:06:38Z",
+  "status": 200,
+  "final": "https://consultadeplaca.net/blog/financiamento-carro-bv",
+  "arquivo": "consultadeplaca_net_blog_financiamento_carro_bv.html",
+  "sha256": "5cd25d6fb6421b2d7efffdabe4c86646cb7a339c35dbfc3ed2d6b5962cd68a98",
+  "title": "Bv Financiamentos de Veiculos 2026 | Guia Completo | Consulta de Placa",
+  "imgs_bv": [
+   "https://consultadeplaca.net/storage/posts/financiamento-carro-bv-1785861400_1785861410.web"
+  ],
+  "n_mencoes": 34,
+  "trechos": [
+   " Bv Financiamentos de Veiculos 2026 | Guia Completo | Consulta de Placa Home Tabela",
+   "IPE Blog API de Consulta Sobre Contato Entrar Cadastrar Home Blog Financiamento Bv Financiamentos de Veiculos 2026 Bv Financiamentos de Veiculos... Bv Financiamen",
+   "ato Entrar Cadastrar Home Blog Financiamento Bv Financiamentos de Veiculos 2026 Bv Financiamentos de Veiculos... Bv Financiamentos de Veiculos 2026 Financiamento "
+  ],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [
+   "34.755.004/0001-00"
+  ],
+  "bcb_match": []
+ },
+ {
+  "setor": "credito",
+  "url": "https://www.conexaotelemont.com/assist%C3%AAncia-financeira",
+  "ts": "2026-11-07T04:06:40Z",
+  "status": 200,
+  "final": "https://www.conexaotelemont.com/assist%C3%AAncia-financeira",
+  "arquivo": "www_conexaotelemont_com_assist_C3_AAncia_financeira.html",
+  "sha256": "2483fd5dacca8b778d9902b0a214ba175a010025b165fe7a27e65deba8610636",
+  "title": "Assistência Financeira | Programa Conexão",
+  "imgs_bv": [],
+  "n_mencoes": 2,
+  "trechos": [
+   "egado fazer a simulação do valor desejado, é necessário entrar em contato com a BV Financeira pelo telefone 0800-603-5858 . Após a solicitação do valor desejado, a BV Financ",
+   "inanceira pelo telefone 0800-603-5858 . Após a solicitação do valor desejado, a BV Financeira solicitará à Telemont as aprovações / averbações do empréstimo consignado. O ca"
+  ],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [],
+  "bcb_match": []
+ },
+ {
+  "setor": "oficial?",
+  "url": "https://meufinanciamentosolar.com.br/",
+  "ts": "2026-11-07T04:06:41Z",
+  "status": 200,
+  "final": "https://www.bv.com.br/financiamento/solar",
+  "arquivo": "meufinanciamentosolar_com_br_.html",
+  "sha256": "8377d9002bb99d337bdd05c9c399de0ffdadb09595193f9a442dd6f177634bc3",
+  "title": "Financiamento de Energia Solar | Parcele em até 96x | banco BV",
+  "imgs_bv": [
+   "/documents/20121/2904434/logo-bv-2026.svg/4c1d553e-ecac-093c-6f09-3a017551dab5?version=1.0",
+   "/documents/20121/2973535/solar-banner-cross-seg-bv-desk.webp/27e62037-63a9-cf15-2149-ba3e3",
+   "/documents/20121/2973535/solar-banner-cross-seg-bv-mobile.webp/8964321b-8e9c-68a6-8774-600",
+   "https://www.bv.com.br/documents/d/portal/qr-code-app-footer-1"
+  ],
+  "n_mencoes": 91,
+  "trechos": [
+   " Financiamento de Energia Solar | Parcele em até 96x | banco BV Pular para o Conteúdo principal Seguro Proteção Financeira Home Financiamento F",
+   "údo principal Seguro Proteção Financeira Home Financiamento Financiamento Saúde BV Financiamento de veículos Financiamento direto com o dono Solar Consorcio Segur",
+   "ara Automóveis Seguros nao Comercializados Cartão Dotz+Netpoints Benefícios Elo BV Cashback BV Merece Beneficios Cartao BV Assistência Beneficios Bandeiras Master"
+  ],
+  "correspondente": false,
+  "ouvidoria": true,
+  "res4935": false,
+  "cnpjs": [
+   "59.588.111/0001-03"
+  ],
+  "bcb_match": []
+ },
+ {
+  "setor": "oficial?",
+  "url": "https://napista.com.br/",
+  "ts": "2026-11-07T04:06:43Z",
+  "status": 200,
+  "final": "https://napista.com.br/",
+  "arquivo": "napista_com_br_.html",
+  "sha256": "fb8606dd2f5985cc9f8b5822aec15a56e3e1543e482e5f7023d6f2002866f768",
+  "title": "Compre e financie carros novos e usados com o BV | NaPista",
+  "imgs_bv": [],
+  "n_mencoes": 11,
+  "trechos": [
+   " Compre e financie carros novos e usados com o BV | NaPista Comprar Financiar Vender Tabela Fipe Blog Mais Sua busca pelo veículo",
+   "r ofertas Ver ofertas Compre carros novos, usados e seminovos com Financiamento BV Carros para Família Encontre seu Primeiro carro Carros para motoristas de Aplic",
+   "tas frequentes O que é o NaPista? NaPista é o portal inteligente de veículos do Banco BV. A plataforma conecta compradores a lojistas parceiros credenciados, reunindo a"
+  ],
+  "correspondente": false,
+  "ouvidoria": false,
+  "res4935": false,
+  "cnpjs": [
+   "12.770.190/0001-05"
+  ],
+  "bcb_match": [
+   "BVIA NEGOCIOS E PARTICIPACOES S.A. (BANCO VOTORANTIM )"
+  ]
+ }
+]

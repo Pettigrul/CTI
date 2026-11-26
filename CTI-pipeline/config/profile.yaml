@@ -1,0 +1,199 @@
+# =============================================================================
+# config/profile.yaml — O PERFIL DA EMPRESA. É o que transforma feed em INTELIGÊNCIA.
+#
+# Sem este arquivo a pipeline é só um agregador de IOC. É daqui que sai a resposta pra
+# "isso me diz respeito?" — cada campo é uma chave de correlação real:
+#   brands/domains -> typosquat, leak, CT        sector/country -> ransomware, campanha
+#   asns/ip_ranges -> IOC que aponta pra mim     tech_stack    -> CVE que me atinge
+#
+# Preenchido em 2026-09-19 a partir de ASM-pipeline/scope/targets.txt (o allowlist do ASM).
+# =============================================================================
+
+org:
+  name: "Banco BV"
+  # ATENÇÃO: o setor tem que ser o rótulo LITERAL da ransomware.live, senão o PIR-4 fica
+  # vazio em silêncio. Os 13 válidos: Professional Services · Manufacturing · Technology ·
+  # Healthcare · Retail & E-Commerce · Financial Services · Transportation · Education ·
+  # Government & Defense · Agriculture and Food Production · Energy & Utilities ·
+  # Hospitality · Other.  (GET https://api.ransomware.live/v2/sectors)
+  sector: "Financial Services"
+  country: "BR"
+  size: "enterprise"
+
+# -----------------------------------------------------------------------------
+# MARCAS — busca por SUBSTRING no Certificate Transparency (crt.sh).
+#
+# Só termos DISTINTIVOS, com 4+ caracteres. Medido em 2026-09-19: a marca "bv" devolveu
+# 8.439 certificados, quase todos de terceiros que apenas contêm essas duas letras.
+# Marca curta não filtra nada e afoga o painel — ela é coberta pelo dnstwist abaixo,
+# que permuta o DOMÍNIO exato em vez de procurar texto solto.
+# O coletor recusa marca com menos de 4 caracteres e avisa no log.
+# -----------------------------------------------------------------------------
+brands:
+  - bancobv
+  - bancovotorantim
+  - votorantim
+  - bvfinanceira
+  - cartaobv
+  - bankly
+  - napista
+  - meucarronovo
+  - mundobv
+  - bvopen
+
+# -----------------------------------------------------------------------------
+# DOMÍNIOS QUE O DNSTWIST PERMUTA — subconjunto, POR CUSTO.
+#
+# O dnstwist gera ~2.000 permutações por domínio e resolve DNS em cada uma. Rodar nos 62
+# levaria horas por rodada. Estes são as marcas que o cliente DIGITA — a superfície de
+# phishing que realmente importa. Acrescente conforme a operação aguentar.
+# -----------------------------------------------------------------------------
+typosquat_domains:
+  - bv.com.br
+  - bancobv.com.br
+  - bancovotorantim.com.br
+  - bvfinanceira.com.br
+  - cartaobv.com.br
+  - bankly.com.br
+  - napista.com.br
+  - meucarronovo.com.br
+
+# -----------------------------------------------------------------------------
+# DOMÍNIOS LEGÍTIMOS — todos os 62, do allowlist do ASM.
+#
+# Base de: stealer logs (Hudson Rock, por domínio) · HIBP · IntelX · e a correlação
+# "IOC sob domínio nosso" (PIR-5). Consulta barata, então entram todos.
+# -----------------------------------------------------------------------------
+domains:
+  - bancobv.com.br
+  - bancovotorantim.com.br
+  - bancovotorantimcartao.com.br
+  - bancovotorantimcartoes.com.br
+  - bancovotorantincartoes.com.br
+  - bankly.com.br
+  - bcovotorantim.com.br
+  - bv.com.br
+  - bvcartao.com.br
+  - bvcartoes.com.br
+  - bvcompras.com.br
+  - bvep.com.br
+  - bvesportes.com.br
+  - bvfinanceira.com.br
+  - bvfinanceiracartao.com.br
+  - bvfinanceiracartoes.com.br
+  - bvin.com.br
+  - bvleasing.com.br
+  - bvopen.com.br
+  - bvpresentepravoce.com.br
+  - bvrelacionar.com.br
+  - bvsistemas.com.br
+  - bvx.com.br
+  - cartaobancovotorantim.com.br
+  - cartaobancovotorantin.com.br
+  - cartaobv.com.br
+  - cartaobvfinanceira.com.br
+  - cartaonetpoints.com.br
+  - cartaovotorantim.com.br
+  - cartoesbancovotorantim.com.br
+  - cartoesbancovotorantin.com.br
+  - cartoesbv.com.br
+  - cartoesbvfinanceira.com.br
+  - cartoesvotorantim.com.br
+  - cartoesvotorantin.com.br
+  - credcasabv.com.br
+  - credicasabv.com.br
+  - gedocbvfinanceira.com.br
+  - justonline.com.br
+  - meucarronovo.com.br
+  - meufinanciamentosolar.com.br
+  - mundobv.com.br
+  - napista.com.br
+  - pebv.com.br
+  - porquevocemerece.com.br
+  - relacionarbv.com.br
+  - soumaismeubv.com.br
+  - vam.com.br
+  - vfin.com.br
+  - votorantimbank.com
+  - votorantimcartao.com.br
+  - votorantimcartoes.com.br
+  - votorantimcorretora.com.br
+  - votorantimcorretoraseguros.com.br
+  - votorantimdtvm.com.br
+  - votorantimfinancas.com.br
+  - votorantimpb.com.br
+  - votorantimprivate.com.br
+  - votorantimprivatebank.com.br
+  - votorantimwealth.com.br
+  - votorantimwm.com.br
+  - yieldservicing.com
+
+# -----------------------------------------------------------------------------
+# ESPAÇO DE ENDEREÇAMENTO PRÓPRIO — destrava a regra R3 (a de maior severidade:
+# IOC apontando para IP nosso não é inteligência externa, é indício de INCIDENTE).
+#
+# Levantado em 2026-09-19 resolvendo os 62 domínios e consultando LACNIC + RIPEstat:
+#   whois -h whois.lacnic.net 177.128.118.8
+#     inetnum: 177.128.118.0/23 · aut-num: AS28196 · owner: BANCO VOTORANTIM S/A
+#     ownerid: 59.588.111/0001-03
+#   RIPEstat announced-prefixes AS28196 -> 177.128.118.0/23, 177.128.118.0/24,
+#     177.128.119.0/24  (os dois /24 estão CONTIDOS no /23, então basta o /23)
+#
+# Dos 34 IPs para onde os domínios resolvem hoje, só 6 são desta faixa. O resto é
+# infraestrutura de terceiro:
+#   23.45.x · 2.17.x · 2.18.x  Akamai (CDN)
+#   104.18.x                   Cloudflare (CDN)
+#   54.82.x · 18.235.x · 54.243.x · 13.223.x   AWS
+#   104.41.x                   Azure
+#   34.54.x                    Google Cloud
+#
+# IP de nuvem NÃO entra aqui de propósito. A faixa pertence à AWS/Azure/GCP, não a
+# você: listar `54.82.0.0/16` faria a R3 gritar a cada IOC de qualquer cliente da
+# Amazon no mundo. Esses IPs são cobertos pela OUTRA metade da R3 — a que casa o IOC
+# contra `cti.assets.ips`, o inventário importado do ASM, que sabe exatamente quais
+# IPs de nuvem são seus. CIDR para o que você possui; inventário para o que você aluga.
+# -----------------------------------------------------------------------------
+asns:
+  - AS28196          # BANCO VOTORANTIM S/A
+ip_ranges:
+  - 177.128.118.0/23 # cobre 177.128.118.0/24 e 177.128.119.0/24
+
+# -----------------------------------------------------------------------------
+# STACK — casa com o CPE do NVD (PIR-1).
+#
+# Deixe vazio: o asm_inventory preenche cti.asset_tech sozinho a partir do que o httpx
+# detectou no perímetro. Use esta lista só para o que o ASM NÃO vê de fora — mainframe,
+# core bancário, ERP, ferramenta interna. É justamente aí que mora a CVE que ninguém vê.
+# -----------------------------------------------------------------------------
+tech_stack: []
+  # - {vendor: atlassian, product: confluence, version: "7.13"}
+
+# -----------------------------------------------------------------------------
+# TERCEIROS CRÍTICOS — comprometimento deles é incidente seu (supply chain).
+# PENDENTE — processadora de cartão, bureau de crédito, folha, provedor de nuvem.
+# -----------------------------------------------------------------------------
+third_parties: []
+  # - {name: "Processadora de cartão", domains: [processadora.com.br]}
+
+# Feeds de relatório para extração de TTP por IA (F3).
+report_feeds:
+  - https://www.cisa.gov/cybersecurity-advisories/all.xml
+  - https://feeds.feedburner.com/TheHackersNews
+  - https://unit42.paloaltonetworks.com/feed/
+  - https://research.checkpoint.com/feed/
+  - https://securelist.com/feed/
+
+# -----------------------------------------------------------------------------
+# WATCHLIST — peso extra na relevância.
+# Famílias de banking trojan brasileiro: é o que de fato ataca banco no BR.
+# -----------------------------------------------------------------------------
+watchlist:
+  actors: []
+  malware:
+    - Grandoreiro
+    - Casbaneiro
+    - Mekotio
+    - Javali
+    - Guildma
+    - Coyote
+  techniques: []

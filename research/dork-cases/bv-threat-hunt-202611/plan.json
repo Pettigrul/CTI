@@ -1,0 +1,481 @@
+{
+ "case": "bv-threat-hunt-202611",
+ "mode": "hunt",
+ "created": "2026-11-07T04:54:48Z",
+ "scope_note": "Defesa de marca: colaborador do Banco BV, abuso da marca fora dos dominios oficiais",
+ "anchors": {
+  "domain": [
+   "bv.com.br",
+   "bancobv.com.br",
+   "bvfinanceira.com.br"
+  ],
+  "brand": [
+   "Banco BV",
+   "BV Financeira"
+  ]
+ },
+ "since": "2025-11-07",
+ "packs": [
+  "brand-impersonation",
+  "phishing-kit",
+  "br-banking-fraud",
+  "fake-apps",
+  "credential-chatter",
+  "third-party-exposure"
+ ],
+ "skipped_missing_anchor": 0,
+ "truncated_by_max": 60,
+ "rejected_by_lint": [],
+ "queries": [
+  {
+   "q": "intitle:\"index of\" (\"results.txt\" OR \"log.txt\" OR \"rezult\") \"Banco BV\" -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "critical",
+   "why": "Vítimas capturadas pelo kit. Não baixar sem aprovação",
+   "fp": "Baixo",
+   "pack": "phishing-kit",
+   "lint": [],
+   "id": "Q001",
+   "url": "https://www.google.com/search?q=intitle%3A%22index+of%22+%28%22results.txt%22+OR+%22log.txt%22+OR+%22rezult%22%29+%22Banco+BV%22+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "intitle:\"index of\" (\"results.txt\" OR \"log.txt\" OR \"rezult\") \"BV Financeira\" -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "critical",
+   "why": "Vítimas capturadas pelo kit. Não baixar sem aprovação",
+   "fp": "Baixo",
+   "pack": "phishing-kit",
+   "lint": [],
+   "id": "Q002",
+   "url": "https://www.google.com/search?q=intitle%3A%22index+of%22+%28%22results.txt%22+OR+%22log.txt%22+OR+%22rezult%22%29+%22BV+Financeira%22+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "minha.bv.com.br senha filetype:txt",
+   "sev": "critical",
+   "why": "Combos e dumps indexados. Registrar só a URL, sem copiar senhas",
+   "fp": "Listas antigas recicladas",
+   "pack": "credential-chatter",
+   "lint": [],
+   "id": "Q003",
+   "url": "https://www.google.com/search?q=minha.bv.com.br+senha+filetype%3Atxt&filter=0"
+  },
+  {
+   "q": "bancobv.com.br senha filetype:txt",
+   "sev": "critical",
+   "why": "Combos e dumps indexados. Registrar só a URL, sem copiar senhas",
+   "fp": "Listas antigas recicladas",
+   "pack": "credential-chatter",
+   "lint": [],
+   "id": "Q004",
+   "url": "https://www.google.com/search?q=bancobv.com.br+senha+filetype%3Atxt&filter=0"
+  },
+  {
+   "q": "bvfinanceira.com.br senha filetype:txt",
+   "sev": "critical",
+   "why": "Combos e dumps indexados. Registrar só a URL, sem copiar senhas",
+   "fp": "Listas antigas recicladas",
+   "pack": "credential-chatter",
+   "lint": [],
+   "id": "Q005",
+   "url": "https://www.google.com/search?q=bvfinanceira.com.br+senha+filetype%3Atxt&filter=0"
+  },
+  {
+   "q": "intitle:\"Banco BV\" (inurl:login OR inurl:signin OR inurl:acesso OR inurl:auth OR inurl:seguro) -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "Página de login com a marca no título",
+   "fp": "Agregadores de 'como entrar'",
+   "pack": "brand-impersonation",
+   "lint": [],
+   "id": "Q006",
+   "url": "https://www.google.com/search?q=intitle%3A%22Banco+BV%22+%28inurl%3Alogin+OR+inurl%3Asignin+OR+inurl%3Aacesso+OR+inurl%3Aauth+OR+inurl%3Aseguro%29+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "intitle:\"BV Financeira\" (inurl:login OR inurl:signin OR inurl:acesso OR inurl:auth OR inurl:seguro) -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "Página de login com a marca no título",
+   "fp": "Agregadores de 'como entrar'",
+   "pack": "brand-impersonation",
+   "lint": [],
+   "id": "Q007",
+   "url": "https://www.google.com/search?q=intitle%3A%22BV+Financeira%22+%28inurl%3Alogin+OR+inurl%3Asignin+OR+inurl%3Aacesso+OR+inurl%3Aauth+OR+inurl%3Aseguro%29+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "inurl:bancobv (inurl:login OR inurl:secure OR inurl:verify OR inurl:update OR inurl:atualizar) -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "Marca e isca no caminho da URL",
+   "fp": "Subpastas de blogs",
+   "pack": "brand-impersonation",
+   "lint": [],
+   "id": "Q008",
+   "url": "https://www.google.com/search?q=inurl%3Abancobv+%28inurl%3Alogin+OR+inurl%3Asecure+OR+inurl%3Averify+OR+inurl%3Aupdate+OR+inurl%3Aatualizar%29+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "inurl:bvfinanceira (inurl:login OR inurl:secure OR inurl:verify OR inurl:update OR inurl:atualizar) -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "Marca e isca no caminho da URL",
+   "fp": "Subpastas de blogs",
+   "pack": "brand-impersonation",
+   "lint": [],
+   "id": "Q009",
+   "url": "https://www.google.com/search?q=inurl%3Abvfinanceira+%28inurl%3Alogin+OR+inurl%3Asecure+OR+inurl%3Averify+OR+inurl%3Aupdate+OR+inurl%3Aatualizar%29+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "(site:web.app OR site:firebaseapp.com OR site:vercel.app OR site:netlify.app OR site:pages.dev OR site:github.io OR site:weebly.com OR site:wixsite.com) \"Banco BV\"",
+   "sev": "high",
+   "why": "Clones em hospedagem gratuita",
+   "fp": "Projetos de estudantes e portfólios",
+   "pack": "brand-impersonation",
+   "lint": [],
+   "id": "Q010",
+   "url": "https://www.google.com/search?q=%28site%3Aweb.app+OR+site%3Afirebaseapp.com+OR+site%3Avercel.app+OR+site%3Anetlify.app+OR+site%3Apages.dev+OR+site%3Agithub.io+OR+site%3Aweebly.com+OR+site%3Awixsite.com%29+%22Banco+BV%22&filter=0"
+  },
+  {
+   "q": "(site:web.app OR site:firebaseapp.com OR site:vercel.app OR site:netlify.app OR site:pages.dev OR site:github.io OR site:weebly.com OR site:wixsite.com) \"BV Financeira\"",
+   "sev": "high",
+   "why": "Clones em hospedagem gratuita",
+   "fp": "Projetos de estudantes e portfólios",
+   "pack": "brand-impersonation",
+   "lint": [],
+   "id": "Q011",
+   "url": "https://www.google.com/search?q=%28site%3Aweb.app+OR+site%3Afirebaseapp.com+OR+site%3Avercel.app+OR+site%3Anetlify.app+OR+site%3Apages.dev+OR+site%3Agithub.io+OR+site%3Aweebly.com+OR+site%3Awixsite.com%29+%22BV+Financeira%22&filter=0"
+  },
+  {
+   "q": "(site:duckdns.org OR site:ngrok.io OR site:ngrok-free.app OR site:trycloudflare.com OR site:workers.dev) \"Banco BV\"",
+   "sev": "high",
+   "why": "Marca em túnel ou DNS dinâmico",
+   "fp": "Baixo",
+   "pack": "brand-impersonation",
+   "lint": [],
+   "id": "Q012",
+   "url": "https://www.google.com/search?q=%28site%3Aduckdns.org+OR+site%3Angrok.io+OR+site%3Angrok-free.app+OR+site%3Atrycloudflare.com+OR+site%3Aworkers.dev%29+%22Banco+BV%22&filter=0"
+  },
+  {
+   "q": "(site:duckdns.org OR site:ngrok.io OR site:ngrok-free.app OR site:trycloudflare.com OR site:workers.dev) \"BV Financeira\"",
+   "sev": "high",
+   "why": "Marca em túnel ou DNS dinâmico",
+   "fp": "Baixo",
+   "pack": "brand-impersonation",
+   "lint": [],
+   "id": "Q013",
+   "url": "https://www.google.com/search?q=%28site%3Aduckdns.org+OR+site%3Angrok.io+OR+site%3Angrok-free.app+OR+site%3Atrycloudflare.com+OR+site%3Aworkers.dev%29+%22BV+Financeira%22&filter=0"
+  },
+  {
+   "q": "intitle:\"index of\" \"Banco BV\" (\".zip\" OR \".rar\" OR \".tar.gz\") -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "Pacote do kit deixado no servidor",
+   "fp": "Mirrors de software com o mesmo nome",
+   "pack": "phishing-kit",
+   "lint": [],
+   "id": "Q014",
+   "url": "https://www.google.com/search?q=intitle%3A%22index+of%22+%22Banco+BV%22+%28%22.zip%22+OR+%22.rar%22+OR+%22.tar.gz%22%29+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "intitle:\"index of\" \"BV Financeira\" (\".zip\" OR \".rar\" OR \".tar.gz\") -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "Pacote do kit deixado no servidor",
+   "fp": "Mirrors de software com o mesmo nome",
+   "pack": "phishing-kit",
+   "lint": [],
+   "id": "Q015",
+   "url": "https://www.google.com/search?q=intitle%3A%22index+of%22+%22BV+Financeira%22+%28%22.zip%22+OR+%22.rar%22+OR+%22.tar.gz%22%29+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "intitle:\"index of\" (\"Banco BV\") (\"login.php\" OR \"post.php\" OR \"antibot\" OR \"telegram.php\") -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "Arquivos característicos de kit",
+   "fp": "Baixo",
+   "pack": "phishing-kit",
+   "lint": [],
+   "id": "Q016",
+   "url": "https://www.google.com/search?q=intitle%3A%22index+of%22+%28%22Banco+BV%22%29+%28%22login.php%22+OR+%22post.php%22+OR+%22antibot%22+OR+%22telegram.php%22%29+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "intitle:\"index of\" (\"BV Financeira\") (\"login.php\" OR \"post.php\" OR \"antibot\" OR \"telegram.php\") -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "Arquivos característicos de kit",
+   "fp": "Baixo",
+   "pack": "phishing-kit",
+   "lint": [],
+   "id": "Q017",
+   "url": "https://www.google.com/search?q=intitle%3A%22index+of%22+%28%22BV+Financeira%22%29+%28%22login.php%22+OR+%22post.php%22+OR+%22antibot%22+OR+%22telegram.php%22%29+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "\"Banco BV\" (\"módulo de segurança\" OR \"atualize seu cadastro\" OR \"token vencido\" OR \"desbloquear sua conta\") -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "Iscas clássicas de fraude bancária",
+   "fp": "Alertas antifraude e notícias",
+   "pack": "br-banking-fraud",
+   "lint": [],
+   "id": "Q018",
+   "url": "https://www.google.com/search?q=%22Banco+BV%22+%28%22m%C3%B3dulo+de+seguran%C3%A7a%22+OR+%22atualize+seu+cadastro%22+OR+%22token+vencido%22+OR+%22desbloquear+sua+conta%22%29+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "\"BV Financeira\" (\"módulo de segurança\" OR \"atualize seu cadastro\" OR \"token vencido\" OR \"desbloquear sua conta\") -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "Iscas clássicas de fraude bancária",
+   "fp": "Alertas antifraude e notícias",
+   "pack": "br-banking-fraud",
+   "lint": [],
+   "id": "Q019",
+   "url": "https://www.google.com/search?q=%22BV+Financeira%22+%28%22m%C3%B3dulo+de+seguran%C3%A7a%22+OR+%22atualize+seu+cadastro%22+OR+%22token+vencido%22+OR+%22desbloquear+sua+conta%22%29+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "\"Banco BV\" (filetype:apk OR inurl:.apk OR \"baixar apk\" OR \"download apk\") -site:play.google.com",
+   "sev": "high",
+   "why": "APK da marca fora da loja oficial",
+   "fp": "Mirrors de APK sem adulteração. Validar a assinatura",
+   "pack": "fake-apps",
+   "lint": [],
+   "id": "Q020",
+   "url": "https://www.google.com/search?q=%22Banco+BV%22+%28filetype%3Aapk+OR+inurl%3A.apk+OR+%22baixar+apk%22+OR+%22download+apk%22%29+-site%3Aplay.google.com&filter=0"
+  },
+  {
+   "q": "\"BV Financeira\" (filetype:apk OR inurl:.apk OR \"baixar apk\" OR \"download apk\") -site:play.google.com",
+   "sev": "high",
+   "why": "APK da marca fora da loja oficial",
+   "fp": "Mirrors de APK sem adulteração. Validar a assinatura",
+   "pack": "fake-apps",
+   "lint": [],
+   "id": "Q021",
+   "url": "https://www.google.com/search?q=%22BV+Financeira%22+%28filetype%3Aapk+OR+inurl%3A.apk+OR+%22baixar+apk%22+OR+%22download+apk%22%29+-site%3Aplay.google.com&filter=0"
+  },
+  {
+   "q": "intitle:\"index of\" \"Banco BV\" \".apk\" -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "APK em diretório aberto",
+   "fp": "Baixo",
+   "pack": "fake-apps",
+   "lint": [],
+   "id": "Q022",
+   "url": "https://www.google.com/search?q=intitle%3A%22index+of%22+%22Banco+BV%22+%22.apk%22+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "intitle:\"index of\" \"BV Financeira\" \".apk\" -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "APK em diretório aberto",
+   "fp": "Baixo",
+   "pack": "fake-apps",
+   "lint": [],
+   "id": "Q023",
+   "url": "https://www.google.com/search?q=intitle%3A%22index+of%22+%22BV+Financeira%22+%22.apk%22+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "minha.bv.com.br combolist",
+   "sev": "high",
+   "why": "Vocabulário de mercado de credenciais",
+   "fp": "Artigos de pesquisa",
+   "pack": "credential-chatter",
+   "lint": [],
+   "id": "Q024",
+   "url": "https://www.google.com/search?q=minha.bv.com.br+combolist&filter=0"
+  },
+  {
+   "q": "parceiro.bv.com.br combolist",
+   "sev": "high",
+   "why": "Vocabulário de mercado de credenciais",
+   "fp": "Artigos de pesquisa",
+   "pack": "credential-chatter",
+   "lint": [],
+   "id": "Q025",
+   "url": "https://www.google.com/search?q=parceiro.bv.com.br+combolist&filter=0"
+  },
+  {
+   "q": "vpn.bv.com.br stealer logs",
+   "sev": "high",
+   "why": "Vocabulário de mercado de credenciais",
+   "fp": "Artigos de pesquisa",
+   "pack": "credential-chatter",
+   "lint": [],
+   "id": "Q026",
+   "url": "https://www.google.com/search?q=vpn.bv.com.br+stealer+logs&filter=0"
+  },
+  {
+   "q": "site:t.me \"Banco BV\" (leak OR vazamento OR database OR \"logs\" OR painel OR consulta)",
+   "sev": "high",
+   "why": "Canais públicos do Telegram indexados",
+   "fp": "Canais de notícia",
+   "pack": "credential-chatter",
+   "lint": [],
+   "id": "Q027",
+   "url": "https://www.google.com/search?q=site%3At.me+%22Banco+BV%22+%28leak+OR+vazamento+OR+database+OR+%22logs%22+OR+painel+OR+consulta%29&filter=0"
+  },
+  {
+   "q": "site:t.me \"BV Financeira\" (leak OR vazamento OR database OR \"logs\" OR painel OR consulta)",
+   "sev": "high",
+   "why": "Canais públicos do Telegram indexados",
+   "fp": "Canais de notícia",
+   "pack": "credential-chatter",
+   "lint": [],
+   "id": "Q028",
+   "url": "https://www.google.com/search?q=site%3At.me+%22BV+Financeira%22+%28leak+OR+vazamento+OR+database+OR+%22logs%22+OR+painel+OR+consulta%29&filter=0"
+  },
+  {
+   "q": "\"Banco BV\" \"2ª via\" boleto (quitação OR acordo OR desconto) -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "golpe-br",
+   "fp": "Reclamações, imprensa e sites de orientação",
+   "pack": "golpe-br",
+   "lint": [],
+   "id": "Q029",
+   "url": "https://www.google.com/search?q=%22Banco+BV%22+%222%C2%AA+via%22+boleto+%28quita%C3%A7%C3%A3o+OR+acordo+OR+desconto%29+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "\"BV Financeira\" \"boleto\" \"quitação\" desconto whatsapp -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "golpe-br",
+   "fp": "Reclamações, imprensa e sites de orientação",
+   "pack": "golpe-br",
+   "lint": [],
+   "id": "Q030",
+   "url": "https://www.google.com/search?q=%22BV+Financeira%22+%22boleto%22+%22quita%C3%A7%C3%A3o%22+desconto+whatsapp+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "\"BV\" \"negociar dívida\" \"90%\" boleto financiamento veículo -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "golpe-br",
+   "fp": "Reclamações, imprensa e sites de orientação",
+   "pack": "golpe-br",
+   "lint": [],
+   "id": "Q031",
+   "url": "https://www.google.com/search?q=%22BV%22+%22negociar+d%C3%ADvida%22+%2290%25%22+boleto+financiamento+ve%C3%ADculo+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "\"Banco BV\" \"empréstimo\" \"depósito antecipado\" -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "golpe-br",
+   "fp": "Reclamações, imprensa e sites de orientação",
+   "pack": "golpe-br",
+   "lint": [],
+   "id": "Q032",
+   "url": "https://www.google.com/search?q=%22Banco+BV%22+%22empr%C3%A9stimo%22+%22dep%C3%B3sito+antecipado%22+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "\"BV Financeira\" \"liberação\" \"taxa\" empréstimo aprovado whatsapp -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "golpe-br",
+   "fp": "Reclamações, imprensa e sites de orientação",
+   "pack": "golpe-br",
+   "lint": [],
+   "id": "Q033",
+   "url": "https://www.google.com/search?q=%22BV+Financeira%22+%22libera%C3%A7%C3%A3o%22+%22taxa%22+empr%C3%A9stimo+aprovado+whatsapp+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "\"central de atendimento\" \"Banco BV\" whatsapp telefone -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "golpe-br",
+   "fp": "Reclamações, imprensa e sites de orientação",
+   "pack": "golpe-br",
+   "lint": [],
+   "id": "Q034",
+   "url": "https://www.google.com/search?q=%22central+de+atendimento%22+%22Banco+BV%22+whatsapp+telefone+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "intitle:\"BV\" \"simule\" \"CPF\" \"senha\" financiamento -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "golpe-br",
+   "fp": "Reclamações, imprensa e sites de orientação",
+   "pack": "golpe-br",
+   "lint": [],
+   "id": "Q035",
+   "url": "https://www.google.com/search?q=intitle%3A%22BV%22+%22simule%22+%22CPF%22+%22senha%22+financiamento+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "\"Banco BV\" \"cartão\" \"resgate\" pontos \"expira\" -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "golpe-br",
+   "fp": "Reclamações, imprensa e sites de orientação",
+   "pack": "golpe-br",
+   "lint": [],
+   "id": "Q036",
+   "url": "https://www.google.com/search?q=%22Banco+BV%22+%22cart%C3%A3o%22+%22resgate%22+pontos+%22expira%22+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "site:facebook.com \"BV Financeira\" \"empréstimo\" \"sem consulta\"",
+   "sev": "high",
+   "why": "golpe-br",
+   "fp": "Reclamações, imprensa e sites de orientação",
+   "pack": "golpe-br",
+   "lint": [],
+   "id": "Q037",
+   "url": "https://www.google.com/search?q=site%3Afacebook.com+%22BV+Financeira%22+%22empr%C3%A9stimo%22+%22sem+consulta%22&filter=0"
+  },
+  {
+   "q": "site:instagram.com \"Banco BV\" \"empréstimo\" \"liberado\" \"sem consulta\"",
+   "sev": "high",
+   "why": "golpe-br",
+   "fp": "Reclamações, imprensa e sites de orientação",
+   "pack": "golpe-br",
+   "lint": [],
+   "id": "Q038",
+   "url": "https://www.google.com/search?q=site%3Ainstagram.com+%22Banco+BV%22+%22empr%C3%A9stimo%22+%22liberado%22+%22sem+consulta%22&filter=0"
+  },
+  {
+   "q": "\"Banco BV\" golpe falso site boleto alerta -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "golpe-br",
+   "fp": "Reclamações, imprensa e sites de orientação",
+   "pack": "golpe-br",
+   "lint": [],
+   "id": "Q039",
+   "url": "https://www.google.com/search?q=%22Banco+BV%22+golpe+falso+site+boleto+alerta+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "inurl:bv-financeira login -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "aparencia",
+   "fp": "Reclamações, imprensa e sites de orientação",
+   "pack": "aparencia",
+   "lint": [],
+   "id": "Q040",
+   "url": "https://www.google.com/search?q=inurl%3Abv-financeira+login+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "inurl:bvfinanceira -site:bvfinanceira.com.br -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "aparencia",
+   "fp": "Reclamações, imprensa e sites de orientação",
+   "pack": "aparencia",
+   "lint": [],
+   "id": "Q041",
+   "url": "https://www.google.com/search?q=inurl%3Abvfinanceira+-site%3Abvfinanceira.com.br+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "inurl:bancobv \"acesso\" -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "aparencia",
+   "fp": "Reclamações, imprensa e sites de orientação",
+   "pack": "aparencia",
+   "lint": [],
+   "id": "Q042",
+   "url": "https://www.google.com/search?q=inurl%3Abancobv+%22acesso%22+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "intitle:\"Banco BV\" \"Entrar\" \"CPF\" -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "aparencia",
+   "fp": "Reclamações, imprensa e sites de orientação",
+   "pack": "aparencia",
+   "lint": [],
+   "id": "Q043",
+   "url": "https://www.google.com/search?q=intitle%3A%22Banco+BV%22+%22Entrar%22+%22CPF%22+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "intitle:\"Minha BV\" OR intitle:\"Portal BV\" login -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "aparencia",
+   "fp": "Reclamações, imprensa e sites de orientação",
+   "pack": "aparencia",
+   "lint": [],
+   "id": "Q044",
+   "url": "https://www.google.com/search?q=intitle%3A%22Minha+BV%22+OR+intitle%3A%22Portal+BV%22+login+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  },
+  {
+   "q": "\"Copyright\" \"Banco BV\" \"Todos os direitos reservados\" \"CPF\" -site:bv.com.br -site:bancobv.com.br -site:bvfinanceira.com.br",
+   "sev": "high",
+   "why": "aparencia",
+   "fp": "Reclamações, imprensa e sites de orientação",
+   "pack": "aparencia",
+   "lint": [],
+   "id": "Q045",
+   "url": "https://www.google.com/search?q=%22Copyright%22+%22Banco+BV%22+%22Todos+os+direitos+reservados%22+%22CPF%22+-site%3Abv.com.br+-site%3Abancobv.com.br+-site%3Abvfinanceira.com.br&filter=0"
+  }
+ ]
+}

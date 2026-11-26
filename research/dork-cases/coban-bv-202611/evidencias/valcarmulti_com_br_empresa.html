@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><title>Verificando Navegador</title>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    document.cookie = "plataformacookiecheck=ok; path=/; max-age=246000; SameSite=Lax";
+    setTimeout(function(){ window.location.reload(); }, 700);
+});
+</script>
+<style>body{text-align:center;padding-top:50px;font-family:sans-serif;background:#fafbfc;}
+.card{display:inline-block;padding:32px 48px;background:white;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,0.07);margin-top:40px;}
+h2{color:#4d4d4d;} p{color:#444;font-size:1.1em;}</style></head>
+<body><div class="card"><h2>Verificando seu navegador...</h2><p>Por favor, aguarde alguns segundos.</p></div></body></html>
+                

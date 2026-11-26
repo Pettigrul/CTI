@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Camada_1" data-name="Camada 1" viewBox="0 0 226.77 85.04">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+      }
+
+      .cls-2 {
+        mask: url(#mask);
+      }
+
+      .cls-3 {
+        fill: gray;
+      }
+
+      .cls-4 {
+        mask: url(#mask-2);
+      }
+
+      .cls-5 {
+        mask: url(#mask-3);
+      }
+
+      .cls-6 {
+        mask: url(#mask-4);
+      }
+
+      .cls-7 {
+        mask: url(#mask-5);
+      }
+
+      .cls-8 {
+        mask: url(#mask-7);
+      }
+
+      .cls-9 {
+        mask: url(#mask-6);
+      }
+
+      .cls-10 {
+        mask: url(#mask-1);
+      }
+
+      .cls-11 {
+        mask: url(#mask-9);
+      }
+
+      .cls-12 {
+        mask: url(#mask-8);
+      }
+
+      .cls-13 {
+        fill: #fff;
+      }
+
+      .cls-14 {
+        opacity: .75;
+      }
+
+      .cls-15 {
+        mask: url(#mask-10);
+      }
+
+      .cls-16 {
+        mask: url(#mask-14);
+      }
+
+      .cls-17 {
+        mask: url(#mask-18);
+      }
+
+      .cls-18 {
+        mask: url(#mask-11);
+      }
+
+      .cls-19 {
+        mask: url(#mask-16);
+      }
+
+      .cls-20 {
+        mask: url(#mask-13);
+      }
+
+      .cls-21 {
+        mask: url(#mask-19);
+      }
+
+      .cls-22 {
+        mask: url(#mask-12);
+      }
+
+      .cls-23 {
+        mask: url(#mask-17);
+      }
+
+      .cls-24 {
+        mask: url(#mask-15);
+      }
+
+      .cls-25 {
+        mask: url(#mask-22);
+      }
+
+      .cls-26 {
+        mask: url(#mask-21);
+      }
+
+      .cls-27 {
+        mask: url(#mask-20);
+      }
+
+      .cls-28 {
+        mask: url(#mask-23);
+      }
+    </style>
+    <mask id="mask" x="77.11" y="14.13" width="72.57" height="52.47" maskUnits="userSpaceOnUse">
+      <g id="mask0_0_1" data-name="mask0 0 1">
+        <path class="cls-13" d="M149.67,14.13h-72.57v52.47h72.57V14.13Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-1" x="75.38" y="14.17" width="74.26" height="56.7" maskUnits="userSpaceOnUse">
+      <g id="mask1_0_1" data-name="mask1 0 1">
+        <path class="cls-13" d="M149.64,14.17h-74.26v56.7h74.26V14.17Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-2" x="75.35" y="14.13" width="74.32" height="56.78" maskUnits="userSpaceOnUse">
+      <g id="mask2_0_1" data-name="mask2 0 1">
+        <path class="cls-13" d="M149.68,14.13h-74.32v56.78h74.32V14.13Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-3" x="77.11" y="14.13" width="72.57" height="56.73" maskUnits="userSpaceOnUse">
+      <g id="mask3_0_1" data-name="mask3 0 1">
+        <path class="cls-13" d="M149.67,14.13h-72.57v52.47h72.57V14.13Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-4" x="75.38" y="14.17" width="74.26" height="56.7" maskUnits="userSpaceOnUse">
+      <g id="mask4_0_1" data-name="mask4 0 1">
+        <path class="cls-13" d="M149.64,14.17h-74.26v56.7h74.26V14.17Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-5" x="75.35" y="14.13" width="74.32" height="56.78" maskUnits="userSpaceOnUse">
+      <g id="mask5_0_1" data-name="mask5 0 1">
+        <path class="cls-13" d="M149.68,14.13h-74.32v56.78h74.32V14.13Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-6" x="120.33" y="48.27" width="16.75" height="22.6" maskUnits="userSpaceOnUse">
+      <g id="mask6_0_1" data-name="mask6 0 1">
+        <path class="cls-13" d="M137.08,48.27h-16.75v18.34h16.75v-18.34Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-7" x="120.39" y="48.41" width="16.53" height="22.46" maskUnits="userSpaceOnUse">
+      <g id="mask7_0_1" data-name="mask7 0 1">
+        <path class="cls-13" d="M128.92,48.42l-1.71,4.44-1.63-4.44h-5.18v16.01s10.32,2.06,11.93,2.06c.81,0,1.6-.49,1.86-1.05.17-.37,2.54-6.43,2.73-6.92v-10.09h-7.99Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-8" x="120.39" y="48.41" width="16.54" height="22.46" maskUnits="userSpaceOnUse">
+      <g id="mask8_0_1" data-name="mask8 0 1">
+        <path class="cls-13" d="M136.93,48.41h-16.54v22.46h16.54v-22.46Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-9" x="120.39" y="48.41" width="16.53" height="22.46" maskUnits="userSpaceOnUse">
+      <g id="mask9_0_1" data-name="mask9 0 1">
+        <path class="cls-13" d="M136.92,48.41h-16.53v22.46h16.53v-22.46Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-10" x="75.35" y="14.13" width="74.32" height="56.78" maskUnits="userSpaceOnUse">
+      <g id="mask10_0_1" data-name="mask10 0 1">
+        <path class="cls-13" d="M149.68,14.13h-74.32v56.78h74.32V14.13Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-11" x="77.11" y="14.13" width="72.57" height="52.47" maskUnits="userSpaceOnUse">
+      <g id="mask11_0_1" data-name="mask11 0 1">
+        <path class="cls-13" d="M149.67,14.13h-72.57v52.47h72.57V14.13Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-12" x="75.38" y="14.17" width="74.26" height="56.7" maskUnits="userSpaceOnUse">
+      <g id="mask12_0_1" data-name="mask12 0 1">
+        <path class="cls-13" d="M149.64,14.17h-74.26v56.7h74.26V14.17Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-13" x="75.35" y="14.13" width="74.32" height="56.78" maskUnits="userSpaceOnUse">
+      <g id="mask13_0_1" data-name="mask13 0 1">
+        <path class="cls-13" d="M149.68,14.13h-74.32v56.78h74.32V14.13Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-14" x="99.14" y="32.11" width="23.03" height="25.31" maskUnits="userSpaceOnUse">
+      <g id="mask14_0_1" data-name="mask14 0 1">
+        <path class="cls-13" d="M115.55,38.53h-15.95v15.63h15.95v-15.63Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-15" x="99.14" y="32.11" width="23.03" height="25.31" maskUnits="userSpaceOnUse">
+      <g id="mask15_0_1" data-name="mask15 0 1">
+        <path class="cls-13" d="M107.43,38.7c1.31.56,2.07,1.99,1.89,3.45-.19,1.56-1.24,2.59-2.79,2.94-1,.22-2.35.16-3.98.16-1.13,0-2.92,8.79-2.92,8.79h4.97c4.07,0,7.3-.18,10.83-2.11-1.56-3.94-3.64-9.48-4.24-10.43-1.33-2.11-3.7-2.8-3.7-2.8-.25-.09-.36-.13-.37-.13-.01,0,.11.05.31.14Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-16" x="99.14" y="32.11" width="23.03" height="25.31" maskUnits="userSpaceOnUse">
+      <g id="mask16_0_1" data-name="mask16 0 1">
+        <path class="cls-13" d="M122.17,32.11h-23.03v25.31h23.03v-25.31Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-17" x="99.14" y="32.11" width="23.03" height="25.31" maskUnits="userSpaceOnUse">
+      <g id="mask17_0_1" data-name="mask17 0 1">
+        <path class="cls-13" d="M122.17,32.11h-23.03v25.31h23.03v-25.31Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-18" x="81.91" y="43.28" width="46.14" height="30.83" maskUnits="userSpaceOnUse">
+      <g id="mask18_0_1" data-name="mask18 0 1">
+        <path class="cls-13" d="M128.04,43.28h-46.14v30.83h46.14v-30.83Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-19" x="75.35" y="14.13" width="74.32" height="56.78" maskUnits="userSpaceOnUse">
+      <g id="mask19_0_1" data-name="mask19 0 1">
+        <path class="cls-13" d="M149.68,14.13h-74.32v56.78h74.32V14.13Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-20" x="75.35" y="14.13" width="74.32" height="56.78" maskUnits="userSpaceOnUse">
+      <g id="mask20_0_1" data-name="mask20 0 1">
+        <path class="cls-13" d="M149.68,14.13h-74.32v56.78h74.32V14.13Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-21" x="75.35" y="14.13" width="74.32" height="56.78" maskUnits="userSpaceOnUse">
+      <g id="mask21_0_1" data-name="mask21 0 1">
+        <path class="cls-13" d="M149.68,14.13h-74.32v56.78h74.32V14.13Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-22" x="75.35" y="14.13" width="74.32" height="56.78" maskUnits="userSpaceOnUse">
+      <g id="mask22_0_1" data-name="mask22 0 1">
+        <path class="cls-13" d="M149.68,14.13h-74.32v56.78h74.32V14.13Z"></path>
+      </g>
+    </mask>
+    <mask id="mask-23" x="75.35" y="14.13" width="74.32" height="56.78" maskUnits="userSpaceOnUse">
+      <g id="mask23_0_1" data-name="mask23 0 1">
+        <path class="cls-13" d="M149.68,14.13h-74.32v56.78h74.32V14.13Z"></path>
+      </g>
+    </mask>
+  </defs>
+  <g class="cls-2">
+    <g class="cls-10">
+      <g class="cls-4">
+        <path class="cls-3" d="M141.61,26.1c-1.14,0-2.21.28-3.11.78-1.08.59-1.91,1.49-2.29,2.58l-9.28,24.07,5.31,12.96s.16,0,.16,0h0s.1,0,.14-.01c0,0,0,0,0,0,0,0,0,0,.01,0,.06,0,.12-.02.18-.03.52-.1.97-.36,1.26-.71.1-.13.18-.26.24-.41l15.4-39.22h-8.03Z"></path>
+      </g>
+    </g>
+  </g>
+  <g class="cls-5">
+    <g class="cls-6">
+      <g>
+        <g class="cls-7">
+          <g class="cls-14">
+            <g class="cls-9">
+              <g class="cls-8">
+                <g class="cls-12">
+                  <g class="cls-11">
+                    <rect class="cls-1" x="120.39" y="48.41" width="16.53" height="22.46"></rect>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+        <g class="cls-15">
+          <path class="cls-3" d="M132.52,66.46c-.07-.02-.39-.35-.82-1.45-.36-.9-4.14-11.29-4.14-11.29h0s-1.53-4.18-1.53-4.18l-4.17-11.41c-.9-2.3-2.81-4.19-5-5.66h0c.57-.45,1.18-1.01,1.72-1.69,0,0,0,0,0,0,0,0,0,0,0,0,1.02-1.27,1.84-2.95,1.84-5.06,0-2.57-.74-4.83-2.18-6.65-2.43-3.06-6.84-4.89-13.09-4.89h-19.84v15.28h0s-8.19,0-8.19,0v8.79h8.19v3.77h0v12.02h20.85c1.9,0,3.7-.2,5.34-.61,0,0,0,0,0,0,0,0,.02,0,.02,0,1.42-.35,2.73-.85,3.89-1.5h0l4.73,11.93c.04.1.08.19.13.29.16.32.37.62.62.88.45.47,1.02.85,1.68,1.11.14.06.29.11.44.15.48.14.98.21,1.5.21h7.64s.11,0,.17,0c.1,0,.23-.02.22-.02-.02,0-.04,0-.05,0ZM97.09,22.96h7.33c3.23,0,4.24,1.68,4.24,3.25s-1,3.24-4.21,3.25h-7.36v-6.49ZM105.03,45.25h-7.94v-7h7.67c.89,0,1.75.15,2.55.41,1.47.62,2.02,1.87,2.02,3.06,0,1.68-1.08,3.53-4.31,3.53Z"></path>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g class="cls-18">
+    <g class="cls-22">
+      <g class="cls-20">
+        <g class="cls-14">
+          <g class="cls-16">
+            <g class="cls-24">
+              <g class="cls-19">
+                <g class="cls-23">
+                  <rect class="cls-1" x="99.14" y="32.11" width="23.03" height="25.31"></rect>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g class="cls-17">
+    <g>
+      <g class="cls-21">
+        <path class="cls-3" d="M89.32,62.33c.35.44.52,1.01.52,1.71s-.17,1.32-.52,1.8c-.34.48-.82.71-1.44.71-.39,0-.7-.08-.93-.23-.14-.09-.29-.25-.45-.48v.59h-1.2v-6.29h1.22v2.24c.15-.22.33-.38.51-.49.22-.14.5-.21.84-.21.62,0,1.1.22,1.45.66ZM88.3,65.17c.18-.25.26-.59.26-1,0-.33-.04-.6-.13-.82-.16-.41-.47-.62-.9-.62s-.75.2-.92.6c-.09.21-.13.49-.13.83,0,.4.09.73.27.99.18.26.45.39.81.39.32,0,.56-.13.74-.38Z"></path>
+      </g>
+      <g class="cls-27">
+        <path class="cls-3" d="M92.31,63.6c.23-.03.39-.06.49-.11.17-.07.26-.19.26-.35,0-.19-.07-.32-.2-.39-.13-.07-.33-.11-.59-.11-.29,0-.5.07-.62.21-.09.11-.14.25-.17.43h-1.17c.03-.41.14-.74.34-1,.32-.41.88-.62,1.67-.62.51,0,.97.1,1.36.3.4.2.6.58.6,1.15v2.14c0,.15,0,.33,0,.54,0,.16.03.27.07.32.04.06.1.1.18.14v.18h-1.32c-.04-.09-.06-.18-.08-.27s-.03-.18-.03-.28c-.17.18-.36.34-.59.47-.26.15-.56.23-.89.23-.42,0-.77-.12-1.05-.36-.28-.24-.42-.58-.42-1.02,0-.57.22-.99.67-1.24.24-.14.6-.24,1.08-.3l.42-.05ZM93.06,64.17c-.08.05-.16.09-.24.12-.08.03-.19.06-.33.08l-.28.05c-.26.05-.45.1-.56.17-.19.11-.29.28-.29.52,0,.21.06.36.18.45.12.09.26.14.43.14.27,0,.51-.08.73-.23.22-.15.34-.43.35-.84v-.45Z"></path>
+      </g>
+      <g class="cls-26">
+        <path class="cls-3" d="M98.87,62.04c.3.25.46.67.46,1.25v3.14h-1.25v-2.83c0-.24-.03-.43-.1-.56-.12-.24-.34-.36-.68-.36-.41,0-.69.18-.84.53-.08.19-.12.42-.12.71v2.52h-1.22v-4.65h1.18v.68c.16-.24.3-.41.44-.52.25-.19.57-.28.95-.28.48,0,.87.13,1.18.38Z"></path>
+      </g>
+      <g class="cls-25">
+        <path class="cls-3" d="M103.03,63.44c-.02-.17-.08-.33-.18-.47-.14-.19-.35-.28-.64-.28-.41,0-.69.2-.84.61-.08.22-.12.5-.12.86s.04.61.12.82c.15.39.42.58.82.58.29,0,.49-.08.61-.23.12-.15.19-.35.22-.6h1.24c-.03.37-.16.72-.4,1.05-.38.53-.95.8-1.7.8s-1.3-.22-1.65-.67c-.35-.44-.53-1.02-.53-1.73,0-.8.2-1.42.59-1.86.39-.44.93-.67,1.62-.67.59,0,1.06.13,1.43.39.37.26.59.72.66,1.39h-1.25Z"></path>
+      </g>
+      <g class="cls-28">
+        <path class="cls-3" d="M108.77,65.86c-.39.49-.99.73-1.79.73s-1.4-.24-1.79-.73c-.39-.49-.59-1.07-.59-1.75s.2-1.25.59-1.75c.39-.49.99-.74,1.79-.74s1.4.25,1.79.74c.39.49.59,1.07.59,1.75s-.2,1.27-.59,1.75ZM107.8,65.19c.19-.25.29-.61.29-1.08s-.1-.83-.29-1.08c-.19-.25-.46-.38-.82-.38s-.63.13-.82.38c-.19.25-.29.61-.29,1.08s.1.83.29,1.08c.19.25.47.38.82.38s.63-.13.82-.38Z"></path>
+      </g>
+    </g>
+  </g>
+</svg>

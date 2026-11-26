@@ -1,0 +1,58 @@
+{
+ "log": [
+  {
+   "ts": "2026-11-07T04:46:08Z",
+   "path": "/robots.txt",
+   "status": 404,
+   "sha256": "80c3fe2ae1062abf56456f52518bd670f9ec3917b7f85e152b347ac6b6faf880",
+   "bytes": 196,
+   "server": "Apache"
+  },
+  {
+   "ts": "2026-11-07T04:46:10Z",
+   "path": "/",
+   "status": 200,
+   "sha256": "728f5f85ec827f4d1e9dd652826132ab435067fcbc237f2fd6a5652ac9bedfca",
+   "bytes": 1999,
+   "server": "Apache"
+  },
+  {
+   "ts": "2026-11-07T04:46:12Z",
+   "path": "/2007/JULHO/BALANCETE%20JULHO-2007/BV%20FINANCEIRA%20S%20A%20-%20CREDITOS,%20FINANCIAMENTOS%20E%20INVESTIMENTOS/",
+   "status": 200,
+   "sha256": "fede9e347052ea7354962141d2b664bae5eadb2b132b2269caa2977c6615bbd4",
+   "bytes": 680,
+   "server": "Apache"
+  },
+  {
+   "ts": "2026-11-07T04:46:14Z",
+   "path": "/2007/JULHO/BALANCETE%20JULHO-2007/BV%20FINANCEIRA%20S%20A%20-%20CREDITOS,%20FINANCIAMENTOS%20E%20INVESTIMENTOS/908/",
+   "status": 200,
+   "sha256": "8956fe73d44d68a7ab129bb66480a13225e91d5016d6c236ae615882d24034a8",
+   "bytes": 1328,
+   "server": "Apache"
+  }
+ ],
+ "bv": [
+  [
+   "908/",
+   ""
+  ]
+ ],
+ "sub": {
+  "908/": [
+   [
+    "20200522062157147_0002.JPG",
+    ""
+   ],
+   [
+    "20200522062157148_0001.JPG",
+    ""
+   ],
+   [
+    "20200522062157148_0003.JPG",
+    ""
+   ]
+  ]
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "bvaprovado": {
+  "uuid": "01a1b27c-dc8e-7389-bd6b-fd9c60049867",
+  "sha256": "07c4bbba6e739aa45e1f05683464f59a89eeb99b63ed2877d8584de4936e78da"
+ },
+ "consultepressel": {
+  "uuid": "01a14a99-679d-75f8-955d-dd20397b98a8",
+  "sha256": "22c31d5164e6d1a036b3bd942f33efef9bab379231da241db9773f685b23fd1d"
+ },
+ "bvcredito.click": {
+  "uuid": "01a0e1ac-ee23-73eb-a7d0-d622250121ef",
+  "sha256": "a1778849161fbfa338d4d3fb91d7373d6cb62ae166f917c76a5bbae29c8389ae"
+ },
+ "app.bvcredito": {
+  "uuid": "019fac7c-0e3e-71cc-9b71-358aa9a0b49b",
+  "erro": "HTTP Error 404: Not Found"
+ },
+ "acessocreditobv": {
+  "uuid": "01a0d571-de13-762e-a8d7-fc9409dd6948",
+  "sha256": "9cd8ef175ae23bd12c1db51ab8651cb391c0c7b7db634fd40c4836f4831731c2"
+ },
+ "limitesbvaprov": {
+  "uuid": "019c6c2f-6679-7076-92eb-acc369131b57",
+  "sha256": "17fd6e0cd93ecfeee422bf6477d0d5b9189056e267aa5ee11702ebaa61b4e5eb"
+ },
+ "de-bancobva": {
+  "uuid": "019f801b-687e-73c9-830b-7872389c4a35",
+  "sha256": "5bb29902d200e49257168f1f6f376d2a3d3974238e5ac11ef0c1bdff22e5d678"
+ },
+ "bancobva.com.br": {
+  "uuid": "01a0fcdb-1249-7567-9d1f-1b5d0ad23da0",
+  "sha256": "d6dcc37878b670d889a033c6797897584a4f9ec52510662de74b3a8bf79e6d69"
+ },
+ "creditobvempresas": {
+  "uuid": "019f611d-7f47-7019-9c75-eb5245815132",
+  "sha256": "7a8fe60ae70279d505b607107999db622b0088dbbc7df219076327b991115a25"
+ },
+ "financiabv": {
+  "uuid": "019cdcb4-31b1-74ff-b48c-4448861013de",
+  "sha256": "9f41125ef9a1648005bea9d340411c9d6eaba1407052cb2ccdc07c796b609b7a"
+ },
+ "bvcredito.com": {
+  "uuid": "01a0d8f1-3f87-756a-98e2-e92a89ebbadc",
+  "sha256": "d4c6730c6c18491aa28b739f1d249165a35d0ae6a89364701ed0675e3102a841"
+ },
+ "bvcreditoonline": {
+  "uuid": "01a0ab45-97cd-739b-9337-abbdd80e254d",
+  "sha256": "e4e734373d984ae9edd2f8d70efb68df1c4241165e866d306e39c5488e03e2c3"
+ },
+ "bvf.lovable": {
+  "uuid": "01a1b295-7bdb-7795-8f0a-121cd75770ae",
+  "sha256": "25a4615286899f467d7ef938fe2a7dd2aa2943923e0538ad97fefb5d82ad26a1"
+ },
+ "bvboleto.lovable": {
+  "uuid": "01a1b279-df53-7136-9497-30abd773012d",
+  "sha256": "54d002a45188997c7015871995f40989d1df2f75412812a258daac7a872e5d76"
+ },
+ "bvboleto.netlify": {
+  "uuid": "01a1b27f-250a-7448-b06d-4c88f6417d35",
+  "sha256": "2a2c78cbbb05497135bf938d031fd59ff901a46a71862f00c82898ad2114d8fb"
+ },
+ "bancobv.netlify": {
+  "uuid": "01a1b279-691e-7658-88b6-ff6caf8dcf5a",
+  "sha256": "7e44096728652e38ac7e7d8e94960b7ddce82abbe50eda3345800962508f1cf0"
+ },
+ "bvf.vercel": {
+  "uuid": "01a1b279-64c4-763a-b55b-6c2659986df5",
+  "sha256": "6141f2304833208d4daa6d0a0ed32a6a173620c35e4ac5483af2ad3a1fc15f1c"
+ },
+ "execucaoativos": {
+  "uuid": "019aeb8a-443a-74f8-ae7c-4be7b8261e9b",
+  "sha256": "c6ce3b8eb5efd28611dd37812b78296e7a4c54cd2e0e07883b50aa9be6246652"
+ },
+ "boletos.space": {
+  "uuid": "019dcdc7-ebb6-71c1-bf4f-edb645a1f6c7",
+  "sha256": "1fd6636931c80f1ef6198442cb3d3c43ccf516e46861b58fd954becfe0303844"
+ },
+ "bvestagio2026": {
+  "uuid": "019f77fd-b300-7311-82b2-3cb3a4dc33ff",
+  "sha256": "969e4a3071db402c05720848d9497516b5614d286f37134cfab8cf249440f09a"
+ },
+ "promoganhomais": {
+  "uuid": "019d446b-a964-72ea-9a73-722e86522f10",
+  "sha256": "a5989beeeab6353d091adfcf5533ae4a718fbe0f734104afda6d84edcab7c1d5"
+ },
+ "acessoriamais": {
+  "uuid": "019ac48f-9a62-71bf-ab5a-8b579d9cca87",
+  "sha256": "d18a257b0d1e44fc7662cdac2a3bb752c85f520873836f8a6f3389c0c28fef9e"
+ },
+ "webminhabv": {
+  "uuid": "01a0dd73-8c06-7279-b1e8-d39bcb438326",
+  "erro": "HTTP Error 404: Not Found"
+ },
+ "quitarbv": {
+  "uuid": "019ebf4d-d582-751c-9c2c-225ddfb8f317",
+  "erro": "HTTP Error 404: Not Found"
+ },
+ "bvfsolucoes": {
+  "uuid": "019fade3-ac1f-72d8-af11-3111e5d6289c",
+  "erro": "HTTP Error 404: Not Found"
+ },
+ "bancobv.ph": {
+  "uuid": "01a07204-3795-765f-87ba-a230c894876c",
+  "sha256": "9ff888f6761d14c7bfcdfce42f45bb684c46b28bdf186910af06bce72d63315f"
+ },
+ "oferta.financeiro": {
+  "uuid": "019dc4ec-d52f-7058-bc7e-6dceed0d663f",
+  "sha256": "491352d9dda56ae98ea41f9b25eb349145360ddccca8f0bef59366811b9012e7"
+ },
+ "boletobrasil": {
+  "uuid": "019dc58a-f2cc-744c-80f0-3cd00f498747",
+  "sha256": "1ce04336ab623ec10e3d4c427e1c8df2f9270b72554bf6747c53be063d6393ec"
+ },
+ "bvcredito.click_jul": {
+  "uuid": "019fac8e-f8ca-77da-a154-322733befa4d",
+  "sha256": "94a0f4d4365d2595ea71b4986995dfe298ca089177c83595488f8f4f9c5a9bd5"
+ },
+ "bancobvestagio2025": {
+  "uuid": "019edae7-4247-726d-91b8-e22c54243272",
+  "sha256": "82e4ede0ea2ac1e60635104feed82d1398d08c85c1511c666f0df275235878ca"
+ },
+ "creditoaprovadopro": {
+  "uuid": "01a10e30-92c5-73d1-96b4-705592348834",
+  "sha256": "a3fc0c8b490363d00f20e0d5c142effca98f958b764459209545fd1e2aa99799"
+ },
+ "creditopressel": {
+  "uuid": "01a08644-3a3b-774d-ad2b-e8907a47f730",
+  "sha256": "5256e1037f6e4cc4de129f422cc756fbbe4c6f8d76c5fc7ce19dafc84baf5187"
+ },
+ "emprestimoexpresso": {
+  "uuid": "019fa9ad-0ef4-717c-a6e3-b093fdd05365",
+  "sha256": "a924ddd3743c17fe3b7b16ddeb5f2cc1d98057ad14890c105dea11e1470d8727"
+ },
+ "simuladorcredito": {
+  "uuid": "019dfe2a-59ad-767a-888c-b2db0ef5d585",
+  "sha256": "041e67e2baf753db33ec91a47d52e2a3448f76771af65e48555c839064b50659"
+ },
+ "analisecrf": {
+  "uuid": "019f7927-866a-76fd-9042-1dd94bcee22c",
+  "sha256": "aae4e08b923b60c09d5da77c585456660f28f4e22e6994aee47f65b75ffa449a"
+ },
+ "creditback": {
+  "uuid": "019df828-4cf7-709b-b411-fcb607604a51",
+  "sha256": "fa86e09f7263f3e1817980292b2726563b50f10bbf093e66669430883f7f382e"
+ },
+ "financeirocreditoativos": {
+  "uuid": "01a18aee-37f4-75fc-ac4e-fdfd71dbe118",
+  "sha256": "6374262abaf0e862deadb495c02029c04f2dd5d0f7786b5cb64578099aee8811"
+ },
+ "acessocredis": {
+  "uuid": "01a18375-8e8e-749f-959e-36d2643fa8d7",
+  "sha256": "3261cb0f94007758ddc4991e516ccf1a8532b61cc2279948c493d5338f8d0111"
+ },
+ "liberadojaicred": {
+  "uuid": "01a0e67c-e92d-763a-b636-ed5188082d91",
+  "sha256": "6aaed1643f7af49f2173d60b2fa80147bed0af1a7a0872e908c00c1ff3732bc9"
+ },
+ "desenrolahoje": {
+  "uuid": "01a03562-2ee2-76db-9fab-e11a4b78e4d7",
+  "sha256": "bdfbc6592b58dfc6631ed9af3971ebb467de177884a6ee6f3556f4329ffa2ac1"
+ }
+}
