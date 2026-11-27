@@ -42,12 +42,11 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "mcp__.*",
+        "matcher": "mcp__cti-extra__urlscan_submit",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/guard.py --format claude",
-            "onFailure": "block"
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/guard.py --format claude"
           }
         ]
       }

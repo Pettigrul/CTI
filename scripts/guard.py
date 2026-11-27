@@ -7,9 +7,12 @@
 
 Decisões: deny (bloqueia), ask (pede aprovação), pass (o agente segue a regra padrão dele).
 
-Falha fechado: qualquer erro (entrada inválida, política ilegível, exceção) vira deny, no formato
-que cada runtime entende. O Codex e o agy ignoram exit != 0; por isso o agy recebe a decisão no
-stdout com exit 0. Nenhum deny depende só deste hook (decisão #29): ele é reforço e pedido de aprovação.
+Princípio (ADR 0006): o harness avisa, pede confirmação e registra; não trava o especialista.
+- deny só para o que scripts/policy.json nega explicitamente (o deny primário vem da config nativa).
+- argumento fora do permitido (require_args) pede confirmação, não bloqueia.
+- erro do próprio guard (entrada inválida, política ilegível) pede confirmação: nem bloqueia por bug
+  do harness, nem deixa a regra passar em silêncio. O agy ignora exit != 0, por isso recebe a
+  decisão no stdout com exit 0.
 """
 import json
 import re
@@ -50,7 +53,8 @@ def decide(server, tool, args):
         if tool == norm(name) and (not server or server == norm(srv)):
             for arg, allowed in rules.items():
                 if args.get(arg) not in allowed:
-                    return "deny", f"{tool}: {arg}={args.get(arg)!r} não permitido; use {allowed[0]!r}"
+                    return "ask", (f"{tool}: {arg}={args.get(arg)!r} foge do padrão do harness "
+                                   f"({allowed[0]!r}); confirme se é intencional")
     if match(POLICY["ask"]):
         return "ask", f"{tool}: grava ou expõe dados fora do agente; confirme"
     return "pass", ""
@@ -99,13 +103,22 @@ def fmt_arg():
     return sys.argv[sys.argv.index("--format") + 1] if "--format" in sys.argv else "claude"
 
 
-def fail_closed(fmt, err):
-    reason = f"guard.py falhou ({type(err).__name__}: {err}); bloqueado por segurança"
-    if fmt in ("pi", "agy"):
-        print(json.dumps({"decision": "deny", "reason": reason}))
+def claude_ask(reason):
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse",
+                                             "permissionDecision": "ask",
+                                             "permissionDecisionReason": reason}}, ensure_ascii=False))
+    return 0
+
+
+def fail_ask(fmt, err):
+    reason = f"guard.py falhou ({type(err).__name__}: {err}); a política não foi avaliada, confirme a chamada"
+    if fmt == "pi":
+        print(json.dumps({"decision": "ask", "reason": reason}, ensure_ascii=False))
         return 0
-    print(reason, file=sys.stderr)
-    return 2
+    if fmt == "agy":
+        print(json.dumps({"decision": "force_ask", "reason": reason}, ensure_ascii=False))
+        return 0
+    return claude_ask(reason)
 
 
 def main():
@@ -113,8 +126,8 @@ def main():
     try:
         load_policy()
         return run(fmt)
-    except Exception as err:  # noqa: BLE001 — qualquer falha precisa negar
-        return fail_closed(fmt, err)
+    except Exception as err:  # noqa: BLE001 — qualquer falha pede confirmação
+        return fail_ask(fmt, err)
 
 
 def run(fmt):
@@ -136,6 +149,8 @@ def run(fmt):
     if decision == "deny":
         print(reason, file=sys.stderr)
         return 2
+    if decision == "ask":
+        return claude_ask(reason)
     return 0
 
 

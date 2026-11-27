@@ -29,7 +29,7 @@ Um caso está `concluido` quando o relatório responde à pergunta, cada afirma�
 ## Regras de engajamento
 
 - **Coleta passiva.** Consulte telemetria de terceiros (VT, Shodan, Censys, urlscan, OTX…). Pacote, login ou download contra infraestrutura adversária só com aprovação explícita e em sandbox aprovado.
-- **Discrição.** O `urlscan_submit` usa sempre `visibility: "private"`: o servidor recusa os outros valores, e o hook reforça. Amostra interna só vai para sandbox público (VT, Hybrid Analysis) com confirmação do usuário.
+- **Discrição.** O `urlscan_submit` usa `visibility: "private"` por padrão; outro valor pede confirmação ao especialista. Amostra interna só vai para sandbox público (VT, Hybrid Analysis) com confirmação do usuário.
 - **Escopo ancorado.** Todo pivô precisa caber na base de autorização do caso. Para alvo novo fora dela, peça confirmação e registre a resposta em `case.md`.
 - **MISP é o registro oficial.** Consulte-o primeiro. Grave só achados validados e confirme cada gravação com `get_event_by_id`. As tools destrutivas e de gestão de usuário estão bloqueadas; criar e publicar pede aprovação.
 - **Lacuna explícita.** Fonte sem chave, falha ou cota esgotada vira linha em **Lacunas**. Nunca substitua uma fonte em silêncio. Zero resultados num dork é *inconclusivo*.

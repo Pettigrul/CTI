@@ -1,6 +1,7 @@
 """Testes do gate comum (scripts/guard.py) e das configs geradas por sync-agents.py.
 
-Issues: #30 (falha fechado), #31 (caminho do guard no agy), #32 (ask no Codex), decisão #29.
+Princípio (ADR 0006): o harness avisa, pede confirmação e registra; não trava o especialista.
+Só o deny explícito de scripts/policy.json bloqueia, e ele vem da config nativa de cada runtime.
 """
 import json
 import subprocess
@@ -32,10 +33,12 @@ def test_claude_nega_tool_destrutiva():
     assert r.returncode == 2
 
 
-def test_claude_nega_urlscan_publico():
+def test_claude_pede_confirmacao_para_urlscan_publico():
     r = run("claude", json.dumps({"tool_name": "mcp__cti-extra__urlscan_submit",
                                   "tool_input": {"visibility": "public"}}))
-    assert r.returncode == 2
+    assert r.returncode == 0
+    out = json.loads(r.stdout)["hookSpecificOutput"]
+    assert out["permissionDecision"] == "ask"
 
 
 def test_claude_deixa_passar_tool_comum():
@@ -43,32 +46,34 @@ def test_claude_deixa_passar_tool_comum():
     assert r.returncode == 0
 
 
-# --- falha fechado (#30) ---------------------------------------------------------
+# --- falha do guard pede confirmação, não bloqueia nem passa em silêncio ---------
 
-def test_claude_falha_fechado_com_json_invalido():
+def test_claude_falha_pede_confirmacao():
     r = run("claude", "isto não é json")
-    assert r.returncode == 2
-    assert "bloqueado" in r.stderr.lower()
+    assert r.returncode == 0
+    out = json.loads(r.stdout)["hookSpecificOutput"]
+    assert out["permissionDecision"] == "ask" and "guard.py falhou" in out["permissionDecisionReason"]
 
 
-def test_agy_falha_fechado_com_json_invalido():
+def test_agy_falha_pede_confirmacao():
     r = run("agy", "{quebrado")
     assert r.returncode == 0  # o agy ignora exit != 0; a decisão precisa vir no stdout
-    assert json.loads(r.stdout)["decision"] == "deny"
+    assert json.loads(r.stdout)["decision"] == "force_ask"
 
 
-def test_pi_falha_fechado_com_argumento_invalido():
+def test_pi_falha_pede_confirmacao():
     r = run("pi", argv_extra=("{quebrado",))
-    assert json.loads(r.stdout)["decision"] == "deny"
+    assert json.loads(r.stdout)["decision"] == "ask"
 
 
 # --- configs geradas (#29, #30, #31, #32) ----------------------------------------
 
-def test_claude_hook_bloqueia_em_falha_e_cobre_todo_mcp():
+def test_claude_hook_nao_trava_e_deny_vem_das_permissoes():
     settings = json.loads(load_sync().claude_settings())
     entry = settings["hooks"]["PreToolUse"][0]
-    assert entry["matcher"] == "mcp__.*"
-    assert all(h.get("onFailure") == "block" for h in entry["hooks"])
+    assert entry["matcher"] == "mcp__cti-extra__urlscan_submit"
+    assert all("onFailure" not in h for h in entry["hooks"])
+    assert "mcp__misp__delete_event" in settings["permissions"]["deny"]
 
 
 def test_codex_pede_aprovacao_nas_tools_ask():
@@ -93,10 +98,10 @@ def test_agy_hooks_ancorados_no_plugin_root():
     assert "${PLUGIN_ROOT}" in hooks
 
 
-# --- urlscan só privado no servidor (#32, decisão #29) ---------------------------
+# --- urlscan: padrão private, outros valores com confirmação ----------------------
 
-def test_servidor_urlscan_recusa_visibilidade_nao_privada():
+def test_servidor_urlscan_aceita_as_tres_visibilidades_com_padrao_private():
     src = (ROOT / "vendor" / "cti-extra-mcp" / "server.py").read_text()
     trecho = src[src.index("async def urlscan_submit"):src.index("# --- WhoisXMLAPI")]
-    assert "if visibility != \"private\":" in trecho
-    assert "\"public\"" not in trecho.split("if visibility")[1].split("\n")[0]
+    assert 'visibility: str = "private"' in trecho
+    assert '("private", "public", "unlisted")' in trecho

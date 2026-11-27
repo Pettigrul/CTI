@@ -273,11 +273,10 @@ está vazio; os outros servidores conectam. O agy não expande nenhum `${VAR}` d
 `${PLUGIN_ROOT}` e `${PLUGIN_DATA}`, e o servidor stdio herda o ambiente inteiro. Por isso as configs
 deles não passam chaves: os servidores herdam o ambiente do agente.
 
-**Onde cada regra mora** (decisão [#29](https://github.com/Pettigrul/CTI/issues/29), ADR 0005): o `deny`
-vem da config nativa de cada runtime, nunca só do hook; o `urlscan_submit` só aceita `private` no
-próprio servidor; o hook (`guard.py`) é reforço e pedido de aprovação, e **falha fechado** em erro de
-entrada ou de política. O Claude Code roda o hook em todo `mcp__.*` com `onFailure: "block"`. O Codex e o
-agy ignoram falha de hook, por isso não dependem dele para negar.
+**Onde cada regra mora** (ADR 0005 e ADR 0006): o harness avisa, pede confirmação e registra, sem travar o
+especialista. O `deny` explícito de `policy.json` vem da config nativa de cada runtime, e não do hook. O
+`urlscan_submit` tem padrão `private`; outro valor pede confirmação. O hook (`guard.py`) olha argumentos e
+pede confirmação, inclusive quando ele próprio falha. Perfis de sessão e sandbox de rede são opcionais.
 
 | Agente | Instruções | MCP (gerado) | Guardrails | Início de sessão |
 |---|---|---|---|---|

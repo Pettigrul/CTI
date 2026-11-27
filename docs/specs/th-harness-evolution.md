@@ -126,13 +126,15 @@ Decisão: [Artefatos de engenharia de detecção e validação offline](https://
 
 ## 14. Camadas das regras e segurança
 
-Decisão: [Em que camada mora cada regra](https://github.com/Pettigrul/CTI/issues/29), [ADR 0005](../adr/0005-regras-na-camada-que-falha-fechado.md).
+Decisão: [Em que camada mora cada regra](https://github.com/Pettigrul/CTI/issues/29), [ADR 0005](../adr/0005-regras-na-camada-que-falha-fechado.md), revista pelo [ADR 0006](../adr/0006-especialista-no-controle.md).
+
+**Princípio que prevalece (ADR 0006): o especialista no controle.** O harness avisa, pede confirmação e registra, e não trava. Bloqueio só fica para o `deny` explícito de `policy.json` e para as restrições permanentes do operador (SIEM só leitura, sem publicação automática de detecção, sem chaves). Argumento fora do padrão e falha do guard pedem confirmação. Perfis de sessão, sandbox de rede e contêiner são **opcionais**. O `check` só recusa `concluido`, e aceita override justificado e registrado.
 
 **Contrato.**
 
 - Cada regra mora na camada mais próxima do efeito que falha fechado nos quatro runtimes, nesta ordem: (1) fornecedor e credencial; (2) tool por construção; (3) config nativa gerada de `policy.json`; (4) hook, só para aprovação e reforço; (5) `cases.py check`, para as regras epistêmicas e de integridade; (6) skill e `AGENTS.md`, só método.
 - **Nenhum `deny` depende só do hook.** Runtime sem a camada primária fail-closed de uma regra declara a capacidade `indisponivel(runtime)`.
-- **Perfis de sessão** `externo` (TI externa, web) e `interno` (dado do banco, sem web, sem TI externa, shell sem rede). O pivô de interno para externo passa pelo estado do caso.
+- **Perfis de sessão** `externo` e `interno` são **opcionais**, ligados pelo operador quando o ambiente pede (ADR 0006).
 - Dentro das tools (adaptador, motor, `detctl`, `dorkctl`, `cases.py`): só-leitura, allowlist de query, janela parametrizada, teto com COUNT-FIRST, orçamento por caso persistido, caso aberto obrigatório, envelope de conteúdo não confiável, autocaptura com hash, `raw/interno/` fora do git.
 - No `check`: R-V1–R-V11, recálculo de hash, proveniência do pivô até semente ou confirmação, TLP, reconciliação passo × journal, `validado-operacionalmente` só com atestação.
 - O endurecimento do guard é tratado nas issues de execução 30–33.
@@ -140,7 +142,7 @@ Decisão: [Em que camada mora cada regra](https://github.com/Pettigrul/CTI/issue
 **Aceite (Etapa D).**
 - O `doctor` gera a matriz regra × runtime com a camada efetiva.
 - Um smoke test por runtime com o `guard.py` ausente comprova que nenhum `deny` cai.
-- O `urlscan_submit` não `private` é recusado pelo próprio servidor.
+- O `urlscan_submit` não `private` pede confirmação, e nenhuma ação do especialista fora do `deny` explícito é bloqueada.
 
 ## 15. Avaliação
 

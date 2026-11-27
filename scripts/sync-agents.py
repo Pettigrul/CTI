@@ -129,11 +129,12 @@ def claude_settings():
     deny += [f"mcp__{s}__{t}" for s, ts in POLICY["deny"].items() for t in ts]
     ask = [f"mcp__{s}__{t}" for s, ts in POLICY["ask"].items() for t in ts]
     settings["permissions"] = {"deny": deny, "ask": ask}
-    # Todo MCP passa pelo guard, e uma falha do hook bloqueia a chamada (#30, decisão #29).
+    # O deny e o ask vêm das permissões nativas; o hook só olha argumentos (require_args) e pede
+    # confirmação. Sem onFailure: block, para um bug do harness não travar o especialista (ADR 0006).
+    matcher = "|".join(f"mcp__{k.replace('/', '__')}" for k in POLICY.get("require_args", {}))
     hooks = settings.setdefault("hooks", {})
-    hooks["PreToolUse"] = [{"matcher": "mcp__.*", "hooks": [
-        {"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/guard.py --format claude",
-         "onFailure": "block"}]}]
+    hooks["PreToolUse"] = [{"matcher": matcher, "hooks": [
+        {"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/guard.py --format claude"}]}]
     return json.dumps(settings, ensure_ascii=False, indent=2) + "\n"
 
 

@@ -195,13 +195,13 @@ async def urlscan_result(scan_uuid: str) -> Any:
 @mcp.tool()
 async def urlscan_submit(url: str, visibility: str = "private") -> Any:
     """Submete uma URL para o urlscan.io escanear (visita e captura a página de verdade).
-    Só aceita visibility 'private': submissão pública ou unlisted expõe o alvo da investigação
-    (AGENTS.md, regra de discrição). A recusa mora aqui, por construção, e não só no hook (decisão #29)."""
-    if visibility != "private":
-        return {"error": "visibility só pode ser 'private' neste harness (AGENTS.md: discrição de coleta)"}
+    Padrão 'private' para não expor o alvo da investigação (AGENTS.md, discrição). 'public' e
+    'unlisted' são aceitos quando o especialista decide; o guard pede confirmação antes (ADR 0006)."""
     key = os.environ.get("URLSCAN_API_KEY")
     if not key:
         return _missing_key("URLSCAN_API_KEY", "urlscan_submit")
+    if visibility not in ("private", "public", "unlisted"):
+        return {"error": "visibility deve ser 'private', 'unlisted' ou 'public'"}
     data = await _post(
         f"{URLSCAN_BASE}/scan/",
         headers={"API-Key": key, "Content-Type": "application/json"},

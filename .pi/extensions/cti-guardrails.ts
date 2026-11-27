@@ -36,7 +36,7 @@ export default function (pi: ExtensionAPI) {
 			cwd: ctx.cwd,
 			timeout: 10000,
 		});
-		let verdict = { decision: "deny", reason: `guard.py falhou (exit ${r.code}): ${r.stderr.trim()}` };
+		let verdict = { decision: "ask", reason: `guard.py falhou (exit ${r.code}): ${r.stderr.trim()}; a política não foi avaliada, confirme` };
 		try {
 			verdict = JSON.parse(r.stdout);
 		} catch {}

@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted (força padrão revista pelo ADR 0006)
 ---
 
 # Regras de segurança na camada que falha fechado, não no hook
