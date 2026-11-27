@@ -1,0 +1,80 @@
+{
+ "requisito": {
+  "comportamento": "rundll32 carregando DLL de C:\\Users\\Public",
+  "attack": "T1218.011",
+  "fonte": "sysmon-arquivo",
+  "evento": {
+   "name": "sysmon",
+   "channel": "1"
+  },
+  "campos": [
+   "command_line"
+  ]
+ },
+ "hunt": {
+  "execucao": "completo",
+  "observacao": "nao-observado"
+ },
+ "denominador": "inventario",
+ "esperados": 10,
+ "com_fonte": 8,
+ "cobertos": 6,
+ "fracao_coberta": 0.6,
+ "motivos": [
+  [
+   "sem-fonte",
+   [
+    "wks-009",
+    "wks-010"
+   ]
+  ],
+  [
+   "buraco-temporal",
+   {
+    "wks-004": 7.1
+   }
+  ],
+  [
+   "populacao-parcial",
+   {
+    "campo command_line nulo": {
+     "wks-007": 0.59
+    }
+   }
+  ],
+  [
+   "buraco-temporal",
+   {
+    "fim-da-janela-nao-ingerido_h": 2.0,
+    "latencia_declarada_h": 3
+   }
+  ]
+ ],
+ "controles": {
+  "relaxado_hosts": 8,
+  "positivo_classe_n": 205
+ },
+ "cobertura": "insuficiente(buraco-temporal|populacao-parcial|sem-fonte)",
+ "o_que_o_relatorio_pode_dizer": "Não observado em 6 de 10 estações entre 18/11 00h e 19/11 22h UTC; nos demais, ausência de evidência (sem fonte, buraco ou campo ausente), que não sustenta benigno (R-V2).",
+ "por_subescopo": {
+  "verificada": {
+   "hosts": [
+    "wks-001",
+    "wks-002",
+    "wks-003",
+    "wks-005",
+    "wks-006",
+    "wks-008"
+   ],
+   "cobertura": "verificada(controle=relaxado+positivo-de-classe, populacao=6/6, janela=2026-11-18T00Z/2026-11-19T22Z)"
+  },
+  "nao_observavel": [
+   "wks-009",
+   "wks-010"
+  ],
+  "lacuna": [
+   "wks-004",
+   "wks-007"
+  ]
+ }
+}

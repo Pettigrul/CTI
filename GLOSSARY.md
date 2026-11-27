@@ -255,3 +255,20 @@ Conhecimento do ambiente do banco (parsers, facets, índices, retenção e latê
 
 **Índice de conhecimento**:
 Bloco gerado e sempre carregado no `AGENTS.md` que diz que conhecimento existe e com que comando chega.
+
+## Consciência de telemetria
+
+**Sonda de cobertura**:
+A técnica `cobertura.sonda`, que mede por consultas agregadas se a telemetria teria mostrado o comportamento num subescopo e numa janela: disponibilidade, população, continuidade, campos, latência, retenção, parsing e controle.
+
+**Controle de cobertura**:
+A prova de que a consulta acharia o comportamento se ele estivesse lá: `positivo` (evento conhecido achado pela mesma consulta), `positivo-de-classe` (eventos da mesma classe achados sem o valor discriminante), `relaxado` (a consulta sem o predicado discriminante devolve a população) ou `declarado` (atestado pelo especialista).
+
+**Denominador**:
+As entidades esperadas no escopo, contra as quais a população coberta é medida: `inventario`, `declarado` ou `proxy-baseline`. O proxy não permite cobertura **verificada**.
+
+**Janela efetiva**:
+A parte da janela pedida que a fonte de fato pode mostrar, cortada pela latência de ingestão e pela retenção.
+
+**Subescopo verificado**:
+A parte do escopo em que a cobertura é **verificada**. Só ali um resultado vazio é **não observado no escopo**.

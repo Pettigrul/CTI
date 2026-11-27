@@ -171,7 +171,51 @@ _Pendente: [Catálogo de técnicas analíticas e de correlação](https://github
 
 ## 8. Consciência de telemetria
 
-_Pendente: [Consciência de telemetria: cobertura, qualidade e suficiência](https://github.com/Pettigrul/CTI/issues/17)._
+Decisão: [Consciência de telemetria: cobertura, qualidade e suficiência](https://github.com/Pettigrul/CTI/issues/17), [ADR 0010](../adr/0010-cobertura-verificada-por-sonda.md). Protótipo: [`prototipos/cobertura/`](th-harness-evolution/prototipos/cobertura/).
+
+**Contrato.**
+
+- **Dimensões separadas:** disponibilidade, observabilidade, cobertura de detecção (nunca sustenta negativa) e cobertura investigativa (a única que sustenta, no subescopo e na janela verificados).
+- **Unidade:** (requisito, subescopo, janela).
+  - Requisito = técnica v20.1 → data component → evento e campos (via cartão de fonte e `kbctl`).
+  - Janela efetiva = `[max(início, mais antigo retido), min(fim, agora − latência)]`.
+- **Sonda `cobertura.sonda`** (motor, SQL agregado). Mede, cada medida com `metodo`, `medido_em` e passo:
+  - disponibilidade;
+  - população (denominador `inventario|declarado|proxy-baseline`);
+  - continuidade (buracos, saltos de RecordID);
+  - campos;
+  - latência e retenção;
+  - parsing.
+- **Controles:** `positivo`, `positivo-de-classe`, `relaxado` e `declarado` (rotulado).
+- **`verificada(controle, populacao, janela)`** exige:
+  - denominador que não seja proxy;
+  - população ≥ 0,9;
+  - nenhum buraco acima de 2 h ou de 2× o intervalo típico;
+  - campos ≥ 0,95;
+  - ao menos um controle.
+
+  Esses limiares estão no vocabulário e podem ser mudados pela sobreposição de ambiente ou por `decisao` do caso.
+- **Saída por subescopo:** `verificada`, `nao_observavel` e `lacuna`.
+  - Campo parcialmente nulo = `populacao-parcial`.
+  - `sem-campo` só se a fonte não registra o campo.
+  - Defense Impairment, ou evento de limpeza ou salto de RecordID, gera `adulterada`.
+- **Onde aparece:**
+  - a sonda é o primeiro passo opcional da linha com requisitos, ou o passo inicial para logs sem objetivo;
+  - o `resultado` da sonda leva `avalia: P-…`, e a cobertura efetiva do passo é calculada na vista;
+  - lacuna é registro `lacuna`;
+  - o relatório tem a seção gerada "Cobertura e lacunas" e a frase negativa gerada;
+  - na matriz ATT&CK, nenhuma célula fica em branco.
+- **Contenção:** afirmação negativa (`nao-ocorreu`, `nao-observado-no-escopo`, `benigno`, `refutada` por não observado) cujo passo não tem cobertura efetiva `verificada` no subescopo citado é recusada em `cases.py add`, salvo `override` justificado.
+- **Onde mora:**
+  - cartão de fonte, público (ADR 0009);
+  - sobreposição de ambiente: inventário, retenção e latência reais, limiares; fora do git;
+  - manifesto, descoberto (ADR 0003);
+  - medição como `artefato` por caso e janela.
+
+**Aceite (Etapa D).**
+- A sonda reproduz no motor o cenário do protótipo: subescopo 6/10, janela efetiva cortada pela latência, motivos `sem-fonte`, `buraco-temporal` e `populacao-parcial`, `nao-verificada` sem inventário.
+- A afirmação negativa sem cobertura verificada é recusada sem override e aceita com override.
+- O relatório gera a frase com subescopo e janela.
 
 ## 9. Ciclo investigativo e agentes
 
