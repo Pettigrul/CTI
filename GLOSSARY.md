@@ -225,3 +225,18 @@ Um identificador registrado na telemetria que pode servir de **mecanismo** (`Pro
 
 **Telemetria adulterada**:
 **Cobertura** `insuficiente(adulterada)` de uma entidade a partir de uma ação de Defense Impairment (por exemplo, limpeza de log). Ausências posteriores nela não sustentam não ocorrência.
+
+## Estado do caso
+
+**Ledger do caso**:
+O arquivo `cases/<id>/ledger.jsonl`, append-only, que guarda o estado estruturado do **caso**: um registro tipado por linha, com ID curto e hash do anterior. Correção é registro novo, nunca edição.
+_Evite_: log (para o ledger), banco do caso
+
+**Vista gerada**:
+Arquivo derivado do **ledger do caso** por `cases.py render` (`evidence-log.md`, `linhas.md`, `iocs.csv`, grafo), que leva o cabeçalho "não edite".
+
+**Autocaptura**:
+A gravação de `resultado` e `evidencia` pela própria ferramenta que executou, com o bruto em `raw/` e o hash calculado pelo código. O LLM nunca escreve esses registros.
+
+**Override justificado**:
+O registro em que o especialista mantém uma afirmação que fere uma regra epistêmica, com justificativa e autor. Fica gravado e aparece nas vistas e no relatório (ADR 0006).

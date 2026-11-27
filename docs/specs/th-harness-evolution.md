@@ -116,7 +116,37 @@ Decisão: [Reconstrução de cadeia de ataque: capacidade, composição e grafo 
 
 ## 5. Estado da investigação
 
-_Pendente: [Representação do estado da investigação](https://github.com/Pettigrul/CTI/issues/13)._
+Decisão: [Representação do estado da investigação](https://github.com/Pettigrul/CTI/issues/13), [ADR 0008](../adr/0008-ledger-do-caso.md). Protótipo: [`prototipos/ledger/`](th-harness-evolution/prototipos/ledger/).
+
+**Contrato.**
+
+- **Onde mora:** `cases/<id>/ledger.jsonl`, append-only. A prosa humana fica em `case.md` e `relatorio.md`. São vistas geradas por `cases.py render`: `evidence-log.md` (cabeçalho atual), `linhas.md`, `iocs.csv`, `grafo.json`, a vista Mermaid e a matriz de escopo.
+- **Envelope** de todo registro: `id, tipo, ts, autor, gravado_por ∈ {ferramenta, cli, legado}, prev`. São campos reservados que a biblioteca escreve.
+- **Tipos** (prefixo):
+  - `linha` (L): capacidade, finalidade, escopo{entidades, terreno, janela, denominador}, `deriva_de[]`, motivadores, relações;
+  - `hipotese` (H): `prediz`, `refuta_se`;
+  - `passo` (P): `linha`, propósito, `testa`, `pai`, `plano` do ADR 0003, `tecnica`;
+  - `resultado` (X): eixos do ADR 0002 e `evidencias[]`;
+  - `evidencia` (E): envelope do ADR 0003;
+  - `afirmacao` (A): `base`, `confianca`, `sustentada_por[]`, `relacao` ou `no` do grafo de intrusão, julgamento;
+  - `lacuna` (G): `classe`, `dados_que_fechariam`;
+  - `transicao` (T), `decisao` (D), `correcao` (C, `supersede`) e `artefato` (R, caminho e sha256).
+- **Quem grava:** `resultado` e `evidencia` só por ferramenta (autocaptura por hook onde houver; `cases.py evidencia --arquivo` como caminho universal). Os demais tipos, agente ou especialista via `cases.py add`.
+- **Validação:**
+  - Recusa: tipo desconhecido, campo obrigatório ausente, campo reservado, referência inexistente, observação gravada fora de ferramenta.
+  - R-V5, R-V6 e R-G1 recusam salvo `override{justificativa, autor}`, que é gravado com as regras feridas e exposto.
+- **Integridade:** ID curto alocado sob `flock`; cadeia `prev`; bruto em `raw/<sha256>.<ext>`.
+- **Git:** `cases/*/raw/telemetria/` e `cases/*/work/` ficam fora do git por padrão até o Q-05, com hash no ledger.
+- **Compatibilidade:**
+  - caso sem ledger = legado;
+  - `cases.py importar-legado`;
+  - o `dorkctl` grava pela biblioteca;
+  - o campo `tipo` do caso é rótulo administrativo.
+
+**Aceite (Etapa D).**
+- Os testes reproduzem os caminhos do protótipo: importação legada, as cinco recusas, override aceito e exposto, correção, 2×40 escritores concorrentes sem colisão e com a cadeia íntegra, vistas geradas.
+- O `cases.py check` passa num caso novo e num legado.
+- O `dorkctl` grava `E-` pelo ledger sem colisão com a CLI.
 
 ## 6. Fonte de telemetria e motor de logs
 
