@@ -27,11 +27,15 @@ Diretiva na íntegra: [`diretiva-2026-11-27.md`](diretiva-2026-11-27.md).
 | [Modalidades de hunting e sua taxonomia](https://github.com/Pettigrul/CTI/issues/2) | fechado | aprovado pelo operador em 2026-11-27; ADR 0001 |
 | [Vocabulário de confiança, veredito e resultado](https://github.com/Pettigrul/CTI/issues/3) | fechado | ADR 0002; spec §3 (R-V1..R-V11) |
 | [Contrato de fonte de telemetria com descoberta de capacidades](https://github.com/Pettigrul/CTI/issues/14) | fechado | ADR 0003; spec §6; protótipo em `prototipos/` |
-| [Modelos de cadeia de ataque, estados epistêmicos e formatos de artefato de intrusão](https://github.com/Pettigrul/CTI/issues/35) | pesquisa em andamento | branch `research/attack-chain-models` |
-| [Chaves de correlação, grafos de proveniência e escopo de comprometimento em telemetria](https://github.com/Pettigrul/CTI/issues/36) | pesquisa em andamento | branch `research/attack-chain-correlation` |
-| [Em que camada mora cada regra](https://github.com/Pettigrul/CTI/issues/29) | fechado | ADR 0005; spec §14; execução nas issues 30–33 (30, 32, 33 fechadas; 31 aguarda sessão real do agy) |
+| [Modelos de cadeia de ataque, estados epistêmicos e formatos de artefato de intrusão](https://github.com/Pettigrul/CTI/issues/35) | fechado | branch `research/attack-chain-models` |
+| [Chaves de correlação, grafos de proveniência e escopo de comprometimento em telemetria](https://github.com/Pettigrul/CTI/issues/36) | fechado | branch `research/attack-chain-correlation` |
+| [Em que camada mora cada regra](https://github.com/Pettigrul/CTI/issues/29) | fechado, emendado | ADR 0005 com força padrão revista pelo **ADR 0006 (especialista no controle: avisar, pedir confirmação, registrar; sem travas)**; spec §14; execução nas issues 30–33 (30, 32, 33 fechadas; 31 aguarda sessão real do agy) |
 | [Artefatos de engenharia de detecção e validação offline](https://github.com/Pettigrul/CTI/issues/26) | fechado | ADR 0004; spec §13; o orquestrador removeu a exceção de `consulta-hunt` que contrariava C13 |
-| [Reconstrução de cadeia de ataque: capacidade, composição e grafo de intrusão](https://github.com/Pettigrul/CTI/issues/37) | bloqueado | por 35, 36; bloqueia 13, 15, 17, 18, 20, 21, 24, 25, 27 |
+| [Reconstrução de cadeia de ataque: capacidade, composição e grafo de intrusão](https://github.com/Pettigrul/CTI/issues/37) | fechado | ADR 0007; C15; spec §4 (R-G1..R-G7); protótipo `prototipos/grafo_intrusao/` |
+| [Representação do estado da investigação](https://github.com/Pettigrul/CTI/issues/13) | fechado | ADR 0008 (`ledger.jsonl`); spec §5; protótipo `prototipos/ledger/` |
+| [Conhecimento especializado e como chega ao agente](https://github.com/Pettigrul/CTI/issues/21) | fechado | ADR 0009 (`knowledge/`, `kbctl`); spec §10; rascunho por subagente revisado |
+| [Consciência de telemetria: cobertura, qualidade e suficiência](https://github.com/Pettigrul/CTI/issues/17) | fechado | ADR 0010 (sonda de cobertura); spec §8; protótipo `prototipos/cobertura/` |
+| [Catálogo de técnicas analíticas e de correlação](https://github.com/Pettigrul/CTI/issues/15) | em andamento | rascunho por subagente em `scratchpad/res-15.md`; ADR livre: 0011 |
 
 Os demais tickets abertos estão no mapa. A fronteira se consulta com a query de `docs/agents/issue-tracker.md` §"Wayfinding operations".
 
@@ -48,8 +52,10 @@ Cada premissa aponta para o ticket que a assumiu.
 
 ## 5. Próximos passos
 
-1. Quando as pesquisas 35 e 36 fecharem, acrescentar as linhas em **Decisões até agora** e resolver **Reconstrução de cadeia de ataque**.
-2. Depois: Catálogo de técnicas (15) → Motor de logs (16) → Representação do estado (13) → Consciência de telemetria (17) → os demais pela fronteira.
+1. Revisar e publicar o Catálogo de técnicas (15, ADR 0011); depois o Motor de logs (16), que ele desbloqueia.
+2. Seguir a fronteira: Ciclo (18), Skills (20), CTI↔TH (22), Entre casos (23), Relatórios (24), Grounding (25), Medir (27), Modo leve (28); depois Agentes (19) e Disponibilidade (34).
+3. Toda decisão nova segue o ADR 0006: dado malformado é recusado; regra epistêmica pede `override` justificado, nunca trava.
+4. Depois do mapa: Etapas B a F (spec consolidada e NFRs, issues de implementação, implementação, revisão, avaliação).
 
 ## 6. Problemas encontrados
 
@@ -61,3 +67,6 @@ Cada premissa aponta para o ticket que a assumiu.
 - 2026-11-27 — Diretiva de autonomia recebida. Glossário e ADR 0001 versionados. Mapa atualizado (destino, notas, fora de escopo). Criados os tickets 35, 36 (pesquisa) e 37 (decisão de reconstrução de cadeia de ataque).
 - 2026-11-27 — Resolvidos Vocabulário (ADR 0002) e Contrato de fonte de telemetria (ADR 0003, protótipo de mock executado: 5 caminhos). Spec central criada em `docs/specs/th-harness-evolution.md`. Push por HTTPS (`git -c credential.helper='!gh auth git-credential' push https://github.com/Pettigrul/CTI.git reorganiza-harness`), porque o SSH não tem chave no agente.
 - 2026-11-27 — Resolvidos 26 (ADR 0004) e 29 (ADR 0005), com rascunho por subagente revisado. Etapa D antecipada no que já estava decidido: guard falha fechado, deny fora do hook nos 4 runtimes, urlscan só `private` no servidor; `tests/test_guard.py` (11 testes) entra no `doctor`; `doctor` OK. Issues 30, 32 e 33 fechadas. `.codex/hooks.json` e `.codex/hooks/` apareceram não versionados (criados às 20:21, não por esta sessão); não foram tocados.
+- 2026-11-27 — Operador: "não quero travas; uso por especialista em ambiente controlado". ADR 0006 revê o 0005: guard sem fail-closed (falha e argumento fora do padrão viram `ask`), urlscan volta a aceitar as três visibilidades com padrão `private` e confirmação nas outras, perfis e sandbox opcionais. Memória `no-guardrail-locks` gravada.
+- 2026-11-27 — Pesquisas 35 e 36 concluídas. Resolvidos 37 (ADR 0007, C15, grafo de intrusão), 13 (ADR 0008, ledger; o protótipo achou colisão do campo `tipo`), 21 (ADR 0009, rascunho de subagente; número do ADR corrigido de 0008 para 0009; cartão ganhou `latencia_tipica`) e 17 (ADR 0010, sonda; o protótipo corrigiu `sem-campo` × `populacao-parcial`). Comentários "Herdado" postados nos dependentes.
+
