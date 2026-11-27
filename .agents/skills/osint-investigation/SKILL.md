@@ -50,7 +50,8 @@ Para reputação, malware, Shodan completo e VirusTotal, prefira `virustotal`, `
 ## 4. Registre e conclua
 
 - Registre cada coleta em `cases/<id>/evidence-log.md` (mesmo formato do `dorkctl`; ver `templates/case/`). O campo `output_hash` das tools `osint` serve de integridade.
-- Rotule cada afirmação como **Confirmed**, **Probable**, **Unverified**, **Inferred** ou **Speculative** (`ethics/anti-hallucination.md`). Sem fonte, a afirmação sai do relatório.
+- Rotule cada afirmação com a confiança do harness (**Confirmado**, **Provável**, **Não verificado**) e a base epistêmica (ADR 0002). Os rótulos do vendor se traduzem assim: Confirmed → Confirmado; Probable → Provável; Unverified → Não verificado; Inferred → base *inferência*, no máximo Provável; Speculative → base *hipótese*, sempre Não verificado. Sem fonte, a afirmação sai do relatório.
+- **Override local da regra 8 de `ethics/anti-hallucination.md`.** Para o vendor, "an empty result is a finding". Aqui vale o `AGENTS.md`: resultado vazio é **ausência de evidência**, e só vira "não observado" quando a cobertura foi verificada (a fonte registraria o dado, a população e a janela foram consultadas). Continue separando falha de ferramenta de resultado vazio, como manda o vendor.
 - Atribuição a ator exige ACH, checagem de premissas e advogado do diabo, com ao menos duas fontes independentes.
 - Entregue com o modelo adequado de `templates/reports/`. Com dois ou mais achados ligados, inclua o grafo de `templates/graphs/mermaid-graph.md`.
 
