@@ -41,7 +41,7 @@ Decisão: [Vocabulário de confiança, veredito e resultado](https://github.com/
 
 **Regras verificáveis** (R-V1 a R-V11, texto integral na resolução do ticket 3, §2):
 
-- **R-V1:** passo não completo não sustenta observação.
+- **R-V1:** passo não completo não sustenta observação. Exceção: `parcial(truncado)` sustenta `observado` (existência e cota inferior de n), mas não `nao-observado`, contagem exata nem distribuição (refinado em #14).
 - **R-V2:** vazio sem cobertura verificada é ausência de evidência e não refuta nem sustenta benigno.
 - **R-V3:** vazio com cobertura verificada é não observado no escopo.
 - **R-V4:** `sem-fonte` ou `sem-campo` é não observável; os outros motivos são lacuna.
@@ -67,7 +67,20 @@ _Pendente: [Representação do estado da investigação](https://github.com/Pett
 
 ## 6. Fonte de telemetria e motor de logs
 
-_Pendente: [Contrato de fonte de telemetria com descoberta de capacidades](https://github.com/Pettigrul/CTI/issues/14), [Motor de processamento e análise de logs](https://github.com/Pettigrul/CTI/issues/16)._
+Decisão: [Contrato de fonte de telemetria com descoberta de capacidades](https://github.com/Pettigrul/CTI/issues/14), [ADR 0003](../adr/0003-contrato-de-fonte-de-telemetria.md). Protótipo: [`prototipos/fonte_telemetria_mock.py`](th-harness-evolution/prototipos/fonte_telemetria_mock.py). Motor: _pendente_ [Motor de processamento e análise de logs](https://github.com/Pettigrul/CTI/issues/16).
+
+**Contrato.**
+
+- Biblioteca Python com CLI. Operações `descrever`, `validar`, `executar`, `amostrar`; nenhuma de escrita.
+- **Manifesto** em camadas `catalogo`, `presenca`, `schema`, `restricao`, `superficies`, `extensoes`, cada uma com `estado ∈ {disponivel, parcial, sem-permissao, nao-suportado, nao-verificado}`, `origem ∈ {api, manifesto-estatico(url, data), operador}` e data. Os limites (linhas, janela, paginação, assíncrono, validação, cota) são **por superfície**.
+- **Plano**: `id`, `caso_id`, `linha_id`, `passo_id`, propósito, `fonte`, `superficie`, `janela{inicio, fim, tz}`, `teto_linhas`, `requisitos{log_types, campos}`, e `forma=comum{filtro AST, campos, agregacao, ordem, limite}` ou `forma=nativa{dialeto, texto}`.
+- **Resultado**: `execucao(+motivo)`, `observacao`, `cobertura` inicial (o adaptador nunca afirma `verificada`), `linhas_devolvidas`, `linhas_totais`, `consulta_efetiva`, `custo`, `evidencia`.
+- **Envelope de evidência**: passo, fonte, superfície, plataforma, adaptador e versão, consulta efetiva, parâmetros, janela, `coletado_em` UTC, principal (rótulo de papel), fronteira, `raw_ref` (bruto original em `raw/`), `raw_sha256`, `n_registros`, `transformacoes`, `entidades[{tipo, campo_origem, valor}]`.
+- **Entidades** (camada fina): `usuario, conta, sessao, host, processo, arquivo, hash, ip, dominio, url, email, aplicacao, recurso-cloud, token, alerta`; o mapa campo → tipo é dado versionado por fonte.
+- **Adaptadores**: `arquivo` e `mock` executam; `secops` e `datadog` são escritos a partir da doc pública e testados só contra cassetes. Credencial só pelo ambiente.
+- **Fronteira** e principal vêm da configuração da fonte. `executar` grava o passo por auto-captura. Tetos e orçamento são impostos dentro da biblioteca.
+
+**Aceite (Etapa D).** O mock reproduz os cinco caminhos do protótipo (truncado, lacuna, campo fora do schema, validação que exigiria escrita, completo) e o `sem-permissao` de catálogo. Nenhum adaptador expõe operação de escrita, e um teste confere isso.
 
 ## 7. Técnicas analíticas
 
