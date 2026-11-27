@@ -186,3 +186,9 @@ _Evite_: status (da regra), confiança (da regra)
 
 **Atestação operacional**:
 O registro, feito por um humano com referência externa e hash da versão, de que um **artefato de detecção** foi validado fora do harness. É a única via para validado operacionalmente.
+
+## Segurança de sessão
+
+**Perfil de sessão**:
+A configuração de uma sessão de agente: `externo` (inteligência externa, web, OSINT) ou `interno` (dado do banco, sem web nem TI externa, shell sem rede). Separa dado interno de canal de saída.
+_Evite_: modo (para perfil)
