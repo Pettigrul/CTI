@@ -19,6 +19,9 @@ __pycache__/
 *.pyc
 *.log
 
+# Worktrees temporários de subagentes do Claude Code
+.claude/worktrees/
+
 # Git original dos clones (renomeado p/ o conteúdo entrar neste repo)
 .git.upstream/
 

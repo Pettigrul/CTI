@@ -1,0 +1,114 @@
+# CTI — investigação e threat hunting
+
+Linguagem do harness de inteligência de ameaças e threat hunting: como uma investigação é organizada, que perguntas ela responde e de onde vem o que ela observa.
+
+## Caso e linhas
+
+**Caso**:
+A unidade de investigação com base de autorização, TLP e memória entre sessões. É composto de uma ou mais **linhas de investigação**.
+_Evite_: ticket, investigação (quando se quer dizer o registro)
+
+**Linha de investigação**:
+Uma pergunta própria dentro de um **caso**, cujo desfecho muda o que o caso conclui ou faz em seguida. Exerce uma **capacidade investigativa** e pode derivar de uma ou mais linhas anteriores.
+_Evite_: thread, trilha, hunt (para a parte), sub-caso
+
+**Passo**:
+Uma consulta, chamada de ferramenta ou análise auxiliar a serviço da pergunta de uma **linha de investigação**. Passo não é linha.
+_Evite_: linha (para uma consulta isolada)
+
+**Derivação**:
+O vínculo pelo qual uma **linha de investigação** nasce do resultado, da lacuna ou da correlação de outras linhas. É uma razão interna ao caso, ao contrário do **motivador**.
+
+**Motivador**:
+A razão externa que abre um **caso** ou uma **linha de investigação**: intel, ator, campanha, exposição, gap de detecção, incidente, alerta, hunt anterior, expertise ou dado.
+_Evite_: gatilho (como termo formal), trigger
+
+**Motivador de origem**:
+O **motivador** que abriu o **caso** e ao qual a base de autorização se refere. Os motivadores descobertos depois pertencem às linhas que abrem.
+_Evite_: motivador primário
+
+**Finalidade**:
+Se uma **linha de investigação** busca atividade ainda desconhecida (proativa) ou esclarece algo já detectado ou ocorrido (reativa).
+
+## Capacidades e composições
+
+**Capacidade investigativa**:
+Um tipo de pergunta que o harness sabe responder, com pergunta, desfecho e critério de suficiência próprios. É a unidade da taxonomia.
+_Evite_: modalidade (como classe), tipo de hunt
+
+**Catálogo de capacidades**:
+O conjunto controlado e versionado das **capacidades investigativas** definidas. Uma entrada no catálogo não garante que a capacidade esteja **disponível**.
+
+**Disponibilidade de capacidade**:
+Se uma **capacidade investigativa** pode ser exercida num runtime e num **caso** concretos, dados os dados, as ferramentas, o conhecimento e a autorização presentes.
+_Evite_: status (para disponibilidade)
+
+**Composição**:
+Uma combinação recorrente de **capacidades investigativas** sustentada por **conhecimento especializado**, como hunt de campanha, fraude no canal do cliente ou escopo de comprometimento. Tem nome, mas não é classe.
+_Evite_: modalidade (como termo formal)
+
+**Natureza da atividade**:
+O que uma **linha de investigação** é para fins de medição (hunting comportamental, investigação reativa, verificação de indicador, inteligência, caça externa, exposição, visibilidade, engenharia de detecção, síntese). Resulta da **capacidade investigativa**, da **finalidade** e da **fronteira de observação**, e ninguém a preenche.
+
+**Hunting comportamental**:
+Uma **linha de investigação** proativa que procura comportamento adversário em dados de **fronteira** interna ou de canal do cliente. Enriquecimento, varredura de indicadores e caça externa não são hunting comportamental.
+_Evite_: hunt (para qualquer investigação em telemetria)
+
+**Raciocínio**:
+A forma da pergunta: hipótese, exploratório (baseline) ou modelo. Cada **linha de investigação** tem um raciocínio predominante, e cada **passo** pode usar outro.
+
+## Onde a evidência mora
+
+**Fronteira de observação**:
+A posição do universo investigado em relação ao banco: interna, canal do cliente ou externa. Depende da natureza dos dados, não da forma como foram obtidos: um export de log interno continua sendo interno.
+_Evite_: superfície
+
+**Superfície de ataque**:
+O que de um ativo próprio é visível ou explorável de fora. É objeto de investigação, não **fronteira de observação**.
+
+**Domínio tecnológico**:
+A área técnica dos dados: endpoint, identidade, rede, DNS, cloud, aplicação, e-mail, mobile, SaaS. Uma linha pode cruzar vários.
+
+**Fonte de dados**:
+O conjunto concreto de onde vêm as observações: um tipo de log numa plataforma, um arquivo fornecido pelo operador, uma API externa.
+
+**Escopo**:
+As entidades, o terreno e a janela sobre os quais uma **linha de investigação** pergunta, com o denominador consultado.
+
+## Meios
+
+**Técnica analítica**:
+Um método que transforma dado em sinal sem chegar a veredito, como stacking, baseline estatístico, periodicidade, sequência ordenada, raridade em grafo ou ACH.
+_Evite_: capacidade (para uma técnica)
+
+**Operação sobre dados**:
+Uma manipulação de dado sem semântica investigativa: identificar formato, perfilar schema, filtrar, agregar, juntar, preencher série, resolver entidade.
+
+**Estratégia investigativa**:
+A maneira como uma **linha de investigação** se move e gera outras: afunilar, expandir por pivô, varrer, comparar com baseline ou par, reconstruir em timeline, reaplicar ao passado, revisitar.
+
+**Conhecimento especializado**:
+Conteúdo de domínio que orienta o julgamento: cartões de fonte, armadilhas, known-benign, perfis de ator, jornadas de fraude, **vocabulário metodológico**.
+
+**Vocabulário metodológico**:
+Os termos da literatura e dos fornecedores (behavioral, data-driven, intelligence-driven, retrohunt, IOC sweep), mantidos como **conhecimento especializado** com mapeamento para as dimensões, sem virar classe.
+
+**Skill**:
+Um pacote que ensina o agente a exercer uma ou mais **capacidades investigativas**.
+
+**Ferramenta**:
+Um executável que realiza **operações sobre dados** e **técnicas analíticas** fora do LLM, contando e registrando.
+
+## Resultado
+
+**Núcleo de resultado**:
+O **bloco de resultado** mínimo sem o qual uma **capacidade investigativa** não responde à própria pergunta.
+
+**Bloco de resultado**:
+Uma parte do resultado de uma **linha de investigação**, vinda do núcleo da capacidade ou de uma **técnica analítica** usada.
+
+**Artefato estruturado**:
+Um resultado legível por máquina e reaproveitável (timeline, grafo, baseline, matriz de cobertura, conjunto de evidências), independente de onde é apresentado.
+
+**Representação**:
+Uma forma de apresentar **artefatos estruturados** a um público (relatório técnico, executivo, consolidado; Markdown, HTML, PDF). Gerá-la não repete a investigação.
