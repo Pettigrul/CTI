@@ -1,6 +1,6 @@
 # CTI — harness de threat intelligence e threat hunting
 
-Ambiente para agentes (Claude Code e Codex) investigarem IOCs, phishing e typosquatting de marca, exposição em vazamentos e infraestrutura adversária. Os achados são correlacionados no MISP e entregues como relatório com evidência.
+Ambiente para agentes (Claude Code, Codex, pi e agy) investigarem IOCs, phishing e typosquatting de marca, exposição em vazamentos e infraestrutura adversária. Os achados são correlacionados no MISP e entregues como relatório com evidência.
 
 - **Instruções do agente:** [`AGENTS.md`](AGENTS.md) (o `CLAUDE.md` importa esse arquivo)
 - **Arquitetura, MCPs, variáveis, troubleshooting:** [`docs/AMBIENTE.md`](docs/AMBIENTE.md)
@@ -13,14 +13,16 @@ Ambiente para agentes (Claude Code e Codex) investigarem IOCs, phishing e typosq
 .
 ├── AGENTS.md / CLAUDE.md        instruções do agente: rotina, fluxo de caso, regras de engajamento
 ├── .agents/skills/              skills (fonte única); .claude/skills -> ../.agents/skills
-├── .mcp.json                    MCP servers do Claude Code (só ${VAR}, sem segredo)
-├── .claude/settings.json        guardrails versionados: permissões do MISP/urlscan e hooks
-├── .claude/hooks/               SessionStart (casos abertos) e PreToolUse (urlscan privado)
-├── .codex/config.example.toml   modelo do config do Codex (o real é local)
+├── .mcp.json                    FONTE ÚNICA dos MCP servers (só ${VAR}, sem segredo)
+├── scripts/policy.json          FONTE ÚNICA dos guardrails de MCP
+├── .claude/settings.json        Claude Code: permissions (geradas) + hooks
+├── .codex/config.example.toml   Codex (gerado; o config.toml real é local)
+├── .pi/                         pi: mcp.json (gerado) + extensions/cti-guardrails.ts
+├── .agents/plugins/cti/         agy: plugin de workspace (mcp_config.json gerado + hooks.json)
 ├── .env.example                 modelo das credenciais (o .env real é local)
 ├── cases/                       um diretório por caso: AAAA-MM-DD-slug/
 ├── templates/case/              case.md, evidence-log.md, iocs.csv, relatorio.md
-├── scripts/                     setup.sh · doctor.sh · cases.py · with-env.sh
+├── scripts/                     setup.sh · doctor.sh · cases.py · with-env.sh · sync-agents.py · guard.py
 ├── knowledge/dorks-corpus/      corpus bruto que gera o catálogo do google-dorking
 ├── vendor/                      MCPs e bases de terceiros (misp-mcp com patch local)
 └── docs/                        AMBIENTE.md · ROADMAP.md · references.md · research/
@@ -35,10 +37,12 @@ cp .env.example .env                              # preencha as chaves
 cp .codex/config.example.toml .codex/config.toml  # se usar Codex
 bash scripts/setup.sh                             # clona e builda shodan-mcp e misp-mcp
 bash scripts/doctor.sh                            # tem que terminar em "doctor: OK"
-scripts/with-env.sh claude                        # ou: scripts/with-env.sh codex
+scripts/with-env.sh claude                        # ou: codex | pi | agy
 ```
 
-No Claude Code, `/mcp` mostra os servidores ativos.
+Na primeira sessão do pi e do agy, aceite a confiança no projeto (o pi ignora `.pi/` sem ela). `/mcp` mostra os servidores ativos nos quatro agentes. O suporte de cada agente está em [`docs/AMBIENTE.md` §8](docs/AMBIENTE.md#8-agentes-suportados).
+
+Para mudar um MCP ou um guardrail, edite `.mcp.json` ou `scripts/policy.json` e rode `python3 scripts/sync-agents.py`.
 
 ## Uso
 
@@ -66,6 +70,7 @@ Peça em linguagem natural. O agente abre ou retoma um caso e escolhe a skill:
 - symlink e frontmatter das skills
 - caminhos do `.mcp.json`
 - estrutura dos casos (`cases.py check`)
-- os 40 testes do `dorkctl`
+- os 40 testes do `dorkctl` e os cenários da extensão do pi
+- configs dos agentes em dia com as fontes, gate do urlscan e `agy plugin validate`
 
 Rode antes de dar por pronta qualquer mudança no harness.

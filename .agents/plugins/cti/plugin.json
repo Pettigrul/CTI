@@ -1,0 +1,6 @@
+{
+  "name": "cti",
+  "displayName": "CTI harness",
+  "version": "1.0.0",
+  "description": "MCPs de threat intelligence e guardrails do harness CTI (gerados de .mcp.json e scripts/policy.json)."
+}

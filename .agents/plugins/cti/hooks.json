@@ -1,0 +1,17 @@
+{
+  "cti-casos-abertos": {
+    "SessionStart": [
+      { "type": "command", "command": "python3 ../../../scripts/cases.py status --format agy", "timeout": 10 }
+    ]
+  },
+  "cti-guard-mcp": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp_tool",
+        "hooks": [
+          { "type": "command", "command": "python3 ../../../scripts/guard.py --format agy", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

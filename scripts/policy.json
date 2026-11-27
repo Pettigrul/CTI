@@ -1,0 +1,58 @@
+{
+  "_doc": "Fonte única dos guardrails de MCP. Depois de editar: python3 scripts/sync-agents.py",
+  "deny": {
+    "misp": [
+      "delete_event",
+      "delete_attribute",
+      "delete_object",
+      "delete_tag",
+      "delete_user",
+      "add_user",
+      "edit_user"
+    ]
+  },
+  "ask": {
+    "misp": [
+      "create_event",
+      "add_attribute",
+      "create_object",
+      "publish_event"
+    ],
+    "cti-extra": [
+      "urlscan_submit"
+    ],
+    "gti": [
+      "analyse_file",
+      "create_collection",
+      "update_collection_attributes",
+      "update_iocs_in_collection"
+    ],
+    "darknet": [
+      "tor_fetch_onion",
+      "tor_scrape_onion"
+    ],
+    "osint": [
+      "wayback_save"
+    ],
+    "shodan": [
+      "scan_network_range"
+    ]
+  },
+  "require_args": {
+    "cti-extra/urlscan_submit": {
+      "visibility": [
+        "private",
+        null
+      ]
+    }
+  },
+  "_motivos": {
+    "deny": "destrutivo ou gestão de usuário no MISP",
+    "ask.misp": "grava no registro oficial; confirmar achado validado",
+    "ask.cti-extra/urlscan_submit": "submissão a terceiro; só 'private' (require_args)",
+    "ask.gti": "submete amostra ou escreve na GTI",
+    "ask.darknet": "contato ativo com infraestrutura adversária via Tor",
+    "ask.osint/wayback_save": "submissão pública da URL ao Wayback",
+    "ask.shodan/scan_network_range": "scan sob demanda, consome crédito e é ativo"
+  }
+}

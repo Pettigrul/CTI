@@ -8,6 +8,7 @@
 """
 import argparse
 import csv
+import json
 import datetime as dt
 import re
 import sys
@@ -104,8 +105,11 @@ def cmd_status(_args):
         if meta.get("status") in OPEN:
             nxt = section(body, "Próximo passo").splitlines()
             rows.append(f"- {path.name} [{meta.get('status')}] → {nxt[0] if nxt else '(sem próximo passo)'}")
-    print("Casos abertos:" if rows else "Nenhum caso aberto. Novo caso: python3 scripts/cases.py new <slug>")
-    print("\n".join(rows))
+    text = "\n".join(["Casos abertos:" if rows else "Nenhum caso aberto. Novo caso: python3 scripts/cases.py new <slug>"] + rows)
+    if getattr(_args, "format", "text") == "agy":
+        print(json.dumps({"injectSteps": [{"systemMessage": {"systemMessage": text}}]}, ensure_ascii=False))
+    else:
+        print(text)
 
 
 def check_case(path, secrets=()):
@@ -195,7 +199,9 @@ def main():
     p.add_argument("--base", default="a definir", help="base de autorização (ticket, alerta, ativo próprio)")
     p.add_argument("--date", help="AAAA-MM-DD (padrão: hoje)")
     p.set_defaults(func=cmd_new)
-    sub.add_parser("status").set_defaults(func=cmd_status)
+    p = sub.add_parser("status")
+    p.add_argument("--format", choices=["text", "agy"], default="text")
+    p.set_defaults(func=cmd_status)
     p = sub.add_parser("check")
     p.add_argument("ids", nargs="*")
     p.set_defaults(func=cmd_check)

@@ -1,0 +1,76 @@
+{
+  "mcpServers": {
+    "virustotal": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@burtthecoder/mcp-virustotal"
+      ]
+    },
+    "gti": {
+      "command": "uvx",
+      "args": [
+        "gti_mcp"
+      ]
+    },
+    "shodan": {
+      "command": "node",
+      "args": [
+        "./vendor/shodan-mcp-server/build/index.js"
+      ]
+    },
+    "misp": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "./vendor/misp-mcp/server/",
+        "run",
+        "--python",
+        "3.12",
+        "server.py"
+      ],
+      "toolExposure": {
+        "delete_event": "hidden",
+        "delete_attribute": "hidden",
+        "delete_object": "hidden",
+        "delete_tag": "hidden",
+        "delete_user": "hidden",
+        "add_user": "hidden",
+        "edit_user": "hidden"
+      }
+    },
+    "dnstwist": {
+      "command": "mcp-dnstwist"
+    },
+    "mitreattack": {
+      "command": "uvx",
+      "args": [
+        "--with",
+        "mcp<2",
+        "mitre-mcp"
+      ]
+    },
+    "cti-extra": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "./vendor/cti-extra-mcp",
+        "run",
+        "server.py"
+      ]
+    },
+    "darknet": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "darknet-mcp-server"
+      ]
+    },
+    "osint": {
+      "command": "node",
+      "args": [
+        "./vendor/osint-agent-skills/tools/mcp-server.js"
+      ]
+    }
+  }
+}

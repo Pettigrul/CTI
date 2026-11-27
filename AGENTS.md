@@ -2,9 +2,11 @@
 
 Agente de CTI para um banco brasileiro: enriquece IOCs, caça abuso de marca e infraestrutura adversária, e entrega relatórios com evidência. Responda em português. Toda investigação é um **caso** em `cases/<id>/`, e o caso é a memória entre sessões: o que não está nele não sobrevive à sessão.
 
+Vale igual para Claude Code, Codex, pi e agy. Todos leem este arquivo e as skills de `.agents/skills/`, e devem ser iniciados com `scripts/with-env.sh <claude|codex|pi|agy>`, que carrega as chaves dos MCPs.
+
 ## Início de sessão
 
-1. `python3 scripts/cases.py status` lista os casos abertos e o próximo passo de cada um. O hook de SessionStart do Claude Code já injeta essa saída. Se o pedido continua um caso, leia o `case.md` dele antes de agir.
+1. `python3 scripts/cases.py status` lista os casos abertos e o próximo passo de cada um. Claude Code, pi e agy já injetam essa saída no início da sessão. Se o pedido continua um caso, leia o `case.md` dele antes de agir.
 2. Se uma ferramenta falhar ou o pedido mexer no próprio harness, rode `bash scripts/doctor.sh --quick`.
 
 ## Fluxo de um caso
@@ -39,14 +41,16 @@ Um caso está `concluido` quando o relatório responde à pergunta, cada afirma�
 | Caminho | Conteúdo |
 |---|---|
 | `.agents/skills/` | Skills, fonte única. `.claude/skills` é um symlink para cá. |
-| `.mcp.json`, `.codex/config.example.toml` | MCP servers do Claude Code e do Codex. Inventário e chaves: `docs/AMBIENTE.md` §3–4. |
+| `.mcp.json` | Fonte única dos MCP servers. Inventário e chaves: `docs/AMBIENTE.md` §3–4. |
+| `scripts/policy.json` | Fonte única dos guardrails de MCP (negar, pedir aprovação, argumentos obrigatórios), aplicados por `scripts/guard.py`. |
+| `.claude/settings.json`, `.codex/config.example.toml`, `.pi/`, `.agents/plugins/cti/` | Config de cada agente, gerada por `scripts/sync-agents.py` (exceto hooks e extensão). |
 | `cases/` | Um diretório por caso (`AAAA-MM-DD-slug`) e o `INDEX.md` gerado. Contém dados sensíveis. |
 | `templates/case/` | Modelo de caso usado por `cases.py new`. |
-| `scripts/` | `setup.sh` (MCPs locais), `doctor.sh` (verificação), `cases.py`, `with-env.sh`. |
+| `scripts/` | `setup.sh` (MCPs locais), `doctor.sh` (verificação), `cases.py`, `with-env.sh`, `sync-agents.py`, `guard.py`. |
 | `vendor/` | MCPs e bases de terceiros. `misp-mcp` tem patch local: veja `docs/AMBIENTE.md` §6 antes de atualizá-lo. |
 | `knowledge/dorks-corpus/` | Corpus bruto que gera o catálogo do `google-dorking`. |
 | `docs/` | `AMBIENTE.md` (arquitetura, troubleshooting), `ROADMAP.md` (gaps e próximos passos do harness), `research/` (benchmarks), `references.md`. |
 
 ## Mudanças no próprio harness
 
-Ao alterar skills, scripts, hooks ou configuração de MCP, a mudança está pronta quando `bash scripts/doctor.sh` sai `OK`. Registre gaps e decisões em `docs/ROADMAP.md`. Uma regra nova entra em um único lugar: aqui, se vale para todo caso; na skill, se vale só para aquele fluxo.
+Para mudar MCP servers ou guardrails, edite `.mcp.json` ou `scripts/policy.json` e rode `python3 scripts/sync-agents.py`; não edite os arquivos gerados. Qualquer mudança no harness está pronta quando `bash scripts/doctor.sh` sai `OK`. Registre gaps e decisões em `docs/ROADMAP.md`. Uma regra nova entra em um único lugar: aqui, se vale para todo caso; na skill, se vale só para aquele fluxo.

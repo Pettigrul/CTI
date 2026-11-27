@@ -81,7 +81,26 @@ if [ "${1:-}" != "--quick" ]; then
     fail "test_dorkctl"; tail -20 /tmp/.cti-test.$$
   fi
   rm -f /tmp/.cti-test.$$
+  if command -v pi >/dev/null; then
+    if out=$(node scripts/test_pi_extension.mjs 2>&1); then
+      ok "extensão do pi ($(grep -c '^ok' <<<"$out") cenários)"
+    else
+      fail "extensão do pi"; grep -v '^ok' <<<"$out" | head -10
+    fi
+  fi
 fi
+
+echo "== Agentes (Claude Code, Codex, pi, agy)"
+if out=$(python3 scripts/sync-agents.py --check 2>&1); then ok "configs geradas em dia com .mcp.json e scripts/policy.json"; else fail "$out"; fi
+for f in AGENTS.md .agents/skills .pi/extensions/cti-guardrails.ts .agents/plugins/cti/plugin.json .agents/plugins/cti/hooks.json; do
+  [ -e "$f" ] && ok "$f" || fail "$f ausente"
+done
+guard=$(echo '{"tool_name":"mcp__cti-extra__urlscan_submit","tool_input":{"visibility":"public"}}' | python3 scripts/guard.py --format claude 2>/dev/null; echo $?)
+[ "$guard" = "2" ] && ok "guard.py bloqueia urlscan público" || fail "guard.py não bloqueou urlscan público"
+if command -v agy >/dev/null; then
+  agy plugin validate .agents/plugins/cti 2>&1 | grep -q 'Validation passed' && ok "agy plugin validate" || fail "agy plugin validate .agents/plugins/cti"
+fi
+for a in claude codex pi agy; do command -v "$a" >/dev/null || warn "$a não instalado"; done
 
 echo
 [ "$fails" -eq 0 ] && echo "doctor: OK" || { echo "doctor: $fails falha(s)"; exit 1; }

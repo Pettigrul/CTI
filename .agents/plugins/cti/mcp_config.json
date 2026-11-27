@@ -1,0 +1,67 @@
+{
+  "mcpServers": {
+    "virustotal": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@burtthecoder/mcp-virustotal"
+      ]
+    },
+    "gti": {
+      "command": "uvx",
+      "args": [
+        "gti_mcp"
+      ]
+    },
+    "shodan": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/../../../vendor/shodan-mcp-server/build/index.js"
+      ]
+    },
+    "misp": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "${PLUGIN_ROOT}/../../../vendor/misp-mcp/server/",
+        "run",
+        "--python",
+        "3.12",
+        "server.py"
+      ]
+    },
+    "dnstwist": {
+      "command": "mcp-dnstwist"
+    },
+    "mitreattack": {
+      "command": "uvx",
+      "args": [
+        "--with",
+        "mcp<2",
+        "mitre-mcp"
+      ]
+    },
+    "cti-extra": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "${PLUGIN_ROOT}/../../../vendor/cti-extra-mcp",
+        "run",
+        "server.py"
+      ]
+    },
+    "darknet": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "darknet-mcp-server"
+      ]
+    },
+    "osint": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/../../../vendor/osint-agent-skills/tools/mcp-server.js"
+      ]
+    }
+  }
+}

@@ -18,14 +18,25 @@
       "mcp__misp__add_attribute",
       "mcp__misp__create_object",
       "mcp__misp__publish_event",
-      "mcp__cti-extra__urlscan_submit"
+      "mcp__cti-extra__urlscan_submit",
+      "mcp__gti__analyse_file",
+      "mcp__gti__create_collection",
+      "mcp__gti__update_collection_attributes",
+      "mcp__gti__update_iocs_in_collection",
+      "mcp__darknet__tor_fetch_onion",
+      "mcp__darknet__tor_scrape_onion",
+      "mcp__osint__wayback_save",
+      "mcp__shodan__scan_network_range"
     ]
   },
   "hooks": {
     "SessionStart": [
       {
         "hooks": [
-          { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/session-start.sh" }
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/session-start.sh"
+          }
         ]
       }
     ],
@@ -33,7 +44,10 @@
       {
         "matcher": "mcp__cti-extra__urlscan_submit",
         "hooks": [
-          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/urlscan-private.py" }
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/guard.py --format claude"
+          }
         ]
       }
     ]

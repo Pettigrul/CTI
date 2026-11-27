@@ -116,11 +116,11 @@ inteiro usando o mesmo arquivo.
   Rotacione as chaves (item H-1 de `docs/ROADMAP.md`).
 - `scripts/doctor.sh` falha se um arquivo de segredo voltar a ser rastreado ou se o
   valor de alguma chave do `.env` aparecer em arquivo versionável (inclusive `cases/`).
-- Guardrails estruturais do Claude Code (`.claude/settings.json`): tools destrutivas e
-  de usuário do MISP negadas, escrita/publicação no MISP e `urlscan_submit` pedem
-  aprovação, e um hook PreToolUse bloqueia `urlscan_submit` com `visibility` diferente
-  de `"private"` (submeter como pública alertaria o operador da campanha). No Codex,
-  `disabled_tools` do `misp` cumpre o primeiro papel.
+- Guardrails de MCP: fonte única em `scripts/policy.json`, decididos por `scripts/guard.py`
+  e aplicados em cada agente (ver §8). Tools destrutivas e de usuário do MISP são negadas.
+  Escrita no MISP/GTI, `urlscan_submit`, Tor ativo, `wayback_save` e `scan_network_range`
+  pedem aprovação. `urlscan_submit` com `visibility` diferente de `"private"` é bloqueado,
+  porque uma submissão pública alertaria o operador da campanha.
 
 ## 6. Troubleshooting — casos reais já resolvidos neste projeto
 
@@ -262,3 +262,23 @@ Dado o costume de instalar tudo na raiz: vale uma auditoria do que está hoje em
 coisa ali que só faz sentido pra um projeto específico (não pra "todo trabalho que você
 faz") é candidata a virar `project`-scoped, do jeito que fizemos aqui. Se quiser, eu
 faço essa auditoria com você depois.
+
+## 8. Agentes suportados
+
+Todos leem `AGENTS.md` e as skills de `.agents/skills/`. Inicie qualquer um com
+`scripts/with-env.sh <agente>`: ele carrega o `.env` e `scripts/env-aliases.sh`
+(nomes que alguns MCPs esperam, como `VT_APIKEY`, e valores padrão). pi e agy não expandem
+`${VAR:-padrão}`, e o pi derruba o servidor quando a variável referenciada está vazia.
+Por isso as configs deles não passam chaves: os servidores herdam o ambiente do agente.
+
+| Agente | Instruções | MCP (gerado) | Guardrails | Início de sessão |
+|---|---|---|---|---|
+| Claude Code | `CLAUDE.md` → `@AGENTS.md` | `.mcp.json` (fonte) | `permissions` em `.claude/settings.json` + hook PreToolUse `guard.py` | hook SessionStart |
+| Codex | `AGENTS.md` | `.codex/config.example.toml` → copie para `.codex/config.toml` | `disabled_tools` (só o deny; Codex não tem "ask" por tool aqui) | — (o agente roda `cases.py status`) |
+| pi | `AGENTS.md` | `.pi/mcp.json` (tools negadas ficam `hidden`) | `.pi/extensions/cti-guardrails.ts` → `guard.py`; bloqueia `.env` | extensão injeta `cases.py status` |
+| agy | `AGENTS.md` | `.agents/plugins/cti/mcp_config.json` | `.agents/plugins/cti/hooks.json` → `guard.py --format agy` | hook SessionStart |
+
+Projetos precisam de confiança explícita: no pi, abra `pi` na raiz e aceite o trust (sem isso,
+`.pi/` é ignorado); no agy, confie no workspace na primeira sessão. Para mudar servidores ou
+guardrails, edite `.mcp.json` / `scripts/policy.json` e rode `python3 scripts/sync-agents.py`.
+`doctor.sh` falha se algum arquivo gerado estiver desatualizado.
