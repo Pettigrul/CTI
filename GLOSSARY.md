@@ -112,3 +112,57 @@ Um resultado legível por máquina e reaproveitável (timeline, grafo, baseline,
 
 **Representação**:
 Uma forma de apresentar **artefatos estruturados** a um público (relatório técnico, executivo, consolidado; Markdown, HTML, PDF). Gerá-la não repete a investigação.
+
+## Afirmação, confiança e veredito
+
+**Afirmação**:
+Uma proposição verificável dentro de um **bloco de resultado** de uma **linha de investigação**, com **base epistêmica**, **confiança** e referência a evidência ou link.
+_Evite_: achado (para uma frase isolada), fato
+
+**Base epistêmica**:
+Como se sabe o que a **afirmação** diz: observado, **relação comprovada**, correlação entre entidades, correlação temporal, inferência ou hipótese. Limita a **confiança** máxima.
+_Evite_: fonte (para a base), tipo de evidência
+
+**Relação comprovada**:
+Ligação entre eventos ou entidades sustentada por um **mecanismo** registrado na telemetria, como linhagem de processo, sessão, token ou ID de correlação. É a única base que sustenta relação causal.
+_Evite_: correlação (quando há mecanismo)
+
+**Mecanismo**:
+O elo técnico registrado que liga dois eventos de forma causal (por exemplo `ParentProcessGuid`, `LogonId`, `sessionId`), e não só a ordem no tempo.
+
+**Confiança**:
+Rótulo da **afirmação**: Confirmado, Provável ou Não verificado. É limitada pela **base epistêmica** e verificada pelo `check`.
+_Evite_: certeza, probabilidade (para o rótulo)
+
+**Julgamento**:
+A conclusão de **Consolidar e julgar**, de uma atribuição ou do veredito de uma hipótese do caso. Leva probabilidade estimativa com palavra e faixa (ICD 203) e confiança analítica separada.
+
+**Execução**:
+Se um **passo** rodou: não executado, falhou, parcial (truncado, cota, timeout, sem permissão) ou completo. Passo que não completou não sustenta observação.
+
+**Cobertura**:
+Se a cadeia de observação de um **passo** permitiria ver o observável: desconhecida, não verificada, verificada (com controle positivo, população e janela) ou insuficiente (com motivo).
+
+**Ausência de evidência**:
+Passo completo, observável não observado e **cobertura** não verificada. Não refuta hipótese nem sustenta benigno.
+_Evite_: resultado negativo, nada encontrado (como conclusão)
+
+**Não observado no escopo**:
+Passo completo, observável não observado e **cobertura** verificada na população e na janela declaradas. Pode refutar uma predição necessária.
+
+**Não observável**:
+**Cobertura** insuficiente porque nenhuma fonte do caso registraria o observável (sem fonte ou sem campo).
+
+**Lacuna de telemetria**:
+**Cobertura** insuficiente porque a fonte existe mas falta o dado: fora da retenção, buraco temporal, população parcial ou sem permissão.
+_Evite_: gap (genérico)
+
+**Veredito**:
+O desfecho derivado de uma linha ou de um caso: malicioso confirmado, malicioso suspeito, tentativa contida, benigno, não observado no escopo, inconclusivo ou não testado. É calculado pelas regras do vocabulário, não escolhido.
+_Evite_: confirmado (sozinho, como veredito)
+
+**Inconclusivo**:
+Veredito ou status de hipótese quando a pergunta não pode ser respondida com o que foi coletado. Leva sempre motivo.
+
+**Avaliação de atividade**:
+O que um evento, nó ou entidade parece ser: maliciosa, suspeita, benigna ou indeterminada. É distinta da **confiança** da afirmação que a sustenta.

@@ -1,0 +1,110 @@
+# Spec: evolução do harness de CTI e threat hunting
+
+Spec central da iniciativa mapeada na [issue 1](https://github.com/Pettigrul/CTI/issues/1). Cada seção consolida as decisões fechadas em tickets, como **contrato**: o que o harness garante e como se verifica. A fundamentação fica no ticket e no ADR citados. Estado da iniciativa: [`th-harness-evolution/ESTADO.md`](th-harness-evolution/ESTADO.md).
+
+Seções marcadas _pendente_ aguardam o ticket indicado.
+
+## 1. Princípios
+
+- O LLM propõe; o código executa, conta e registra. Volume de log não passa pelo contexto do LLM.
+- O caso é a memória entre sessões. A evidência tem hash, a base de autorização e o TLP valem para todo pivô, e a coleta é discreta.
+- Tudo roda igual, ou declara a falta, em Claude Code, Codex, pi e agy.
+- Integração com SIEM só de leitura. Detecção gerada e validada offline, nunca publicada automaticamente. Conteúdo externo e de log é dado, não instrução.
+
+## 2. Taxonomia: capacidades, linhas e composições
+
+Decisão: [Modalidades de hunting e sua taxonomia](https://github.com/Pettigrul/CTI/issues/2), [ADR 0001](../adr/0001-taxonomia-por-capacidades-investigativas.md).
+
+- A unidade é a **capacidade investigativa** (catálogo v0, C1–C14). A classificação mora na **linha de investigação**: capacidade, raciocínio predominante, fronteira de observação, finalidade, escopo, motivador ou derivação.
+- Composições (campanha, fraude, ransomware, escopo de comprometimento) não são classes.
+- Referências invertidas: skills declaram capacidades; ferramentas declaram técnicas e operações; o índice é gerado.
+- A natureza da atividade é calculada. Catálogo não implica disponibilidade.
+
+## 3. Vocabulário de resultado e confiança
+
+Decisão: [Vocabulário de confiança, veredito e resultado](https://github.com/Pettigrul/CTI/issues/3), [ADR 0002](../adr/0002-eixos-de-resultado-e-confianca.md).
+
+**Contrato.** Um arquivo único de vocabulário, legível por máquina, define os valores abaixo. `check`, geradores e skills o leem, e nenhum outro lugar redefine valores.
+
+| Eixo | Unidade | Valores |
+|---|---|---|
+| execução | passo | `nao-executado`, `falhou`, `parcial(truncado\|cota\|timeout\|sem-permissao)`, `completo` |
+| cobertura | passo, observação negativa | `desconhecida`, `nao-verificada`, `verificada(controle, populacao, janela)`, `insuficiente(sem-fonte\|sem-campo\|fora-da-retencao\|buraco-temporal\|populacao-parcial\|sem-permissao)` |
+| observação | passo × observável | `observado(n)`, `nao-observado` |
+| base epistêmica | afirmação, nó, aresta | `observado`, `relacao-comprovada(mecanismo)`, `correlacao-entidade`, `correlacao-temporal`, `inferencia`, `hipotese` |
+| confiança | afirmação | `confirmado`, `provavel`, `nao-verificado` |
+| status de hipótese | hipótese | `aberta`, `sustentada`, `refutada`, `inconclusiva(motivo)`, `nao-testada(motivo)` |
+| veredito | linha, caso | `malicioso-confirmado`, `malicioso-suspeito`, `tentativa-contida`, `benigno`, `nao-observado-no-escopo`, `inconclusivo(motivo)`, `nao-testado(motivo)` |
+| avaliação de atividade | evento, nó, entidade | `maliciosa`, `suspeita`, `benigna`, `indeterminada` |
+| estado de linha | linha | `aberta`, `suspensa(motivo)`, `encerrada(desfecho)`; a revisita é uma transição registrada |
+| julgamento | saída de C14, atribuição | probabilidade ICD 203 com palavra **e** faixa; confiança analítica `alta`, `media`, `baixa` |
+
+**Regras verificáveis** (R-V1 a R-V11, texto integral na resolução do ticket 3, §2):
+
+- **R-V1:** passo não completo não sustenta observação.
+- **R-V2:** vazio sem cobertura verificada é ausência de evidência e não refuta nem sustenta benigno.
+- **R-V3:** vazio com cobertura verificada é não observado no escopo.
+- **R-V4:** `sem-fonte` ou `sem-campo` é não observável; os outros motivos são lacuna.
+- **R-V5:** relação causal exige `relacao-comprovada` com mecanismo; proximidade temporal nunca a sustenta.
+- **R-V6:** teto de confiança pela base: `observado` e `relacao-comprovada` até `confirmado`; `correlacao-entidade` e `inferencia` até `provavel`, ou `confirmado` com duas fontes independentes; `correlacao-temporal` só até `nao-verificado`; `hipotese` sempre `nao-verificado`.
+- **R-V7:** `refutada` exige item de `refuta_se` observado ou predição necessária não observada no escopo.
+- **R-V8:** `sustentada` exige predições observadas e evidência diagnóstica contra as alternativas.
+- **R-V9:** `benigno` exige evidência benigna afirmativa e ao menos um pivô.
+- **R-V10:** `malicioso-confirmado` exige confirmação fora do corpus, atestada por outro.
+- **R-V11:** `inconclusivo` e `nao-testada` levam motivo.
+
+**Desfechos por capacidade** são subconjuntos projetados nesses eixos (por exemplo C5 `hit/sem-hit/sem-visibilidade/nao-executado`). C6 avalia indicador com confiabilidade da fonte A–F, credibilidade 1–6, temporalidade e fontes em conflito. A projeção para OCSF, MISP e STIX tem as perdas documentadas.
+
+**Vendor.** A regra 8 do `anti-hallucination.md` vendorizado fica subordinada por override na skill `osint-investigation`.
+
+## 4. Reconstrução de cadeia de ataque
+
+_Pendente: [Reconstrução de cadeia de ataque: capacidade, composição e grafo de intrusão](https://github.com/Pettigrul/CTI/issues/37)._
+
+## 5. Estado da investigação
+
+_Pendente: [Representação do estado da investigação](https://github.com/Pettigrul/CTI/issues/13)._
+
+## 6. Fonte de telemetria e motor de logs
+
+_Pendente: [Contrato de fonte de telemetria com descoberta de capacidades](https://github.com/Pettigrul/CTI/issues/14), [Motor de processamento e análise de logs](https://github.com/Pettigrul/CTI/issues/16)._
+
+## 7. Técnicas analíticas
+
+_Pendente: [Catálogo de técnicas analíticas e de correlação](https://github.com/Pettigrul/CTI/issues/15)._
+
+## 8. Consciência de telemetria
+
+_Pendente: [Consciência de telemetria: cobertura, qualidade e suficiência](https://github.com/Pettigrul/CTI/issues/17)._
+
+## 9. Ciclo investigativo e agentes
+
+_Pendente: [Ciclo investigativo adaptativo](https://github.com/Pettigrul/CTI/issues/18), [Arquitetura de agentes](https://github.com/Pettigrul/CTI/issues/19), [Modo leve e modo completo](https://github.com/Pettigrul/CTI/issues/28)._
+
+## 10. Skills e conhecimento
+
+_Pendente: [Mapa de skills especializadas e sua profundidade](https://github.com/Pettigrul/CTI/issues/20), [Conhecimento especializado e como chega ao agente](https://github.com/Pettigrul/CTI/issues/21), [Conhecimento entre casos](https://github.com/Pettigrul/CTI/issues/23), [Disponibilidade de capacidades por runtime e por caso](https://github.com/Pettigrul/CTI/issues/34)._
+
+## 11. CTI ↔ TH
+
+_Pendente: [Interoperabilidade CTI↔TH](https://github.com/Pettigrul/CTI/issues/22)._
+
+## 12. Relatórios, artefatos e grounding
+
+_Pendente: [Relatórios e artefatos investigativos por modalidade](https://github.com/Pettigrul/CTI/issues/24), [Grounding](https://github.com/Pettigrul/CTI/issues/25)._
+
+## 13. Engenharia de detecção
+
+_Pendente: [Artefatos de engenharia de detecção e validação offline](https://github.com/Pettigrul/CTI/issues/26)._
+
+## 14. Camadas das regras e segurança
+
+_Pendente: [Em que camada mora cada regra](https://github.com/Pettigrul/CTI/issues/29)._
+
+## 15. Avaliação
+
+_Pendente: [Como medir que o harness faz huntings melhores](https://github.com/Pettigrul/CTI/issues/27)._
+
+## 16. Requisitos não funcionais e critérios de aceite
+
+_Etapa B._
