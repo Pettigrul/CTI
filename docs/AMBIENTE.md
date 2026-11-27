@@ -267,16 +267,24 @@ faço essa auditoria com você depois.
 
 Todos leem `AGENTS.md` e as skills de `.agents/skills/`. Inicie qualquer um com
 `scripts/with-env.sh <agente>`: ele carrega o `.env` e `scripts/env-aliases.sh`
-(nomes que alguns MCPs esperam, como `VT_APIKEY`, e valores padrão). pi e agy não expandem
-`${VAR:-padrão}`, e o pi derruba o servidor quando a variável referenciada está vazia.
-Por isso as configs deles não passam chaves: os servidores herdam o ambiente do agente.
+(nomes que alguns MCPs esperam, como `VT_APIKEY`, e valores padrão). O pi não expande
+`${VAR:-padrão}` (passa o texto literal) e não conecta o servidor cujo `${VAR}` em `env` ou `headers`
+está vazio; os outros servidores conectam. O agy não expande nenhum `${VAR}` do ambiente, só
+`${PLUGIN_ROOT}` e `${PLUGIN_DATA}`, e o servidor stdio herda o ambiente inteiro. Por isso as configs
+deles não passam chaves: os servidores herdam o ambiente do agente.
+
+**Onde cada regra mora** (decisão [#29](https://github.com/Pettigrul/CTI/issues/29), ADR 0005): o `deny`
+vem da config nativa de cada runtime, nunca só do hook; o `urlscan_submit` só aceita `private` no
+próprio servidor; o hook (`guard.py`) é reforço e pedido de aprovação, e **falha fechado** em erro de
+entrada ou de política. O Claude Code roda o hook em todo `mcp__.*` com `onFailure: "block"`. O Codex e o
+agy ignoram falha de hook, por isso não dependem dele para negar.
 
 | Agente | Instruções | MCP (gerado) | Guardrails | Início de sessão |
 |---|---|---|---|---|
 | Claude Code | `CLAUDE.md` → `@AGENTS.md` | `.mcp.json` (fonte) | `permissions` em `.claude/settings.json` + hook PreToolUse `guard.py` | hook SessionStart |
-| Codex | `AGENTS.md` | `.codex/config.example.toml` → copie para `.codex/config.toml` | `disabled_tools` (só o deny; Codex não tem "ask" por tool aqui) | — (o agente roda `cases.py status`) |
+| Codex | `AGENTS.md` | `.codex/config.example.toml` → copie para `.codex/config.toml` | `disabled_tools` (deny) + `approval_mode = "prompt"` nas tools de `ask` | — (o agente roda `cases.py status`) |
 | pi | `AGENTS.md` | `.pi/mcp.json` (tools negadas ficam `hidden`) | `.pi/extensions/cti-guardrails.ts` → `guard.py`; bloqueia `.env` | extensão injeta `cases.py status` |
-| agy | `AGENTS.md` | `.agents/plugins/cti/mcp_config.json` | `.agents/plugins/cti/hooks.json` → `guard.py --format agy` | hook SessionStart |
+| agy | `AGENTS.md` | `.agents/plugins/cti/mcp_config.json` (tools negadas em `disabledTools`) | `.agents/plugins/cti/hooks.json` → `${PLUGIN_ROOT}/../../../scripts/guard.py --format agy` | hook SessionStart |
 
 Projetos precisam de confiança explícita: no pi, abra `pi` na raiz e aceite o trust (sem isso,
 `.pi/` é ignorado); no agy, confie no workspace na primeira sessão. Para mudar servidores ou

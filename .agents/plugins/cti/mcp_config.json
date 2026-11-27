@@ -28,6 +28,15 @@
         "--python",
         "3.12",
         "server.py"
+      ],
+      "disabledTools": [
+        "delete_event",
+        "delete_attribute",
+        "delete_object",
+        "delete_tag",
+        "delete_user",
+        "add_user",
+        "edit_user"
       ]
     },
     "dnstwist": {

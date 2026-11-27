@@ -97,6 +97,9 @@ for f in AGENTS.md .agents/skills .pi/extensions/cti-guardrails.ts .agents/plugi
 done
 guard=$(echo '{"tool_name":"mcp__cti-extra__urlscan_submit","tool_input":{"visibility":"public"}}' | python3 scripts/guard.py --format claude 2>/dev/null; echo $?)
 [ "$guard" = "2" ] && ok "guard.py bloqueia urlscan público" || fail "guard.py não bloqueou urlscan público"
+guard=$(echo 'entrada inválida' | python3 scripts/guard.py --format claude 2>/dev/null; echo $?)
+[ "$guard" = "2" ] && ok "guard.py falha fechado" || fail "guard.py falhou aberto com entrada inválida"
+if out=$(python3 -m pytest -q tests 2>&1); then ok "testes do harness: $(echo "$out" | tail -1)"; else fail "testes do harness: $(echo "$out" | tail -3)"; fi
 if command -v agy >/dev/null; then
   agy plugin validate .agents/plugins/cti 2>&1 | grep -q 'Validation passed' && ok "agy plugin validate" || fail "agy plugin validate .agents/plugins/cti"
 fi

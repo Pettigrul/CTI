@@ -45,7 +45,7 @@ def env_plan():
 def env_aliases_sh(aliases):
     lines = ["# Gerado por scripts/sync-agents.py a partir de .mcp.json. Não edite.",
              "# Nomes que alguns MCPs esperam, derivados das chaves do .env, e valores padrão.",
-             "# pi e agy não expandem ${VAR:-padrão}; por isso o shell exporta tudo antes."]
+             "# O pi não expande ${VAR:-padrão} e o agy não expande nenhum ${VAR}; por isso o shell exporta tudo antes."]
     for key, (src, default) in sorted(aliases.items()):
         inner = f"${{{src}:-{default}}}" if src != key else default
         lines.append(f'export {key}="${{{key}:-{inner}}}"')
@@ -77,6 +77,9 @@ def agy_config(literals):
             entry["args"] = args
         if literals[name]:
             entry["env"] = literals[name]
+        if POLICY["deny"].get(name):
+            # deny por config nativa: o hook do agy falha aberto (decisão #29)
+            entry["disabledTools"] = list(POLICY["deny"][name])
         out[name] = entry
     return {"mcpServers": out}
 
@@ -113,6 +116,9 @@ inherit = "core"
             body += f"disabled_tools = {toml_list(POLICY['deny'][name])}\n"
         if name == "misp":
             body += f"\n[mcp_servers.{name}.tools.search_by_attribute]\napproval_mode = \"approve\"\n"
+        for tool in POLICY["ask"].get(name, []):
+            # "ask" por tool: o Codex pede sempre com approval_mode = "prompt" (#32)
+            body += f"\n[mcp_servers.{name}.tools.{tool}]\napproval_mode = \"prompt\"\n"
     return body
 
 
@@ -123,10 +129,11 @@ def claude_settings():
     deny += [f"mcp__{s}__{t}" for s, ts in POLICY["deny"].items() for t in ts]
     ask = [f"mcp__{s}__{t}" for s, ts in POLICY["ask"].items() for t in ts]
     settings["permissions"] = {"deny": deny, "ask": ask}
-    matcher = "|".join(f"mcp__{k.replace('/', '__')}" for k in POLICY.get("require_args", {}))
+    # Todo MCP passa pelo guard, e uma falha do hook bloqueia a chamada (#30, decisão #29).
     hooks = settings.setdefault("hooks", {})
-    hooks["PreToolUse"] = [{"matcher": matcher, "hooks": [
-        {"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/guard.py --format claude"}]}]
+    hooks["PreToolUse"] = [{"matcher": "mcp__.*", "hooks": [
+        {"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/guard.py --format claude",
+         "onFailure": "block"}]}]
     return json.dumps(settings, ensure_ascii=False, indent=2) + "\n"
 
 

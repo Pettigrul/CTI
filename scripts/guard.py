@@ -6,6 +6,10 @@
   guard.py --format pi '<json {"tool": "mcp__srv__tool", "input": {...}}>'  (extensão do pi)
 
 Decisões: deny (bloqueia), ask (pede aprovação), pass (o agente segue a regra padrão dele).
+
+Falha fechado: qualquer erro (entrada inválida, política ilegível, exceção) vira deny, no formato
+que cada runtime entende. O Codex e o agy ignoram exit != 0; por isso o agy recebe a decisão no
+stdout com exit 0. Nenhum deny depende só deste hook (decisão #29): ele é reforço e pedido de aprovação.
 """
 import json
 import re
@@ -13,7 +17,12 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-POLICY = json.loads((HERE / "policy.json").read_text(encoding="utf-8"))
+POLICY = None  # carregada em main(), dentro do tratamento de falha
+
+
+def load_policy():
+    global POLICY
+    POLICY = json.loads((HERE / "policy.json").read_text(encoding="utf-8"))
 
 
 def norm(name):
@@ -86,8 +95,29 @@ def agy_identify(event):
     return server, tool, args
 
 
+def fmt_arg():
+    return sys.argv[sys.argv.index("--format") + 1] if "--format" in sys.argv else "claude"
+
+
+def fail_closed(fmt, err):
+    reason = f"guard.py falhou ({type(err).__name__}: {err}); bloqueado por segurança"
+    if fmt in ("pi", "agy"):
+        print(json.dumps({"decision": "deny", "reason": reason}))
+        return 0
+    print(reason, file=sys.stderr)
+    return 2
+
+
 def main():
-    fmt = sys.argv[sys.argv.index("--format") + 1] if "--format" in sys.argv else "claude"
+    fmt = fmt_arg()
+    try:
+        load_policy()
+        return run(fmt)
+    except Exception as err:  # noqa: BLE001 — qualquer falha precisa negar
+        return fail_closed(fmt, err)
+
+
+def run(fmt):
     if fmt == "pi":
         event = json.loads(sys.argv[-1])
         server, tool = split_mcp_name(event.get("tool", ""))

@@ -31,10 +31,25 @@ command = "uvx"
 args = ["gti_mcp"]
 env_vars = ["VT_APIKEY"]
 
+[mcp_servers.gti.tools.analyse_file]
+approval_mode = "prompt"
+
+[mcp_servers.gti.tools.create_collection]
+approval_mode = "prompt"
+
+[mcp_servers.gti.tools.update_collection_attributes]
+approval_mode = "prompt"
+
+[mcp_servers.gti.tools.update_iocs_in_collection]
+approval_mode = "prompt"
+
 [mcp_servers.shodan]
 command = "node"
 args = ["./vendor/shodan-mcp-server/build/index.js"]
 env_vars = ["SHODAN_API_KEY"]
+
+[mcp_servers.shodan.tools.scan_network_range]
+approval_mode = "prompt"
 
 [mcp_servers.misp]
 command = "uv"
@@ -43,6 +58,18 @@ disabled_tools = ["delete_event", "delete_attribute", "delete_object", "delete_t
 
 [mcp_servers.misp.tools.search_by_attribute]
 approval_mode = "approve"
+
+[mcp_servers.misp.tools.create_event]
+approval_mode = "prompt"
+
+[mcp_servers.misp.tools.add_attribute]
+approval_mode = "prompt"
+
+[mcp_servers.misp.tools.create_object]
+approval_mode = "prompt"
+
+[mcp_servers.misp.tools.publish_event]
+approval_mode = "prompt"
 
 [mcp_servers.dnstwist]
 command = "mcp-dnstwist"
@@ -56,12 +83,24 @@ command = "uv"
 args = ["--directory", "./vendor/cti-extra-mcp", "run", "server.py"]
 env_vars = ["CENSYS_API_KEY", "URLSCAN_API_KEY", "WHOISXMLAPI_KEY"]
 
+[mcp_servers.cti-extra.tools.urlscan_submit]
+approval_mode = "prompt"
+
 [mcp_servers.darknet]
 command = "npx"
 args = ["-y", "darknet-mcp-server"]
 env_vars = ["HIBP_API_KEY", "INTELX_API_KEY", "OTX_API_KEY", "ABUSEIPDB_API_KEY", "ABUSECH_AUTH_KEY", "PULSEDIVE_API_KEY", "HUDSONROCK_API_KEY", "VULNERS_API_KEY", "HYBRID_API_KEY", "PHISHTANK_API_KEY", "TOR_SOCKS_HOST", "TOR_SOCKS_PORT"]
 
+[mcp_servers.darknet.tools.tor_fetch_onion]
+approval_mode = "prompt"
+
+[mcp_servers.darknet.tools.tor_scrape_onion]
+approval_mode = "prompt"
+
 [mcp_servers.osint]
 command = "node"
 args = ["./vendor/osint-agent-skills/tools/mcp-server.js"]
 env_vars = ["SHODAN_KEY", "VT_API_KEY", "HIBP_KEY", "GITHUB_TOKEN", "HUNTER_KEY", "ETHERSCAN_KEY", "SECURITYTRAILS_KEY"]
+
+[mcp_servers.osint.tools.wayback_save]
+approval_mode = "prompt"

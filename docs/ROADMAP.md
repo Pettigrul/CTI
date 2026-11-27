@@ -15,6 +15,8 @@ Atualize este arquivo quando fechar um item ou descobrir um gap.
 | H-6 | Envelope de proveniência para conteúdo não confiável (páginas, pastes, kits) que chega ao LLM | Risco de prompt injection vindo de infraestrutura adversária | Conteúdo bruto entra marcado como dado, nunca como instrução |
 | H-8 | Confirmar em sessão real do agy o nome da tool MCP no hook (`matcher: mcp_tool`) e o formato dos `args` | Derivado da documentação embutida (`CORTEX_STEP_TYPE_MCP_TOOL`), sem sessão real; o `guard.py --format agy` aceita as variações prováveis | Em sessão do agy, `misp.delete_event` é negado e `urlscan_submit` público é bloqueado |
 | H-9 | "Pedir aprovação" por tool no Codex | `config.example.toml` só gera `disabled_tools` (deny); as tools de `ask` seguem a aprovação padrão do Codex | Mecanismo de aprovação por tool confirmado e gerado por `sync-agents.py` |
+| H-10 | `ask` no agy ainda depende só do hook, que falha aberto | O agy não tem `ask` por tool confirmado em config (premissa P-08 da decisão #29); `deny` já vem de `disabledTools` | Em sessão real do agy, `permissions.ask` com `mcp(srv/tool)` confirmado e gerado, ou lacuna aceita por escrito |
+| H-11 | Interceptar `bash` na extensão do pi e perfis de sessão `externo`/`interno` | Decisão #29; o pi não tem sandbox de shell | Teste "bash interceptado" na extensão e `with-env.sh <agente> --perfil interno` gerado |
 | H-7 | Gaps de fonte: passive DNS dedicado (SecurityTrails/DomainTools), Timesketch, case management (TheHive), OpenCTI | Ver avaliação em `docs/AMBIENTE.md` e `research/` | Decisão registrada aqui para cada um |
 
 ## Decisões
@@ -22,4 +24,5 @@ Atualize este arquivo quando fechar um item ou descobrir um gap.
 - **2026-11-27 — Reorganização.** Casos unificados em `cases/` (antes `incidents/`, `research/dork-cases/` e `IPsIoCs.md` na raiz), mantidos no git (repo privado). Skills com fonte única em `.agents/skills/`. Segredos fora do git sem reescrever o histórico. `CTI-pipeline/` saiu do repositório: vive em `../CTI-pipeline`.
 - **Escopo de projeto, não global.** Skills e MCPs de CTI ficam no projeto (`docs/AMBIENTE.md` §7).
 - **2026-11-27 — Quatro agentes.** Claude Code, Codex, pi e agy a partir de duas fontes (`.mcp.json`, `scripts/policy.json`) e um gate comum (`scripts/guard.py`). Configs geradas por `sync-agents.py`; chaves só pelo ambiente (`with-env.sh`).
+- **2026-11-27 — Guard falha fechado** (#30, #32, #33). `guard.py` nega em qualquer erro; Claude com `onFailure: "block"` em todo `mcp__.*`; Codex com `approval_mode = "prompt"` nas tools de `ask`; agy com `disabledTools` e hooks ancorados em `${PLUGIN_ROOT}`; `urlscan_submit` só `private` no próprio servidor. Testes em `tests/test_guard.py`, rodados pelo `doctor`.
 - **Gates estruturais em vez de prosa** para as regras de maior risco: hook do urlscan privado, permissões do MISP, `cases.py check`.
