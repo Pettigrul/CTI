@@ -44,7 +44,7 @@ Se uma **capacidade investigativa** pode ser exercida num runtime e num **caso**
 _Evite_: status (para disponibilidade)
 
 **Composição**:
-Uma combinação recorrente de **capacidades investigativas** sustentada por **conhecimento especializado**, como hunt de campanha, fraude no canal do cliente ou escopo de comprometimento. Tem nome, mas não é classe.
+Uma combinação recorrente de **capacidades investigativas** sustentada por **conhecimento especializado**, como hunt de campanha, fraude no canal do cliente ou **reconstrução de intrusão**. Tem nome, mas não é classe.
 _Evite_: modalidade (como termo formal)
 
 **Natureza da atividade**:
@@ -192,3 +192,36 @@ O registro, feito por um humano com referência externa e hash da versão, de qu
 **Perfil de sessão**:
 A configuração de uma sessão de agente: `externo` (inteligência externa, web, OSINT) ou `interno` (dado do banco, sem web nem TI externa, shell sem rede). Separa dado interno de canal de saída.
 _Evite_: modo (para perfil)
+
+## Reconstrução de intrusão
+
+**Reconstrução de intrusão**:
+A **composição** que responde como um ataque aconteceu: sequência (C8), relações (C7), hipóteses de mecanismo e de vetor (C1), varredura (C5), observabilidade (C12), escopo (C15) e julgamento (C14), sobre um **grafo de intrusão**. Começa de qualquer semente.
+_Evite_: attack chain (como classe), kill chain (como sequência obrigatória)
+
+**Delimitar escopo de comprometimento** (C15):
+A **capacidade investigativa** que pergunta quais entidades foram comprometidas e até onde o acesso obtido alcança. O desfecho é a matriz de entidades, o **escopo observado**, o **blast radius potencial** e a fila prospectiva. A suficiência é o **escopo fechado**.
+
+**Grafo de intrusão**:
+O **artefato estruturado** cujos nós (entidades, eventos, ações adversárias, lacunas, hipóteses) e arestas são **afirmações** do caso, com **base epistêmica**, **mecanismo**, evidências e estado. Attack Flow, STIX, Navigator e timelines são vistas dele.
+_Evite_: attack graph (para o observado), diagrama
+
+**Escopo observado**:
+As entidades com evidência de uso pelo adversário, alcançadas por **relação comprovada** a partir da raiz.
+
+**Blast radius potencial**:
+O que o acesso obtido permitiria alcançar, segundo dado de acesso (AD, IAM, BloodHound). Orienta hunts e rotação de credenciais, e nunca é evidência de comprometimento.
+_Evite_: escopo (para o potencial)
+
+**Escopo fechado**:
+O estado em que todo nó do escopo observado tem entrada por mecanismo ou lacuna nomeada, o rastreamento para frente não trouxe achado novo, a persistência foi procurada com cobertura declarada e os alvos potenciais foram varridos ou listados. É fechado dado o observável, e achado novo o reabre.
+
+**Pista**:
+Aresta do **grafo de intrusão** com base `correlacao-entidade` ou `correlacao-temporal`. Pode abrir uma linha de hipótese, mas não propaga o rastreamento nem sustenta relação causal.
+_Evite_: ligação, conexão (para pista)
+
+**Chave de correlação**:
+Um identificador registrado na telemetria que pode servir de **mecanismo** (`ProcessGuid`, `LogonGuid`, `sid`, `accessKeyId`), descrito num catálogo com o que prova, escopo, validade, sentinelas e caminho por plataforma.
+
+**Telemetria adulterada**:
+**Cobertura** `insuficiente(adulterada)` de uma entidade a partir de uma ação de Defense Impairment (por exemplo, limpeza de log). Ausências posteriores nela não sustentam não ocorrência.

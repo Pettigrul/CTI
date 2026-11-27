@@ -29,7 +29,7 @@ Decisão: [Vocabulário de confiança, veredito e resultado](https://github.com/
 | Eixo | Unidade | Valores |
 |---|---|---|
 | execução | passo | `nao-executado`, `falhou`, `parcial(truncado\|cota\|timeout\|sem-permissao)`, `completo` |
-| cobertura | passo, observação negativa | `desconhecida`, `nao-verificada`, `verificada(controle, populacao, janela)`, `insuficiente(sem-fonte\|sem-campo\|fora-da-retencao\|buraco-temporal\|populacao-parcial\|sem-permissao)` |
+| cobertura | passo, observação negativa | `desconhecida`, `nao-verificada`, `verificada(controle, populacao, janela)`, `insuficiente(sem-fonte\|sem-campo\|fora-da-retencao\|buraco-temporal\|populacao-parcial\|sem-permissao\|adulterada)` |
 | observação | passo × observável | `observado(n)`, `nao-observado` |
 | base epistêmica | afirmação, nó, aresta | `observado`, `relacao-comprovada(mecanismo)`, `correlacao-entidade`, `correlacao-temporal`, `inferencia`, `hipotese` |
 | confiança | afirmação | `confirmado`, `provavel`, `nao-verificado` |
@@ -44,7 +44,7 @@ Decisão: [Vocabulário de confiança, veredito e resultado](https://github.com/
 - **R-V1:** passo não completo não sustenta observação. Exceção: `parcial(truncado)` sustenta `observado` (existência e cota inferior de n), mas não `nao-observado`, contagem exata nem distribuição (refinado em #14).
 - **R-V2:** vazio sem cobertura verificada é ausência de evidência e não refuta nem sustenta benigno.
 - **R-V3:** vazio com cobertura verificada é não observado no escopo.
-- **R-V4:** `sem-fonte` ou `sem-campo` é não observável; os outros motivos são lacuna.
+- **R-V4:** `sem-fonte` ou `sem-campo` é não observável; os outros motivos são lacuna. `adulterada` (Defense Impairment, #37) impede que ausências posteriores na entidade sustentem não ocorrência.
 - **R-V5:** relação causal exige `relacao-comprovada` com mecanismo; proximidade temporal nunca a sustenta.
 - **R-V6:** teto de confiança pela base: `observado` e `relacao-comprovada` até `confirmado`; `correlacao-entidade` e `inferencia` até `provavel`, ou `confirmado` com duas fontes independentes; `correlacao-temporal` só até `nao-verificado`; `hipotese` sempre `nao-verificado`.
 - **R-V7:** `refutada` exige item de `refuta_se` observado ou predição necessária não observada no escopo.
@@ -59,7 +59,60 @@ Decisão: [Vocabulário de confiança, veredito e resultado](https://github.com/
 
 ## 4. Reconstrução de cadeia de ataque
 
-_Pendente: [Reconstrução de cadeia de ataque: capacidade, composição e grafo de intrusão](https://github.com/Pettigrul/CTI/issues/37)._
+Decisão: [Reconstrução de cadeia de ataque: capacidade, composição e grafo de intrusão](https://github.com/Pettigrul/CTI/issues/37), [ADR 0007](../adr/0007-reconstrucao-de-intrusao.md). Protótipo executável: [`prototipos/grafo_intrusao/`](th-harness-evolution/prototipos/grafo_intrusao/).
+
+**Taxonomia.** A **Reconstrução de intrusão** é composição (C8 + C7 + C1 + C5 + C12 + C15 + C14) e começa de qualquer semente. Nova capacidade **C15 Delimitar escopo de comprometimento** (`experimental`):
+- desfecho: matriz entidade × `comprometido | suspeito | nao-comprometido | desconhecido`, com base e telemetria;
+- blocos: escopo observado, blast radius potencial e fila prospectiva;
+- suficiência: escopo fechado.
+
+**Grafo de intrusão.**
+- **Nós:** entidade (tipos da camada fina), evento, ação adversária, lacuna, hipótese. Campos `evidencias`, `fases[{versao_attack, tatica, tecnica, justificativa}]`, `avaliacao` e `estado ∈ {ocorreu, hipotetico, nao-ocorreu, indeterminado}`.
+- **Arestas:** `rel` (causais `originou, executou-em, conectou-a, acessou, autenticou-em, criou, modificou, degradou`; não causais `mesma-entidade, mesma-infraestrutura, relacionado, precede`), `base`, `mecanismo`, `evidencias`, `confianca`, `estado` e grupo `e/ou`.
+- **Tempo:** cada timestamp leva fonte do relógio, fuso e fidelidade.
+- **Fases:** são tags; vetor de entrada é atributo, pós-exploração é agrupamento; fase ausente não é preenchida.
+- **Onde mora:** nós e arestas são afirmações do estado do caso, e `grafo.json` é vista materializada.
+
+**Regras verificáveis (R-G).**
+- **R-G1:** aresta causal exige `relacao-comprovada` com mecanismo do catálogo de chaves.
+- **R-G2:** pista (correlação entre entidades ou temporal) não propaga rastreamento.
+- **R-G3:** recurso requerido e não provido gera lacuna `necessario-nao-observado`, nunca nó concreto.
+- **R-G4:** ação de Defense Impairment marca a entidade `insuficiente(adulterada)` a partir do seu timestamp.
+- **R-G5:** alvo sem cobertura verificada é `desconhecido`; `nao-comprometido` exige cobertura verificada e evidência benigna afirmativa.
+- **R-G6:** escopo fechado = (a) entrada por mecanismo ou lacuna em todo nó observado; (b) forward tracking sem achado novo; (c) persistência procurada com cobertura declarada; (d) alvos potenciais varridos ou listados; (e) achado novo reabre.
+- **R-G7:** toda frase da narrativa cita nó, aresta ou E-id, e verbo causal só sobre aresta `relacao-comprovada`.
+
+**Catálogo de chaves de correlação** (dado versionado): chave, o que prova, escopo, validade, sentinelas, quem gera, caminho UDM, Datadog e log fornecido. Chaves iniciais:
+- `ProcessGuid`/`ParentProcessGuid`;
+- `LogonId@host`;
+- `LogonGuid`;
+- Entra `sid`/`uti`;
+- `accessKeyId` do AssumeRole (a provar);
+- Okta `rootSessionId`;
+- Zeek `uid`, Community ID.
+
+**Pivôs.**
+- **Para trás:** por janela; para em entrada por mecanismo, lacuna nomeada ou orçamento.
+- **Para frente:** com orçamento (nós, saltos, janela), poda de hubs e priorização por raridade no motor; para no escopo fechado ou no orçamento.
+- O LLM vê só o subgrafo podado, com contadores.
+
+**Vistas geradas:**
+- grafo (Mermaid ou HTML, estilo por base) e attack path;
+- grafos de entidades, de evidências, lateral, de identidade e de infraestrutura;
+- timeline forense e por entidade, e árvore de processos;
+- camada do Navigator sem célula em branco (cobertura marcada) e matriz de cobertura por fase;
+- escopo e blast radius;
+- hipóteses de vetor;
+- narrativa e dossiê;
+- exportação para Attack Flow 2.0 e STIX, com perda documentada.
+
+**Aceite (Etapa D/F).**
+- Sobre o cenário do protótipo e sobre ao menos um dataset público com gabarito por aresta derivado, o componente:
+  - gera zero aresta causal sem mecanismo;
+  - declara as lacunas injetadas;
+  - classifica o escopo como o gabarito;
+  - mantém o escopo aberto enquanto houver pendência.
+- A narrativa passa no verificador sem frase sem vínculo.
 
 ## 5. Estado da investigação
 

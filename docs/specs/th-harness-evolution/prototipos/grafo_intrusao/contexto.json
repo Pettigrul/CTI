@@ -1,0 +1,18 @@
+{
+  "_doc": "Contexto sintético do cenário: telemetria por host, acesso potencial (AD/IAM) e varreduras feitas nos alvos potenciais.",
+  "telemetria": {
+    "wks-001": ["sysmon", "winevt"],
+    "srv-db-01": ["winevt"],
+    "wks-002": ["proxy"],
+    "srv-db-02": ["winevt"],
+    "srv-file-01": []
+  },
+  "acesso_potencial": {
+    "svc-backup": {"fonte": "export-ad-sintetico", "admin_em": ["srv-db-01", "srv-db-02", "srv-file-01"]},
+    "usr-a": {"fonte": "export-ad-sintetico", "admin_em": []}
+  },
+  "varreduras": [
+    {"alvo": "srv-db-02", "passo": "P-0020", "execucao": "completo", "observacao": "nao-observado", "cobertura": "nao-verificada", "iocs": ["198.51.100.23", "PSEXESVC"]},
+    {"alvo": "srv-file-01", "passo": null, "execucao": "nao-executado", "observacao": null, "cobertura": "insuficiente(sem-fonte)", "iocs": []}
+  ]
+}

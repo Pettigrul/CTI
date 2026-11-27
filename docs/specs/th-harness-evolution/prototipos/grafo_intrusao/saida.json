@@ -1,0 +1,660 @@
+{
+ "semente": {
+  "evento": "E-0004",
+  "no": "proc:wks-001:{G-RUNDLL}"
+ },
+ "retrospectivo": [
+  "proc:wks-001:{G-RUNDLL}",
+  "proc:wks-001:{G-WORD}"
+ ],
+ "prospectivo": [
+  "acao:srv-db-01:E-0008",
+  "acao:srv-db-01:E-0009",
+  "host:wks-001",
+  "ip:198.51.100.23",
+  "proc:wks-001:lsass",
+  "proc:wks-001:{G-RUNDLL}",
+  "sessao:srv-db-01:0x3E7A1"
+ ],
+ "nos": [
+  {
+   "id": "usuario:usr-a",
+   "tipo": "usuario",
+   "evidencias": [
+    "E-0001",
+    "E-0002",
+    "E-0003",
+    "E-0004",
+    "E-0005",
+    "E-0006",
+    "E-0011"
+   ],
+   "fases": []
+  },
+  {
+   "id": "host:wks-001",
+   "tipo": "host",
+   "evidencias": [
+    "E-0002",
+    "E-0003",
+    "E-0004",
+    "E-0005",
+    "E-0006"
+   ],
+   "fases": []
+  },
+  {
+   "id": "proc:wks-001:{G-WORD}",
+   "tipo": "processo",
+   "evidencias": [
+    "E-0002"
+   ],
+   "fases": [],
+   "imagem": "winword.exe",
+   "host": "wks-001",
+   "ts": "2026-11-20T10:00:00Z"
+  },
+  {
+   "id": "proc:wks-001:{G-RUNDLL}",
+   "tipo": "processo",
+   "evidencias": [
+    "E-0003",
+    "E-0004",
+    "E-0005"
+   ],
+   "fases": [
+    {
+     "tecnica": "T1218.011",
+     "tatica": "TA0005",
+     "versao": "20.1",
+     "justificativa": "proxy de execução para ocultar o payload"
+    },
+    {
+     "tecnica": "T1071.001",
+     "tatica": "TA0011",
+     "versao": "20.1",
+     "justificativa": "canal HTTPS de saída do processo malicioso"
+    },
+    {
+     "tecnica": "T1003.001",
+     "tatica": "TA0006",
+     "versao": "20.1",
+     "justificativa": "leitura de memória do LSASS"
+    }
+   ],
+   "imagem": "rundll32.exe",
+   "host": "wks-001",
+   "ts": "2026-11-20T10:00:01Z"
+  },
+  {
+   "id": "ip:198.51.100.23",
+   "tipo": "ip",
+   "evidencias": [
+    "E-0004"
+   ],
+   "fases": []
+  },
+  {
+   "id": "proc:wks-001:lsass",
+   "tipo": "processo",
+   "evidencias": [
+    "E-0005"
+   ],
+   "fases": [],
+   "imagem": "lsass.exe",
+   "host": "wks-001"
+  },
+  {
+   "id": "conta:svc-backup",
+   "tipo": "conta",
+   "evidencias": [
+    "E-0006"
+   ],
+   "fases": []
+  },
+  {
+   "id": "host:srv-db-01",
+   "tipo": "host",
+   "evidencias": [
+    "E-0007",
+    "E-0008",
+    "E-0009"
+   ],
+   "fases": []
+  },
+  {
+   "id": "sessao:srv-db-01:0x3E7A1",
+   "tipo": "sessao",
+   "evidencias": [
+    "E-0007"
+   ],
+   "fases": [
+    {
+     "tecnica": "T1078.002",
+     "tatica": "TA0008",
+     "versao": "20.1",
+     "justificativa": "credencial de domínio usada para alcançar outro host"
+    }
+   ],
+   "host": "srv-db-01",
+   "conta": "svc-backup"
+  },
+  {
+   "id": "acao:srv-db-01:E-0008",
+   "tipo": "acao",
+   "evidencias": [
+    "E-0008"
+   ],
+   "fases": [
+    {
+     "tecnica": "T1569.002",
+     "tatica": "TA0002",
+     "versao": "20.1",
+     "justificativa": "execução remota via serviço"
+    }
+   ],
+   "descricao": "7045",
+   "host": "srv-db-01",
+   "ts": "2026-11-20T10:12:09Z"
+  },
+  {
+   "id": "acao:srv-db-01:E-0009",
+   "tipo": "acao",
+   "evidencias": [
+    "E-0009"
+   ],
+   "fases": [
+    {
+     "tecnica": "T1070.001",
+     "tatica": "TA0112",
+     "versao": "20.1",
+     "justificativa": "limpeza do log de segurança degrada a telemetria a jusante"
+    }
+   ],
+   "descricao": "1102",
+   "host": "srv-db-01",
+   "ts": "2026-11-20T10:20:00Z"
+  },
+  {
+   "id": "host:wks-002",
+   "tipo": "host",
+   "evidencias": [
+    "E-0010"
+   ],
+   "fases": []
+  },
+  {
+   "id": "usuario:usr-b",
+   "tipo": "usuario",
+   "evidencias": [
+    "E-0010"
+   ],
+   "fases": []
+  },
+  {
+   "id": "sessao-idp:okta-s-77",
+   "tipo": "sessao",
+   "evidencias": [
+    "E-0011"
+   ],
+   "fases": [],
+   "fonte": "okta"
+  }
+ ],
+ "arestas": [
+  {
+   "id": "A-001",
+   "de": "proc:wks-001:{G-WORD}",
+   "para": "host:wks-001",
+   "rel": "executou-em",
+   "base": "relacao-comprovada",
+   "mecanismo": "host do evento",
+   "evidencias": [
+    "E-0002"
+   ],
+   "confianca": "confirmado"
+  },
+  {
+   "id": "A-002",
+   "de": "proc:wks-001:{G-WORD}",
+   "para": "proc:wks-001:{G-RUNDLL}",
+   "rel": "originou",
+   "base": "relacao-comprovada",
+   "mecanismo": "ParentProcessGuid",
+   "evidencias": [
+    "E-0003"
+   ],
+   "confianca": "confirmado"
+  },
+  {
+   "id": "A-003",
+   "de": "proc:wks-001:{G-RUNDLL}",
+   "para": "host:wks-001",
+   "rel": "executou-em",
+   "base": "relacao-comprovada",
+   "mecanismo": "host do evento",
+   "evidencias": [
+    "E-0003"
+   ],
+   "confianca": "confirmado"
+  },
+  {
+   "id": "A-004",
+   "de": "proc:wks-001:{G-RUNDLL}",
+   "para": "ip:198.51.100.23",
+   "rel": "conectou-a",
+   "base": "relacao-comprovada",
+   "mecanismo": "ProcessGuid",
+   "evidencias": [
+    "E-0004"
+   ],
+   "confianca": "confirmado"
+  },
+  {
+   "id": "A-005",
+   "de": "proc:wks-001:{G-RUNDLL}",
+   "para": "proc:wks-001:lsass",
+   "rel": "acessou",
+   "base": "relacao-comprovada",
+   "mecanismo": "SourceProcessGuid",
+   "evidencias": [
+    "E-0005"
+   ],
+   "confianca": "confirmado"
+  },
+  {
+   "id": "A-006",
+   "de": "conta:svc-backup",
+   "para": "sessao:srv-db-01:0x3E7A1",
+   "rel": "autenticou-em",
+   "base": "relacao-comprovada",
+   "mecanismo": "conta do 4624",
+   "evidencias": [
+    "E-0007"
+   ],
+   "confianca": "confirmado"
+  },
+  {
+   "id": "A-007",
+   "de": "proc:wks-001:{G-RUNDLL}",
+   "para": "sessao:srv-db-01:0x3E7A1",
+   "rel": "autenticou-em",
+   "base": "relacao-comprovada",
+   "mecanismo": "LogonGuid (4648 no cliente = 4624 no servidor)",
+   "evidencias": [
+    "E-0006",
+    "E-0007"
+   ],
+   "confianca": "confirmado"
+  },
+  {
+   "id": "A-008",
+   "de": "sessao:srv-db-01:0x3E7A1",
+   "para": "acao:srv-db-01:E-0008",
+   "rel": "originou",
+   "base": "relacao-comprovada",
+   "mecanismo": "SubjectLogonId@host",
+   "evidencias": [
+    "E-0008"
+   ],
+   "confianca": "confirmado"
+  },
+  {
+   "id": "A-009",
+   "de": "sessao:srv-db-01:0x3E7A1",
+   "para": "acao:srv-db-01:E-0009",
+   "rel": "originou",
+   "base": "relacao-comprovada",
+   "mecanismo": "SubjectLogonId@host",
+   "evidencias": [
+    "E-0009"
+   ],
+   "confianca": "confirmado"
+  },
+  {
+   "id": "A-010",
+   "de": "host:wks-002",
+   "para": "ip:198.51.100.23",
+   "rel": "mesma-infraestrutura",
+   "base": "correlacao-entidade",
+   "mecanismo": null,
+   "evidencias": [
+    "E-0010"
+   ],
+   "confianca": "provavel"
+  },
+  {
+   "id": "A-011",
+   "de": "sessao-idp:okta-s-77",
+   "para": "proc:wks-001:{G-WORD}",
+   "rel": "precede",
+   "base": "correlacao-temporal",
+   "mecanismo": null,
+   "evidencias": [
+    "E-0002",
+    "E-0011"
+   ],
+   "confianca": "nao-verificado"
+  },
+  {
+   "id": "A-012",
+   "de": "sessao-idp:okta-s-77",
+   "para": "proc:wks-001:{G-RUNDLL}",
+   "rel": "precede",
+   "base": "correlacao-temporal",
+   "mecanismo": null,
+   "evidencias": [
+    "E-0003",
+    "E-0004",
+    "E-0011"
+   ],
+   "confianca": "nao-verificado"
+  }
+ ],
+ "lacunas": [
+  {
+   "id": "L-01",
+   "tipo": "necessario-nao-observado",
+   "no": "proc:wks-001:{G-WORD}",
+   "requer": "processo pai",
+   "chave": "{G-EXPLORER}",
+   "dados_que_fechariam": "Sysmon EID 1 de {G-EXPLORER} em wks-001"
+  },
+  {
+   "id": "L-02",
+   "tipo": "telemetria-adulterada",
+   "no": "host:srv-db-01",
+   "a_partir_de": "2026-11-20T10:20:00Z",
+   "cobertura": "insuficiente(adulterada)",
+   "dados_que_fechariam": "forense de disco ou EDR independente do log em srv-db-01"
+  },
+  {
+   "id": "L-03",
+   "tipo": "nao-observavel",
+   "no": "host:wks-002",
+   "cobertura": "insuficiente(sem-fonte)",
+   "requer": "processo que fez o upload",
+   "dados_que_fechariam": "telemetria de endpoint em wks-002"
+  }
+ ],
+ "hipoteses_vetor_entrada": [
+  {
+   "id": "H-01",
+   "texto": "acesso inicial por anexo de e-mail (fatura_1120.docm) aberto no winword",
+   "base": "correlacao-entidade",
+   "suporte": [
+    "E-0001",
+    "E-0002"
+   ],
+   "mecanismo_faltante": "evento de escrita do arquivo (Sysmon EID 11) ou do anexo salvo pelo cliente de e-mail",
+   "status": "aberta"
+  },
+  {
+   "id": "H-02",
+   "texto": "acesso inicial por sessão de IdP com credencial válida (Okta 203.0.113.9)",
+   "base": "correlacao-temporal",
+   "suporte": [
+    "E-0011"
+   ],
+   "contra": [
+    "E-0002: winword abre o .docm do Downloads"
+   ],
+   "status": "aberta"
+  }
+ ],
+ "escopo": {
+  "observado": [
+   {
+    "entidade": "host:srv-db-01",
+    "estado": "comprometido",
+    "base": "relacao-comprovada",
+    "telemetria": [
+     "winevt"
+    ]
+   },
+   {
+    "entidade": "host:srv-db-02",
+    "estado": "desconhecido",
+    "base": null,
+    "telemetria": [
+     "winevt"
+    ]
+   },
+   {
+    "entidade": "host:srv-file-01",
+    "estado": "desconhecido",
+    "base": null,
+    "telemetria": [
+     "nenhuma"
+    ]
+   },
+   {
+    "entidade": "host:wks-001",
+    "estado": "comprometido",
+    "base": "relacao-comprovada",
+    "telemetria": [
+     "sysmon",
+     "winevt"
+    ]
+   },
+   {
+    "entidade": "host:wks-002",
+    "estado": "suspeito",
+    "base": "correlacao-entidade",
+    "telemetria": [
+     "proxy"
+    ]
+   },
+   {
+    "entidade": "identidade:svc-backup",
+    "estado": "comprometido",
+    "base": "relacao-comprovada"
+   },
+   {
+    "entidade": "identidade:usr-a",
+    "estado": "suspeito",
+    "base": "correlacao-entidade"
+   },
+   {
+    "entidade": "identidade:usr-b",
+    "estado": "desconhecido",
+    "base": null
+   }
+  ],
+  "contas_comprometidas": [
+   "svc-backup"
+  ],
+  "potencial": [
+   "srv-db-01",
+   "srv-db-02",
+   "srv-file-01"
+  ],
+  "fila_prospectiva": [
+   {
+    "alvo": "srv-db-02",
+    "situacao": "ausencia-de-evidencia (R-V2), não 'limpo'"
+   },
+   {
+    "alvo": "srv-file-01",
+    "situacao": "nao-varrido",
+    "cobertura": "insuficiente(sem-fonte)"
+   }
+  ],
+  "escopo_fechado": false,
+  "pendencias": [
+   "(a) há nó do escopo sem aresta de entrada explicada por mecanismo",
+   "(d) 2 alvo(s) potencial(is) sem varredura com cobertura verificada",
+   "(c) persistência: nenhum mecanismo identificado nos dados; não afirmar ausência"
+  ]
+ },
+ "vistas": {
+  "timeline": [
+   {
+    "ts": "2026-11-20T09:58:10Z",
+    "E": "E-0001",
+    "fonte": "email-gw",
+    "tipo": "EMAIL_RECEBIDO",
+    "entidade": "usr-a"
+   },
+   {
+    "ts": "2026-11-20T09:59:30Z",
+    "E": "E-0011",
+    "fonte": "okta",
+    "tipo": "USER_LOGIN",
+    "entidade": "usr-a"
+   },
+   {
+    "ts": "2026-11-20T10:00:00Z",
+    "E": "E-0002",
+    "fonte": "sysmon",
+    "tipo": "PROCESS_LAUNCH",
+    "entidade": "wks-001"
+   },
+   {
+    "ts": "2026-11-20T10:00:01Z",
+    "E": "E-0003",
+    "fonte": "sysmon",
+    "tipo": "PROCESS_LAUNCH",
+    "entidade": "wks-001"
+   },
+   {
+    "ts": "2026-11-20T10:00:05Z",
+    "E": "E-0004",
+    "fonte": "sysmon",
+    "tipo": "NETWORK_CONNECTION",
+    "entidade": "wks-001"
+   },
+   {
+    "ts": "2026-11-20T10:07:40Z",
+    "E": "E-0005",
+    "fonte": "sysmon",
+    "tipo": "PROCESS_ACCESS",
+    "entidade": "wks-001"
+   },
+   {
+    "ts": "2026-11-20T10:12:02Z",
+    "E": "E-0006",
+    "fonte": "winevt",
+    "tipo": "4648",
+    "entidade": "wks-001"
+   },
+   {
+    "ts": "2026-11-20T10:12:03Z",
+    "E": "E-0007",
+    "fonte": "winevt",
+    "tipo": "4624",
+    "entidade": "srv-db-01"
+   },
+   {
+    "ts": "2026-11-20T10:12:09Z",
+    "E": "E-0008",
+    "fonte": "winevt",
+    "tipo": "7045",
+    "entidade": "srv-db-01"
+   },
+   {
+    "ts": "2026-11-20T10:20:00Z",
+    "E": "E-0009",
+    "fonte": "winevt",
+    "tipo": "1102",
+    "entidade": "srv-db-01"
+   },
+   {
+    "ts": "2026-11-20T11:40:00Z",
+    "E": "E-0010",
+    "fonte": "proxy",
+    "tipo": "HTTP_UPLOAD",
+    "entidade": "wks-002"
+   }
+  ],
+  "arvore_processos": [
+   "proc:wks-001:{G-WORD} --originou--> proc:wks-001:{G-RUNDLL}"
+  ],
+  "cadeia_lateral": [
+   "proc:wks-001:{G-RUNDLL} --autenticou-em [LogonGuid (4648 no cliente = 4624 no servidor)]--> sessao:srv-db-01:0x3E7A1"
+  ],
+  "matriz_attack": {
+   "TA0002 T1569.002": [
+    {
+     "no": "acao:srv-db-01:E-0008",
+     "evidencias": [
+      "E-0008"
+     ],
+     "versao": "20.1",
+     "justificativa": "execução remota via serviço"
+    }
+   ],
+   "TA0005 T1218.011": [
+    {
+     "no": "proc:wks-001:{G-RUNDLL}",
+     "evidencias": [
+      "E-0003",
+      "E-0004",
+      "E-0005"
+     ],
+     "versao": "20.1",
+     "justificativa": "proxy de execução para ocultar o payload"
+    }
+   ],
+   "TA0006 T1003.001": [
+    {
+     "no": "proc:wks-001:{G-RUNDLL}",
+     "evidencias": [
+      "E-0003",
+      "E-0004",
+      "E-0005"
+     ],
+     "versao": "20.1",
+     "justificativa": "leitura de memória do LSASS"
+    }
+   ],
+   "TA0008 T1078.002": [
+    {
+     "no": "sessao:srv-db-01:0x3E7A1",
+     "evidencias": [
+      "E-0007"
+     ],
+     "versao": "20.1",
+     "justificativa": "credencial de domínio usada para alcançar outro host"
+    }
+   ],
+   "TA0011 T1071.001": [
+    {
+     "no": "proc:wks-001:{G-RUNDLL}",
+     "evidencias": [
+      "E-0003",
+      "E-0004",
+      "E-0005"
+     ],
+     "versao": "20.1",
+     "justificativa": "canal HTTPS de saída do processo malicioso"
+    }
+   ],
+   "TA0112 T1070.001": [
+    {
+     "no": "acao:srv-db-01:E-0009",
+     "evidencias": [
+      "E-0009"
+     ],
+     "versao": "20.1",
+     "justificativa": "limpeza do log de segurança degrada a telemetria a jusante"
+    }
+   ]
+  },
+  "narrativa": [
+   "proc:wks-001:{G-WORD} originou proc:wks-001:{G-RUNDLL} (confirmado; ParentProcessGuid; E-0003) [A-002]",
+   "proc:wks-001:{G-RUNDLL} conectou-a ip:198.51.100.23 (confirmado; ProcessGuid; E-0004) [A-004]",
+   "proc:wks-001:{G-RUNDLL} acessou proc:wks-001:lsass (confirmado; SourceProcessGuid; E-0005) [A-005]",
+   "conta:svc-backup autenticou-em sessao:srv-db-01:0x3E7A1 (confirmado; conta do 4624; E-0007) [A-006]",
+   "proc:wks-001:{G-RUNDLL} autenticou-em sessao:srv-db-01:0x3E7A1 (confirmado; LogonGuid (4648 no cliente = 4624 no servidor); E-0006, E-0007) [A-007]",
+   "sessao:srv-db-01:0x3E7A1 originou acao:srv-db-01:E-0008 (confirmado; SubjectLogonId@host; E-0008) [A-008]",
+   "sessao:srv-db-01:0x3E7A1 originou acao:srv-db-01:E-0009 (confirmado; SubjectLogonId@host; E-0009) [A-009]",
+   "Pista, sem causalidade: host:wks-002 mesma-infraestrutura ip:198.51.100.23 (correlacao-entidade, provavel; E-0010) [A-010]",
+   "Pista, sem causalidade: sessao-idp:okta-s-77 precede proc:wks-001:{G-WORD} (correlacao-temporal, nao-verificado; E-0002, E-0011) [A-011]",
+   "Pista, sem causalidade: sessao-idp:okta-s-77 precede proc:wks-001:{G-RUNDLL} (correlacao-temporal, nao-verificado; E-0003, E-0004, E-0011) [A-012]",
+   "Lacuna L-01 (necessario-nao-observado) em proc:wks-001:{G-WORD}: falta processo pai; fecharia com Sysmon EID 1 de {G-EXPLORER} em wks-001.",
+   "Lacuna L-02 (telemetria-adulterada) em host:srv-db-01: falta dado confiável; fecharia com forense de disco ou EDR independente do log em srv-db-01.",
+   "Lacuna L-03 (nao-observavel) em host:wks-002: falta processo que fez o upload; fecharia com telemetria de endpoint em wks-002."
+  ]
+ }
+}
