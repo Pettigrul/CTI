@@ -108,7 +108,21 @@ _Pendente: [Relatórios e artefatos investigativos por modalidade](https://githu
 
 ## 13. Engenharia de detecção
 
-_Pendente: [Artefatos de engenharia de detecção e validação offline](https://github.com/Pettigrul/CTI/issues/26)._
+Decisão: [Artefatos de engenharia de detecção e validação offline](https://github.com/Pettigrul/CTI/issues/26), [ADR 0004](../adr/0004-artefatos-de-deteccao.md).
+
+**Contrato.**
+
+- Artefato `DET-NNN` em `cases/<id>/deteccoes/DET-NNN-<slug>/`, com `deteccao.yaml`, `logica.plan.yaml`, `nativo/`, `fixtures/` e `testes/`. Tipos `regra` e `consulta-hunt`, com o mesmo contrato.
+- Forma primária: **lógica de referência** no plano do motor local, com os nomes de campo da plataforma-alvo. As formas nativas (YARA-L 2.0, regra ou consulta Datadog, busca UDM) saem sempre desabilitadas. O Sigma é opcional e nunca é caminho de conversão.
+- **Maturidade** calculada (`candidato`, `testado-offline`, `validado-operacionalmente`, `descartado(motivo)`). Os gates G1–G6 são: forma, taxonomia ATT&CK, campos contra o catálogo do alvo, sintaxe nativa, fixtures positiva, negativa e de efetividade de filtro, e paridade. Os hashes da lógica e das formas ligam o teste à versão, e qualquer edição volta o artefato a `candidato`.
+- `pendente_online` é obrigatório em `testado-offline`. O handover é um pacote levado por humano. `validado-operacionalmente` só existe por atestação humana com referência externa, inclusive para `consulta-hunt`, cuja execução no caso fica em `execucoes`.
+- O `detctl` (molde `dorkctl`) roda sem rede. O `check` confere schema, `E-xxxx`, licença e autor de corpus, coerência da maturidade e nenhuma forma habilitada.
+
+**Aceite (Etapa D).**
+- Um `DET` sintético passa de `candidato` a `testado-offline` só com G1–G5 aprovados.
+- Editar a lógica o devolve a `candidato`.
+- Uma forma nativa com `enabled: true` faz o `check` falhar.
+- Não há caminho de código que chame API de escrita.
 
 ## 14. Camadas das regras e segurança
 

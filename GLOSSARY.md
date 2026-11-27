@@ -166,3 +166,23 @@ Veredito ou status de hipótese quando a pergunta não pode ser respondida com o
 
 **Avaliação de atividade**:
 O que um evento, nó ou entidade parece ser: maliciosa, suspeita, benigna ou indeterminada. É distinta da **confiança** da afirmação que a sustenta.
+
+## Engenharia de detecção
+
+**Artefato de detecção**:
+Uma regra ou consulta de hunt reaproveitável produzida por uma **linha de investigação** de C13, com procedência, lógica de referência, formas nativas, fixtures e registro de testes. Vive em `cases/<id>/deteccoes/DET-NNN-*`.
+_Evite_: regra (para o conjunto), candidato (como nome do artefato)
+
+**Lógica de referência**:
+A expressão executável de um **artefato de detecção** no plano do motor local, com os nomes de campo da plataforma-alvo. É a forma que o harness testa contra fixtures.
+_Evite_: lógica neutra, regra-mãe
+
+**Forma nativa**:
+A tradução de um **artefato de detecção** no dialeto da plataforma (YARA-L 2.0, regra ou consulta Datadog, Sigma), entregue sempre desabilitada.
+
+**Maturidade de artefato**:
+O estado calculado de um **artefato de detecção**: candidato, testado offline, validado operacionalmente ou descartado. É eixo separado da **confiança** e da **base epistêmica**, e volta a candidato quando a lógica muda.
+_Evite_: status (da regra), confiança (da regra)
+
+**Atestação operacional**:
+O registro, feito por um humano com referência externa e hash da versão, de que um **artefato de detecção** foi validado fora do harness. É a única via para validado operacionalmente.
