@@ -240,3 +240,18 @@ A gravação de `resultado` e `evidencia` pela própria ferramenta que executou,
 
 **Override justificado**:
 O registro em que o especialista mantém uma afirmação que fere uma regra epistêmica, com justificativa e autor. Fica gravado e aparece nas vistas e no relatório (ADR 0006).
+
+## Conhecimento especializado
+
+**Catálogo de conhecimento**:
+Conjunto versionado de registros de **conhecimento especializado**, compilado de um corpus público (um arquivo por fonte) ou curado pelo harness, cada registro com fonte, URL, versão, licença e estado de verificação.
+_Evite_: base de conhecimento (para o catálogo).
+
+**Cartão de fonte**:
+Registro curado de um log type: campos por plataforma, relógio, chaves de correlação, armadilhas, known-benign, o que não registra e retenção típica.
+
+**Sobreposição de ambiente**:
+Conhecimento do ambiente do banco (parsers, facets, índices, retenção e latência reais, inventário de ativos, limiares de cobertura) fornecido pelo operador, fora do git, que prevalece sobre o **cartão de fonte** público sem reescrevê-lo.
+
+**Índice de conhecimento**:
+Bloco gerado e sempre carregado no `AGENTS.md` que diz que conhecimento existe e com que comando chega.

@@ -179,7 +179,43 @@ _Pendente: [Ciclo investigativo adaptativo](https://github.com/Pettigrul/CTI/iss
 
 ## 10. Skills e conhecimento
 
-_Pendente: [Mapa de skills especializadas e sua profundidade](https://github.com/Pettigrul/CTI/issues/20), [Conhecimento especializado e como chega ao agente](https://github.com/Pettigrul/CTI/issues/21), [Conhecimento entre casos](https://github.com/Pettigrul/CTI/issues/23), [Disponibilidade de capacidades por runtime e por caso](https://github.com/Pettigrul/CTI/issues/34)._
+### Conhecimento
+
+Decisão: [Conhecimento especializado e como chega ao agente](https://github.com/Pettigrul/CTI/issues/21), [ADR 0009](../adr/0009-conhecimento-como-dado.md).
+
+**Contrato.**
+- Conhecimento é dado em `knowledge/`: `catalogo/<classe>/<fonte>.jsonl` (compilado), `curado/` (escrito pelo
+  harness), `ambiente/` (sobreposição do operador, fora do git), `fontes.yaml` (pins e SPDX à mão), `cache/` fora do git.
+- Todo registro de catálogo leva `fonte, url, commit|versao, licenca` e `autor` se DRL. Todo registro curado leva
+  `fontes[{url, lido_em}]` e `verificacao ∈ {nao-verificado, doc, fixture}`. Armadilha exige sintoma e fonte.
+- Um arquivo por fonte; GPL-3.0 e ELv2 nunca no mesmo arquivo; `catalogo/LICENSES/` e `NOTICE` presentes.
+- `kb fetch` (única etapa com rede, por comando) → `kb build` (offline, determinístico) → `manifest.json`
+  (sha256, contagens, descartes, commit, data) → `kb diff`. Nada atualiza sozinho.
+- `kbctl` é só leitura e sem rede: `tecnica, fase, regras, exemplos, campos [--validar], cartao, chave, lol, termo,
+  ameaca, estado`. Saída curta, cada registro com `kb:<fonte>:<id>@<versao>`. `detctl`, motor e grafo usam a mesma biblioteca.
+- ATT&CK v20.1 Enterprise+Mobile com tabela revoked-by/deprecated (original e canônico; divisão marcada ambígua).
+- `chaves.yaml`: `id, prova, sugere, escopo, validade, sentinelas, gerador, caminhos{udm,datadog,nativo}+verificacao,
+  cartoes, estado ∈ {ativa, a-provar}, prova_fixture, fontes`. R-G1 só aceita `ativa`.
+- Cartão de fonte: `plataformas, eventos[campos], relogio, chaves, armadilhas, known_benign, nao_registra,
+  retencao_tipica, latencia_tipica, fontes`. A sobreposição prevalece e não reescreve o cartão.
+- O `AGENTS.md` tem um bloco de índice gerado de `knowledge/indice.yaml`, ≤ 1,5 KB.
+- `kb:` é link, nunca E-id, e não eleva base epistêmica. Achado derivado de regra DRL leva o autor ao relatório.
+- Nenhum dado de ambiente real é versionado; conteúdo OOTB proprietário só por nome e link.
+
+**Aceite (Etapa D).**
+- Dois builds do mesmo pin geram sha256 idênticos; o `doctor` detecta arquivo divergente do manifesto.
+- O teste de schema recusa registro sem licença, DRL sem autor, curado sem fonte e chave citada inexistente.
+- `kbctl tecnica T1562.001` devolve T1685 como canônica; `kbctl campos udm --validar network.ip` devolve inexistente.
+- `kbctl chave ProcessGuid` devolve escopo, sentinelas e caminhos com `verificacao`; chave `a-provar` é recusada por R-G1.
+- Um teste confere que o `kbctl` não abre socket e que o bloco do `AGENTS.md` está em sincronia e ≤ 1,5 KB.
+
+**Aceite (Etapa F).**
+- Eval de ativação nos quatro runtimes, com e sem índice.
+- A taxa de campo inválido em consultas UDM e Datadog geradas cai com `kbctl campos --validar` contra o baseline.
+
+### Skills
+
+_Pendente: [Mapa de skills especializadas e sua profundidade](https://github.com/Pettigrul/CTI/issues/20), [Conhecimento entre casos](https://github.com/Pettigrul/CTI/issues/23), [Disponibilidade de capacidades por runtime e por caso](https://github.com/Pettigrul/CTI/issues/34)._
 
 ## 11. CTI ↔ TH
 
