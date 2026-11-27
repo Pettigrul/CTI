@@ -1,0 +1,67 @@
+# Modelo do .codex/config.toml (o real NÃO é versionado: contém chaves).
+#   cp .codex/config.example.toml .codex/config.toml   e preencha os valores abaixo
+# Instruções do agente: AGENTS.md. Skills: .agents/skills/ (mesmas do Claude Code).
+
+[shell_environment_policy]
+inherit = "core"
+
+# Variáveis visíveis aos comandos de shell (ex.: dorkctl usa SERPER_API_KEY).
+# Preencha só no config.toml local.
+[shell_environment_policy.set]
+VIRUSTOTAL_API_KEY = ""
+SHODAN_API_KEY = ""
+CENSYS_API_KEY = ""
+URLSCAN_API_KEY = ""
+WHOISXMLAPI_KEY = ""
+OTX_API_KEY = ""
+ABUSEIPDB_API_KEY = ""
+ABUSECH_AUTH_KEY = ""
+PULSEDIVE_API_KEY = ""
+HYBRID_API_KEY = ""
+SERPER_API_KEY = ""
+TOR_SOCKS_HOST = "127.0.0.1"
+TOR_SOCKS_PORT = "9050"
+
+[mcp_servers.virustotal]
+command = "npx"
+args = ["-y", "@burtthecoder/mcp-virustotal"]
+env_vars = ["VIRUSTOTAL_API_KEY"]
+
+[mcp_servers.shodan]
+command = "node"
+args = ["./vendor/shodan-mcp-server/build/index.js"]
+env_vars = ["SHODAN_API_KEY"]
+
+[mcp_servers.misp]
+command = "uv"
+args = ["--directory", "./vendor/misp-mcp/server/", "run", "--python", "3.12", "server.py"]
+# Mesmo bloqueio do .claude/settings.json: nada destrutivo nem de gestão de usuário.
+disabled_tools = ["delete_event", "delete_attribute", "delete_object", "delete_tag",
+                  "delete_user", "add_user", "edit_user"]
+
+[mcp_servers.misp.tools.search_by_attribute]
+approval_mode = "approve"
+
+[mcp_servers.dnstwist]
+command = "mcp-dnstwist"
+
+[mcp_servers.mitreattack]
+command = "uvx"
+args = ["--with", "mcp<2", "mitre-mcp"]
+
+[mcp_servers.cti-extra]
+command = "uv"
+args = ["--directory", "./vendor/cti-extra-mcp", "run", "server.py"]
+env_vars = ["CENSYS_API_KEY", "URLSCAN_API_KEY", "WHOISXMLAPI_KEY"]
+
+[mcp_servers.darknet]
+command = "npx"
+args = ["-y", "darknet-mcp-server"]
+env_vars = ["HIBP_API_KEY", "INTELX_API_KEY", "OTX_API_KEY", "ABUSEIPDB_API_KEY", "ABUSECH_AUTH_KEY",
+            "PULSEDIVE_API_KEY", "HUDSONROCK_API_KEY", "VULNERS_API_KEY", "HYBRID_API_KEY",
+            "PHISHTANK_API_KEY", "TOR_SOCKS_HOST", "TOR_SOCKS_PORT"]
+
+[mcp_servers.osint]
+command = "node"
+args = ["./vendor/osint-agent-skills/tools/mcp-server.js"]
+# Lê SHODAN_KEY, VT_API_KEY etc. (nomes diferentes do .env); funciona sem chave.

@@ -1,0 +1,182 @@
+{
+  "results": [
+    {
+      "submitter": {},
+      "canonical": {
+        "task": {
+          "url": "privacy.institutodelfos.life"
+        },
+        "page": {
+          "url": "privacy.institutodelfos.life"
+        }
+      },
+      "task": {
+        "visibility": "public",
+        "method": "api",
+        "domain": "privacy.institutodelfos.life",
+        "apexDomain": "institutodelfos.life",
+        "time": "2026-08-24T13:53:29.170Z",
+        "uuid": "01a0340c-14ab-7576-8268-e9b7358e5220",
+        "url": "http://privacy.institutodelfos.life/"
+      },
+      "stats": {
+        "uniqIPs": 1,
+        "uniqCountries": 1,
+        "dataLength": 18233,
+        "encodedDataLength": 5600,
+        "requests": 2
+      },
+      "page": {
+        "country": "BR",
+        "server": "Apache/2.4.67 (Debian)",
+        "redirected": "https-only",
+        "ip": "72.61.135.136",
+        "apexDomainAgeDays": 1056,
+        "language": "pt",
+        "mimeType": "text/html",
+        "title": "Política de Privacidade | LNO Servicos Médicos (Instituto Delfos)",
+        "url": "https://privacy.institutodelfos.life/",
+        "tlsValidDays": 89,
+        "tlsAgeDays": 32,
+        "ptr": "srv1234333.hstgr.cloud",
+        "domainAgeDays": 236,
+        "tlsValidFrom": "2026-07-23T12:07:59.000Z",
+        "domain": "privacy.institutodelfos.life",
+        "apexDomain": "institutodelfos.life",
+        "asnname": "AS-HOSTINGER Hostinger International Limited, CY",
+        "asn": "AS47583",
+        "tlsIssuer": "YR1",
+        "status": "200"
+      },
+      "labels": [],
+      "_id": "01a0340c-14ab-7576-8268-e9b7358e5220",
+      "_score": null,
+      "sort": [
+        1787579609170,
+        "01a0340c-14ab-7576-8268-e9b7358e5220"
+      ],
+      "result": "https://urlscan.io/api/v1/result/01a0340c-14ab-7576-8268-e9b7358e5220/",
+      "screenshot": "https://urlscan.io/screenshots/01a0340c-14ab-7576-8268-e9b7358e5220.png"
+    },
+    {
+      "submitter": {},
+      "canonical": {
+        "task": {
+          "url": "privacy.institutodelfos.life"
+        },
+        "page": {
+          "url": "privacy.institutodelfos.life"
+        }
+      },
+      "task": {
+        "visibility": "public",
+        "method": "api",
+        "domain": "privacy.institutodelfos.life",
+        "apexDomain": "institutodelfos.life",
+        "time": "2026-08-07T09:47:36.851Z",
+        "uuid": "019fdb9e-da35-7259-8d5e-a0d1d3056801",
+        "url": "http://privacy.institutodelfos.life/"
+      },
+      "stats": {
+        "uniqIPs": 1,
+        "uniqCountries": 1,
+        "dataLength": 18233,
+        "encodedDataLength": 5600,
+        "requests": 2
+      },
+      "page": {
+        "country": "BR",
+        "server": "Apache/2.4.67 (Debian)",
+        "redirected": "https-only",
+        "ip": "72.61.135.136",
+        "apexDomainAgeDays": 1038,
+        "language": "pt",
+        "mimeType": "text/html",
+        "title": "Política de Privacidade | LNO Servicos Médicos (Instituto Delfos)",
+        "url": "https://privacy.institutodelfos.life/",
+        "tlsValidDays": 89,
+        "tlsAgeDays": 14,
+        "ptr": "srv1234333.hstgr.cloud",
+        "domainAgeDays": 219,
+        "tlsValidFrom": "2026-07-23T12:07:59.000Z",
+        "domain": "privacy.institutodelfos.life",
+        "apexDomain": "institutodelfos.life",
+        "asnname": "AS-HOSTINGER Hostinger International Limited, CY",
+        "asn": "AS47583",
+        "tlsIssuer": "YR1",
+        "status": "200"
+      },
+      "labels": [],
+      "_id": "019fdb9e-da35-7259-8d5e-a0d1d3056801",
+      "_score": null,
+      "sort": [
+        1786096056851,
+        "019fdb9e-da35-7259-8d5e-a0d1d3056801"
+      ],
+      "result": "https://urlscan.io/api/v1/result/019fdb9e-da35-7259-8d5e-a0d1d3056801/",
+      "screenshot": "https://urlscan.io/screenshots/019fdb9e-da35-7259-8d5e-a0d1d3056801.png"
+    },
+    {
+      "submitter": {},
+      "canonical": {
+        "task": {
+          "url": "privacy.institutodelfos.life"
+        },
+        "page": {
+          "url": "privacy.institutodelfos.life"
+        }
+      },
+      "task": {
+        "visibility": "public",
+        "method": "api",
+        "domain": "privacy.institutodelfos.life",
+        "apexDomain": "institutodelfos.life",
+        "time": "2026-06-01T06:18:38.423Z",
+        "uuid": "019e81d5-70e3-77dc-bde3-ce23e241a72b",
+        "url": "http://privacy.institutodelfos.life/"
+      },
+      "stats": {
+        "uniqIPs": 1,
+        "uniqCountries": 1,
+        "dataLength": 18233,
+        "encodedDataLength": 5600,
+        "requests": 2
+      },
+      "page": {
+        "country": "BR",
+        "server": "Apache/2.4.67 (Debian)",
+        "redirected": "https-only",
+        "ip": "72.61.135.136",
+        "apexDomainAgeDays": 971,
+        "language": "pt",
+        "mimeType": "text/html",
+        "title": "Política de Privacidade | LNO Servicos Médicos (Instituto Delfos)",
+        "url": "https://privacy.institutodelfos.life/",
+        "tlsValidDays": 89,
+        "tlsAgeDays": 8,
+        "ptr": "srv1234333.hstgr.cloud",
+        "domainAgeDays": 152,
+        "tlsValidFrom": "2026-05-23T20:19:45.000Z",
+        "domain": "privacy.institutodelfos.life",
+        "apexDomain": "institutodelfos.life",
+        "asnname": "AS-HOSTINGER Hostinger International Limited, CY",
+        "asn": "AS47583",
+        "tlsIssuer": "R13",
+        "status": "200"
+      },
+      "labels": [],
+      "_id": "019e81d5-70e3-77dc-bde3-ce23e241a72b",
+      "_score": null,
+      "sort": [
+        1780294718423,
+        "019e81d5-70e3-77dc-bde3-ce23e241a72b"
+      ],
+      "result": "https://urlscan.io/api/v1/result/019e81d5-70e3-77dc-bde3-ce23e241a72b/",
+      "screenshot": "https://urlscan.io/screenshots/019e81d5-70e3-77dc-bde3-ce23e241a72b.png"
+    }
+  ],
+  "total": 3,
+  "took": 62,
+  "has_more": false,
+  "search_date_limit_days": 365
+}

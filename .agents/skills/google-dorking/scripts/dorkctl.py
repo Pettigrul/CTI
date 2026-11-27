@@ -25,7 +25,7 @@ from pathlib import Path
 SKILL_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = SKILL_DIR / "data"
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
-DEFAULT_CASES = PROJECT_ROOT / "research" / "dork-cases"
+DEFAULT_CASES = PROJECT_ROOT / "cases"
 
 SEVERITIES = {"critical": 4, "high": 3, "medium": 2, "low": 1, "info": 0}
 VALUE_OPS = r"allintitle|allinurl|allintext|allinanchor|intitle|inurl|intext|inanchor|site|filetype|ext"

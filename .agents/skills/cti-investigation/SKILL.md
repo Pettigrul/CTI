@@ -25,6 +25,7 @@ Orquestra os MCP servers configurados em `.mcp.json` para investigações de thr
 | `dnstwist` | permutações de domínio (typosquatting, brand abuse) | não |
 | `darknet` | ThreatFox, URLhaus, MalwareBazaar, OTX, GreyNoise, ransomware.live, RansomLook, Tor, blockchain, Vulners, CIRCL onion — sempre grátis; HIBP, AbuseIPDB, IntelligenceX, Hudson Rock, Hybrid Analysis, PhishTank — grátis com limites baixos ou exigem key | parcial |
 | `cti-extra` | `censys_host`/`censys_webproperty`/`censys_certificate` (infra + pivot de certificado), `urlscan_search`/`urlscan_result`/`urlscan_submit` (varredura real de página, screenshot, IOCs contatados), `whois_lookup` (idade/registrar do domínio via WhoisXMLAPI) | sim (por tool) |
+| `osint` | `dns_lookup`, `rdap_lookup_*`, `crt_sh_search`, `wayback_cdx`, `wayback_save`, `shodan_internetdb`, `ipinfo_lookup`, `github_code_search` e outras; metodologia na skill `osint-investigation` | parcial |
 | `mitreattack` | `get_technique_by_id`, `get_techniques_by_tactic`, `get_groups`, `get_techniques_used_by_group`, `get_software`, `get_mitigations` — MITRE ATT&CK estruturado (técnicas, táticas, grupos, mitigações) | não |
 
 ## Fluxo: Domínio
@@ -96,6 +97,12 @@ Este é o fluxo mais valioso para proteção de marca (phishing bancário, apps 
 4. `misp.search_by_tags` — o que já foi correlacionado localmente sobre esse ator.
 5. `mitreattack.get_groups` (para achar o nome exato usado pelo MITRE, ex: "APT29") + `mitreattack.get_techniques_used_by_group` — TTPs conhecidos do grupo, e `mitreattack.get_techniques_mitigated_by_mitigation` pra sugerir mitigação concreta no relatório.
 6. `darknet.ransomwareGroup` / `ransomwareGroupVictims` se for um grupo de ransomware.
+
+## Fluxo: Dorking e OSINT
+
+- Exposição de ativo próprio na web indexada: skill `dork-exposure-audit`.
+- Hipótese de abuso de marca, kit, app falso, citação de IOC, ator ou malware em fontes abertas: skill `dork-threat-hunt`. Volte a esta skill para enriquecer cada candidato.
+- Pessoa, username, telefone, empresa, foto, cripto ou relatório com análise estruturada: skill `osint-investigation`.
 
 ## Registro no MISP
 

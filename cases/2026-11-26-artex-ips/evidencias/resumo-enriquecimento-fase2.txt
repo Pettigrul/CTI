@@ -1,0 +1,371 @@
+====================================================================================================
+143.255.233.181
+ VT: mal=0 susp=0 harmless=0 rep=0 asn=28649 Desktop Sigmanet Comunicacao Multimidia SA cc=BR net=143.255.232.0/22
+     engines: []
+     tags=['proxy'] votes={'harmless': 0, 'malicious': 0} last_mod=1795718039
+ VT resolutions (0): []
+ AbuseIPDB: score=0 reports=1 users=1 last=2026-09-18T11:32:26+00:00 isp=Desktop Sigmanet Comunicação Multimídia SA usage=Fixed Line ISP domain=desktop.com.br host=['143-255-233-181.static.desktop.com.br'] tor=False
+     cats={19: 1}
+     [2026-09-18T11:32:26+00:00] IT cats=[19] 'Fail2Ban: 143.255.233.181 was banned for Aggressive Bad Bot detected by Nginx/Fail2Ban. UA: Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/149.0.0.0 Mobile/15E148 Sa'
+ GreyNoise: {"ip": "143.255.233.181", "noise": false, "riot": false, "message": "IP not observed scanning the internet."}
+ OTX: pulses=0 rep=0
+ OTX pDNS (0): []
+ OTX URLs (0): []
+ ThreatFox: status=no_result
+ URLhaus: status=no_results urls=None
+ Shodan: {'error': 'No information available for that IP.'}
+ InternetDB: {"detail": "No information available"}
+ Censys: as=AS28649 - Desktop Sigmanet Comunicacao Multimidia SA loc=Ribeirão Preto services=[] dns=[]
+     whois net=Desktop Sigmanet Comunicação Multimídia SA org=None cidrs=['143.255.232.0/22'] abuse=[]
+ Pulsedive: risk=None threats=[] feeds=[] err=Indicator not found.
+ ipinfo: 143-255-233-181.static.desktop.com.br Ribeirão Preto/São Paulo AS28649 Desktop Sigmanet Comunicação Multimídia SA
+ RDAP: name=495512 handle=143.255.232.0/22 range=143.255.232.0-143.255.235.255 cc=BR ents=[(['registrant'], ['Desktop Sigmanet Comunicação Multimídia SA']), (['technical'], ['Denio Alves Lindo']), (['abuse'], ['Desktop S/A  Canal de Segurança'])]
+ HybridAnalysis: count=0 res=[] msg=None
+====================================================================================================
+147.161.246.254
+ VT: mal=3 susp=3 harmless=52 rep=0 asn=62044 Zscaler Switzerland GmbH cc=CH net=147.161.244.0/22
+     engines: ['Abusix', 'alphaMountain.ai', 'GreyNoise', 'Gridinsoft', 'Guardpot', 'SOCRadar']
+     tags=[] votes={'harmless': 0, 'malicious': 0} last_mod=1795738600
+     crowdsourced_context: [{"title": "Web application brute-force login attempts", "details": "This IP address has been observed conducting malicious activity across 8 events involving 3 different attack vectors, first seen on 2026-11-25 02:58 UTC and last active on 2026-11-25 02:58 UTC. Observed activity includes: web-interaction activity detected (4 events); Remote command execution over web-interaction (2 events); Web application brute-force login attempts (2 events). Reported by Guardpot.", "severity": "low", "timestamp": 1795575498, "link": "https://threatsummary.guardpot.com/147.161.246.254", "source": "Guardpot"}]
+ VT resolutions (0): []
+   VT comment: 'Attacked honeypots: logged in to an SSH decoy with a guessed password, ran commands in the decoy shell, guessed passwords (9 attempts).\nSeen 2026-11-22 to 2026-11-25 (UTC) on 2 decoys, 30 recorded events, services: ssh, telnet.\nObserved by a Decoyra honeypot fleet. Decoys have no legitimate users, s'
+ AbuseIPDB: score=100 reports=306 users=170 last=2026-11-26T23:55:16+00:00 isp=Zscaler Zurich usage=Data Center/Web Hosting/Transit domain=zscaler.com host=[] tor=False
+     cats={14: 6, 15: 18, 19: 5, 21: 23, 22: 47, 18: 69, 1: 1, 4: 2, 20: 1, 11: 2}
+     [2026-11-26T23:55:16+00:00] AU cats=[14, 15] 'Blocked by os-abuseipdb; 5 hits, proto=tcp, ports=587'
+     [2026-11-26T22:18:53+00:00] US cats=[19, 21] 'Fleet-wide ban from the Ghostfleet 👻. Triggered by scenario: cwy/tpot-web-high.'
+     [2026-11-26T21:40:57+00:00] FR cats=[15, 22] 'Honeypot Finding: SSH intrusion activity on TCP/22; successful login, command, or download activity observed.'
+     [2026-11-26T21:06:47+00:00] FR cats=[18, 22] '2026-11-26T21:06:35.691618+00:00 rbx.updn.io sshd[3409971]: Failed password for root from 147.161.246.254 port 6010 ssh2\n2026-11-26T21:06:33.761872+00:00 rbx.updn.io sshd[3409970]: pam_unix(sshd:auth): authentication fai'
+     [2026-11-26T20:50:48+00:00] DE cats=[21] '(wordpress) Failed wordpress login using wp-login.php or xmlrpc.php'
+     [2026-11-26T18:50:11+00:00] GB cats=[18, 22] 'Bruteforce detected by fail2ban'
+ GreyNoise: {"ip": "147.161.246.254", "noise": true, "riot": false, "classification": "malicious", "name": "unknown", "link": "https://viz.greynoise.io/ip/147.161.246.254", "last_seen": "2026-11-26", "message": "Success"}
+ OTX: pulses=17 rep=0
+     pulse: 'Vultr Bangalore (India) Port Scanning Hosts for 2026-11-25' created=2026-11-26T08:22:24.158000 tags=['vultr', 'portscan', 'scanners', 'honeypot'] adv= mal=[] id=6b07ec4042bf99e383e731b3
+     pulse: 'Vultr Bangalore (India) SSH Bruteforce Hosts for 2026-11-25' created=2026-11-26T08:22:01.916000 tags=['vultr', 'ssh', 'bruteforce', 'honeypot'] adv= mal=[] id=6b07ec29105fe0fdec9fbe75
+     pulse: 'Vultr Tokyo (Japan) Port Scanning Hosts for 2026-11-25' created=2026-11-26T08:21:57.642000 tags=['vultr', 'portscan', 'scanners', 'honeypot'] adv= mal=[] id=6b07ec25dfcafaff0cb70c03
+     pulse: 'Vultr Tokyo (Japan) SSH Bruteforce Hosts for 2026-11-25' created=2026-11-26T08:21:34.801000 tags=['vultr', 'ssh', 'bruteforce', 'honeypot'] adv= mal=[] id=6b07ec0e00dd5bc4a78f75db
+     pulse: 'Vultr Paris (France) Port Scanning Hosts for 2026-11-25' created=2026-11-26T08:20:40.462000 tags=['vultr', 'portscan', 'scanners', 'honeypot'] adv= mal=[] id=6b07ebd80bc7f3a5e472ad99
+     pulse: 'Vultr Bangalore (India) Port Scanning Hosts for 2026-11-24' created=2026-11-25T08:22:22.270000 tags=['vultr', 'portscan', 'scanners', 'honeypot'] adv= mal=[] id=6b069abee60d4d7060971a54
+     pulse: 'Vultr Bangalore (India) SSH Bruteforce Hosts for 2026-11-24' created=2026-11-25T08:22:01.043000 tags=['vultr', 'ssh', 'bruteforce', 'honeypot'] adv= mal=[] id=6b069aa90a5e14b06c68375b
+     pulse: 'Vultr Bangalore (India) Port Scanning Hosts for 2026-11-23' created=2026-11-24T08:23:11.142000 tags=['vultr', 'portscan', 'scanners', 'honeypot'] adv= mal=[] id=6b05496f3971cb379801e4f3
+     pulse: 'Vultr Bangalore (India) SSH Bruteforce Hosts for 2026-11-23' created=2026-11-24T08:22:50.013000 tags=['vultr', 'ssh', 'bruteforce', 'honeypot'] adv= mal=[] id=6b05495a747925ae337b6c2f
+     pulse: 'Vultr Bangalore (India) Port Scanning Hosts for 2026-11-22' created=2026-11-23T08:22:17.772000 tags=['vultr', 'portscan', 'scanners', 'honeypot'] adv= mal=[] id=6b03f7b9208129c452a7601b
+ OTX pDNS (0): []
+ OTX URLs (4): ['https://147.161.246.254/', 'http://147.161.246.254/', 'http://147.161.246.254', 'https://147.161.246.254']
+ ThreatFox: status=no_result
+ URLhaus: status=no_results urls=None
+ Shodan: ports=[53] hostnames=[] domains=[] org=Zscaler Zurich os=None tags=[] vulns=[] last=2026-11-26T23:13:07.370262
+     2026-11-26 53/udp None None title=None cn=None banner='\nRecursion: enabled'
+ InternetDB: {"detail": "No information available"}
+ Censys: as=ZSCALER-EMEA - Zscaler Switzerland GmbH loc=Zürich services=[(53, 'DNS', None)] dns=[]
+     whois net=Zscaler Zurich org=Zscaler Switzerland GmbH cidrs=['147.161.246.0/24'] abuse=['poc-abuse@zscaler.com']
+ Pulsedive: risk=medium threats=[] feeds=['Blocklist.de Blocklist'] err=None
+ ipinfo: None Zürich/Zurich AS62044 Zscaler Switzerland GmbH
+ RDAP: name=ZSCALER-ZRH1 handle=147.161.246.0 - 147.161.246.255 range=147.161.246.0-147.161.246.255 cc=CH ents=[(['administrative', 'technical'], ['Zscaler Operations']), (['registrant'], ['ZSCALER-RIPE-MNT']), (['abuse'], ['Zscaler Abuse Desk'])]
+ HybridAnalysis: count=0 res=[] msg=None
+====================================================================================================
+168.90.124.152
+ VT: mal=0 susp=0 harmless=0 rep=0 asn=264446 MIDIX FIBRA cc=BR net=168.90.124.0/22
+     engines: []
+     tags=[] votes={'harmless': 0, 'malicious': 0} last_mod=1793301137
+ VT resolutions (0): []
+   comm_file 53140ade0b4915c742426c153c7cc1aed1a6384e8913ad2c62bb10f282e07225 53140ade0b4915c742426c153c7cc1aed1a6384e8913ad2c62bb10f282e07225.elf ELF det=41 label=trojan.mirai/gafgyt
+ AbuseIPDB: score=0 reports=0 users=0 last=None isp=NETWORK INTERNET SERVICOS E PROVEDOR LTDA usage=Fixed Line ISP domain=networkinternet.com.br host=[] tor=False
+     cats={}
+ GreyNoise: {"ip": "168.90.124.152", "noise": false, "riot": false, "message": "IP not observed scanning the internet."}
+ OTX: pulses=0 rep=0
+ OTX pDNS (0): []
+ OTX URLs (0): []
+ ThreatFox: status=no_result
+ URLhaus: status=no_results urls=None
+ Shodan: {'error': 'No information available for that IP.'}
+ InternetDB: {"detail": "No information available"}
+ Censys: as=AS264446 - MIDIX FIBRA loc=Paulo Afonso services=[(65088, 'HTTP', None)] dns=[]
+     whois net=NETWORK INTERNET SERVICOS E PROVEDOR LTDA org=None cidrs=['168.90.124.0/22'] abuse=[]
+ Pulsedive: risk=None threats=[] feeds=[] err=API rate limit exceeded: 1 requests per second. Visit pulsedive.com/about/api to view limits and upgrade your plan.
+ ipinfo: None Paulo Afonso/Bahia AS264446 NETWORK INTERNET SERVICOS E PROVEDOR LTDA
+ RDAP: name=272621 handle=168.90.124.0/22 range=168.90.124.0-168.90.127.255 cc=BR ents=[(['registrant'], ['NETWORK INTERNET SERVICOS E PROVEDOR LTDA']), (['technical', 'abuse'], ['REGINALDO ARAUJO NASCIMENTO'])]
+ HybridAnalysis: count=0 res=[] msg=None
+====================================================================================================
+177.104.180.43
+ VT: mal=8 susp=4 harmless=50 rep=-2 asn=53107 EVEO S.A. cc=BR net=177.104.160.0/19
+     engines: ['Criminal IP', 'alphaMountain.ai', 'AlphaSOC', 'BitDefender', 'Certego', 'G-Data', 'GreyNoise', 'Gridinsoft', 'Guardpot', 'Lionic', 'SOCRadar', 'VIPRE']
+     tags=[] votes={'harmless': 0, 'malicious': 2} last_mod=1795734795
+     crowdsourced_context: [{"severity": "low", "details": "This IP address has been observed conducting malicious activity across 31 events involving 2 different attack vectors, first seen on 2026-07-30 07:34 UTC and last active on 2026-09-16 06:45 UTC. Observed activity includes: TCP port scanning / network reconnaissance (29 events); web-interaction activity detected (2 events). Reported by Guardpot.", "timestamp": 1789541109, "title": "Web application brute-force login attempts", "link": "https://threatsummary.guardpot.com/177.104.180.43", "source": "Guardpot"}]
+ VT resolutions (0): []
+   VT comment: 'Observed by TSEC T-Pot honeypot network.\nAttack type: Exploit Attempt.\nServices: brute-force, critical, ddos, exploited-host, ftp, ftp-brute, hacking, http, iot-targeted, port-scan.\nOpenCTI threat score: 86/100.\nIndicator type: IPv4 address.\n\n#honeypot #tpot #exploit #brute_force #critical #ddos #bo'
+   VT comment: 'IOC Type: IPv4\n\nThreat Type: T1595\n\nMITRE ATT&CK: T1595\n\nRelated Tags: malicious-ip, T1595\n\nAnalysis Summary:\nExternal hosts attempted RDP (3389) connections to multiple internal targets (>3 unique destinations), indicating RDP service probing.\n\nDetection Engine: Defensium ATF Quad Engine\n   • DeepC'
+   VT comment: '📌 IOC Type: IPv4\n🔹 Associated Rule Name: PURE7 - Reconnaissance - T1595 - External RDP Recon Detection\n🔹 MITRE ATT&CK: T1595 (Reconnaissance)\n🔹 Related Tags: malicious-ip, T1595\n💬 Description: External hosts attempted RDP (3389) connections to multiple internal targets (>3 unique destinations), indi'
+ AbuseIPDB: score=0 reports=655 users=321 last=2026-10-06T12:00:32+00:00 isp=EVEO S.A. usage=Data Center/Web Hosting/Transit domain=eveo.com.br host=[] tor=False
+     cats={18: 34, 19: 4, 21: 13, 14: 60, 15: 8, 1: 1, 4: 1, 22: 11, 20: 1, 11: 1}
+     [2026-10-06T12:00:28+00:00] DE cats=[18] 'vps-secure / CrowdSec: scan de ports détecté (PortSentry)'
+     [2026-10-05T12:00:18+00:00] DE cats=[18] 'vps-secure / CrowdSec: scan de ports détecté (PortSentry)'
+     [2026-10-04T10:00:36+00:00] DE cats=[18] 'vps-secure / CrowdSec: scan de ports détecté (PortSentry)'
+     [2026-10-03T08:00:37+00:00] DE cats=[18] 'vps-secure / CrowdSec: scan de ports détecté (PortSentry)'
+     [2026-10-02T08:00:26+00:00] DE cats=[18] 'vps-secure / CrowdSec: scan de ports détecté (PortSentry)'
+     [2026-10-01T08:00:24+00:00] DE cats=[18] 'vps-secure / CrowdSec: scan de ports détecté (PortSentry)'
+ GreyNoise: {"ip": "177.104.180.43", "noise": false, "riot": false, "message": "IP not observed scanning the internet."}
+ OTX: pulses=14 rep=0
+     pulse: 'Live Feed HoneyNet' created=2026-06-07T22:03:22.469000 tags=['tpot', 'honeypot'] adv= mal=[] id=6a25eaaa9642df5ba8b23117
+     pulse: 'IPQS Abusive IP List' created=2020-04-17T23:31:36.381000 tags=['ipqualityscore', 'ipqs', 'fraud', 'abuse', 'web attack', 'honeypot', 'bruteforce', 'RDP'] adv= mal=[] id=5e9a3c5860fa419779a2045e
+     pulse: 'Honeypot Data – T-Pot - Sydney, Australia - September 2026' created=2026-09-01T00:30:05.559000 tags=['tpot', 'honeypot', 'sensor-tagged', 'cowrie', 'suricata', 'dionaea', 'honeytrap', 'p0f'] adv= mal=[] id=6a961c8d95654d0b458c8d7d
+     pulse: 'Redishoneypot → Attacker IPs – Australia – September 2026' created=2026-09-01T00:25:08.206000 tags=['tpot', 'honeypot', 'redis', 'database', 'rce', 'botnet', 'scanner', 'replication'] adv= mal=[] id=6a961b648ae790372beac22e
+     pulse: 'Honeypot Data – T-Pot - Sydney, Australia - March 2026' created=2026-03-01T00:30:24.496000 tags=['tpot', 'honeypot', 'sensor-tagged', 'cowrie', 'suricata', 'dionaea', 'honeytrap', 'p0f'] adv= mal=[] id=69a388a0684b0ef823ae2c31
+     pulse: 'Scan port 445 SMB (S3#)' created=2026-09-04T08:57:01.418000 tags=['tcp', 'smb', 'honeypot', 'Malicious IP', 'botnet', 'blacklist', 'scan'] adv= mal=[] id=6a9a87dde56c5213887e012f
+     pulse: 'Vultr Tokyo (Japan) REDIS Bruteforce Hosts for 2026-09-02' created=2026-09-03T08:20:43.417000 tags=['vultr', 'redis', 'bruteforce', 'honeypot'] adv= mal=[] id=6a992ddb68cefcfb9f3c99bb
+     pulse: 'Vultr Tokyo (Japan) Port Scanning Hosts for 2026-09-02' created=2026-09-03T08:20:47.125000 tags=['vultr', 'portscan', 'scanners', 'honeypot'] adv= mal=[] id=6a992ddf0654a787aaa05bf7
+     pulse: 'Ratcarcher Labs honeypot CTI 2026-08-30 03:54Z' created=2026-08-30T03:54:47.857000 tags=['scada', 'ot_security', 'energy', 'industry', 'ratcarcher-labs', 'mutantshield', 'honeypot', 'quality-gated'] adv= mal=[] id=6a93a987136e2589966d4dee
+     pulse: 'DigitalOcean Toronto (CA) Port Scanning Hosts for 2026-08-19' created=2026-08-20T08:20:49.316000 tags=['digital ocean', 'portscan', 'scanners', 'honeypot'] adv= mal=[] id=6a86b8e1b9940a8e73159d79
+ OTX pDNS (0): []
+ OTX URLs (2): ['https://177.104.180.43', 'http://177.104.180.43']
+ ThreatFox: status=no_result
+ URLhaus: status=no_results urls=None
+ Shodan: ports=[80] hostnames=[] domains=[] org=EVEO S.A. os=None tags=[] vulns=[] last=2026-11-14T10:23:07.625336
+     2026-11-14 80/tcp nginx None title='pfSense - Login' cn=None banner='HTTP/1.1 200 OK\r\nServer: nginx\r\nDate: Sat, 14 Nov 2026 10:23:07 GMT\r\nContent-Type: text/html; charset=UTF-8\r\nTransfer-En'
+ InternetDB: {"cpes": ["cpe:/a:jquery:jquery:3.5.1", "cpe:/a:f5:nginx", "cpe:/a:getbootstrap:bootstrap"], "hostnames": [], "ip": "177.104.180.43", "ports": [53, 80], "tags": [], "vulns": []}
+ Censys: as=AS53107 - EVEO S.A. loc=São Paulo services=[] dns=[]
+     whois net=EVEO S.A. org=None cidrs=['177.104.176.0/20'] abuse=[]
+ Pulsedive: risk=medium threats=[] feeds=['Blocklist.de Blocklist', 'Brute Force Hosts'] err=None
+ ipinfo: None São Paulo/São Paulo AS53107 EVEO S.A.
+ RDAP: name=529733 handle=177.104.176.0/20 range=177.104.176.0-177.104.191.255 cc=BR ents=[(['registrant'], ['EVEO S.A.']), (['technical', 'abuse'], ['Security EVEO Cloud'])]
+ HybridAnalysis: count=0 res=[] msg=None
+====================================================================================================
+177.200.36.110
+ VT: mal=0 susp=0 harmless=55 rep=0 asn=266539 LINQ TELECOMUNICACOES cc=BR net=177.200.32.0/20
+     engines: []
+     tags=[] votes={'harmless': 0, 'malicious': 0} last_mod=1795638718
+ VT resolutions (0): []
+ AbuseIPDB: score=0 reports=1 users=1 last=2025-12-02T09:07:24+00:00 isp=LINQ TELECOMUNICACOES usage=Fixed Line ISP domain=linq.net.br host=['177-200-36-110.linqtelecom.com.br'] tor=False
+     cats={14: 1}
+     [2025-12-02T09:07:24+00:00] US cats=[14] 'Blocked by UFW (TCP on 9101)\nSource port: 8949\nTTL: 108\nPacket length: 52\nTOS: 0x08\n\nThis report (for 177.200.36.110) was generated by:\nhttps://github.com/sefinek/UFW-AbuseIPDB-Reporter'
+ GreyNoise: {"ip": "177.200.36.110", "noise": false, "riot": false, "message": "IP not observed scanning the internet."}
+ OTX: pulses=2 rep=0
+     pulse: 'LCIA:HoneyNet:2023' created=2023-01-01T00:00:08.295000 tags=['tsec', 'tpot19', 'honeypot', 'la-safe.org'] adv= mal=[] id=63b0cd08478c346bcbf32bc7
+     pulse: 'LCIA:HoneyNet:February 2023' created=2023-02-01T00:00:36.775000 tags=['tsec', 'tpot19', 'honeypot', 'la-safe.org'] adv= mal=[] id=63d9aba4dde56976554053e2
+ OTX pDNS (0): []
+ OTX URLs (0): []
+ ThreatFox: status=no_result
+ URLhaus: status=no_results urls=None
+ Shodan: {'error': 'No information available for that IP.'}
+ InternetDB: {"detail": "No information available"}
+ Censys: as=AS266539 - LINQ TELECOMUNICACOES loc=Goiânia services=[] dns=[]
+     whois net=LINQ TELECOMUNICACOES org=None cidrs=['177.200.32.0/20'] abuse=[]
+ Pulsedive: risk=None threats=[] feeds=[] err=Indicator not found.
+ ipinfo: 177-200-36-110.linqtelecom.com.br Goiânia/Goiás AS266539 LINQ TELECOMUNICACOES
+ RDAP: name=522134 handle=177.200.32.0/20 range=177.200.32.0-177.200.47.255 cc=BR ents=[(['registrant'], ['LINQ TELECOMUNICACOES']), (['technical'], ['Débora Queiroz de Camargo Rosa']), (['abuse'], ['Rubens Pires Cunha'])]
+ HybridAnalysis: count=0 res=[] msg=None
+====================================================================================================
+186.208.57.173
+ VT: mal=0 susp=0 harmless=0 rep=0 asn=53150 UNIMED SAO JOSE DOS CAMPOS - COOPERATIVA DE TRABAL cc=BR net=186.208.48.0/20
+     engines: []
+     tags=[] votes={'harmless': 0, 'malicious': 0} last_mod=1795743313
+ VT resolutions (0): []
+ AbuseIPDB: score=0 reports=0 users=0 last=None isp=UNIMED SAO JOSE DOS CAMPOS - COOPERATIVA DE TRABAL usage=Commercial domain=unimed.coop.br host=[] tor=False
+     cats={}
+ GreyNoise: {"ip": "186.208.57.173", "noise": false, "riot": false, "message": "IP not observed scanning the internet."}
+ OTX: pulses=0 rep=0
+ OTX pDNS (0): []
+ OTX URLs (0): []
+ ThreatFox: status=no_result
+ URLhaus: status=no_results urls=None
+ Shodan: {'error': 'No information available for that IP.'}
+ InternetDB: {"detail": "No information available"}
+ Censys: as=AS53150 - UNIMED SAO JOSE DOS CAMPOS - COOPERATIVA DE TRABAL loc=São José dos Campos services=[] dns=[]
+     whois net=UNIMED SAO JOSE DOS CAMPOS - COOPERATIVA DE TRABAL org=None cidrs=['186.208.48.0/20'] abuse=[]
+ Pulsedive: risk=None threats=[] feeds=[] err=Indicator not found.
+ ipinfo: None São José dos Campos/São Paulo AS53150 UNIMED SAO JOSE DOS CAMPOS - COOPERATIVA DE TRABAL
+ RDAP: name=143994 handle=186.208.48.0/20 range=186.208.48.0-186.208.63.255 cc=BR ents=[(['registrant'], ['UNIMED SAO JOSE DOS CAMPOS - COOPERATIVA DE TRABAL']), (['technical', 'abuse'], ['Unimed Sao Jose dos Campos'])]
+ HybridAnalysis: count=0 res=[] msg=None
+====================================================================================================
+189.46.100.67
+ VT: mal=0 susp=0 harmless=0 rep=0 asn=27699 TELEFONICA BRASIL S.A cc=BR net=189.46.0.0/15
+     engines: []
+     tags=[] votes={'harmless': 0, 'malicious': 0} last_mod=1611094158
+ VT resolutions (1): ['189-46-100-67.dsl.telesp.net.br']
+   comm_file 9ad6b7a82117fc0039d08fb1be03044cb38ee3e2da000afcabb79eaec93e1b80 Setup.EXE Win32 EXE det=50 label=None
+ AbuseIPDB: score=0 reports=0 users=0 last=None isp=TELEFÔNICA BRASIL S.A usage=Fixed Line ISP domain=telefonica.com.br host=['189-46-100-67.dsl.telesp.net.br'] tor=False
+     cats={}
+ GreyNoise: {"ip": "189.46.100.67", "noise": false, "riot": false, "message": "IP not observed scanning the internet."}
+ OTX: pulses=0 rep=0
+ OTX pDNS (0): []
+ OTX URLs (0): []
+ ThreatFox: status=no_result
+ URLhaus: status=no_results urls=None
+ Shodan: {'error': 'No information available for that IP.'}
+ InternetDB: {"detail": "No information available"}
+ Censys: as=AS27699 - TELEFONICA BRASIL S.A loc=Sumaré services=[] dns=[]
+     whois net=TELEFÔNICA BRASIL S.A org=None cidrs=['189.46.0.0/15'] abuse=[]
+ Pulsedive: risk=None threats=[] feeds=[] err=Indicator not found.
+ ipinfo: 189-46-100-67.dsl.telesp.net.br Sumaré/São Paulo AS27699 TELEFÔNICA BRASIL S.A
+ RDAP: name=96912 handle=189.46.0.0/15 range=189.46.0.0-189.47.255.255 cc=BR ents=[(['registrant'], ['TELEFÔNICA BRASIL S.A']), (['technical'], ['Administração Rede IP Telesp']), (['abuse'], ['CSIRT TELEFONICA BR'])]
+ HybridAnalysis: count=0 res=[] msg=None
+====================================================================================================
+192.141.120.50
+ VT: mal=0 susp=0 harmless=0 rep=0 asn=267466 MVF NETWORK cc=BR net=192.141.120.0/22
+     engines: []
+     tags=['proxy'] votes={'harmless': 0, 'malicious': 0} last_mod=1795718031
+ VT resolutions (0): []
+ AbuseIPDB: score=7 reports=8 users=6 last=2026-11-24T00:47:21+00:00 isp=MVF NETWORK usage=Fixed Line ISP domain=mvftelecom.net.br host=[] tor=False
+     cats={19: 5, 18: 1, 21: 2, 4: 3}
+     [2026-10-17T10:02:25+00:00] FR cats=[19] 'Automated report (2026-10-17T12:02:25+02:00). Scraper detected.'
+     [2026-10-05T12:37:01+00:00] US cats=[19] 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36'
+     [2026-10-01T05:08:27+00:00] US cats=[19] 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36'
+     [2026-09-14T00:56:55+00:00] DE cats=[18, 21] 'Attacks websites by trying to access known vulnerables of plugins, brute-force of backends or probing of administrative tools'
+     [2026-08-25T13:00:08+00:00] US cats=[4, 19] 'Web bot: denial-of-service flood'
+     [2026-06-29T08:41:32+00:00] US cats=[4, 19] 'Web bot: denial-of-service flood'
+ GreyNoise: {"ip": "192.141.120.50", "noise": false, "riot": false, "message": "IP not observed scanning the internet."}
+ OTX: pulses=1 rep=0
+     pulse: 'HTTP Range in small image (S3#)' created=2026-10-01T18:49:16.917000 tags=['tcp', 'http', 'image', 'range', 'honeypot', 'Malicious IP', 'blacklist'] adv= mal=[] id=6abeab2c534193ffa7164d11
+ OTX pDNS (0): []
+ OTX URLs (2): ['https://192.141.120.50', 'http://192.141.120.50']
+ ThreatFox: status=no_result
+ URLhaus: status=no_results urls=None
+ Shodan: {'error': 'No information available for that IP.'}
+ InternetDB: {"detail": "No information available"}
+ Censys: as=AS267466 - MVF NETWORK loc=Iguaí services=[] dns=[]
+     whois net=MVF NETWORK org=None cidrs=['192.141.120.0/22'] abuse=[]
+ Pulsedive: risk=None threats=[] feeds=[] err=Indicator not found.
+ ipinfo: None Iguaí/Bahia AS267466 MVF NETWORK
+ RDAP: name=315211 handle=192.141.120.0/22 range=192.141.120.0-192.141.123.255 cc=BR ents=[(['registrant'], ['MVF NETWORK']), (['technical', 'abuse'], ['Ronaldo Seza'])]
+ HybridAnalysis: count=0 res=[] msg=None
+====================================================================================================
+216.244.66.195
+ VT: mal=1 susp=3 harmless=55 rep=0 asn=23033 Wowrack.com cc=US net=216.244.66.0/23
+     engines: ['alphaMountain.ai', 'AlphaSOC', 'Fortinet', 'Gridinsoft']
+     tags=[] votes={'harmless': 0, 'malicious': 0} last_mod=1795738495
+     crowdsourced_context: [{"timestamp": 1718642024, "title": "Find more information on CrowdSec CTI", "details": "Behaviors: HTTP Exploit / HTTP Scan", "severity": "info", "link": "https://app.crowdsec.net/cti/216.244.66.195", "source": "CrowdSec"}]
+ VT resolutions (0): []
+ AbuseIPDB: score=91 reports=1205 users=66 last=2026-11-24T18:27:22+00:00 isp=Wowrack.com usage=Data Center/Web Hosting/Transit domain=wowrack.com host=[] tor=False
+     cats={19: 27, 10: 1, 21: 62, 15: 49, 18: 23}
+     [2026-11-24T18:27:22+00:00] ES cats=[19] 'BAD BOT - Detected and Blocked.. Matched phrase "dotbot" at REQUEST_HEADERS:User-agent. (1100000-122)'
+     [2026-11-24T12:00:18+00:00] IT cats=[10] 'Port TCP/80 (HTTP Web Service) [Honeypot (B0)]'
+     [2026-11-24T02:29:45+00:00] DE cats=[21, 15] 'Automatic Fail2Ban report from jail plesk-modsecurity: multiple matching events detected.'
+     [2026-11-23T15:35:31+00:00] NL cats=[18] 'Excessive multi-domain requests'
+     [2026-11-22T17:40:41+00:00] DE cats=[21, 15] 'Automatic Fail2Ban report from jail plesk-modsecurity: multiple matching events detected.'
+     [2026-11-21T13:34:01+00:00] DE cats=[21, 15] 'Automatic Fail2Ban report from jail plesk-modsecurity: multiple matching events detected.'
+ GreyNoise: {"ip": "216.244.66.195", "noise": true, "riot": false, "classification": "benign", "name": "Moz DotBot", "link": "https://viz.greynoise.io/ip/216.244.66.195", "last_seen": "2026-11-26", "message": "Success"}
+ OTX: pulses=36 rep=0
+     pulse: 'IOC Records Provided by @NextRayAI' created=2022-10-11T13:14:18.676000 tags=['Nextray', 'cyber security', 'ioc', 'phishing', 'malicious'] adv= mal=[] id=63456c2a30b92337ea1670e0
+     pulse: 'IPSum Malware List' created=2026-11-18T11:18:01.351000 tags=['ipsum threat', 'ip number'] adv= mal=[] id=6afd896cfbd12797a7f4e907
+     pulse: 'IPSum Malware List' created=2026-11-18T11:17:56.841000 tags=['ipsum threat', 'ip number'] adv= mal=[] id=6afd896801aa8d2bfeae2f70
+     pulse: 'Gifted1 Live Perimeter Threat Intelligence Feed' created=2026-06-04T18:00:30.100000 tags=['Scanner', 'Malicious-IP', 'Threat-Intel', 'Blocklist'] adv= mal=[] id=6a21bd3ea24ceb50ffc76437
+     pulse: 'OpenCTI_Export_2026-02' created=2026-02-01T00:00:55.684000 tags=['OpenCTI', 'Automated', '2026-02'] adv= mal=[] id=697e97b7b78ff64d0d1d4852
+     pulse: 'OpenCTI_Export_2026-01' created=2026-01-26T07:26:12.492000 tags=['OpenCTI', 'Automated', '2026-01'] adv= mal=[] id=697717160b5f9564b40ceb0f
+     pulse: 'HoneyPot Connect 01.10.2025' created=2025-09-30T23:08:47.008000 tags=['HoneyNet Connect', '2025', '01.10.2025'] adv= mal=[] id=68dc62ff34d0f2ab1014da50
+     pulse: 'IOCs Industriales' created=2024-03-16T11:29:19.302000 tags=['Nextray', 'cyber security', 'ioc', 'phishing', 'malicious'] adv= mal=[] id=65f5828f8217ecbe6ce3a89b
+     pulse: 'IOCs Industriales' created=2024-03-16T11:28:58.984000 tags=['Nextray', 'cyber security', 'ioc', 'phishing', 'malicious'] adv= mal=[] id=65f5827a4e23b095e5af5f44
+     pulse: 'IOCs Industriales' created=2024-03-16T11:28:48.062000 tags=['Nextray', 'cyber security', 'ioc', 'phishing', 'malicious'] adv= mal=[] id=65f582700d35b0e7c8dd9df8
+ OTX pDNS (0): []
+ OTX URLs (4): ['http://216.244.66.195/', 'https://216.244.66.195/', 'https://216.244.66.195', 'http://216.244.66.195']
+ ThreatFox: status=no_result
+ URLhaus: status=no_results urls=None
+ Shodan: {'error': 'No information available for that IP.'}
+ InternetDB: {"detail": "No information available"}
+ Censys: as=WOW - Wowrack.com loc=Tukwila services=[] dns=[]
+     whois net=Wowrack.com org=Wowrack.com cidrs=['216.244.64.0/19'] abuse=['abuse@wowrack.com']
+ Pulsedive: risk=medium threats=[] feeds=['Blocklist.de Blocklist'] err=None
+ ipinfo: None Tukwila/Washington AS23033 Wowrack.com
+ RDAP: name=WOW-IPV4-NET3 handle=NET-216-244-64-0-1 range=216.244.64.0-216.244.95.255 cc=None ents=[(['registrant'], ['Wowrack.com'])]
+ HybridAnalysis: count=0 res=[] msg=None
+====================================================================================================
+45.165.28.171
+ VT: mal=0 susp=0 harmless=54 rep=0 asn=268655 SERGIO MURILO DOS SANTOS ME cc=BR net=45.165.28.0/22
+     engines: []
+     tags=[] votes={'harmless': 0, 'malicious': 0} last_mod=1795289088
+ VT resolutions (1): ['45-165-28-171.inforlinkce.com.br']
+ AbuseIPDB: score=0 reports=3 users=1 last=2026-08-26T21:14:02+00:00 isp=SERGIO MURILO DOS SANTOS ME usage=Fixed Line ISP domain=inforlinkce.com.br host=['45-165-28-171.inforlinkce.com.br'] tor=False
+     cats={4: 3, 19: 3}
+     [2026-08-26T20:51:46+00:00] US cats=[4, 19] 'Web bot: denial-of-service flood'
+     [2026-07-28T21:08:01+00:00] US cats=[4, 19] 'Web bot: denial-of-service flood'
+     [2026-07-03T12:20:33+00:00] US cats=[4, 19] 'Web bot: denial-of-service flood'
+ GreyNoise: {"ip": "45.165.28.171", "noise": false, "riot": false, "message": "IP not observed scanning the internet."}
+ OTX: pulses=0 rep=0
+ OTX pDNS (0): []
+ OTX URLs (0): []
+ ThreatFox: status=no_result
+ URLhaus: status=no_results urls=None
+ Shodan: {'error': 'No information available for that IP.'}
+ InternetDB: {"detail": "No information available"}
+ Censys: as=AS268655 - SERGIO MURILO DOS SANTOS ME loc=Cariré services=[] dns=[]
+     whois net=SERGIO MURILO DOS SANTOS ME org=None cidrs=['45.165.28.0/22'] abuse=[]
+ Pulsedive: risk=None threats=[] feeds=[] err=Indicator not found.
+ ipinfo: 45-165-28-171.inforlinkce.com.br Cariré/Ceará AS268655 SERGIO MURILO DOS SANTOS ME
+ RDAP: name=346524 handle=45.165.28.0/22 range=45.165.28.0-45.165.31.255 cc=BR ents=[(['registrant'], ['SERGIO MURILO DOS SANTOS ME']), (['technical', 'abuse'], ['ANTONIO JAILSON LOPES DE ARAUJO'])]
+ HybridAnalysis: count=0 res=[] msg=None
+====================================================================================================
+54.197.47.247
+ VT: mal=0 susp=0 harmless=0 rep=0 asn=14618 Amazon.com, Inc. cc=US net=54.196.0.0/15
+     engines: []
+     tags=[] votes={'harmless': 0, 'malicious': 0} last_mod=1789994759
+     cert subj={'CN': 'api.closeable.co'} issuer=Amazon san=['api.closeable.co']
+ VT resolutions (13): ['api.closeable.co', 'core.drivecentric.io', 'login.marketing.adobe.com', 'marketing.adobe.com', 'macui-us-east-1-hapdis.marketing.adobe.com', 'deloitte.marketing.adobe.com', 'stage.evercoreequityfund.com', 'stage.evercorewealthandtrust.com', 'centerpointinteractives.org', 'centerpointsurveys.org', 'nokia.com.co.uk.do_yo.want_to.clash_with.this.www.microsoft.com.there_is_no.place_like.localhost.www.bing.com.count_with_me.cyou.com.now_sudo.rm_rf.ddns.net.we_are_here.again_to_fight.everyone.i_am.the_internet.special_i.give-me.gives', 'com.nokia.com.co.uk.do_yo.want_to.clash_with.this.www.microsoft.com.there_is_no.place_like.localhost.www.bing.com.count_with_me.cyou.com.now_sudo.rm_rf.ddns.net.we_are_here.again_to_fight.everyone.i_am.the_internet.special_i.give-me.gives', 'cloudflare.com.nokia.com.co.uk.do_yo.want_to.clash_with.this.www.microsoft.com.there_is_no.place_like.localhost.www.bing.com.count_with_me.cyou.com.now_sudo.rm_rf.ddns.net.we_are_here.again_to_fight.everyone.i_am.the_internet.special_i.give-me.gives']
+ AbuseIPDB: score=0 reports=0 users=0 last=None isp=Amazon.com, Inc. usage=Data Center/Web Hosting/Transit domain=amazon.com host=['ec2-54-197-47-247.compute-1.amazonaws.com'] tor=False
+     cats={}
+ GreyNoise: {"ip": "54.197.47.247", "noise": false, "riot": false, "message": "IP not observed scanning the internet."}
+ OTX: pulses=0 rep=0
+ OTX pDNS (0): []
+ OTX URLs (0): []
+ ThreatFox: status=no_result
+ URLhaus: status=no_results urls=None
+ Shodan: ports=[264] hostnames=['ec2-54-197-47-247.compute-1.amazonaws.com'] domains=['amazonaws.com'] org=Amazon.com, Inc. os=None tags=['cloud'] vulns=[] last=2026-11-06T23:53:34.867189
+     2026-11-06 264/tcp Check Point Firewall None title=None cn=None banner='Check Point Firewall:\n  Firewall Host: PRDLNXCHECKPOINTEGRESSBKLY-Member-B\n  SmartCenter Host: PRDLNXCHECKPOINTMGMTBKLY'
+ InternetDB: {"detail": "No information available"}
+ Censys: as=AMAZON-AES - Amazon.com, Inc. loc=Ashburn services=[] dns=[]
+     whois net=Amazon.com, Inc. org=Amazon.com, Inc. cidrs=['54.196.0.0/15'] abuse=['trustandsafety@support.aws.com']
+ Pulsedive: risk=None threats=[] feeds=[] err=Indicator not found.
+ ipinfo: ec2-54-197-47-247.compute-1.amazonaws.com Ashburn/Virginia AS14618 Amazon.com, Inc.
+ RDAP: name=AMAZO-ZIAD7 handle=NET-54-196-0-0-1 range=54.196.0.0-54.197.255.255 cc=None ents=[(['registrant'], ['Amazon.com, Inc.'])]
+ HybridAnalysis: count=1 res=[('f75c216bde625f728dfbc3bc4243e1f7618a65311058a2b03a79b67235a689b4', 'no specific threat', None)] msg=None
+====================================================================================================
+72.61.135.136
+ VT: mal=0 susp=0 harmless=53 rep=0 asn=47583 Hostinger International Limited cc=BR net=72.60.0.0/15
+     engines: []
+     tags=['self-signed'] votes={'harmless': 0, 'malicious': 0} last_mod=1795292041
+     cert subj={'CN': 'TRAEFIK DEFAULT CERT'} issuer=None san=['75c90f9ea278e719366a9a4a7410f6e5.a443dbf9e3af55c9d4f0d9bf486cfd81.traefik.default']
+ VT resolutions (26): ['quiz.institutodelfos.life', 'www.delfosalpha.com.br', 'www.institutodelfos.life', 'links.drlucasnicolau.com', 'link.drlucasnicolau.com', 'www.delfosalpha.com', 'delfosalpha.com', 'delfosalpha.com.br', 'app.delfosalpha.com.br', 'drlucasnicolau.com', 'www.drlucasnicolau.com', 'link.institutodelfos.life', 'sup.institutodelfos.life', 'tv.institutodelfos.life', 'links.institutodelfos.life', 'qdrant.institutodelfos.life', 'pdf.institutodelfos.life', 'institutodelfos.life', 'ffmpeg.institutodelfos.life', 'waha.institutodelfos.life', 'privacy.institutodelfos.life', 'chat.institutodelfos.life', 'n8n.institutodelfos.life', 'coolify.institutodelfos.life', 'srv1234333.hstgr.cloud']
+ AbuseIPDB: score=0 reports=0 users=0 last=2025-10-22T13:02:33+00:00 isp=Hostinger Operations UAB usage=Data Center/Web Hosting/Transit domain=hostinger.com host=['srv1234333.hstgr.cloud'] tor=False
+     cats={}
+ GreyNoise: {"ip": "72.61.135.136", "noise": false, "riot": false, "message": "IP not observed scanning the internet."}
+ OTX: pulses=0 rep=0
+ OTX pDNS (4): ['coolify.institutodelfos.life', 'link.institutodelfos.life', 'qdrant.institutodelfos.life', 'waha.institutodelfos.life']
+ OTX URLs (0): []
+ ThreatFox: status=no_result
+ URLhaus: status=no_results urls=None
+ Shodan: {'error': 'No information available for that IP.'}
+ InternetDB: {"detail": "No information available"}
+ Censys: as=AS-HOSTINGER - Hostinger Operations UAB loc=São Paulo services=[] dns=['app.delfosalpha.com.br', 'chat.institutodelfos.life', 'delfosalpha.com', 'delfosalpha.com.br', 'drlucasnicolau.com', 'institutodelfos.life', 'link.drlucasnicolau.com', 'link.institutodelfos.life', 'links.drlucasnicolau.com', 'links.institutodelfos.life']
+     whois net=Hostinger Operations UAB org=Hostinger Operations UAB cidrs=['72.61.128.0/21'] abuse=['abuse@hostinger.com']
+ Pulsedive: risk=None threats=[] feeds=[] err=Indicator not found.
+ ipinfo: srv1234333.hstgr.cloud São Paulo/São Paulo AS47583 Hostinger Operations UAB
+ RDAP: name=HOSTINGER-HOSTING handle=72.61.128.0 - 72.61.135.255 range=72.61.128.0-72.61.135.255 cc=BR ents=[(['administrative', 'technical'], ['Hostinger NOC']), (['registrant'], ['MNT-HOSTINGER']), (['abuse'], ['Abuse-C Role'])]
+ HybridAnalysis: count=0 res=[] msg=None
+====================================================================================================
+82.22.38.99
+ VT: mal=1 susp=0 harmless=55 rep=0 asn=57043 Hostkey B.v. cc=IT net=82.22.38.0/24
+     engines: ['GreyNoise']
+     tags=[] votes={'harmless': 0, 'malicious': 0} last_mod=1795738608
+ VT resolutions (1): ['82-22-38-99.sslip.io']
+ AbuseIPDB: score=3 reports=1 users=1 last=2026-11-16T13:54:18+00:00 isp=HOSTKEY B.V. usage=Data Center/Web Hosting/Transit domain=hostkey.com host=[] tor=False
+     cats={14: 1}
+     [2026-11-14T18:57:53+00:00] US cats=[14] 'firewall port scanning detected. 2 or more observation(s) from 2026-11-14T18:36:02.000Z through 2026-11-14T18:57:53.000Z.'
+ GreyNoise: {"ip": "82.22.38.99", "noise": false, "riot": false, "message": "IP not observed scanning the internet."}
+ OTX: pulses=0 rep=0
+ OTX pDNS (0): []
+ OTX URLs (1): ['http://82.22.38.99/']
+ ThreatFox: status=no_result
+ URLhaus: status=no_results urls=None
+ Shodan: ports=[8291, 5672, 8141, 4369, 8131, 22, 443, 18077] hostnames=[] domains=[] org=HOSTKEY B.V. os=None tags=['open-dir', 'self-signed', 'eol-product'] vulns=['CVE-2026-0864', 'CVE-2026-44839', 'CVE-2026-7210', 'CVE-2025-12781', 'CVE-2009-3720', 'CVE-2023-36632', 'CVE-2026-3644', 'CVE-2026-3087', 'CVE-2024-9287', 'CVE-2026-6019'] last=2026-11-26T05:57:51.047945
+     2026-11-26 5672/tcp RabbitMQ 3.9.27 title=None cn=None banner='AMQP:\n  Protocol Version: 0-9\n  Product: RabbitMQ\n  Product Version: 3.9.27\n  Platform: Erlang/OTP 24.2.1\n  Capabilities'
+     2026-11-26 4369/tcp Erlang Port Mapper Daemon None title=None cn=None banner='Erlang Port Mapper Daemon:\n  nodes:\n    rabbit: 25672'
+     2026-11-25 18077/tcp None None title='Directory listing for /' cn=None banner='HTTP/1.0 200 OK\r\nServer: SimpleHTTP/0.6 Python/3.10.12\r\nDate: Wed, 25 Nov 2026 05:16:16 GMT\r\nContent-type: text/html; ch'
+     2026-11-22 8291/tcp None None title=None cn=None banner='HTTP/1.0 200 OK\r\nServer: BaseHTTP/0.6 Python/3.10.12\r\nDate: Sun, 22 Nov 2026 10:41:58 GMT\r\nContent-Length: 17\r\n\r\n'
+     2026-11-22 8131/tcp None None title=None cn=None banner='HTTP/1.0 200 OK\r\nServer: BaseHTTP/0.6 Python/3.10.12\r\nDate: Sun, 22 Nov 2026 04:55:57 GMT\r\nContent-Type: application/jso'
+     2026-11-21 443/tcp BaseHTTPServer 0.6 title=None cn=82.22.38.99 banner='HTTP/1.1 200 OK\r\nServer: BaseHTTP/0.6 Python/3.10.12\r\nDate: Sat, 21 Nov 2026 14:20:01 GMT\r\nContent-Type: application/jso'
+     2026-11-20 8141/tcp None None title=None cn=None banner='HTTP/1.0 200 OK\r\nServer: BaseHTTP/0.6 Python/3.10.12\r\nDate: Fri, 20 Nov 2026 03:51:23 GMT\r\nContent-Type: text/plain\r\n\r\n'
+     2026-11-19 22/tcp OpenSSH 8.9p1 Ubuntu 3ubuntu0.18 title=None cn=None banner='SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.18\nKey type: ecdsa-sha2-nistp256\nKey: AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAy'
+ InternetDB: {"cpes": ["cpe:/o:canonical:ubuntu_linux", "cpe:/a:openbsd:openssh:8.9p1"], "hostnames": [], "ip": "82.22.38.99", "ports": [22, 443], "tags": ["mptcp"], "vulns": []}
+ Censys: as=HOSTKEY-AS - HOSTKEY B.V. loc=Milan services=[(22, 'SSH', None), (111, 'PORTMAP', None), (631, 'IPP', None), (8080, 'UNKNOWN', None)] dns=['82-22-38-99.sslip.io', 'banking.fitbank.com.br.82-22-38-99.sslip.io', 'cpc96286-lewi18-2-0-cust610.2-4.cable.virginm.net']
+     whois net=HOSTKEY B.V. org=HOSTKEY B.V. cidrs=['82.22.38.0/24'] abuse=['report@abuseradar.com']
+ Pulsedive: risk=None threats=[] feeds=[] err=Indicator not found.
+ ipinfo: None Milan/Lombardy AS57043 HOSTKEY B.V.
+ RDAP: name=NET-82-22-38-0-24 handle=82.22.38.0 - 82.22.38.255 range=82.22.38.0-82.22.38.255 cc=IT ents=[(['administrative', 'technical'], ['HOSTKEY B.V.']), (['registrant'], ['netutils-mnt']), (['registrant'], ['HOSTKEY B.V.']), (['abuse'], ['HOSTKEY B.V.'])]
+ HybridAnalysis: count=0 res=[] msg=None

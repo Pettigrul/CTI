@@ -45,7 +45,7 @@ Cada candidato validado volta como entrada de `cti-investigation`:
 - **Ator:** `mitreattack.get_techniques_used_by_group` e `virustotal.get_collection`.
 - **Família:** `threatfoxSearch` e `bazaarTag`.
 
-Para cada pivô, registre a origem no `evidence-log.md`. Cada nova âncora precisa caber na `--scope-note` do caso; do contrário, peça confirmação. Concluído quando a hipótese estiver confirmada ou descartada, ou quando as lacunas estiverem nomeadas.
+Para cada pivô, registre a origem em `cases/<id>/evidence-log.md`. Cada nova âncora precisa caber na `--scope-note` do caso; do contrário, peça confirmação. Concluído quando a hipótese estiver confirmada ou descartada, ou quando as lacunas estiverem nomeadas.
 
 ## 5. Conclua
 

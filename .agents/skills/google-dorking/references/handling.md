@@ -28,7 +28,7 @@ Consulte este arquivo antes de abrir qualquer resultado.
 | `descartado` | Falso positivo, com o motivo registrado |
 | `pendente` | Depende de aprovação ou acesso; diga de quem |
 
-Corrobore vereditos de atribuição seguindo `osint-agent-skills/knowledge/methodologies/structured-analytic-techniques.md`.
+Corrobore vereditos de atribuição seguindo `vendor/osint-agent-skills/knowledge/methodologies/structured-analytic-techniques.md`.
 
 ## Evidência
 

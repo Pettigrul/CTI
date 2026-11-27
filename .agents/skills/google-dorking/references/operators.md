@@ -1,6 +1,6 @@
 # Operadores e construção de consultas
 
-O Google muda operadores sem aviso. Esta tabela consolida `Dorks/cheatsheet.md`, `osint-agent-skills/knowledge/techniques/google-dorks.md`, pesquisa de 2026-11 e o teste real abaixo. Refaça a calibragem com `dorkctl.py calibrate` quando um operador parecer estranho.
+O Google muda operadores sem aviso. Esta tabela consolida `knowledge/dorks-corpus/cheatsheet.md`, `vendor/osint-agent-skills/knowledge/techniques/google-dorks.md`, pesquisa de 2026-11 e o teste real abaixo. Refaça a calibragem com `dorkctl.py calibrate` quando um operador parecer estranho.
 
 ## Teste real (2026-11-07, Serper em conta gratuita, poucas amostras)
 

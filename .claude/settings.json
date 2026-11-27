@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/.env)",
+      "mcp__misp__delete_event",
+      "mcp__misp__delete_attribute",
+      "mcp__misp__delete_object",
+      "mcp__misp__delete_tag",
+      "mcp__misp__delete_user",
+      "mcp__misp__add_user",
+      "mcp__misp__edit_user"
+    ],
+    "ask": [
+      "mcp__misp__create_event",
+      "mcp__misp__add_attribute",
+      "mcp__misp__create_object",
+      "mcp__misp__publish_event",
+      "mcp__cti-extra__urlscan_submit"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/session-start.sh" }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "mcp__cti-extra__urlscan_submit",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/urlscan-private.py" }
+        ]
+      }
+    ]
+  }
+}

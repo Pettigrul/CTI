@@ -1,0 +1,1 @@
+{"cpes":["cpe:/a:d3.js_project:d3.js","cpe:/a:getbootstrap:bootstrap:4.0.0","cpe:/a:jquery:jquery:3.5.1"],"hostnames":["177-101-41-206.clientes.microtellinternet.com.br"],"ip":"177.101.41.206","ports":[80],"tags":[],"vulns":["CVE-2016-10735","CVE-2018-14041","CVE-2018-14040","CVE-2018-14042"]}

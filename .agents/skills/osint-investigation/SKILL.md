@@ -5,17 +5,17 @@ description: Metodologia OSINT da base osint-agent-skills. Use para investigar p
 
 # Investigação OSINT
 
-A base está em `osint-agent-skills/` (clone de terceiros, sem alterações locais). Aplique a metodologia dela dentro deste harness, mantendo o idioma do usuário e as regras do projeto. `system-prompt.md` define uma persona para agentes dedicados: use-o como referência de método.
+A base está em `vendor/osint-agent-skills/` (clone de terceiros, sem alterações locais). Aplique a metodologia dela dentro deste harness, mantendo o idioma do usuário e as regras do projeto. `system-prompt.md` define uma persona para agentes dedicados: use-o como referência de método.
 
 ## 1. Planeje
 
-Preencha `templates/investigation-plan/scope-definition.md` com sujeito, pergunta, escopo, base legal e pivôs autorizados. Concluído quando a pergunta couber em uma frase e o escopo estiver claro; se não estiver, faça uma única pergunta ao usuário.
+Preencha `case.md` do caso (`cases/<id>/`, ver `AGENTS.md`) com sujeito, pergunta, escopo, base legal e pivôs autorizados, usando `templates/investigation-plan/scope-definition.md` da base como checklist. Concluído quando a pergunta couber em uma frase e o escopo estiver claro; se não estiver, faça uma única pergunta ao usuário.
 
 Antes de investigar uma pessoa, leia `ethics/privacy-guidelines.md` e `ethics/code-of-conduct.md`. Peça aprovação humana para reconhecimento facial, conteúdo de breach além da confirmação de presença, fontes da dark web e pivôs para terceiros não materiais. Recuse perseguição, assédio, doxxing e investigação de menores, conforme esses documentos.
 
 ## 2. Abra só o que o caso pede
 
-| Caso | Leia em `osint-agent-skills/knowledge/` |
+| Caso | Leia em `vendor/osint-agent-skills/knowledge/` |
 |---|---|
 | Domínio | `domains/domain-investigation.md`, `pivot-playbooks/domain-to-infrastructure.md` |
 | IP | `domains/ip-investigation.md`, `pivot-playbooks/ip-to-attribution.md` |
@@ -49,7 +49,7 @@ Para reputação, malware, Shodan completo e VirusTotal, prefira `virustotal`, `
 
 ## 4. Registre e conclua
 
-- Registre cada coleta em `templates/evidence/evidence-log.md`, guardado na pasta do caso. O campo `output_hash` das tools `osint` serve de integridade.
+- Registre cada coleta em `cases/<id>/evidence-log.md` (mesmo formato do `dorkctl`; ver `templates/case/`). O campo `output_hash` das tools `osint` serve de integridade.
 - Rotule cada afirmação como **Confirmed**, **Probable**, **Unverified**, **Inferred** ou **Speculative** (`ethics/anti-hallucination.md`). Sem fonte, a afirmação sai do relatório.
 - Atribuição a ator exige ACH, checagem de premissas e advogado do diabo, com ao menos duas fontes independentes.
 - Entregue com o modelo adequado de `templates/reports/`. Com dois ou mais achados ligados, inclua o grafo de `templates/graphs/mermaid-graph.md`.

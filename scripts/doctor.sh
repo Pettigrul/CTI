@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+# Verificação do harness. Rode no início da sessão e antes de declarar qualquer mudança pronta.
+#   bash scripts/doctor.sh          tudo
+#   bash scripts/doctor.sh --quick  sem a suíte de testes
+# Sai com 1 se algum FAIL. WARN não bloqueia.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+fails=0
+ok()   { printf '  \033[32mPASS\033[0m %s\n' "$*"; }
+warn() { printf '  \033[33mWARN\033[0m %s\n' "$*"; }
+fail() { printf '  \033[31mFAIL\033[0m %s\n' "$*"; fails=$((fails+1)); }
+
+echo "== Ferramentas"
+for t in git python3 node npx uv uvx; do command -v "$t" >/dev/null && ok "$t" || fail "$t ausente"; done
+command -v docker >/dev/null && ok "docker" || warn "docker ausente (dnstwist e MISP local não sobem)"
+
+echo "== Segredos"
+tracked=$(git ls-files | grep -E '(^|/)\.env(\.[^/]*)?$|settings\.local\.json$|^\.codex/config\.toml$|(^|/)\.secrets/' | grep -vE '\.env\.example$|template\.env$' || true)
+[ -z "$tracked" ] && ok "nenhum arquivo de segredo rastreado" || fail "rastreados: $tracked"
+[ -f .env ] && ok ".env presente" || warn ".env ausente (cp .env.example .env)"
+leaks=$(python3 - <<'PY'
+import re, subprocess, pathlib
+env = pathlib.Path(".env")
+vals = []
+if env.exists():
+    for line in env.read_text().splitlines():
+        k, _, v = line.partition("=")
+        if re.search(r"KEY|TOKEN|SECRET|PASS", k) and len(v.strip()) >= 16:
+            vals.append((k, v.strip()))
+files = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], capture_output=True, text=True).stdout.split("\n")
+hits = set()
+for f in filter(None, files):
+    p = pathlib.Path(f)
+    if p.is_file() and p.stat().st_size < 5_000_000:
+        t = p.read_text(errors="ignore")
+        for k, v in vals:
+            if v in t:
+                hits.add(f"{f}:{k}")
+print(" ".join(sorted(hits)))
+PY
+)
+[ -z "$leaks" ] && ok "nenhuma chave do .env em arquivo versionável" || fail "chave do .env em: $leaks"
+
+echo "== Estrutura"
+[ "$(readlink .claude/skills)" = "../.agents/skills" ] && ok ".claude/skills -> .agents/skills" || fail ".claude/skills deve ser symlink para ../.agents/skills"
+for d in .agents/skills/*/; do
+  n=$(basename "$d")
+  grep -q "^name: $n$" "$d/SKILL.md" 2>/dev/null && ok "skill $n" || fail "skill $n: SKILL.md ausente ou name divergente"
+done
+stale=$(git grep -nE 'research/dork-cases|\.Codex/skills|\(\.\./\.\./IPsIoCs' -- ':!cases' ':!docs/research' ':!docs/ROADMAP.md' ':!scripts/doctor.sh' || true)
+[ -z "$stale" ] && ok "sem caminhos antigos" || fail "caminhos antigos: $stale"
+
+echo "== MCP"
+python3 - <<'PY' || fails=$((fails+1))
+import json, os, sys
+cfg = json.load(open(".mcp.json"))["mcpServers"]
+bad = 0
+for name, s in cfg.items():
+    for a in s.get("args", []):
+        if a.startswith("./") and not os.path.exists(a):
+            print(f"  \033[31mFAIL\033[0m {name}: {a} não existe (rode scripts/setup.sh)"); bad = 1
+try:
+    local = json.load(open(".claude/settings.local.json"))
+    both = set(local.get("enabledMcpjsonServers", [])) & set(local.get("disabledMcpjsonServers", []))
+    if both:
+        print(f"  \033[33mWARN\033[0m settings.local.json: habilitado e desabilitado ao mesmo tempo: {', '.join(sorted(both))}")
+except FileNotFoundError:
+    pass
+print(f"  \033[32mPASS\033[0m .mcp.json: {len(cfg)} servidores, caminhos locais conferidos") if not bad else None
+sys.exit(bad)
+PY
+
+echo "== Casos"
+python3 scripts/cases.py check | sed 's/^/  /'; [ "${PIPESTATUS[0]}" -eq 0 ] || fails=$((fails+1))
+
+if [ "${1:-}" != "--quick" ]; then
+  echo "== Testes"
+  if python3 .agents/skills/google-dorking/scripts/test_dorkctl.py >/tmp/.cti-test.$$ 2>&1; then
+    ok "test_dorkctl ($(grep -oE 'Ran [0-9]+ tests' /tmp/.cti-test.$$))"
+  else
+    fail "test_dorkctl"; tail -20 /tmp/.cti-test.$$
+  fi
+  rm -f /tmp/.cti-test.$$
+fi
+
+echo
+[ "$fails" -eq 0 ] && echo "doctor: OK" || { echo "doctor: $fails falha(s)"; exit 1; }

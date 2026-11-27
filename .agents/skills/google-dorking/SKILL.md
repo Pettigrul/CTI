@@ -5,7 +5,7 @@ description: Google dorking com escopo e evidência, usando operadores (site:, f
 
 # Google dorking
 
-Trabalhe a partir da raiz do projeto. O motor é `D=.Codex/skills/google-dorking/scripts/dorkctl.py`; veja as opções com `python3 $D <comando> -h`.
+Trabalhe a partir da raiz do projeto. O motor é `D=.agents/skills/google-dorking/scripts/dorkctl.py`; veja as opções com `python3 $D <comando> -h`.
 
 Todo dork tem uma **âncora**: um domínio autorizado, marca, IOC, ator ou família de malware. O `dorkctl` recusa alvos em sufixo público e só emite dorks do catálogo com `site:<domínio autorizado>`. Pedidos de varredura ampla (toda câmera exposta, todo `.gov`, alvos vulneráveis em massa) ficam de fora: proponha a versão ancorada ao ativo do caso.
 
@@ -16,7 +16,7 @@ Todo dork tem uma **âncora**: um domínio autorizado, marca, IOC, ator ou famí
    - Auditar ativos da organização: siga `dork-exposure-audit`.
    - Caçar abuso de marca, IOC, ator ou malware: siga `dork-threat-hunt`.
    - Consulta avulsa: leia [`references/operators.md`](references/operators.md), escreva a consulta e valide com `lint`.
-3. **Planeje.** `python3 $D plan --case <id> --mode audit|hunt --scope-note "..." [âncoras]` grava `plan.json` e `plan.md` em `research/dork-cases/<id>/`. Veja os pacotes com `packs`; `search --text <regex> --cat <categoria>` encontra dorks no catálogo, e `--catalog-cats` os inclui no plano. Concluído quando `rejected_by_lint` e `skipped_missing_anchor` estiverem explicados.
+3. **Planeje.** `python3 $D plan --case <id> --mode audit|hunt --scope-note "..." [âncoras]` grava `plan.json` e `plan.md` em `cases/<id>/` (o mesmo diretório do caso; crie-o antes com `python3 scripts/cases.py new`). Veja os pacotes com `packs`; `search --text <regex> --cat <categoria>` encontra dorks no catálogo, e `--catalog-cats` os inclui no plano. Concluído quando `rejected_by_lint` e `skipped_missing_anchor` estiverem explicados.
 4. **Execute** pelo primeiro caminho disponível:
    - Com `SERPER_API_KEY` ou `SERPAPI_API_KEY`: `python3 $D run <caso> --backend serper --min-severity high --max-queries 25`. Comece pelas severidades altas e confirme com o usuário antes de gastar cota em planos grandes. A conta gratuita da Serper rejeita `intext:` com HTTP 400: nesse caso acrescente `--drop-intext`, que registra na evidência a consulta realmente enviada.
    - Sem chave: entregue ao usuário os links de `plan.md` e importe os resultados com `ingest <caso> <QID> <arquivo>` (`url<TAB>título<TAB>trecho`).
@@ -31,4 +31,4 @@ Os resultados oscilam entre execuções idênticas, e zero é **inconclusivo**: 
 
 ## Manutenção
 
-Depois de alterar `Dorks/`, rode `scripts/build_catalog.py`. Depois de alterar código ou pacotes, rode `scripts/test_dorkctl.py`. As decisões sobre o material de origem estão em [`references/corpus.md`](references/corpus.md).
+Depois de alterar `knowledge/dorks-corpus/`, rode `scripts/build_catalog.py`. Depois de alterar código ou pacotes, rode `scripts/test_dorkctl.py`. As decisões sobre o material de origem estão em [`references/corpus.md`](references/corpus.md).

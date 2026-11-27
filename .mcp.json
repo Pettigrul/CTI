@@ -88,7 +88,7 @@
     "osint": {
       "command": "node",
       "args": [
-        "./osint-agent-skills/tools/mcp-server.js"
+        "./vendor/osint-agent-skills/tools/mcp-server.js"
       ],
       "env": {
         "SHODAN_KEY": "${SHODAN_API_KEY:-}",

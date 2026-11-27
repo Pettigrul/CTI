@@ -1,0 +1,1 @@
+{"cpes":["cpe:/o:canonical:ubuntu_linux","cpe:/a:openbsd:openssh:8.9p1"],"hostnames":[],"ip":"82.22.38.99","ports":[22,443],"tags":["mptcp"],"vulns":[]}

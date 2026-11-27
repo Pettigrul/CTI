@@ -4,7 +4,7 @@ Este documento explica **como as peças se encaixam** (arquitetura, ciclo de vid
 investigação, cada MCP server, variáveis de ambiente) e **por que o projeto foi montado
 do jeito que foi** (escopo local ao projeto, não global). Para o passo a passo de setup,
 veja [`README.md`](../README.md). Para o *runbook* de investigação (o que chamar em que
-ordem), veja [`SKILL.md`](../.claude/skills/cti-investigation/SKILL.md).
+ordem), veja [`SKILL.md`](../.agents/skills/cti-investigation/SKILL.md).
 
 ## 1. Visão geral
 
@@ -15,7 +15,7 @@ ordem), veja [`SKILL.md`](../.claude/skills/cti-investigation/SKILL.md).
                                         │ lê ao abrir a pasta
               ┌─────────────────────────┼─────────────────────────┐
               ▼                                                   ▼
-   .claude/skills/cti-investigation/                        .mcp.json
+   .agents/skills/cti-investigation/                        .mcp.json
         SKILL.md (instruções)                    (lista de MCP servers do projeto)
               │                                                   │
               │ quando o pedido do usuário bate                   │ Claude Code sobe um
@@ -84,6 +84,7 @@ Pedido: *"investiga esse domínio, parece phishing: pagbank-seguro.com.br"*
 | `cti-extra` | Censys (host/webproperty/certificate), urlscan.io (search/result/submit), WhoisXMLAPI | `uv --directory vendor/cti-extra-mcp run server.py` — custom, escrito pra este projeto | `CENSYS_API_KEY`, `URLSCAN_API_KEY`, `WHOISXMLAPI_KEY` |
 | `mitreattack` | MITRE ATT&CK estruturado (técnicas/táticas/grupos/mitigações) — [Montimage/mitre-mcp](https://github.com/Montimage/mitre-mcp) | `uvx --with "mcp<2" mitre-mcp` | Nenhuma — baixa e cacheia os bundles STIX oficiais do MITRE no primeiro uso |
 | `darknet` | 66 tools / 16 fontes: ThreatFox, URLhaus, MalwareBazaar, OTX, GreyNoise, AbuseIPDB, HIBP, ransomware.live, RansomLook, Tor, blockchain, Vulners, PhishTank, Hudson Rock, Hybrid Analysis, IntelligenceX | `npx -y darknet-mcp-server` | Nenhuma obrigatória — cada fonte paga é opcional e degrada com aviso claro |
+| `osint` | 24 tools: DNS, RDAP, crt.sh, Wayback, InternetDB, ipinfo, GitHub — [frangelbarrera/osint-agent-skills](https://github.com/frangelbarrera/osint-agent-skills) | `node vendor/osint-agent-skills/tools/mcp-server.js` | Nenhuma obrigatória (lê `SHODAN_KEY`, `VT_API_KEY` etc., mapeadas no `.mcp.json`) |
 
 Teste manual de um servidor (útil quando `/mcp` mostra falha de conexão): rode o mesmo
 `command`/`args` do `.mcp.json` diretamente no shell com as env vars exportadas. Se ele
@@ -102,18 +103,24 @@ morrer sozinho ou lançar exceção antes de "ficar esperando", o erro aparece n
 
 `.mcp.json` nunca contém segredo nenhum — só `${VAR}`, que o Claude Code expande a
 partir do ambiente do processo no momento em que sobe cada MCP server. Por isso é
-seguro versionar o `.mcp.json` (se este projeto virar um repo git) mesmo com o time
+seguro versionar o `.mcp.json` mesmo com o time
 inteiro usando o mesmo arquivo.
 
 ## 5. Segurança
 
-- `.env` está no `.gitignore`. Nunca deve ser commitado.
-- O token do GitHub colado numa sessão anterior tem escopo amplo — considere rotacionar
-  se ainda não fez.
-- `urlscan_submit` tem default `visibility: "private"` de propósito — submeter uma URL
-  suspeita como pública alertaria o operador da campanha de que foi detectado.
-- Antes do primeiro `git init` neste diretório, rode `git status` e confirme que `.env`
-  não aparece para ser adicionado.
+- Ficam fora do git (`.gitignore`): `.env*` (exceto `.env.example`), `**/.env`,
+  `**/.secrets/`, `.claude/settings.local.json` e `.codex/config.toml`. O modelo sem
+  segredos do Codex é `.codex/config.example.toml`.
+- **Incidente de 2026-11-27:** o commit `d2e22b0` (já no GitHub) contém chaves reais
+  nesses arquivos. Eles deixaram de ser rastreados, mas o histórico não foi reescrito.
+  Rotacione as chaves (item H-1 de `docs/ROADMAP.md`).
+- `scripts/doctor.sh` falha se um arquivo de segredo voltar a ser rastreado ou se o
+  valor de alguma chave do `.env` aparecer em arquivo versionável (inclusive `cases/`).
+- Guardrails estruturais do Claude Code (`.claude/settings.json`): tools destrutivas e
+  de usuário do MISP negadas, escrita/publicação no MISP e `urlscan_submit` pedem
+  aprovação, e um hook PreToolUse bloqueia `urlscan_submit` com `visibility` diferente
+  de `"private"` (submeter como pública alertaria o operador da campanha). No Codex,
+  `disabled_tools` do `misp` cumpre o primeiro papel.
 
 ## 6. Troubleshooting — casos reais já resolvidos neste projeto
 

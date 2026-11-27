@@ -1,0 +1,1 @@
+{"url_list": [{"url": "http://82.22.38.99/", "date": "2026-02-24T20:15:38", "domain": "", "hostname": "82.22.38.99", "result": {"urlworker": {"http_code": 0}, "safebrowsing": {"matches": []}}, "httpcode": 0, "gsb": [], "encoded": "http%3A//82.22.38.99/"}], "page_num": 1, "limit": 50, "paged": true, "has_next": false, "full_size": 1, "actual_size": 1}

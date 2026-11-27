@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Compile the raw Dorks/ lists into a clean, classified, scored catalog.
+"""Compile the raw knowledge/dorks-corpus/ lists into a clean, classified, scored catalog.
 
-Usage: build_catalog.py [--src Dorks] [--out <skill>/data]
+Usage: build_catalog.py [--src knowledge/dorks-corpus] [--out <skill>/data]
 Output: catalog.jsonl (one dork per line) and stats.json (counts, top URL params).
 Deterministic: same input gives byte-identical output. Standard library only.
 """
@@ -185,7 +185,7 @@ def param_stats(catalog):
 def main():
     root = Path(__file__).resolve().parents[4]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--src", type=Path, default=root / "Dorks")
+    parser.add_argument("--src", type=Path, default=root / "knowledge" / "dorks-corpus")
     parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[1] / "data")
     args = parser.parse_args()
     catalog, dropped, raw_total = build(args.src)

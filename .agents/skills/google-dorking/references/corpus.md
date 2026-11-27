@@ -1,4 +1,4 @@
-# Análise do corpus `Dorks/`
+# Análise do corpus `knowledge/dorks-corpus/`
 
 Contagens atuais: `dorkctl.py stats`. Este arquivo guarda o raciocínio por trás delas (build de 2026-11-07: 32.277 linhas, 19.838 únicas).
 

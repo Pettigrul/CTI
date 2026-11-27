@@ -1,10 +1,22 @@
-# Clones de referência (3,4 GB) — reclonáveis, ver refs.txt
+# --- Segredos: nunca versionar ---
+.env
+.env.*
+!.env.example
+**/.env
+!vendor/misp-docker/template.env
+.claude/settings.local.json
+CLAUDE.local.md
+.codex/config.toml
+**/.secrets/
+
+# --- Clones de referência (3,4 GB) — reclonáveis, ver docs/references.md ---
 refs/
 
-# Artefatos grandes/reprodutíveis
+# --- Artefatos reprodutíveis ---
 .terraform/
 node_modules/
 __pycache__/
+*.pyc
 *.log
 
 # Git original dos clones (renomeado p/ o conteúdo entrar neste repo)
@@ -15,3 +27,4 @@ vendor/misp-docker/files/
 vendor/misp-docker/gnupg/
 vendor/misp-docker/configs/
 vendor/misp-docker/logs/
+vendor/misp-docker/.secrets/
