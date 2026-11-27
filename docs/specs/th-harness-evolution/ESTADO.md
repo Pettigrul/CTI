@@ -24,11 +24,14 @@ Diretiva na íntegra: [`diretiva-2026-11-27.md`](diretiva-2026-11-27.md).
 
 | Ticket | Estado | Observação |
 |---|---|---|
-| [Modalidades de hunting e sua taxonomia](https://github.com/Pettigrul/CTI/issues/2) | fechado | aprovado pelo operador em 2026-11-27; ADR 0001, `GLOSSARY.md` |
+| [Modalidades de hunting e sua taxonomia](https://github.com/Pettigrul/CTI/issues/2) | fechado | aprovado pelo operador em 2026-11-27; ADR 0001 |
+| [Vocabulário de confiança, veredito e resultado](https://github.com/Pettigrul/CTI/issues/3) | fechado | ADR 0002; spec §3 (R-V1..R-V11) |
+| [Contrato de fonte de telemetria com descoberta de capacidades](https://github.com/Pettigrul/CTI/issues/14) | fechado | ADR 0003; spec §6; protótipo em `prototipos/` |
 | [Modelos de cadeia de ataque, estados epistêmicos e formatos de artefato de intrusão](https://github.com/Pettigrul/CTI/issues/35) | pesquisa em andamento | branch `research/attack-chain-models` |
 | [Chaves de correlação, grafos de proveniência e escopo de comprometimento em telemetria](https://github.com/Pettigrul/CTI/issues/36) | pesquisa em andamento | branch `research/attack-chain-correlation` |
-| [Reconstrução de cadeia de ataque: capacidade, composição e grafo de intrusão](https://github.com/Pettigrul/CTI/issues/37) | bloqueado | por 3, 35, 36; bloqueia 13, 15, 17, 18, 20, 21, 24, 25, 27 |
-| [Vocabulário de confiança, veredito e resultado](https://github.com/Pettigrul/CTI/issues/3) | próximo | fronteira |
+| [Em que camada mora cada regra](https://github.com/Pettigrul/CTI/issues/29) | rascunho por subagente | revisar coerência antes de publicar |
+| [Artefatos de engenharia de detecção e validação offline](https://github.com/Pettigrul/CTI/issues/26) | rascunho por subagente | revisar coerência antes de publicar |
+| [Reconstrução de cadeia de ataque: capacidade, composição e grafo de intrusão](https://github.com/Pettigrul/CTI/issues/37) | bloqueado | por 35, 36; bloqueia 13, 15, 17, 18, 20, 21, 24, 25, 27 |
 
 Os demais tickets abertos estão no mapa. A fronteira se consulta com a query de `docs/agents/issue-tracker.md` §"Wayfinding operations".
 
@@ -38,17 +41,21 @@ Cada premissa aponta para o ticket que a assumiu.
 
 - **P-01** ([mapa](https://github.com/Pettigrul/CTI/issues/1)): a diretiva de 2026-11-27 redesenha o destino para incluir implementação e avaliação; o item "a implementação" saiu de **Fora de escopo**.
 - **P-02** (Reconstrução de cadeia de ataque): a abrangência transversal justifica ticket de decisão próprio, que bloqueia os nove tickets afetados para evitar decisões paralelas conflitantes.
+- **P-03 a P-06** ([Vocabulário](https://github.com/Pettigrul/CTI/issues/3)): três rótulos do `AGENTS.md` mantidos; ICD 203 como escala de julgamento; override do vendor só na skill; `tentativa-contida` como veredito próprio.
+- **P-07 a P-09** ([Contrato de fonte](https://github.com/Pettigrul/CTI/issues/14)): primeira entrega executa só `arquivo` e `mock`; biblioteca em Python; principal só como rótulo de papel.
 
 ## 5. Próximos passos
 
-1. Resolver **Vocabulário de confiança, veredito e resultado**, incorporando as distinções epistêmicas da diretiva §1.
+1. Revisar e publicar os rascunhos de 29 e 26 (`res-29.md`, `res-26.md` no scratchpad da sessão; se perdidos, refazer o ticket).
 2. Quando as pesquisas 35 e 36 fecharem, acrescentar as linhas em **Decisões até agora** e resolver **Reconstrução de cadeia de ataque**.
-3. Seguir a fronteira: Em que camada mora cada regra, Artefatos de engenharia de detecção, depois os desbloqueados.
+3. Depois: Catálogo de técnicas (15) → Motor de logs (16) → Representação do estado (13) → Consciência de telemetria (17) → os demais pela fronteira.
 
 ## 6. Problemas encontrados
 
 - `GITHUB_TOKEN` inválido no ambiente (ver §2). Não bloqueia.
+- Push por SSH falha (sem chave no agente). Use HTTPS com a credencial do `gh` (comando no §7).
 
 ## 7. Diário
 
 - 2026-11-27 — Diretiva de autonomia recebida. Glossário e ADR 0001 versionados. Mapa atualizado (destino, notas, fora de escopo). Criados os tickets 35, 36 (pesquisa) e 37 (decisão de reconstrução de cadeia de ataque).
+- 2026-11-27 — Resolvidos Vocabulário (ADR 0002) e Contrato de fonte de telemetria (ADR 0003, protótipo de mock executado: 5 caminhos). Spec central criada em `docs/specs/th-harness-evolution.md`. Push por HTTPS (`git -c credential.helper='!gh auth git-credential' push https://github.com/Pettigrul/CTI.git reorganiza-harness`), porque o SSH não tem chave no agente.
