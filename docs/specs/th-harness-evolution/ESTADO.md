@@ -29,8 +29,8 @@ Diretiva na íntegra: [`diretiva-2026-11-27.md`](diretiva-2026-11-27.md).
 | [Contrato de fonte de telemetria com descoberta de capacidades](https://github.com/Pettigrul/CTI/issues/14) | fechado | ADR 0003; spec §6; protótipo em `prototipos/` |
 | [Modelos de cadeia de ataque, estados epistêmicos e formatos de artefato de intrusão](https://github.com/Pettigrul/CTI/issues/35) | pesquisa em andamento | branch `research/attack-chain-models` |
 | [Chaves de correlação, grafos de proveniência e escopo de comprometimento em telemetria](https://github.com/Pettigrul/CTI/issues/36) | pesquisa em andamento | branch `research/attack-chain-correlation` |
-| [Em que camada mora cada regra](https://github.com/Pettigrul/CTI/issues/29) | rascunho por subagente | revisar coerência antes de publicar |
-| [Artefatos de engenharia de detecção e validação offline](https://github.com/Pettigrul/CTI/issues/26) | rascunho por subagente | revisar coerência antes de publicar |
+| [Em que camada mora cada regra](https://github.com/Pettigrul/CTI/issues/29) | fechado | ADR 0005; spec §14; execução nas issues 30–33 (30, 32, 33 fechadas; 31 aguarda sessão real do agy) |
+| [Artefatos de engenharia de detecção e validação offline](https://github.com/Pettigrul/CTI/issues/26) | fechado | ADR 0004; spec §13; o orquestrador removeu a exceção de `consulta-hunt` que contrariava C13 |
 | [Reconstrução de cadeia de ataque: capacidade, composição e grafo de intrusão](https://github.com/Pettigrul/CTI/issues/37) | bloqueado | por 35, 36; bloqueia 13, 15, 17, 18, 20, 21, 24, 25, 27 |
 
 Os demais tickets abertos estão no mapa. A fronteira se consulta com a query de `docs/agents/issue-tracker.md` §"Wayfinding operations".
@@ -42,13 +42,14 @@ Cada premissa aponta para o ticket que a assumiu.
 - **P-01** ([mapa](https://github.com/Pettigrul/CTI/issues/1)): a diretiva de 2026-11-27 redesenha o destino para incluir implementação e avaliação; o item "a implementação" saiu de **Fora de escopo**.
 - **P-02** (Reconstrução de cadeia de ataque): a abrangência transversal justifica ticket de decisão próprio, que bloqueia os nove tickets afetados para evitar decisões paralelas conflitantes.
 - **P-03 a P-06** ([Vocabulário](https://github.com/Pettigrul/CTI/issues/3)): três rótulos do `AGENTS.md` mantidos; ICD 203 como escala de julgamento; override do vendor só na skill; `tentativa-contida` como veredito próprio.
+- **P-26.1 a P-26.8** ([Detecção](https://github.com/Pettigrul/CTI/issues/26)): sobretudo P-26.1 (`udm.proto` compila em catálogo de campos), P-26.3 (matcher VRL ≈ Logs Explorer, experimental).
+- **P-29.x** ([Camadas](https://github.com/Pettigrul/CTI/issues/29), numeradas P-07 a P-15 no ticket): sobretudo P-08 (`permissions.ask` no agy) e P-13 (perfis `externo`/`interno` expressáveis nos 4 runtimes).
 - **P-07 a P-09** ([Contrato de fonte](https://github.com/Pettigrul/CTI/issues/14)): primeira entrega executa só `arquivo` e `mock`; biblioteca em Python; principal só como rótulo de papel.
 
 ## 5. Próximos passos
 
-1. Revisar e publicar os rascunhos de 29 e 26 (`res-29.md`, `res-26.md` no scratchpad da sessão; se perdidos, refazer o ticket).
-2. Quando as pesquisas 35 e 36 fecharem, acrescentar as linhas em **Decisões até agora** e resolver **Reconstrução de cadeia de ataque**.
-3. Depois: Catálogo de técnicas (15) → Motor de logs (16) → Representação do estado (13) → Consciência de telemetria (17) → os demais pela fronteira.
+1. Quando as pesquisas 35 e 36 fecharem, acrescentar as linhas em **Decisões até agora** e resolver **Reconstrução de cadeia de ataque**.
+2. Depois: Catálogo de técnicas (15) → Motor de logs (16) → Representação do estado (13) → Consciência de telemetria (17) → os demais pela fronteira.
 
 ## 6. Problemas encontrados
 
@@ -59,3 +60,4 @@ Cada premissa aponta para o ticket que a assumiu.
 
 - 2026-11-27 — Diretiva de autonomia recebida. Glossário e ADR 0001 versionados. Mapa atualizado (destino, notas, fora de escopo). Criados os tickets 35, 36 (pesquisa) e 37 (decisão de reconstrução de cadeia de ataque).
 - 2026-11-27 — Resolvidos Vocabulário (ADR 0002) e Contrato de fonte de telemetria (ADR 0003, protótipo de mock executado: 5 caminhos). Spec central criada em `docs/specs/th-harness-evolution.md`. Push por HTTPS (`git -c credential.helper='!gh auth git-credential' push https://github.com/Pettigrul/CTI.git reorganiza-harness`), porque o SSH não tem chave no agente.
+- 2026-11-27 — Resolvidos 26 (ADR 0004) e 29 (ADR 0005), com rascunho por subagente revisado. Etapa D antecipada no que já estava decidido: guard falha fechado, deny fora do hook nos 4 runtimes, urlscan só `private` no servidor; `tests/test_guard.py` (11 testes) entra no `doctor`; `doctor` OK. Issues 30, 32 e 33 fechadas. `.codex/hooks.json` e `.codex/hooks/` apareceram não versionados (criados às 20:21, não por esta sessão); não foram tocados.
