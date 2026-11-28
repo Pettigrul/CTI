@@ -1,0 +1,22 @@
+{
+  "_doc": "Catálogo mínimo de chaves de correlação (subconjunto de knowledge/curado/chaves.yaml, ADR 0009). 'de' é o lado de origem da aresta e 'para' o de destino; os campos são caminhos no registro nativo.",
+  "versao": "0.1",
+  "chaves": [
+    {"id": "ProcessGuid", "estado": "ativa", "rel": "originou", "escopo": "host", "validade": "de_antes_de_para", "tolerancia_s": 0,
+     "de": {"event_id": 1, "campo": "winlog.event_data.ProcessGuid"},
+     "para": {"event_id": 1, "campo": "winlog.event_data.ParentProcessGuid"},
+     "sentinelas": ["{00000000-0000-0000-0000-000000000000}"]},
+    {"id": "ProcessGuid-rede", "estado": "ativa", "rel": "conectou-a", "escopo": "host", "validade": "de_antes_de_para", "tolerancia_s": 0,
+     "de": {"event_id": 1, "campo": "winlog.event_data.ProcessGuid"},
+     "para": {"event_id": 3, "campo": "winlog.event_data.ProcessGuid"},
+     "sentinelas": ["{00000000-0000-0000-0000-000000000000}"]},
+    {"id": "LogonGuid", "estado": "ativa", "rel": "autenticou-em", "escopo": "global", "validade": "janela", "janela_s": 600,
+     "de": {"event_id": 4648, "campo": "winlog.event_data.LogonGuid"},
+     "para": {"event_id": 4624, "campo": "winlog.event_data.LogonGuid"},
+     "sentinelas": ["{00000000-0000-0000-0000-000000000000}"]},
+    {"id": "LogonId@host", "estado": "ativa", "rel": "originou", "escopo": "host", "validade": "de_antes_de_para", "tolerancia_s": 0,
+     "de": {"event_id": 4624, "campo": "winlog.event_data.TargetLogonId"},
+     "para": {"event_id": 4697, "campo": "winlog.event_data.SubjectLogonId"},
+     "sentinelas": ["0x3e7", "0x3e4", "0x3e5"]}
+  ]
+}

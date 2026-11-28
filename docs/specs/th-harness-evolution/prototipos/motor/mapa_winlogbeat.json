@@ -1,0 +1,13 @@
+{
+  "_doc": "Mapa campo nativo -> tipo da camada fina de entidades (ADR 0003), por fonte. É dado, não código.",
+  "fonte": "winlogbeat-sysmon-security", "versao": "0.1",
+  "relogio": {"campo": "@timestamp", "desc": "evento", "fonte_relogio": "host"},
+  "entidades": [
+    {"tipo": "host", "papel": "observador", "campo": "winlog.computer_name"},
+    {"tipo": "usuario", "papel": "principal", "campo": "winlog.event_data.User"},
+    {"tipo": "usuario", "papel": "alvo", "campo": "winlog.event_data.TargetUserName"},
+    {"tipo": "processo", "papel": "principal", "campo": "winlog.event_data.ProcessGuid"},
+    {"tipo": "ip", "papel": "alvo", "campo": "winlog.event_data.DestinationIp"},
+    {"tipo": "sessao", "papel": "alvo", "campo": "winlog.event_data.TargetLogonId"}
+  ]
+}

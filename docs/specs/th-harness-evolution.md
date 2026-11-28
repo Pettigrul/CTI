@@ -150,7 +150,30 @@ Decisão: [Representação do estado da investigação](https://github.com/Petti
 
 ## 6. Fonte de telemetria e motor de logs
 
-Decisão: [Contrato de fonte de telemetria com descoberta de capacidades](https://github.com/Pettigrul/CTI/issues/14), [ADR 0003](../adr/0003-contrato-de-fonte-de-telemetria.md). Protótipo: [`prototipos/fonte_telemetria_mock.py`](th-harness-evolution/prototipos/fonte_telemetria_mock.py). Motor: _pendente_ [Motor de processamento e análise de logs](https://github.com/Pettigrul/CTI/issues/16).
+Decisão: [Contrato de fonte de telemetria com descoberta de capacidades](https://github.com/Pettigrul/CTI/issues/14), [ADR 0003](../adr/0003-contrato-de-fonte-de-telemetria.md). Protótipo: [`prototipos/fonte_telemetria_mock.py`](th-harness-evolution/prototipos/fonte_telemetria_mock.py).
+
+Motor: [Motor de processamento e análise de logs](https://github.com/Pettigrul/CTI/issues/16), [ADR 0013](../adr/0013-motor-local-duckdb-com-oraculo-stdlib.md). Protótipo: [`prototipos/motor/`](th-harness-evolution/prototipos/motor/).
+
+**Contrato do motor.**
+- Biblioteca `motor` (Python) e CLI `motorctl`: `ingerir, reconstruir, perfil, op, tecnica, consulta, bruto, estado`; `--caso` aberto obrigatório.
+- Núcleo `duckdb==2.0.1` (MIT) em `scripts/motor/` com `uv.lock`, instalado por `setup.sh`. Opcionais declarados: `python-evtx`/`evtx_dump`, `drain3`, `networkx`, `L-F`. Sem a dependência: `indisponivel(<dep>)`. Nada GPL/AGPL embutido.
+- Executor stdlib de referência: JSONL/CSV/Zeek TSV, forma comum, `op.perfil`, `op.normalizar-chave`, `op.arestas`, `correlacao.mecanismo`, `estatistica.stacking`, `raridade.prevalencia`, `cobertura.sonda`; ≤ 200 mil eventos; o executor vai declarado no artefato.
+- Sandbox: `enable_external_access=false`; `allowed_directories` = `raw/telemetria/` do caso só na ingestão; consulta `read_only`; extensões fora; `lock_configuration`; memória, threads e timeout (`parcial(timeout)`).
+- Ingestão: bruto imutável em `raw/telemetria/<sha256>`, `evidencia` por autocaptura com contagens (`n_lidos, n_ok, n_rejeitados, n_dup, tz_assumida`). Formato detectado por assinatura; ambíguo → `nao-executado(formato-ambiguo)`. v1: JSONL, JSON, CSV, EVTX, UDM, OCSF, Datadog, Zeek.
+- Normalização: `nativo` intacto + camada fina por `knowledge/curado/mapas/<fonte>.yaml`; tempo com `ts_bruto`, `ts_desc`, `tz_origem`, fidelidade e `relogio`; campo sem mapa listado no perfil, nunca descartado; erro de parse por registro em `rejeitados`; duplicata marcada `dup_de`.
+- Store: `cases/<id>/work/motor.duckdb`, fora do git, reconstruível; tabelas `ingestoes, eventos, rejeitados, entidades, aliases, arestas, series, subconjuntos, templates, meta`. Artefatos em `cases/<id>/artefatos/`, com a regra de git de `raw/telemetria/`.
+- `tecnica <id>@<versao>`: faixas validadas (fora delas, override); `pre_requisito_ausente`; COUNT-FIRST; ordem total; `resultado` + `artefato` pela biblioteca do ledger.
+- `consulta`: forma comum → SQL parametrizado; `duckdb-sql` só com um `SELECT`; sem escrita.
+- Retorno ao contexto: padrão 20 itens / 8 KiB (máximo 100 / 32 KiB), valor ≤ 256 caracteres, `bruto` ≤ 5 × 8 KiB, 200 KiB por caso e sessão (acima pede confirmação). Valores de log em `dado_nao_confiavel{}`, com `Cc`/`Cf` escapados. `recorte_exibicao{omitidos}` ≠ `parcial(truncado)`.
+- O motor não tem rede nem escrita externa. O adaptador `arquivo` delega ao motor; `secops` e `datadog` só leem. Sem MCP na v1.
+
+**Aceite (Etapa D).**
+- Paridade: DuckDB e stdlib geram o mesmo hash de conteúdo do artefato no fixture; o `doctor` falha se divergirem, se o DuckDB estiver fora do lock ou se o smoke de sandbox não recusar leitura fora do caso, `COPY` e `INSTALL`.
+- `reconstruir` reproduz o hash de cada tabela e os mesmos `ev_ref`.
+- No fixture: linha malformada em `rejeitados`, duplicata marcada, fuso assumido contado com `lacuna`, formato ambíguo devolvido como pergunta.
+- Primeira fatia: o cenário do grafo em JSONL nativo → `ingerir` → `perfil` → `correlacao.mecanismo` → `estatistica.stacking` com inventário → `cobertura.sonda` → vistas, nos quatro runtimes; as mesmas arestas causais do protótipo do grafo; zero aresta causal sem mecanismo; sentinelas, sem-par e fora da validade contados; injeção no log devolvida escapada e marcada.
+- Nenhuma resposta passa dos tetos sem declarar; `parcial(truncado)` só com entrada cortada; consulta não `SELECT` sai `nao-executado(so-leitura)`.
+
 
 **Contrato.**
 
