@@ -20,7 +20,7 @@ Diretiva na íntegra: [`diretiva-2026-11-27.md`](diretiva-2026-11-27.md).
 
 ## 3. Etapa corrente
 
-**Etapa A — resolução do mapa.**
+**Etapa A concluída (2026-11-27).** Todos os tickets de decisão estão fechados; resta aberto só o 31 (teste real no agy, agora o `hook-pre-tool` do ADR 0022). **Próxima: Etapa B.**
 
 | Ticket | Estado | Observação |
 |---|---|---|
@@ -46,7 +46,7 @@ Diretiva na íntegra: [`diretiva-2026-11-27.md`](diretiva-2026-11-27.md).
 | [Conhecimento entre casos](https://github.com/Pettigrul/CTI/issues/23) | fechado | ADR 0019 (índice estruturado fora do git); spec §10; protótipo `prototipos/entre_casos/` (só contagens) |
 | [Relatórios e artefatos investigativos por modalidade](https://github.com/Pettigrul/CTI/issues/24) | fechado | ADR 0016 (blocos calculados); spec §12; handover e TLP alinhados aos ADRs 0019/0020 |
 | [Disponibilidade de capacidades por runtime e por caso](https://github.com/Pettigrul/CTI/issues/34) | fechado | ADR 0022 (calculada e medida por `doctor --smoke`); spec §10 |
-| [Como medir que o harness faz huntings melhores](https://github.com/Pettigrul/CTI/issues/27) | em andamento | rascunho por subagente em `scratchpad/res-27.md`; **ADR 0021 reservado**. Próximo livre: 0023 |
+| [Como medir que o harness faz huntings melhores](https://github.com/Pettigrul/CTI/issues/27) | fechado | ADR 0021 (gabarito pontuado sobre o ledger, `scripts/avaliar.py`, K-1..K-10); spec "Avaliação". Próximo ADR livre: 0023 |
 
 Os demais tickets abertos estão no mapa. A fronteira se consulta com a query de `docs/agents/issue-tracker.md` §"Wayfinding operations".
 
@@ -63,7 +63,7 @@ Cada premissa aponta para o ticket que a assumiu.
 
 ## 5. Próximos passos
 
-1. Revisar e publicar Como medir (27, ADR 0021). Com ele fecha a Etapa A, exceto o 31, que espera teste no agy (agora o `hook-pre-tool` do ADR 0022).
+1. Etapa A fechada. A névoa do mapa foi dissolvida (ver o mapa, "Ainda não especificado").
 2. Etapa B: consolidar a spec (coerência entre seções, NFRs, índice de comandos novos: `cases.py disponivel|relacionados|promover|backlog|pacote|revisar|render|relatorio|proximo`, `kbctl`, `motorctl`, `detctl`, `doctor --smoke`).
 3. Etapa C: issues de implementação por leva, na ordem das dependências (ledger → kbctl → motor/fundação → sonda → proximo → render/relatorio → skills leva 0/1).
 4. Toda decisão nova segue o ADR 0006.
@@ -81,3 +81,4 @@ Cada premissa aponta para o ticket que a assumiu.
 - 2026-11-27 — Operador: "não quero travas; uso por especialista em ambiente controlado". ADR 0006 revê o 0005: guard sem fail-closed (falha e argumento fora do padrão viram `ask`), urlscan volta a aceitar as três visibilidades com padrão `private` e confirmação nas outras, perfis e sandbox opcionais. Memória `no-guardrail-locks` gravada.
 - 2026-11-27 — Pesquisas 35 e 36 concluídas. Resolvidos 37 (ADR 0007, C15, grafo de intrusão), 13 (ADR 0008, ledger; o protótipo achou colisão do campo `tipo`), 21 (ADR 0009, rascunho de subagente; número do ADR corrigido de 0008 para 0009; cartão ganhou `latencia_tipica`) e 17 (ADR 0010, sonda; o protótipo corrigiu `sem-campo` × `populacao-parcial`). Comentários "Herdado" postados nos dependentes.
 - 2026-11-27 — Resolvidos 15 (ADR 0011), 18 (ADR 0012), 25 (ADR 0015, protótipo de grounding) e 28 (ADR 0018). Depois 23 (ADR 0019, índice entre casos; protótipo sobre os 6 casos reais imprimiu só contagens: 204 entidades, 21 em mais de um caso), 20 (ADR 0014; frase de modo leve corrigida), 22 (ADR 0020), 19 (ADR 0017; R-A1 restringida ao que o ADR 0018 exige), 24 (ADR 0016; handover e TLP alinhados), 16 (ADR 0013; protótipo reexecutado sem DuckDB) e 34 (ADR 0022). Falha de script no 16 fez o fechamento sair antes do commit; corrigido no commit seguinte, sem perda.
+- 2026-11-27 — Resolvido 27 (ADR 0021). Etapa A concluída. Névoa do mapa registrada como dissolvida. ROADMAP H-5 e H-6 marcados como decididos.
