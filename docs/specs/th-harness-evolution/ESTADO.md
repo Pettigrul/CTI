@@ -20,7 +20,7 @@ Diretiva na íntegra: [`diretiva-2026-11-27.md`](diretiva-2026-11-27.md).
 
 ## 3. Etapa corrente
 
-**Etapas A, B e D concluídas (2026-11-28).** A Etapa C (uma issue por entrega) foi dispensada pela diretiva de implementação de 2026-11-28: a implementação correu numa issue única, [Etapa D](https://github.com/Pettigrul/CTI/issues/38), atualizada por entrega. O que existe e como demonstrar está no §3.1; os gaps que ficaram estão no `docs/ROADMAP.md` (H-12 em diante). O ticket 31 (teste real no agy) segue aberto como `hook-pre-tool`/H-8.
+**Etapas A, B e D concluídas (2026-11-28).** A Etapa C (uma issue por entrega) foi dispensada pela diretiva de implementação de 2026-11-28: a implementação correu numa issue única, [Etapa D](https://github.com/Pettigrul/CTI/issues/38), atualizada por entrega. O que existe e como demonstrar está no §3.1; os gaps que ficaram estão no `docs/ROADMAP.md` (H-16 a H-18: smoke em sessão real, métricas com LLM e revisão dos gabaritos, conferência contra tenant real). O ticket 31 (teste real no agy) segue aberto como `hook-pre-tool`/H-8.
 
 ### 3.1 O que a Etapa D entregou
 
@@ -29,13 +29,13 @@ Diretiva na íntegra: [`diretiva-2026-11-27.md`](diretiva-2026-11-27.md).
 | Fundação: ledger append-only (flock, cadeia `prev`, N1/N2 com `--override`), vocabulário, evento normalizado, filtro comum estrito | `scripts/cti/`, `cases.py add\|evidencia\|render\|ledger\|importar-legado` | `tests/test_ledger.py` |
 | Motor de logs (stdlib e DuckDB com paridade), 13 mapas, COUNT-FIRST, envelope de dado não confiável | `scripts/motorctl`, `scripts/cti/motor/` | `motorctl ingerir\|perfil\|consulta\|bruto` |
 | 31 técnicas no catálogo, todas executáveis, e 14 receitas | `knowledge/curado/tecnicas.yaml`, `scripts/cti/motor/tecnicas/` | `motorctl tecnica`, `kbctl analitica` |
-| Fontes SIEM só leitura (SecOps, Datadog, arquivo, mock) e sonda de cobertura | `scripts/fonte`, `scripts/cti/fonte/`, `scripts/cti/sonda.py` | testes contra mock; `fonte sonda` |
+| Fontes SIEM só leitura (SecOps, Datadog, arquivo, mock com 16 perfis) com a forma comum traduzida para UDM Search e Datadog, e sonda de cobertura | `scripts/fonte`, `scripts/cti/fonte/`, `scripts/cti/sonda.py`, `knowledge/curado/fonte/mock-perfis.yaml` | `fonte executar mock --perfil buraco`; `fonte sonda` |
 | Reconstrução de intrusão (21 chaves, grafo, árvore, lateral, identidade, ATT&CK, escopo C15, Mermaid) | `cases.py reconstruir`, `scripts/cti/reconstrucao/` | `--propor` com semente |
-| Detecção offline (gates G1–G6, YARA-L e Datadog desabilitados) | `scripts/detctl` | `testado-offline` no demo |
+| Detecção offline (gates G1–G6, YARA-L e Datadog desabilitados; `lint`, `estado`, `pacote` de handover, `descartado`) | `scripts/detctl` | `testado-offline` no demo |
 | Ciclo, grounding, relatório por blocos, revisão isolada, ACH | `cases.py proximo\|check\|relatorio\|pacote\|revisar\|ach` | — |
-| Conhecimento, índice entre casos, backlog e handover, disponibilidade | `scripts/kbctl`, `cases.py entre-casos\|backlog\|disponivel` | — |
+| Conhecimento (16 cartões, com golpe do Pix, mão fantasma e conta mula), índice entre casos, backlog e handover, disponibilidade com `doctor --smoke` | `scripts/kbctl`, `cases.py relacionados\|backlog\|handover\|disponivel` | `doctor.sh --smoke claude --plano` |
 | 14 skills com ficha e validador; bloco gerado no `AGENTS.md` | `.agents/skills/`, `scripts/skills_check.py` | `doctor` |
-| Avaliação por gabarito (4 cenários, braço roteirizado e ingênuo, mutações) | `scripts/avaliar.py`, `evals/` | `bash evals/demo.sh` (≈36 s): roteirizado PASS com 0 erro grave; ingênuo FAIL com 7 erros graves |
+| Avaliação por gabarito (4 cenários, braço roteirizado e ingênuo, mutações, IC por bootstrap, D8 com repetições) | `scripts/avaliar.py`, `evals/` | `bash evals/demo.sh` (≈36 s): roteirizado PASS com 0 erro grave; ingênuo FAIL com 7 erros graves |
 
 | Ticket | Estado | Observação |
 |---|---|---|
@@ -102,3 +102,4 @@ Cada premissa aponta para o ticket que a assumiu.
 - 2026-11-27 — Resolvido 27 (ADR 0021). Etapa A concluída. Névoa do mapa registrada como dissolvida. ROADMAP H-5 e H-6 marcados como decididos.
 - 2026-11-27 — Etapa B. `contratos.md` (arquivos, campos obrigatórios do ledger, comandos, vocabulário, força das regras N0–N4, RF-01..RF-28, mudanças no `AGENTS.md` por entrega) e spec §16 (NF-01..NF-16). Revisão de coerência independente: 55 achados (7 bloqueantes), todos tratados. Ficou registrada em [`revisao-coerencia-etapa-b.md`](revisao-coerencia-etapa-b.md). Decisões de consolidação em `contratos.md` §6, e emendas em 16 ADRs. Catálogo C1–C15 com IDs estáveis na spec §2. Glossário restaurado.
 - 2026-11-28 — Diretiva de implementação ("chega de planejamento"). Etapa C dispensada; Etapa D numa issue única (38). Fundação escrita na sessão principal; motor, técnicas, fontes, reconstrução, detecção, ciclo/relatório, conhecimento, skills e avaliação por subagentes em paralelo, integrados e revisados aqui. Limite de uso derrubou 6 agentes no meio; retomados sem perda. A avaliação ponta a ponta achou 7 bugs em ferramentas de outros agentes, corrigidos com regressão. Suíte: 481 passed, 17 skipped; paridade DuckDB 157 passed; `doctor` OK.
+- 2026-11-28 — Gaps H-12 a H-15 fechados por três agentes em paralelo, integrados aqui: mock com 16 perfis e forma comum traduzida para SecOps/Datadog (§6.18), `detctl lint|estado|pacote|descartado` (§6.17), cartões de fraude Pix/mão fantasma/conta mula, `avaliar.py` com IC por bootstrap e D8. Técnicas `comparacao.*` implementadas (31/31). `doctor --smoke <runtime>` com MCP falso e controle positivo, testado contra runtime falso; a execução real usa a conta de LLM do operador e não foi feita (H-16).
