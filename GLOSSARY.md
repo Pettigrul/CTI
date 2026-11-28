@@ -329,3 +329,16 @@ O `skill.yaml` ao lado do SKILL.md, lido só por máquina. Declara as capacidade
 
 **Eval de ativação**:
 Medição, por runtime, de se uma skill dispara nos pedidos que deveria e não captura os das irmãs, com e sem a skill.
+
+## CTI ↔ TH
+
+**Abstract**:
+Registro barato de uma ideia de hunt no backlog: gatilho de inteligência, hipótese ABLE, superfície, prioridade e requisitos. Só vira caso quando é selecionado.
+_Evite_: ideia solta, ticket (para o abstract)
+
+**Handover**:
+Entrega tipada do desfecho de uma linha para IR, detecção, CTI, coleta, vulnerabilidades ou backlog, com destino, dono e estado. O harness propõe e o especialista entrega.
+
+**Superfície**:
+Onde a evidência de uma ameaça aparece para o banco: `corporativo`, `canal-digital` ou `externo`. É obrigatória no abstract.
+

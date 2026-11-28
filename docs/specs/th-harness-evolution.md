@@ -401,7 +401,38 @@ Decisão: [Conhecimento entre casos](https://github.com/Pettigrul/CTI/issues/23)
 
 ## 11. CTI ↔ TH
 
-_Pendente: [Interoperabilidade CTI↔TH](https://github.com/Pettigrul/CTI/issues/22)._
+Decisão: [Interoperabilidade CTI↔TH: da inteligência à hipótese e de volta](https://github.com/Pettigrul/CTI/issues/22), [ADR 0020](../adr/0020-cti-th-backlog-e-handover.md).
+
+**Contrato.**
+- **Requisitos** em `knowledge/ambiente/requisitos.yaml` (fora do git):
+  - PIR: `id`, `texto`, `decisao_que_apoia`, `dono`, `revisar_em`;
+  - SIR: `id`, `pir`, `texto`;
+  - EEI: `id`, `sir`, `texto`, `requisito_telemetria`.
+
+  A linha cita esses requisitos em `motivadores`. O desfecho marca o PIR como `satisfeito`, `parcial` ou `lacuna-de-coleta`.
+- **Backlog** `cases/backlog.jsonl` (biblioteca do ledger):
+  - registro `abstract` (AB-NNNN): `gatilho{tipo_objeto, ref}`, `hipotese_abstrata{comportamento, local, evidencia, ator?}`, `superficie ∈ {corporativo, canal-digital, externo}`, `prioridade{fatores, escore}`, `requisitos`, `revisar_em`;
+  - estados `novo | selecionado | adiado | descartado(motivo)`;
+  - comandos `cases.py new --de-abstract`, `cases.py backlog` (lista os vencidos).
+- **Derivação** em `knowledge/curado/cti-para-hunt.yaml`: objeto → forma de hipótese, gatilho de prioridade, EEI, semente, candidato a detecção, armadilha.
+  - Ator vira pacote, uma hipótese por TTP, e a prioridade não descarta TTP.
+  - IOC vira varredura (C5).
+  - Campanha leva a janela dela.
+  - KEV vira retrohunt que começa antes da divulgação.
+- **Priorização:** fatores preenchidos pelo LLM com justificativa; escore por pesos do vocabulário; reordenação por `decisao`. Não altera base epistêmica.
+- **PEAK:** Prepare = abstract + linha + pré-registro + sonda; Execute = ciclo; Act = handovers + backlog + relatório. Os entregáveis do PEAK formam a checklist de `encerrar`.
+- **Desfecho da linha:** desfecho, escopo com denominador e janela, fontes com cobertura, data, `revisar_quando`, `consumo_cti ∈ {sighting-positivo, nao-observado-escopado, requisito-de-coleta, nenhum}`.
+- **Handover** (`artefato`, `tipo_artefato: handover`): `destino ∈ {ir, de, cti, coleta, vuln, backlog}`, `dono`, `conteudo[ids]`, `estado ∈ {proposto, entregue, aceito, recusado}`. O harness propõe e o especialista entrega.
+- **MISP:**
+  - entra só afirmação `observado`/`relacao-comprovada` com confiança `confirmado` ou `provavel` que passa em G-1 a G-3, com `<caso>/<id>` no comentário, TLP mais restrito e confirmação por `get_event_by_id`;
+  - não entram hipótese, pista, atribuição sem G-6 e hunt negativo;
+  - o que vem do MISP entra como `evidencia` com avaliação C6 e não eleva base.
+
+**Aceite (Etapa D).**
+- `new --de-abstract` cria a linha com motivador.
+- Um abstract de ator gera um pacote com uma hipótese por TTP.
+- O exportador MISP recusa hipótese e hunt negativo e põe o TLP mais restrito.
+- Teste contra o MISP local do `vendor/misp-docker`, nunca contra instância real.
 
 ## 12. Relatórios, artefatos e grounding
 
