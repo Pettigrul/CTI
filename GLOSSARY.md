@@ -319,3 +319,13 @@ O índice gerado, fora do git, de entidades normalizadas para os casos e registr
 **Promoção**:
 A passagem explícita, registrada como `decisao`, de hipótese, receita, armadilha, known-benign ou chave de um caso para `knowledge/curado/`, com `origem: caso:<id>`.
 
+## Skills
+
+**Skill de plataforma**:
+Skill que ensina a consultar uma plataforma de dialeto próprio (descoberta de schema, sintaxe, limites, validação, leitura do zero) sem servir capacidade. Compõe-se com uma skill de capacidade ou de composição. Exemplos: `google-dorking`, `secops`.
+
+**Ficha de skill**:
+O `skill.yaml` ao lado do SKILL.md, lido só por máquina. Declara as capacidades servidas e a maturidade, a composição ou a plataforma, as técnicas, os cartões, as chaves e as ameaças usados, e as ferramentas requeridas. O índice é gerado dela.
+
+**Eval de ativação**:
+Medição, por runtime, de se uma skill dispara nos pedidos que deveria e não captura os das irmãs, com e sem a skill.

@@ -335,7 +335,46 @@ Decisão: [Conhecimento especializado e como chega ao agente](https://github.com
 
 ### Skills
 
-_Pendente: [Mapa de skills especializadas e sua profundidade](https://github.com/Pettigrul/CTI/issues/20), [Disponibilidade de capacidades por runtime e por caso](https://github.com/Pettigrul/CTI/issues/34)._
+Decisão: [Mapa de skills especializadas e sua profundidade](https://github.com/Pettigrul/CTI/issues/20), [ADR 0014](../adr/0014-skills-por-capacidade-sobre-plataforma.md).
+
+**Contrato.**
+- **Eixos:** método, capacidade e composição, que declaram `serve`; e plataforma, que não serve capacidade. A tarefa
+  carrega no máximo três: método, capacidade ou composição, e plataforma.
+- **Teste de existência:** gatilho próprio, procedimento próprio e limites cumpridos. Do contrário, a candidata vira
+  cartão, receita, `ameacas/` ou `references/dominio-*.md`.
+- **Mapa v0** (14):
+  - método: `ciclo-investigativo`;
+  - capacidade: `hunt-telemetria`, `engenharia-deteccao`, `cti-investigation`, `osint-investigation`,
+    `dork-exposure-audit`, `dork-threat-hunt`;
+  - composição: `reconstrucao-intrusao`, `hunt-campanha`, `fraude-canal-cliente`;
+  - plataforma: `google-dorking`, `logs-fornecidos`, `secops`, `datadog`.
+  - C1 a C15 têm ao menos uma skill.
+- **SKILL.md**, nesta ordem: descrição-gatilho com roteamento negativo; 3 a 7 armadilhas (sintoma → causa → correção);
+  chamadas iniciais (`cases.py proximo`, `kbctl …`); árvore de decisão; procedimento com "concluído quando";
+  interpretação com ao menos um exemplo executável; suficiência operacional e classes de pivô; ponteiros condicionais.
+- **Fora da skill:** campos, IDs, chaves, known-benign e parâmetros (no `kbctl`); limiares e orçamentos (no
+  vocabulário; nenhum número repetido); regras (no ledger, no `check` e em `policy.json`).
+- **Limites:** `description` ≤ 500 caracteres, soma ≤ 6 KB; SKILL.md ≤ 250 linhas e ≤ 16 KB; references a um
+  nível, com sumário acima de 100 linhas, no máximo três por tarefa.
+- **Ficha** `skill.yaml`: `serve[{capacidade, maturidade}]`, `composicao|plataforma`,
+  `usa{tecnicas, cartoes, chaves, ameacas}`, `requer`, `evals`. Os comandos são extraídos do corpo.
+- **Índice gerado:** bloco `skills` no `AGENTS.md` (≤ 1,5 KB, por `sync-agents.py`) e `kbctl capacidade <Cn>`.
+- **Evals:** `evals/gatilhos.json` (positivos e `trap_for`) e `evals/evals.json` (≥ 3 casos, com e sem a skill).
+- **Entrega:** leva 0 (ficha, `doctor`, migração das 5, baseline de ativação); leva 1 (`ciclo-investigativo`,
+  `hunt-telemetria`, `logs-fornecidos`, `reconstrucao-intrusao`); leva 2 (`secops`, `datadog`,
+  `engenharia-deteccao`, `hunt-campanha`); leva 3 (`fraude-canal-cliente`). Uma skill só entra com os comandos
+  que cita existindo.
+
+**Aceite (Etapa D).**
+- O `doctor` falha com limite estourado, ID ou comando citado inexistente, reference aninhada, ficha fora do schema,
+  bloco do `AGENTS.md` fora de sincronia e exemplo cuja saída diverge do fixture.
+- `kbctl capacidade C8` lista `reconstrucao-intrusao` com a maturidade e as técnicas de `serve_a`.
+
+**Aceite (Etapa F).**
+- Ativação por runtime ≥ 0,8 nos positivos e ≤ 0,1 de captura indevida (P-20.4), e delta positivo com a skill
+  nos `evals.json` das levas 0 e 1.
+
+_Disponibilidade por runtime: pendente em [Disponibilidade de capacidades por runtime e por caso](https://github.com/Pettigrul/CTI/issues/34)._
 
 ### Entre casos
 
