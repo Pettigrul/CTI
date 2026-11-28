@@ -311,3 +311,11 @@ Bloco do relatório entre marcadores `<!-- gerado:<nome> -->` produzido do ledge
 O princípio de que o que o `check` exige ao concluir depende do tipo de afirmação (positiva, negativa, causal, veredito, atribuição, escopo), e não da modalidade nem de um modo declarado.
 _Evite_: modo leve (como dispensa de regra)
 
+## Entre casos
+
+**Índice entre casos**:
+O índice gerado, fora do git, de entidades normalizadas para os casos e registros em que aparecem, com avaliação, base, TLP, status e papel. Não guarda texto livre.
+
+**Promoção**:
+A passagem explícita, registrada como `decisao`, de hipótese, receita, armadilha, known-benign ou chave de um caso para `knowledge/curado/`, com `origem: caso:<id>`.
+

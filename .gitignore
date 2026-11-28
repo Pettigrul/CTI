@@ -31,3 +31,6 @@ vendor/misp-docker/gnupg/
 vendor/misp-docker/configs/
 vendor/misp-docker/logs/
 vendor/misp-docker/.secrets/
+
+# Índice entre casos (gerado, ADR 0019)
+cases/.indice/

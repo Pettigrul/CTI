@@ -335,7 +335,30 @@ Decisão: [Conhecimento especializado e como chega ao agente](https://github.com
 
 ### Skills
 
-_Pendente: [Mapa de skills especializadas e sua profundidade](https://github.com/Pettigrul/CTI/issues/20), [Conhecimento entre casos](https://github.com/Pettigrul/CTI/issues/23), [Disponibilidade de capacidades por runtime e por caso](https://github.com/Pettigrul/CTI/issues/34)._
+_Pendente: [Mapa de skills especializadas e sua profundidade](https://github.com/Pettigrul/CTI/issues/20), [Disponibilidade de capacidades por runtime e por caso](https://github.com/Pettigrul/CTI/issues/34)._
+
+### Entre casos
+
+Decisão: [Conhecimento entre casos](https://github.com/Pettigrul/CTI/issues/23), [ADR 0019](../adr/0019-indice-entre-casos.md). Protótipo: [`prototipos/entre_casos/`](th-harness-evolution/prototipos/entre_casos/).
+
+**Contrato.**
+- **Índice** `cases/.indice/entidades.jsonl`: gerado por `cases.py index` e fora do git. Cada entrada traz `{tipo, valor_normalizado, caso, registro, avaliacao, base, confianca, data, tlp, status_caso, papel ∈ {adversaria, vitima, ativo-proprio, terceiro, desconhecido}, origem ∈ {ledger, texto-legado}}`, sem texto livre.
+- **Consulta:** `cases.py relacionados <caso> [--entidade]`, só sob demanda. Depois de haver hipótese na linha, mostra também as hipóteses refutadas.
+- **Citação** `<caso>/<id>`. **R-X1:** a base original vale só para o caso de origem; sobre o caso atual, o teto é `provavel`. Caso de origem aberto → `provisoria`; registro substituído → recusado por G-2.
+- **Artefatos reaproveitáveis** (baseline, prevalência, frequência de aresta): valem dentro de `validade{janela, fonte, denominador}`, nunca como cobertura.
+- **Hunt negativo:** entra no índice com subescopo, janela e `valido_ate`.
+- **Promoção:** `cases.py promover` → `knowledge/curado/` com `origem: caso:<id>`, `verificacao` e uma `decisao`.
+- **Hipótese de outro caso:** entra como `concorrente`.
+- **TLP:**
+  - RED aparece só como existência de correspondência;
+  - citar conteúdo de TLP mais restrito num relatório de TLP mais aberto → aviso no `check`.
+- **Injeção:** texto de outro caso só por pedido explícito, delimitado como dado. O `status` trunca e marca o texto livre.
+
+**Aceite (Etapa D).**
+- O índice de um caso novo vem só do ledger.
+- `relacionados` separa `ativo-proprio` das correspondências de ameaça.
+- Citar afirmação de outro caso como `Confirmado` sobre o caso atual é recusado sem override.
+- TLP:RED não expõe IDs.
 
 ## 11. CTI ↔ TH
 
