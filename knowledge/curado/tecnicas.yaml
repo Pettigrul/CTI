@@ -699,7 +699,7 @@ tecnicas:
     armadilhas: ["sentinela casada cria arestas em massa", "escopo da chave (host, boot)"]
     controle: {positivo: "processo pai e filho ligados por processo.guid", negativo: "GUID sentinela não gera aresta"}
     onda: 1
-    referencias: ["https://github.com/Pettigrul/CTI/issues/15", docs/adr/0009]
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15"]
   - id: correlacao.tolerante
     nome: Junção tolerante por entidade e tempo
     versao: "1.0"
@@ -798,7 +798,7 @@ tecnicas:
       positivo: semente com 2 saltos devolve os vizinhos por mecanismo
       negativo: teto de nós respeitado e contado
     onda: 1
-    referencias: ["https://github.com/Pettigrul/CTI/issues/15", docs/adr/0007]
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15"]
   - id: grafo.rastreio-tras
     nome: Rastreamento para trás
     versao: "1.0"
@@ -823,7 +823,7 @@ tecnicas:
       positivo: processo filho rastreado até o primeiro pai com mecanismo
       negativo: pista sem mecanismo vira fronteira, não é seguida
     onda: 1
-    referencias: ["https://github.com/Pettigrul/CTI/issues/15", docs/adr/0007]
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15"]
   - id: grafo.rastreio-frente
     nome: Rastreamento para frente
     versao: "1.0"
@@ -851,7 +851,7 @@ tecnicas:
       positivo: nó comprometido propaga para os filhos por mecanismo dentro do orçamento
       negativo: orçamento respeitado, podados contados, pistas não seguidas
     onda: 1
-    referencias: ["https://github.com/Pettigrul/CTI/issues/15", docs/adr/0007]
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15"]
   - id: grafo.deteccoes
     nome: Grafo de detecções (RapSheet, HSG)
     versao: "1.0"
@@ -903,7 +903,7 @@ tecnicas:
       positivo: execução remota sem credencial observada abre lacuna necessario-nao-observado
       negativo: requisito com provedor observado não abre lacuna
     onda: 1
-    referencias: ["https://github.com/Pettigrul/CTI/issues/15", docs/adr/0007]
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15"]
   - id: grafo.alcance-acesso
     nome: Alcance em grafo de acesso
     versao: "1.0"
@@ -1059,7 +1059,7 @@ tecnicas:
       positivo: evento de controle presente dá verificada(positivo)
       negativo: fonte sem o campo dá insuficiente(sem-campo)
     onda: 1
-    referencias: ["https://github.com/Pettigrul/CTI/issues/15", "docs/specs/th-harness-evolution.md §8"]
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15"]
 
 estrategias:
   - id: afunilar

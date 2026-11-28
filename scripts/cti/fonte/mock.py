@@ -8,7 +8,7 @@ parcial, adulteração, restrição de leitura, cota, timeout e credencial ausen
     fonte executar mock --perfil buraco --caso C --passo P --consulta '{"filtro": {"classe": "processo"}}'
     fonte sonda --fonte mock --perfil buraco --caso C --passo P --escopo '{"entidade": "host", "janela": "…", …}'
 
-Os cinco caminhos do protótipo (`prototipos/fonte_telemetria_mock.py`): `completo`; `parcial(truncado)` (perfil
+Os cinco caminhos do contrato de fonte: `completo`; `parcial(truncado)` (perfil
 `truncado`); lacuna (perfis de falha e de cobertura, pela sonda); campo fora do schema (perfil `sem-campo`, filtro
 no campo não registrado → `nao-executado(validacao)`); validação que exigiria escrita (regra YARA-L ou dialeto de
 regra → `nao-executado(validacao)`). O `sem-permissao` de catálogo é o perfil `catalogo-sem-permissao`.
@@ -199,7 +199,7 @@ def _desembrulhar(x):
 class FonteMock(Fonte):
     nome = "mock"
     plataforma = "mock"
-    REFERENCIAS = ("knowledge/curado/fonte/mock-perfis.yaml", "docs/adr/0003-contrato-de-fonte-de-telemetria.md")
+    REFERENCIAS = ("knowledge/curado/fonte/mock-perfis.yaml",)
 
     def __init__(self, perfil=None, caminho=None, mapa=None, **kw):
         sobre = {k: kw.pop(k) for k in list(kw) if k in perfis()["base"] or k in (

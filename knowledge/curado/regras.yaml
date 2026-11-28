@@ -1,10 +1,8 @@
 # Regras do harness com o nível de força (contratos.md §5). Servido por `kbctl regras`.
-# Texto resumido da spec (§3, §4, §7, §9, §10, §12); a fonte normativa é a spec e o contratos.md.
-# nivel null: a regra não está listada em contratos.md §5 (lacuna de consolidação, a corrigir lá, não aqui).
+# Este arquivo é a fonte das regras e do nível de força de cada uma.
+# nivel null: a regra ainda não tem nível de força atribuído.
 verificacao: doc
-fontes:
-  - {url: "docs/specs/th-harness-evolution/contratos.md#5-força-de-cada-regra", lido_em: "2026-11-27"}
-  - {url: "docs/specs/th-harness-evolution.md", lido_em: "2026-11-27"}
+fontes: []
 niveis:
   N0: "bloqueio: a ação não acontece"
   N1: "dado malformado: recusado na gravação, sem override"

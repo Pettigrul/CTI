@@ -113,7 +113,7 @@ inteiro usando o mesmo arquivo.
   segredos do Codex é `.codex/config.example.toml`.
 - **Incidente de 2026-11-27:** o commit `d2e22b0` (já no GitHub) contém chaves reais
   nesses arquivos. Eles deixaram de ser rastreados, mas o histórico não foi reescrito.
-  Rotacione as chaves (item H-1 de `docs/ROADMAP.md`).
+  Rotacione as chaves; até lá, trate-as como comprometidas.
 - `scripts/doctor.sh` falha se um arquivo de segredo voltar a ser rastreado ou se o
   valor de alguma chave do `.env` aparecer em arquivo versionável (inclusive `cases/`).
 - Guardrails de MCP: fonte única em `scripts/policy.json`, decididos por `scripts/guard.py`

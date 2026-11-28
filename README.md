@@ -4,7 +4,6 @@ Ambiente para agentes (Claude Code, Codex, pi e agy) investigarem IOCs, phishing
 
 - **Instruções do agente:** [`AGENTS.md`](AGENTS.md) (o `CLAUDE.md` importa esse arquivo)
 - **Arquitetura, MCPs, variáveis, troubleshooting:** [`docs/AMBIENTE.md`](docs/AMBIENTE.md)
-- **Gaps e decisões do harness:** [`docs/ROADMAP.md`](docs/ROADMAP.md)
 - **Casos:** [`cases/INDEX.md`](cases/INDEX.md)
 
 ## Estrutura
@@ -22,13 +21,15 @@ Ambiente para agentes (Claude Code, Codex, pi e agy) investigarem IOCs, phishing
 ├── .env.example                 modelo das credenciais (o .env real é local)
 ├── cases/                       um diretório por caso: AAAA-MM-DD-slug/
 ├── templates/case/              case.md, evidence-log.md, iocs.csv, relatorio.md
-├── scripts/                     setup.sh · doctor.sh · cases.py · with-env.sh · sync-agents.py · guard.py
-├── knowledge/dorks-corpus/      corpus bruto que gera o catálogo do google-dorking
+├── scripts/                     cases.py · motorctl · fonte · detctl · kbctl · avaliar.py · doctor.sh · with-env.sh · sync-agents.py · guard.py
+├── knowledge/                   curado/ (vocabulário, técnicas, mapas, cartões) · catalogo/ (ATT&CK, OSINT) · dorks-corpus/
+├── evals/                       cenários sintéticos com gabarito e demo.sh
+├── tests/                       suíte do harness (rodada pelo doctor)
 ├── vendor/                      MCPs e bases de terceiros (misp-mcp com patch local)
-└── docs/                        AMBIENTE.md · ROADMAP.md · references.md · research/
+└── docs/AMBIENTE.md             arquitetura, MCPs, variáveis, troubleshooting
 ```
 
-Fora do git: `.env`, `.claude/settings.local.json`, `.codex/config.toml`, `refs/` (clones de referência de 3,4 GB, listados em `docs/references.md`).
+Fora do git: `.env`, `.claude/settings.local.json`, `.codex/config.toml`, `refs/` (clones de referência locais).
 
 ## Setup
 

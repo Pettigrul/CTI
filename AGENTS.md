@@ -67,8 +67,8 @@ Um caso está `concluido` quando o relatório responde à pergunta, cada afirma�
 | `scripts/` | `setup.sh` (MCPs locais), `doctor.sh` (verificação), `cases.py`, `with-env.sh`, `sync-agents.py`, `guard.py`. |
 | `vendor/` | MCPs e bases de terceiros. `misp-mcp` tem patch local: veja `docs/AMBIENTE.md` §6 antes de atualizá-lo. |
 | `knowledge/dorks-corpus/` | Corpus bruto que gera o catálogo do `google-dorking`. |
-| `docs/` | `AMBIENTE.md` (arquitetura, troubleshooting), `ROADMAP.md` (gaps e próximos passos do harness), `specs/th-harness-evolution.md` e `contratos.md` (spec normativa), `adr/`, `research/`, `references.md`. |
+| `docs/AMBIENTE.md` | Arquitetura, MCPs, variáveis e troubleshooting. |
 
 ## Mudanças no próprio harness
 
-Para mudar MCP servers ou guardrails, edite `.mcp.json` ou `scripts/policy.json` e rode `python3 scripts/sync-agents.py`; não edite os arquivos gerados. Qualquer mudança no harness está pronta quando `bash scripts/doctor.sh` sai `OK`. Registre gaps e decisões em `docs/ROADMAP.md`. Uma regra nova entra em um único lugar: aqui, se vale para todo caso; na skill, se vale só para aquele fluxo.
+Para mudar MCP servers ou guardrails, edite `.mcp.json` ou `scripts/policy.json` e rode `python3 scripts/sync-agents.py`; não edite os arquivos gerados. Qualquer mudança no harness está pronta quando `bash scripts/doctor.sh` sai `OK`. Registre gaps como issue em `Pettigrul/CTI` (`gh issue create`). Uma regra nova entra em um único lugar: aqui, se vale para todo caso; na skill, se vale só para aquele fluxo.

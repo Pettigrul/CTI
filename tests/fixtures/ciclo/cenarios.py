@@ -26,7 +26,7 @@ def linha(led, capacidade="C1", entidades=("host:wks-001",), **extra):
 
 
 def prototipo_ciclo(caso):
-    """O cenário de `prototipos/ciclo/proximo.py`: oito gatilhos esperados."""
+    """Cenário de referência do ciclo: oito gatilhos esperados."""
     led = Ledger(caso)
     L = linha(led, entidades=["host:wks-001", "ip:198.51.100.23"])
     h1 = led.acrescentar("hipotese", {"linha": L, "texto": "execução maliciosa via DLL em Public",

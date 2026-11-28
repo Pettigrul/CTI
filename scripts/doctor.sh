@@ -55,7 +55,7 @@ for d in .agents/skills/*/; do
   n=$(basename "$d")
   grep -q "^name: $n$" "$d/SKILL.md" 2>/dev/null && ok "skill $n" || fail "skill $n: SKILL.md ausente ou name divergente"
 done
-stale=$(git grep -nE 'research/dork-cases|\.Codex/skills|\(\.\./\.\./IPsIoCs' -- ':!cases' ':!docs/research' ':!docs/ROADMAP.md' ':!scripts/doctor.sh' || true)
+stale=$(git grep -nE 'research/dork-cases|\.Codex/skills|\(\.\./\.\./IPsIoCs' -- ':!cases' ':!scripts/doctor.sh' || true)
 [ -z "$stale" ] && ok "sem caminhos antigos" || fail "caminhos antigos: $stale"
 
 echo "== MCP"

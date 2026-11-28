@@ -10,7 +10,7 @@ import cenarios as S  # noqa: E402
 from cti import grounding  # noqa: E402
 from cti.ledger import Ledger  # noqa: E402
 
-PROTO = ROOT / "docs/specs/th-harness-evolution/prototipos/grounding/relatorio-exemplo.md"
+PROTO = ROOT / "tests/fixtures/grounding/relatorio-exemplo.md"
 
 
 def relatorio(caso):

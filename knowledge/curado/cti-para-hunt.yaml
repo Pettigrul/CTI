@@ -4,8 +4,6 @@
 versao: "1"
 verificacao: doc
 fontes:
-  - {url: "docs/adr/0020-cti-th-backlog-e-handover.md", lido_em: "2026-11-27"}
-  - {url: "docs/specs/th-harness-evolution.md#11-cti--th", lido_em: "2026-11-27"}
   - {url: "https://www.betaalvereniging.nl/en/safety/tahiti/", lido_em: null}
 objetos:
   - tipo_objeto: ator

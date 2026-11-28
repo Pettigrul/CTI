@@ -46,7 +46,7 @@ class FonteArquivo(Fonte):
     plataforma = "arquivo-local"
     SUPERFICIES = ({"id": "arquivo", "dialetos": ["comum"], "max_linhas": None, "janela_max_dias": None,
                     "paginacao": False, "validacao": "local", "assincrono": False, "cota": None},)
-    REFERENCIAS = ("docs/adr/0003-contrato-de-fonte-de-telemetria.md",)
+    REFERENCIAS = ()
 
     def __init__(self, caminho=None, **kw):
         super().__init__(**kw)

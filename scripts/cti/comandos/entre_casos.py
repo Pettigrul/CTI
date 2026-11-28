@@ -39,7 +39,7 @@ VALIDO = {"ip": re.compile(r"^[0-9a-f:.]+$"), "dominio": re.compile(r"^(?=.{4,25
           "email": re.compile(r"^[^@\s]{1,64}@([a-z0-9-]+\.)+[a-z]{2,63}$"), "host": re.compile(r"^[a-z0-9][a-z0-9._-]{0,62}$"),
           "usuario": re.compile(r"^[\w.@$-]{1,64}$"), "conta-cloud": re.compile(r"^[\w:/.@-]{1,200}$")}
 
-# Extração conservadora do texto legado (protótipo `prototipos/entre_casos/indice.py`).
+# Extração conservadora do texto legado.
 IPV4_RX = re.compile(r"\b(?:25[0-5]|2[0-4]\d|1?\d?\d)(?:\.(?:25[0-5]|2[0-4]\d|1?\d?\d)){3}\b")
 DOM_RX = re.compile(r"\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:com|net|org|br|io|xyz|top|online|site|app|info|"
                     r"shop|live|club|cc|ru|cn|me|co|dev)\b", re.I)

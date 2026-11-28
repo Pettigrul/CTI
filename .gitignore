@@ -9,7 +9,7 @@ CLAUDE.local.md
 .codex/config.toml
 **/.secrets/
 
-# --- Clones de referência (3,4 GB) — reclonáveis, ver docs/references.md ---
+# --- Clones de referência locais (fora do git) ---
 refs/
 
 # --- Artefatos reprodutíveis ---

@@ -1,6 +1,6 @@
 """Apoio dos testes de fonte e sonda: caso mínimo com linha e passo, e o cenário sintético da sonda.
 
-Cenário (o do protótipo `prototipos/cobertura/sonda.py`, determinístico): 10 estações, 48 h, sysmon em UDM.
+Cenário (determinístico): 10 estações, 48 h, sysmon em UDM.
   wks-009 e wks-010 não enviam a fonte (sem-fonte → nao-observavel)
   wks-004 tem um buraco de 7 h (buraco-temporal → lacuna)
   wks-007 tem command_line nulo em ~40% dos eventos (populacao-parcial → lacuna)

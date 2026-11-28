@@ -3,9 +3,7 @@
 # entra neste mesmo arquivo, sem mudar `entidade`.
 versao: "1"
 verificacao: doc
-fontes:
-  - {url: "docs/specs/th-harness-evolution.md#entre-casos", lido_em: "2026-11-27"}
-  - {url: "docs/adr/0019-indice-entre-casos.md", lido_em: "2026-11-27"}
+fontes: []
 entidade:
   ordem: [ativo-proprio, adversaria, vitima, terceiro, desconhecido]
   papeis:
