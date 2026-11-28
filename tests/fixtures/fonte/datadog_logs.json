@@ -1,0 +1,17 @@
+[
+ {"id": "AQAAAZ-001", "type": "log", "attributes": {"timestamp": "2026-11-20T10:00:00.000Z", "host": "web-01", "service": "auth-api", "status": "warn",
+   "message": "login failed", "tags": ["env:prod", "source:auth"],
+   "attributes": {"evt": {"name": "authentication", "outcome": "failure"}, "usr": {"id": "ana"}, "network": {"client": {"ip": "203.0.113.7"}}}}},
+ {"id": "AQAAAZ-002", "type": "log", "attributes": {"timestamp": "2026-11-20T10:00:03.000Z", "host": "web-01", "service": "auth-api", "status": "warn",
+   "message": "login failed", "tags": ["env:prod"],
+   "attributes": {"evt": {"name": "authentication", "outcome": "failure"}, "usr": {"id": "bruno"}, "network": {"client": {"ip": "203.0.113.7"}}}}},
+ {"id": "AQAAAZ-003", "type": "log", "attributes": {"timestamp": "2026-11-20T10:00:06.000Z", "host": "web-01", "service": "auth-api", "status": "warn",
+   "message": "login failed", "tags": ["env:prod"],
+   "attributes": {"evt": {"name": "authentication", "outcome": "failure"}, "usr": {"id": "carla"}, "network": {"client": {"ip": "203.0.113.7"}}}}},
+ {"id": "AQAAAZ-004", "type": "log", "attributes": {"timestamp": "2026-11-20T10:00:09.000Z", "host": "web-02", "service": "auth-api", "status": "info",
+   "message": "login ok", "tags": ["env:prod"],
+   "attributes": {"evt": {"name": "authentication", "outcome": "success"}, "usr": {"id": "dora"}, "network": {"client": {"ip": "10.1.1.4"}}}}},
+ {"id": "AQAAAZ-005", "type": "log", "attributes": {"timestamp": "2026-11-20T10:01:00.000Z", "host": "web-02", "service": "frontend", "status": "info",
+   "message": "GET /conta", "tags": ["env:prod"],
+   "attributes": {"http": {"method": "GET", "status_code": 200, "url": "https://banco.exemplo.test/conta"}, "network": {"client": {"ip": "10.1.1.4"}}}}}
+]

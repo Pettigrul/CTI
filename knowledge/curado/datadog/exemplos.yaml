@@ -1,0 +1,61 @@
+# Exemplos de consulta do Datadog parametrizados por técnica. {{param}} é substituído antes de validar.
+# Construídos a partir da doc pública (nao-verificado); dependem de os atributos serem facets no tenant.
+versao: "1.0"
+origem:
+  tipo: manifesto-estatico
+  data: "2026-11-27"
+  estado: nao-verificado
+  url:
+    - https://docs.datadoghq.com/api/latest/logs/#aggregate-events
+    - https://docs.datadoghq.com/logs/explorer/search_syntax/
+exemplos:
+  - id: sonda-presenca-por-host
+    tecnica: cobertura.sonda
+    dialeto: dd-logs-aggregate
+    descricao: volume por host na janela (população com fonte)
+    parametros: [servico]
+    texto: "service:{{servico}}"
+    corpo: |
+      {"compute": [{"aggregation": "count", "type": "total"}],
+       "group_by": [{"facet": "host", "limit": 1000, "missing": "sem_host"}]}
+  - id: sonda-continuidade-timeseries
+    tecnica: cobertura.sonda
+    dialeto: dd-logs-aggregate
+    descricao: série por host em intervalos de 1 h (buracos)
+    parametros: [servico]
+    texto: "service:{{servico}}"
+    corpo: |
+      {"compute": [{"aggregation": "count", "type": "timeseries", "interval": "1h"}],
+       "group_by": [{"facet": "host", "limit": 100}]}
+  - id: spray-por-ip
+    tecnica: estatistica.stacking
+    dialeto: dd-logs-aggregate
+    descricao: falhas de autenticação por IP de origem com usuários distintos
+    parametros: []
+    texto: "@evt.outcome:failure"
+    corpo: |
+      {"compute": [{"aggregation": "cardinality", "metric": "@usr.id", "type": "total"}],
+       "group_by": [{"facet": "@network.client.ip", "limit": 50, "missing": "sem_ip",
+                     "sort": {"type": "measure", "aggregation": "cardinality", "metric": "@usr.id", "order": "desc"}}]}
+  - id: stacking-user-agent
+    tecnica: estatistica.stacking
+    dialeto: dd-logs-aggregate
+    descricao: user agents por número de IPs distintos (os raros no topo com order asc)
+    parametros: [servico]
+    texto: "service:{{servico}}"
+    corpo: |
+      {"compute": [{"aggregation": "cardinality", "metric": "@network.client.ip", "type": "total"}],
+       "group_by": [{"facet": "@http.useragent", "limit": 100,
+                     "sort": {"type": "measure", "aggregation": "cardinality", "metric": "@network.client.ip", "order": "asc"}}]}
+  - id: first-seen-pais-usuario
+    tecnica: raridade.first-seen
+    dialeto: dd-logs-search
+    descricao: logins com sucesso de um usuário para comparar países com o aprendizado no motor
+    parametros: [usuario]
+    texto: "@evt.name:authentication @evt.outcome:success @usr.id:{{usuario}}"
+  - id: ioc-ip
+    tecnica: busca
+    dialeto: dd-logs-search
+    descricao: IOC de IP como origem ou destino
+    parametros: [ip]
+    texto: "@network.client.ip:{{ip}} OR @network.destination.ip:{{ip}}"

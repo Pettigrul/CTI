@@ -1,0 +1,38 @@
+# Armadilhas da busca de logs do Datadog que mudam o que um resultado significa (nao-verificado, 2026-11-27).
+versao: "1.0"
+origem:
+  tipo: manifesto-estatico
+  data: "2026-11-27"
+  estado: nao-verificado
+  url:
+    - https://docs.datadoghq.com/logs/explorer/search_syntax/
+    - https://docs.datadoghq.com/logs/log_configuration/indexes/
+    - https://docs.datadoghq.com/api/latest/logs/
+armadilhas:
+  - id: maiusculas
+    texto: valores de atributo são sensíveis a maiúsculas; *CertUtil* não casa certutil
+    efeito: zero falso; confira a grafia pelo perfil do motor ou por amostra
+  - id: exclusao-de-indice
+    texto: filtros de exclusão e cota diária (is_rate_limited) descartam logs antes da busca
+    efeito: zero inconclusivo; leia GET /api/v1/logs/config/indexes (descrever --api)
+  - id: flex-e-archives
+    texto: storage_tier padrão (indexes) não busca Flex nem archives
+    efeito: janela além da retenção Standard sai fora-da-retencao
+  - id: facet-obrigatoria
+    texto: group_by e intervalos numéricos exigem facet/measure; sem facet a agregação falha ou volta vazia
+    efeito: falhou(sintaxe) ou zero; declare o atributo como facet ou agregue no motor
+  - id: top-n
+    texto: agregação devolve só o limit do group_by (padrão 10)
+    efeito: parcial(truncado) quando os buckets enchem o limit
+  - id: warnings-parciais
+    texto: meta.warnings indica índice inválido ou resultado parcial com HTTP 200
+    efeito: o adaptador registra o aviso; não trate como completo sem ler
+  - id: janela-padrao
+    texto: sem from/to, ferramentas aplicam janela padrão silenciosa (MCP e DDSQL usam 1 h)
+    efeito: o adaptador exige janela absoluta
+  - id: status-nao-e-resultado
+    texto: status é o nível do log (info, warn, error), não o resultado da ação
+    efeito: use @evt.outcome para sucesso/falha
+  - id: atributo-nao-remapeado
+    texto: pipelines do tenant remapeiam atributos de origem para os padrão; o que não foi remapeado fica com o nome original
+    efeito: campo ausente no mapa normalizado; o perfil do motor lista o campo sem mapa

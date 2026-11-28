@@ -1,0 +1,27 @@
+{
+  "events": [
+    {"name": "projects/p/locations/us/instances/i/events/ev-001",
+     "udm": {"metadata": {"id": "AAAAAQ==", "event_timestamp": "2026-11-20T10:00:01Z", "event_type": "PROCESS_LAUNCH",
+                          "log_type": "WINDOWS_SYSMON", "product_name": "Microsoft-Windows-Sysmon"},
+             "principal": {"hostname": "wks-001.exemplo.test", "user": {"userid": "usr-a"},
+                           "process": {"pid": 880, "file": {"full_path": "C:\\Windows\\explorer.exe"},
+                                       "product_specific_process_id": "SYSMON:{aa-01}"}},
+             "target": {"process": {"pid": 4120, "command_line": "rundll32.exe C:\\Users\\Public\\x.dll,Start",
+                                    "file": {"full_path": "C:\\Windows\\System32\\rundll32.exe", "sha256": "AB12"},
+                                    "product_specific_process_id": "SYSMON:{aa-02}"}}}},
+    {"name": "projects/p/locations/us/instances/i/events/ev-002",
+     "udm": {"metadata": {"id": "AAAAAg==", "event_timestamp": "2026-11-20T10:00:05Z", "event_type": "NETWORK_CONNECTION",
+                          "log_type": "WINDOWS_SYSMON"},
+             "principal": {"hostname": "wks-001.exemplo.test", "ip": ["10.0.0.11"], "port": 51544,
+                           "process": {"pid": 4120, "file": {"full_path": "C:\\Windows\\System32\\rundll32.exe"}}},
+             "target": {"ip": ["198.51.100.23"], "port": 443},
+             "network": {"ip_protocol": "TCP"}}},
+    {"name": "projects/p/locations/us/instances/i/events/ev-003",
+     "udm": {"metadata": {"id": "AAAAAw==", "event_timestamp": "2026-11-20T11:30:00Z", "event_type": "USER_LOGIN",
+                          "log_type": "WINDOWS_SECURITY"},
+             "principal": {"hostname": "wks-002.exemplo.test", "ip": ["10.0.0.12"]},
+             "target": {"user": {"userid": "svc-backup"}},
+             "security_result": [{"action": "BLOCK", "description": "bad password"}]}}
+  ],
+  "moreDataAvailable": false
+}

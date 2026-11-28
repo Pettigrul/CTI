@@ -1,0 +1,4 @@
+{"stats": {"results": [
+  {"column": "metadata.log_type", "values": [{"value": {"stringVal": "WINDOWS_SYSMON"}}, {"value": {"stringVal": "WINDOWS_SECURITY"}}]},
+  {"column": "n", "values": [{"value": {"int64Val": "1542"}}, {"value": {"int64Val": "87"}}]}
+], "tooManyResults": false}}

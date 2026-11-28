@@ -1,0 +1,45 @@
+# Cartão de sintaxe: busca de logs do Datadog (Logs Search v2) e agregação (Logs Aggregate).
+# Estado nao-verificado: doc pública, sem org. O Datadog não valida busca para principal só leitura; o adaptador
+# valida localmente (parênteses, aspas, janela obrigatória).
+versao: "1.0"
+origem:
+  tipo: manifesto-estatico
+  data: "2026-11-27"
+  estado: nao-verificado
+  url:
+    - https://docs.datadoghq.com/logs/explorer/search_syntax/
+    - https://docs.datadoghq.com/logs/explorer/facets/
+    - https://docs.datadoghq.com/standard-attributes/
+    - https://docs.datadoghq.com/api/latest/logs/
+superficies:
+  busca: POST /api/v2/logs/events/search {filter{query, from, to, indexes, storage_tier}, page{limit, cursor}, sort}
+  agregacao: POST /api/v2/logs/analytics/aggregate {compute[], filter, group_by[]}
+sintaxe:
+  - {forma: "termo", nota: busca de texto livre na mensagem}
+  - {forma: "service:auth-api host:web-01", nota: tags e atributos reservados sem @}
+  - {forma: "@usr.id:ana", nota: atributo (facet) com @; valor sensível a maiúsculas}
+  - {forma: "@http.status_code:[400 TO 499]", nota: intervalo numérico (atributo precisa ser measure/facet numérica)}
+  - {forma: "@network.client.ip:203.0.113.*", nota: curinga}
+  - {forma: "CIDR(@network.client.ip, 10.0.0.0/8)", nota: filtro de rede}
+  - {forma: "a AND b, a OR b, -a, NOT a", nota: booleanos; espaço = AND}
+  - {forma: "@evt.outcome:(failure OR denied)", nota: grupo de valores}
+  - {forma: '"frase exata"', nota: aspas para frase}
+atributos_padrao:
+  usuario: ["@usr.id", "@usr.name", "@usr.email"]
+  rede: ["@network.client.ip", "@network.destination.ip", "@network.client.port", "@network.destination.port", "@network.bytes_read", "@network.bytes_written"]
+  geo: ["@network.client.geoip.country.iso_code", "@network.client.geoip.country.name"]
+  http: ["@http.url", "@http.method", "@http.status_code", "@http.useragent", "@http.referer"]
+  dns: ["@dns.question.name", "@dns.question.type"]
+  evento: ["@evt.name", "@evt.outcome"]
+  reservados: [host, service, source, status, message, trace_id]
+agregacao:
+  funcoes: [count, cardinality, pc75, pc90, pc95, pc98, pc99, sum, min, max, avg, median]
+  compute_type: [total, timeseries]
+  group_by: "facet obrigatório; limit padrão 10; produto dos limits ≤ 10.000 buckets; missing para log sem o facet"
+paginacao:
+  - "page.limit ≤ 1.000 por página (guia de paginação); cursor em meta.page.after"
+  - "meta.status done | timeout; meta.warnings: resultado pode ser parcial"
+limites:
+  - {item: cota, valor: "não publicada para leitura de logs; cabeçalhos X-RateLimit-Limit/Remaining/Reset; 429"}
+  - {item: retenção, valor: "por índice (num_retention_days); Flex e archives fora da busca padrão (storage_tier)"}
+  - {item: facets, valor: "sem API pública para listar facets; group_by em atributo não facetado falha"}

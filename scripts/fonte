@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""CLI do contrato de fonte de telemetria (ADR 0003, 0010; contratos.md §3). Só leitura; saída JSON compacta.
+
+  fonte descrever <fonte> [--caso C] [--api]                     manifesto em camadas (estático; --api descobre)
+  fonte validar   <fonte> --consulta Q [--janela de/ate] [--remoto]  sintaxe, escopo e janela, sem executar
+  fonte executar  <fonte> --caso C --passo P --consulta Q [--janela de/ate] [--max-linhas N] [--sem-contagem]
+  fonte amostrar  <fonte> --caso C --passo P --consulta Q [--janela de/ate] [-n 5]
+  fonte sonda     --caso C --passo P --fonte F --escopo JSON [--controle relaxado|JSON] [--avalia P-…]
+  fonte fontes    --caso C                                        lista e valida cases/<id>/fontes.yaml
+
+<fonte> é um adaptador (arquivo, secops, datadog) ou o `nome` de uma fonte em cases/<id>/fontes.yaml.
+Q é texto nativo (UDM Search, busca de logs do Datadog) ou JSON ({"filtro": …} para arquivo; {"dialeto":
+"dd-logs-aggregate", "corpo": …}). Credencial só pelo ambiente (SECOPS_*, DD_*); nunca por argumento.
+Códigos de saída: 0 ok, 1 consulta inválida ou erro de uso, 3 recusa N0 (endpoint fora da allowlist).
+"""
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import cti  # noqa: E402
+from cti import fonte as F  # noqa: E402
+from cti import sonda as S  # noqa: E402
+from cti.fonte import caso as FC  # noqa: E402
+from cti.fonte.base import carregar_mapa, normalizar_janela, seguro, tetos  # noqa: E402
+from cti.ledger import Recusado, registrar_evidencia  # noqa: E402
+
+
+def sair(obj, codigo=0):
+    print(json.dumps(obj, ensure_ascii=False, separators=(",", ":"), default=str))
+    sys.exit(codigo)
+
+
+def compactar(obj, prof=0):
+    t = tetos()
+    if isinstance(obj, dict):
+        return {k: compactar(v, prof + 1) for k, v in obj.items()}
+    if isinstance(obj, list):
+        out = [compactar(v, prof + 1) for v in obj[:t["itens"]]]
+        return out + ([f"… +{len(obj) - t['itens']} omitidos"] if len(obj) > t["itens"] else [])
+    if isinstance(obj, str):
+        return seguro(obj, 300)
+    return obj
+
+
+def caso_dir(caso):
+    if not caso:
+        return None
+    p = Path(cti.caso_path(caso))
+    if not (p / "case.md").exists() and not (p / "ledger.jsonl").exists():
+        sair({"erro": f"caso inexistente: {caso}"}, 1)
+    return p
+
+
+def adaptador(nome, args, cdir):
+    cfg = json.loads(args.config) if getattr(args, "config", None) else {}
+    seg = FC._segredos(cfg)
+    if seg:
+        sair({"erro": f"credencial não vai por argumento ({', '.join(seg)}): use o ambiente"}, 1)
+    for k in ("caminho", "mapa"):
+        if getattr(args, k, None):
+            cfg[k] = getattr(args, k)
+    if getattr(args, "gcloud", False):
+        cfg["gcloud"] = True
+    if cdir:
+        dados = FC.ler(cdir)
+        erros = FC.validar(dados)
+        entrada = next((f for f in dados.get("fontes", []) if f.get("nome") == nome), None)
+        if entrada:
+            if erros:
+                sair({"erro": "fontes.yaml inválido", "detalhes": erros}, 1)
+            return FC.instanciar(entrada, caso_dir=cdir, **cfg), entrada
+    if nome not in F.adaptadores():
+        sair({"erro": f"fonte desconhecida: {nome} (adaptadores: {F.adaptadores()}; ou nome em fontes.yaml)"}, 1)
+    return F.obter(nome, caso_dir=cdir, **cfg), None
+
+
+def cmd_descrever(a):
+    cdir = caso_dir(a.caso)
+    f, _ = adaptador(a.fonte, a, cdir)
+    sair(compactar(f.descrever(api=a.api)))
+
+
+def cmd_validar(a):
+    cdir = caso_dir(a.caso)
+    f, _ = adaptador(a.fonte, a, cdir)
+    c = F.normalizar_consulta(a.consulta, a.janela, a.max_linhas)
+    v = f.validar(c, remoto=a.remoto)
+    v.pop("consulta", None)
+    sair(compactar(v), 0 if v["ok"] else 1)
+
+
+def cmd_executar(a, amostrar=False):
+    cdir = caso_dir(a.caso)
+    f, _ = adaptador(a.fonte, a, cdir)
+    if amostrar:
+        r = f.amostrar(a.consulta, cdir, a.passo, n=a.n, janela=a.janela)
+    else:
+        r = f.executar(a.consulta, cdir, a.passo, janela=a.janela, max_linhas=a.max_linhas,
+                       contar=not a.sem_contagem)
+    sair(r)
+
+
+def _evidencias_motor(cdir):
+    try:
+        from cti.motor import store
+    except ImportError:
+        return []
+    out = []
+    for i in store.ingestoes(cdir):
+        for v in i.values():
+            if isinstance(v, str) and re.fullmatch(r"E-\d{4}", v):
+                out.append(v)
+    return sorted(set(out))
+
+
+def _eventos(a, cdir, f, entrada, escopo, janela):
+    origem = a.origem
+    store = None
+    if origem in ("auto", "motor"):
+        try:
+            from cti.motor import store as store_mod
+            if store_mod.indice(cdir).get("n_eventos"):
+                store = store_mod
+        except ImportError:
+            store = None
+        if origem == "motor" and store is None:
+            sair({"erro": "store do motor vazio ou ausente: rode `motorctl ingerir` ou use --origem fonte"}, 1)
+    if store is not None:
+        filtro = dict(escopo.get("filtro_fonte") or {})
+        if not filtro and (entrada or {}).get("config", {}).get("mapa"):
+            filtro = {"fonte": carregar_mapa(entrada["config"]["mapa"], cdir)["fonte"]}
+        filtro.update({"ts_de": janela["de"], "ts_ate": janela["ate"]})
+        return list(store.eventos(cdir, filtro)), _evidencias_motor(cdir), "motor"
+    if not hasattr(f, "eventos"):
+        sair({"erro": f"sonda pela fonte só no adaptador arquivo (v1); {f.nome}: exporte os eventos e ingira no "
+                      "motor, ou use uma fonte arquivo"}, 1)
+    evs = f.eventos(janela, None)
+    bruto, ext = f._bruto({}, {})
+    e = registrar_evidencia(cdir, fonte=f.rotulo, consulta=json.dumps({"operacao": "sonda", "janela": janela}),
+                            conteudo=bruto, ext=ext, classe="telemetria", resumo=f"{f.rotulo} lido para sonda",
+                            ferramenta="ferramenta:sonda-cobertura", passo=a.passo, adaptador=f.nome,
+                            operacao="sonda", janela=janela, n_registros=len(evs), truncado=False,
+                            fronteira=f.fronteira, principal=f.principal)
+    return evs, [e["id"]], "fonte"
+
+
+def cmd_sonda(a):
+    cdir = caso_dir(a.caso)
+    if not cdir:
+        sair({"erro": "--caso é obrigatório"}, 1)
+    escopo = json.loads(a.escopo)
+    if "janela" not in escopo:
+        sair({"erro": "escopo precisa de `janela` (de/ate)"}, 1)
+    janela = normalizar_janela(escopo["janela"])
+    escopo["janela"] = janela
+    f, entrada = adaptador(a.fonte, a, cdir)
+    controle = None
+    if a.controle:
+        controle = json.loads(a.controle) if a.controle.strip()[:1] in "[{" else a.controle
+    limiares = json.loads(a.limiares) if a.limiares else None
+    evs, evid, origem = _eventos(a, cdir, f, entrada, escopo, janela)
+    r = S.sondar(evs, escopo, entrada or {}, controle, limiares, agora=a.agora)
+    g = S.registrar(cdir, a.passo, r, avalia=a.avalia, evidencias=evid,
+                    parametros={"escopo": escopo, "controle": controle, "limiares": limiares, "origem": origem})
+    sub = r["subescopos"]
+    sair(compactar({**g, "cobertura": r["cobertura"], "janela_efetiva": r["janela_efetiva"], "frase": r["frase"],
+                    "denominador": r["denominador"], "origem_eventos": origem, "evidencias": evid,
+                    "subescopos": {"verificada": sub["verificada"]["entidades"],
+                                   "nao-observavel": [f"{x['entidade']}:{x['motivo']}" for x in sub["nao-observavel"]],
+                                   "lacuna": [f"{x['entidade'] or x.get('janela')}:{x['motivo']}" for x in sub["lacuna"]],
+                                   "nao-verificada": sub["nao-verificada"]},
+                    "controle": r["controle"]["resultado"], "avisos": r["avisos"]}))
+
+
+def cmd_fontes(a):
+    cdir = caso_dir(a.caso)
+    dados = FC.ler(cdir)
+    erros = FC.validar(dados)
+    sair(compactar({"fontes": [{k: f.get(k) for k in ("nome", "adaptador", "retencao_dias", "latencia_horas",
+                                                        "fronteira")} for f in dados.get("fontes", [])],
+                    "erros": erros}), 1 if erros else 0)
+
+
+def main():
+    p = argparse.ArgumentParser(prog="fonte", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    def comuns(sp, fonte_pos=True):
+        if fonte_pos:
+            sp.add_argument("fonte")
+        sp.add_argument("--caso")
+        sp.add_argument("--config", help="JSON com parâmetros NÃO secretos do adaptador")
+        sp.add_argument("--caminho", help="arquivo ou diretório (adaptador arquivo)")
+        sp.add_argument("--mapa", help="mapa de dados (knowledge/curado/mapas/<mapa>.yaml)")
+        sp.add_argument("--gcloud", action="store_true", help="secops: token via `gcloud auth print-access-token`")
+
+    s = sub.add_parser("descrever")
+    comuns(s)
+    s.add_argument("--api", action="store_true", help="descobre camadas pela API (leitura)")
+    s.set_defaults(fn=cmd_descrever)
+    s = sub.add_parser("validar")
+    comuns(s)
+    s.add_argument("--consulta", required=True)
+    s.add_argument("--janela")
+    s.add_argument("--max-linhas", type=int)
+    s.add_argument("--remoto", action="store_true", help="usa o validador da plataforma, quando existe (leitura)")
+    s.set_defaults(fn=cmd_validar)
+    for nome in ("executar", "amostrar"):
+        s = sub.add_parser(nome)
+        comuns(s)
+        s.add_argument("--passo", required=True)
+        s.add_argument("--consulta", required=True)
+        s.add_argument("--janela")
+        if nome == "executar":
+            s.add_argument("--max-linhas", type=int)
+            s.add_argument("--sem-contagem", action="store_true", help="pula o COUNT-FIRST (não recomendado)")
+            s.set_defaults(fn=cmd_executar)
+        else:
+            s.add_argument("-n", type=int, default=5)
+            s.set_defaults(fn=lambda a: cmd_executar(a, amostrar=True))
+    s = sub.add_parser("sonda")
+    comuns(s, fonte_pos=False)
+    s.add_argument("--fonte", required=True, help="nome da fonte em fontes.yaml (ou adaptador arquivo)")
+    s.add_argument("--passo", required=True, help="passo da sonda")
+    s.add_argument("--avalia", help="passo cuja cobertura a sonda avalia (padrão: o próprio --passo)")
+    s.add_argument("--escopo", required=True, help='JSON {entidade, janela, requisito{filtro, campos}, ...}')
+    s.add_argument("--controle", help="relaxado | declarado | JSON {tipo, filtro|decisao} ou lista")
+    s.add_argument("--limiares", help="JSON sobrepondo cobertura.limiares (registre a decisao no caso)")
+    s.add_argument("--origem", choices=("auto", "motor", "fonte"), default="auto")
+    s.add_argument("--agora", help="instante de referência ISO (reprodutibilidade)")
+    s.set_defaults(fn=cmd_sonda)
+    s = sub.add_parser("fontes")
+    s.add_argument("--caso", required=True)
+    s.set_defaults(fn=cmd_fontes)
+    a = p.parse_args()
+    try:
+        a.fn(a)
+    except F.EscritaRecusada as e:
+        sair({"erro": str(e), "nivel": "N0"}, 3)
+    except (F.ConsultaInvalida, ValueError, KeyError, FileNotFoundError, Recusado) as e:
+        sair({"erro": str(e)}, 1)
+
+
+if __name__ == "__main__":
+    main()

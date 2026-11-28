@@ -1,0 +1,62 @@
+# Cartão de sintaxe: YARA-L 2.0 na UDM Search do Google SecOps (busca e estatística; NÃO regra).
+# O harness só lê: regra (`rule x { meta: events: condition: }`) é recusada pelo adaptador secops (N0).
+# Estado nao-verificado: escrito a partir da documentação pública, sem tenant. Uso: `fonte validar secops --remoto`
+# antes de executar (o :validateQuery está no papel viewer).
+versao: "1.0"
+origem:
+  tipo: manifesto-estatico
+  data: "2026-11-27"
+  estado: nao-verificado
+  url:
+    - https://docs.cloud.google.com/chronicle/docs/investigation/udm-search
+    - https://docs.cloud.google.com/chronicle/docs/investigation/statistics-aggregations-in-udm-search
+    - https://docs.cloud.google.com/chronicle/docs/yara-l/functions
+    - https://docs.cloud.google.com/chronicle/docs/yara-l/expressions
+superficie: GET {instance}:udmSearch (query, timeRange.startTime, timeRange.endTime, limit)
+estrutura:
+  - parte: filtro
+    descricao: predicados sobre campos UDM, unidos por and/or/not; sem prefixo de variável de evento ($e.)
+    exemplo: 'metadata.event_type = "PROCESS_LAUNCH" and principal.hostname = "wks-001"'
+  - parte: placeholder
+    descricao: '$x = campo atribui o valor a uma variável usável em match/outcome'
+    exemplo: '$h = principal.hostname'
+  - parte: "match:"
+    descricao: agrupamento (group by); aceita várias variáveis ou campos; "by" e "over every" para buckets de tempo
+    exemplo: "match:\n    principal.hostname"
+  - parte: "outcome:"
+    descricao: obrigatório na estatística; variáveis com funções de agregação
+    exemplo: "outcome:\n    $n = count(metadata.id)"
+  - parte: "order:"
+    descricao: ordenação do resultado (asc padrão)
+    exemplo: "order:\n    $n desc"
+  - parte: "limit:"
+    descricao: linhas do resultado estatístico
+    exemplo: "limit:\n    100"
+operadores:
+  comparacao: ["=", "!=", ">", ">=", "<", "<="]
+  logicos: [and, or, not]
+  texto:
+    - {forma: '"valor" nocase', nota: busca sem distinção de maiúsculas (não vale para enum)}
+    - {forma: '/regex/ nocase', nota: regex RE2; curinga no início força varredura completa}
+    - {forma: 'campo = %lista', nota: lista de referência (só leitura aqui)}
+  campo_agrupado:
+    - {campo: ip, cobre: "principal.ip, target.ip, src.ip, observer.ip, intermediary.ip"}
+    - {campo: hostname, cobre: "principal.hostname, target.hostname, ..."}
+    - {campo: user, cobre: "principal.user.userid, target.user.userid, ..."}
+agregacoes: [array, array_distinct, avg, count, count_distinct, earliest, latest, max, min, stddev, sum]
+familias_funcoes:
+  strings: [strings.contains, strings.to_lower, strings.to_upper, strings.concat, strings.extract_domain, strings.extract_hostname, strings.base64_decode, strings.coalesce, strings.url_decode]
+  re: [re.regex, re.capture, re.capture_all, re.replace]
+  net: [net.ip_in_range_cidr]
+  math: [math.abs, math.ceil, math.floor, math.log, math.round, math.geo_distance]
+  timestamp: [timestamp.get_date, timestamp.get_hour, timestamp.get_day_of_week, timestamp.get_timestamp, timestamp.current_seconds, timestamp.now]
+  window: [window.avg, window.median, window.stddev, window.first, window.last]
+  cast: [cast.as_int, cast.as_float, cast.as_string, cast.as_bool]
+limites:
+  - {item: linhas por chamada, valor: "limit coagido a 10.000; sem page token", fonte: udmSearch v1}
+  - {item: truncagem, valor: "moreDataAvailable (eventos); stats.tooManyResults (estatística)", fonte: udmSearch v1}
+  - {item: janela, valor: "UDM 365 d na UI; 90 d na API de busca e na estatística; MCP remoto ~1 mês", fonte: udm-search}
+  - {item: campos por consulta, valor: "100 campos UDM", fonte: udm-search}
+  - {item: cota, valor: "2.000 consultas/h por API; 120 estatísticas/h; 429 RESOURCE_EXHAUSTED", fonte: udm-search}
+  - {item: latência, valor: "UDM 2–15 min; estatística só depois do processamento (~2 h segundo o MCP local)", fonte: expected-data-availability}
+  - {item: timeout, valor: "API 10 min", fonte: search-api}

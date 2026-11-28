@@ -1,0 +1,86 @@
+# Tipos de evento UDM do Google SecOps -> classe/ação do evento normalizado (cti/evento.py; ADR 0003, 0009).
+# Fonte única dos tipos: o mapa secops-udm.yaml repete esta tabela na `classificacao` (o teste confere).
+# Origem: lista de `metadata.event_type` da documentação pública do UDM. Estado nao-verificado: a lista não foi
+# conferida contra um tenant; tipos novos caem em `outro` até entrarem aqui.
+versao: "1.0"
+origem:
+  tipo: manifesto-estatico
+  url: https://docs.cloud.google.com/chronicle/docs/unified-data-model/udm-field-list
+  data: "2026-11-27"
+  estado: nao-verificado
+# Ação BLOCK em security_result muda a ação (logon -> logon_falha; conexao -> conexao_negada).
+bloqueio:
+  campo: security_result.0.action
+  valores: [BLOCK, BLOCK_SILENT, QUARANTINE, FAIL]
+  acoes: {logon: logon_falha, conexao: conexao_negada}
+tipos:
+  USER_LOGIN: {classe: autenticacao, acao: logon}
+  USER_LOGOUT: {classe: autenticacao, acao: logoff}
+  USER_CHANGE_PASSWORD: {classe: autenticacao, acao: senha_alterada}
+  USER_CREATION: {classe: identidade, acao: usuario_criado}
+  USER_DELETION: {classe: identidade, acao: usuario_removido}
+  USER_CHANGE_PERMISSIONS: {classe: identidade, acao: privilegio_concedido}
+  GROUP_CREATION: {classe: identidade, acao: grupo_criado}
+  GROUP_MODIFICATION: {classe: identidade, acao: grupo_alterado}
+  GROUP_DELETION: {classe: identidade, acao: grupo_removido}
+  USER_UNCATEGORIZED: {classe: identidade, acao: outro}
+  PROCESS_LAUNCH: {classe: processo, acao: process_start}
+  PROCESS_TERMINATION: {classe: processo, acao: process_end}
+  PROCESS_MODULE_LOAD: {classe: processo, acao: image_load}
+  PROCESS_INJECTION: {classe: processo, acao: remote_thread}
+  PROCESS_OPEN: {classe: processo, acao: process_access}
+  PROCESS_PRIVILEGE_ESCALATION: {classe: processo, acao: elevacao}
+  PROCESS_UNCATEGORIZED: {classe: processo, acao: outro}
+  NETWORK_CONNECTION: {classe: rede, acao: conexao}
+  NETWORK_FLOW: {classe: rede, acao: fluxo}
+  NETWORK_DHCP: {classe: rede, acao: dhcp}
+  NETWORK_FTP: {classe: rede, acao: ftp}
+  NETWORK_SMTP: {classe: email, acao: smtp}
+  NETWORK_UNCATEGORIZED: {classe: rede, acao: outro}
+  NETWORK_DNS: {classe: dns, acao: consulta}
+  NETWORK_HTTP: {classe: http, acao: requisicao}
+  FILE_CREATION: {classe: arquivo, acao: criado}
+  FILE_MODIFICATION: {classe: arquivo, acao: modificado}
+  FILE_DELETION: {classe: arquivo, acao: apagado}
+  FILE_READ: {classe: arquivo, acao: lido}
+  FILE_OPEN: {classe: arquivo, acao: lido}
+  FILE_COPY: {classe: arquivo, acao: copiado}
+  FILE_MOVE: {classe: arquivo, acao: movido}
+  FILE_SYNC: {classe: arquivo, acao: sincronizado}
+  FILE_UNCATEGORIZED: {classe: arquivo, acao: outro}
+  REGISTRY_CREATION: {classe: registro, acao: chave_criada}
+  REGISTRY_MODIFICATION: {classe: registro, acao: valor_definido}
+  REGISTRY_DELETION: {classe: registro, acao: chave_apagada}
+  REGISTRY_UNCATEGORIZED: {classe: registro, acao: outro}
+  SCHEDULED_TASK_CREATION: {classe: outro, acao: tarefa_criada}
+  SCHEDULED_TASK_MODIFICATION: {classe: outro, acao: tarefa_alterada}
+  SCHEDULED_TASK_DELETION: {classe: outro, acao: tarefa_apagada}
+  SERVICE_CREATION: {classe: outro, acao: servico_criado}
+  SERVICE_MODIFICATION: {classe: outro, acao: servico_alterado}
+  SERVICE_START: {classe: outro, acao: servico_iniciado}
+  SERVICE_STOP: {classe: outro, acao: servico_parado}
+  RESOURCE_CREATION: {classe: cloud, acao: api_call}
+  RESOURCE_DELETION: {classe: cloud, acao: api_call}
+  RESOURCE_PERMISSIONS_CHANGE: {classe: cloud, acao: api_call}
+  RESOURCE_READ: {classe: cloud, acao: api_call}
+  RESOURCE_WRITTEN: {classe: cloud, acao: api_call}
+  USER_RESOURCE_ACCESS: {classe: app, acao: acesso}
+  USER_RESOURCE_CREATION: {classe: app, acao: acesso}
+  USER_RESOURCE_UPDATE_CONTENT: {classe: app, acao: acesso}
+  USER_RESOURCE_UPDATE_PERMISSIONS: {classe: identidade, acao: privilegio_concedido}
+  USER_RESOURCE_DELETION: {classe: app, acao: acesso}
+  EMAIL_TRANSACTION: {classe: email, acao: recebido}
+  EMAIL_URL_CLICK: {classe: email, acao: clique}
+  EMAIL_UNCATEGORIZED: {classe: email, acao: outro}
+  SYSTEM_AUDIT_LOG_WIPE: {classe: outro, acao: log_limpo}
+  SYSTEM_AUDIT_LOG_UNCATEGORIZED: {classe: outro, acao: auditoria}
+  SETTING_MODIFICATION: {classe: outro, acao: configuracao_alterada}
+  STATUS_HEARTBEAT: {classe: outro, acao: heartbeat}
+  STATUS_STARTUP: {classe: outro, acao: inicio}
+  STATUS_SHUTDOWN: {classe: outro, acao: desligamento}
+  STATUS_UPDATE: {classe: outro, acao: status}
+  SCAN_HOST: {classe: alerta, acao: varredura}
+  SCAN_FILE: {classe: alerta, acao: varredura}
+  SCAN_NETWORK: {classe: alerta, acao: varredura}
+  SCAN_VULN_HOST: {classe: alerta, acao: varredura}
+  GENERIC_EVENT: {classe: outro, acao: outro}

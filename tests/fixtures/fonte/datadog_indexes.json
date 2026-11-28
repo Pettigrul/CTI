@@ -1,0 +1,3 @@
+{"indexes": [{"name": "main", "filter": {"query": "*"}, "num_retention_days": 15, "num_flex_logs_retention_days": 90,
+  "daily_limit": 100000000, "is_rate_limited": false, "exclusion_filters": [{"name": "health", "is_enabled": true, "filter": {"query": "service:health", "sample_rate": 1.0}}]},
+ {"name": "security", "filter": {"query": "source:auth"}, "num_retention_days": 30, "is_rate_limited": true, "exclusion_filters": []}]}

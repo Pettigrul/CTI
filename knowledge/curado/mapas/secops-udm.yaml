@@ -1,0 +1,309 @@
+# Mapa de dados: evento UDM do Google SecOps -> evento normalizado (formato em scripts/cti/evento.py).
+# Entrada: o objeto `udm` de cada item de `events[]` do udmSearch, ou uma linha de export UDM (sem o invólucro).
+# Papéis UDM: principal = quem age (host/usuário/processo de origem), target = o alvo (processo lançado, IP de
+# destino, usuário alvo), observer = quem observou. Campos repetidos (ip, security_result, email_addresses,
+# ip_geo_artifact, questions) são lidos pelo índice 0: os demais valores ficam no `nativo`.
+# Armadilha: em PROCESS_LAUNCH o processo é target.process e o pai é principal.process; nos outros tipos o processo
+# que age é principal.process (processo.* cai para ele) e processo.pai_* repete o mesmo processo. Use processo.pai_*
+# só em PROCESS_LAUNCH ou descarte pai_guid == guid. processo.alvo_* (target.process) vale em PROCESS_OPEN/INJECTION;
+# em PROCESS_LAUNCH repete o processo lançado.
+# `usuario` lê target.user.userid primeiro (em USER_LOGIN é a conta que autentica; pedido do detctl, G3) e cai para
+# principal.user; em USER_CREATION/permissões o `usuario` passa a ser a conta alvo (usuario.alvo também). O mapa
+# não tem campo condicional por tipo de evento (pedido de mudança em cti/evento.py).
+# Origem: https://docs.cloud.google.com/chronicle/docs/reference/udm-field-list (2026-11-27, nao-verificado).
+fonte: secops-udm
+versao: "1.0"
+relogio:
+  campos: [metadata.event_timestamp, metadata.collected_timestamp]
+  tz_padrao: UTC
+resultado:
+  campo: [security_result.0.action]
+  sucesso: [ALLOW, ALLOW_WITH_MODIFICATION]
+# Gerada de knowledge/curado/udm-event-types.yaml (o teste confere a igualdade).
+classificacao:
+  - quando: {metadata.event_type: USER_LOGIN, security_result.0.action: [BLOCK, BLOCK_SILENT, QUARANTINE, FAIL]}
+    classe: autenticacao
+    acao: logon_falha
+    resultado: falha
+  - quando: {metadata.event_type: USER_LOGIN}
+    classe: autenticacao
+    acao: logon
+  - quando: {metadata.event_type: USER_LOGOUT}
+    classe: autenticacao
+    acao: logoff
+  - quando: {metadata.event_type: USER_CHANGE_PASSWORD}
+    classe: autenticacao
+    acao: senha_alterada
+  - quando: {metadata.event_type: USER_CREATION}
+    classe: identidade
+    acao: usuario_criado
+  - quando: {metadata.event_type: USER_DELETION}
+    classe: identidade
+    acao: usuario_removido
+  - quando: {metadata.event_type: USER_CHANGE_PERMISSIONS}
+    classe: identidade
+    acao: privilegio_concedido
+  - quando: {metadata.event_type: GROUP_CREATION}
+    classe: identidade
+    acao: grupo_criado
+  - quando: {metadata.event_type: GROUP_MODIFICATION}
+    classe: identidade
+    acao: grupo_alterado
+  - quando: {metadata.event_type: GROUP_DELETION}
+    classe: identidade
+    acao: grupo_removido
+  - quando: {metadata.event_type: USER_UNCATEGORIZED}
+    classe: identidade
+    acao: outro
+  - quando: {metadata.event_type: PROCESS_LAUNCH}
+    classe: processo
+    acao: process_start
+    campos:   # pai só existe aqui: nos outros tipos principal.process é o próprio processo que age
+      processo.pai_nome:
+        - {caminho: principal.process.file.full_path, basename: true}
+      processo.pai_linha_comando: [principal.process.command_line]
+      processo.pai_pid: [principal.process.pid]
+      processo.pai_guid: [principal.process.product_specific_process_id]
+      processo.alvo_nome: null
+      processo.alvo_caminho: null
+  - quando: {metadata.event_type: PROCESS_TERMINATION}
+    classe: processo
+    acao: process_end
+  - quando: {metadata.event_type: PROCESS_MODULE_LOAD}
+    classe: processo
+    acao: image_load
+  - quando: {metadata.event_type: PROCESS_INJECTION}
+    classe: processo
+    acao: remote_thread
+  - quando: {metadata.event_type: PROCESS_OPEN}
+    classe: processo
+    acao: process_access
+  - quando: {metadata.event_type: PROCESS_PRIVILEGE_ESCALATION}
+    classe: processo
+    acao: elevacao
+  - quando: {metadata.event_type: PROCESS_UNCATEGORIZED}
+    classe: processo
+    acao: outro
+  - quando: {metadata.event_type: NETWORK_CONNECTION, security_result.0.action: [BLOCK, BLOCK_SILENT, QUARANTINE, FAIL]}
+    classe: rede
+    acao: conexao_negada
+    resultado: falha
+  - quando: {metadata.event_type: NETWORK_CONNECTION}
+    classe: rede
+    acao: conexao
+  - quando: {metadata.event_type: NETWORK_FLOW}
+    classe: rede
+    acao: fluxo
+  - quando: {metadata.event_type: NETWORK_DHCP}
+    classe: rede
+    acao: dhcp
+  - quando: {metadata.event_type: NETWORK_FTP}
+    classe: rede
+    acao: ftp
+  - quando: {metadata.event_type: NETWORK_SMTP}
+    classe: email
+    acao: smtp
+  - quando: {metadata.event_type: NETWORK_UNCATEGORIZED}
+    classe: rede
+    acao: outro
+  - quando: {metadata.event_type: NETWORK_DNS}
+    classe: dns
+    acao: consulta
+  - quando: {metadata.event_type: NETWORK_HTTP}
+    classe: http
+    acao: requisicao
+  - quando: {metadata.event_type: FILE_CREATION}
+    classe: arquivo
+    acao: criado
+  - quando: {metadata.event_type: FILE_MODIFICATION}
+    classe: arquivo
+    acao: modificado
+  - quando: {metadata.event_type: FILE_DELETION}
+    classe: arquivo
+    acao: apagado
+  - quando: {metadata.event_type: FILE_READ}
+    classe: arquivo
+    acao: lido
+  - quando: {metadata.event_type: FILE_OPEN}
+    classe: arquivo
+    acao: lido
+  - quando: {metadata.event_type: FILE_COPY}
+    classe: arquivo
+    acao: copiado
+  - quando: {metadata.event_type: FILE_MOVE}
+    classe: arquivo
+    acao: movido
+  - quando: {metadata.event_type: FILE_SYNC}
+    classe: arquivo
+    acao: sincronizado
+  - quando: {metadata.event_type: FILE_UNCATEGORIZED}
+    classe: arquivo
+    acao: outro
+  - quando: {metadata.event_type: REGISTRY_CREATION}
+    classe: registro
+    acao: chave_criada
+  - quando: {metadata.event_type: REGISTRY_MODIFICATION}
+    classe: registro
+    acao: valor_definido
+  - quando: {metadata.event_type: REGISTRY_DELETION}
+    classe: registro
+    acao: chave_apagada
+  - quando: {metadata.event_type: REGISTRY_UNCATEGORIZED}
+    classe: registro
+    acao: outro
+  - quando: {metadata.event_type: SCHEDULED_TASK_CREATION}
+    classe: outro
+    acao: tarefa_criada
+  - quando: {metadata.event_type: SCHEDULED_TASK_MODIFICATION}
+    classe: outro
+    acao: tarefa_alterada
+  - quando: {metadata.event_type: SCHEDULED_TASK_DELETION}
+    classe: outro
+    acao: tarefa_apagada
+  - quando: {metadata.event_type: SERVICE_CREATION}
+    classe: outro
+    acao: servico_criado
+  - quando: {metadata.event_type: SERVICE_MODIFICATION}
+    classe: outro
+    acao: servico_alterado
+  - quando: {metadata.event_type: SERVICE_START}
+    classe: outro
+    acao: servico_iniciado
+  - quando: {metadata.event_type: SERVICE_STOP}
+    classe: outro
+    acao: servico_parado
+  - quando: {metadata.event_type: RESOURCE_CREATION}
+    classe: cloud
+    acao: api_call
+  - quando: {metadata.event_type: RESOURCE_DELETION}
+    classe: cloud
+    acao: api_call
+  - quando: {metadata.event_type: RESOURCE_PERMISSIONS_CHANGE}
+    classe: cloud
+    acao: api_call
+  - quando: {metadata.event_type: RESOURCE_READ}
+    classe: cloud
+    acao: api_call
+  - quando: {metadata.event_type: RESOURCE_WRITTEN}
+    classe: cloud
+    acao: api_call
+  - quando: {metadata.event_type: USER_RESOURCE_ACCESS}
+    classe: app
+    acao: acesso
+  - quando: {metadata.event_type: USER_RESOURCE_CREATION}
+    classe: app
+    acao: acesso
+  - quando: {metadata.event_type: USER_RESOURCE_UPDATE_CONTENT}
+    classe: app
+    acao: acesso
+  - quando: {metadata.event_type: USER_RESOURCE_UPDATE_PERMISSIONS}
+    classe: identidade
+    acao: privilegio_concedido
+  - quando: {metadata.event_type: USER_RESOURCE_DELETION}
+    classe: app
+    acao: acesso
+  - quando: {metadata.event_type: EMAIL_TRANSACTION}
+    classe: email
+    acao: recebido
+  - quando: {metadata.event_type: EMAIL_URL_CLICK}
+    classe: email
+    acao: clique
+  - quando: {metadata.event_type: EMAIL_UNCATEGORIZED}
+    classe: email
+    acao: outro
+  - quando: {metadata.event_type: SYSTEM_AUDIT_LOG_WIPE}
+    classe: outro
+    acao: log_limpo
+  - quando: {metadata.event_type: SYSTEM_AUDIT_LOG_UNCATEGORIZED}
+    classe: outro
+    acao: auditoria
+  - quando: {metadata.event_type: SETTING_MODIFICATION}
+    classe: outro
+    acao: configuracao_alterada
+  - quando: {metadata.event_type: STATUS_HEARTBEAT}
+    classe: outro
+    acao: heartbeat
+  - quando: {metadata.event_type: STATUS_STARTUP}
+    classe: outro
+    acao: inicio
+  - quando: {metadata.event_type: STATUS_SHUTDOWN}
+    classe: outro
+    acao: desligamento
+  - quando: {metadata.event_type: STATUS_UPDATE}
+    classe: outro
+    acao: status
+  - quando: {metadata.event_type: SCAN_HOST}
+    classe: alerta
+    acao: varredura
+  - quando: {metadata.event_type: SCAN_FILE}
+    classe: alerta
+    acao: varredura
+  - quando: {metadata.event_type: SCAN_NETWORK}
+    classe: alerta
+    acao: varredura
+  - quando: {metadata.event_type: SCAN_VULN_HOST}
+    classe: alerta
+    acao: varredura
+  - quando: {metadata.event_type: GENERIC_EVENT}
+    classe: outro
+    acao: outro
+campos:
+  host: [principal.hostname, principal.asset.hostname, observer.hostname]
+  usuario: [target.user.userid, principal.user.userid, principal.user.user_display_name, principal.user.email_addresses.0]
+  usuario.alvo: [target.user.userid, target.user.user_display_name, target.user.email_addresses.0]
+  dominio_ad: [principal.administrative_domain, target.administrative_domain]
+  sessao: [network.session_id, principal.user.attribute.labels.0.value]
+  logon_tipo: [extensions.auth.mechanism, extensions.auth.type]
+  processo.nome:
+    - {caminho: target.process.file.full_path, basename: true}
+    - {caminho: principal.process.file.full_path, basename: true}
+  processo.caminho: [target.process.file.full_path, principal.process.file.full_path]
+  processo.linha_comando: [target.process.command_line, principal.process.command_line]
+  processo.pid: [target.process.pid, principal.process.pid]
+  processo.guid: [target.process.product_specific_process_id, principal.process.product_specific_process_id]
+  processo.hash: [target.process.file.sha256, principal.process.file.sha256]
+  processo.alvo_nome:
+    - {caminho: target.process.file.full_path, basename: true}
+  processo.alvo_caminho: [target.process.file.full_path]
+  src_ip: [principal.ip.0]
+  src_porta: [principal.port]
+  dst_ip: [target.ip.0]
+  dst_porta: [target.port]
+  protocolo: [network.ip_protocol, network.application_protocol]
+  bytes_out: [network.sent_bytes]
+  bytes_in: [network.received_bytes]
+  dominio: [network.dns.questions.0.name, target.hostname, target.domain.name]
+  url: [target.url]
+  http.metodo: [network.http.method]
+  http.status: [network.http.response_code]
+  user_agent: [network.http.user_agent]
+  arquivo.caminho: [target.file.full_path]
+  arquivo.hash: [target.file.sha256, target.file.md5]
+  registro.chave: [target.registry.registry_key]
+  registro.valor: [target.registry.registry_value_data]
+  cloud.operacao: [metadata.product_event_type]
+  geo.pais: [principal.ip_geo_artifact.0.location.country_or_region, principal.location.country_or_region]
+  app.nome: [target.application, principal.application]
+  email.de: [network.email.from]
+  email.assunto: [network.email.subject.0]
+  alerta.nome: [security_result.0.rule_name, security_result.0.summary]
+  tecnica_attack: [security_result.0.attack_details.techniques.0.id]
+  status_codigo: [security_result.0.action]
+  motivo_falha: [security_result.0.description, security_result.0.action_details]
+entidades:
+  - {tipo: host, papel: observador, campo: host}
+  - {tipo: usuario, papel: principal, campo: usuario}
+  - {tipo: usuario, papel: alvo, campo: usuario.alvo}
+  - {tipo: processo, papel: principal, campo: processo.guid}
+  - {tipo: processo, papel: pai, campo: processo.pai_guid}
+  - {tipo: hash, papel: principal, campo: processo.hash}
+  - {tipo: ip, papel: origem, campo: src_ip}
+  - {tipo: ip, papel: destino, campo: dst_ip}
+  - {tipo: dominio, papel: destino, campo: dominio}
+  - {tipo: url, papel: destino, campo: url}
+  - {tipo: arquivo, papel: alvo, campo: arquivo.caminho}
+  - {tipo: hash, papel: alvo, campo: arquivo.hash}
+  - {tipo: chave-registro, papel: alvo, campo: registro.chave}
+  - {tipo: sessao, papel: principal, campo: sessao}
+  - {tipo: app, papel: alvo, campo: app.nome}
+  - {tipo: email, papel: origem, campo: email.de}

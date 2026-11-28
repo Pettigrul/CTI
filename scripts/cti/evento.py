@@ -21,6 +21,7 @@ Mapa de dados (`knowledge/curado/mapas/<fonte>.yaml` ou `cases/<id>/mapas/<fonte
       - quando: {winlog.event_id: 1}          # igualdade; lista = qualquer um; "*" = presente
         classe: processo
         acao: process_start
+        campos: {processo.pai_nome: [...]}    # opcional: precedência sobre `campos` do mapa; null = vazio
     campos:                        # campo normalizado -> caminhos nativos (o primeiro não vazio vence)
       host: [winlog.computer_name, host.name]
       processo.nome: [{caminho: winlog.event_data.Image, basename: true}]
@@ -182,8 +183,10 @@ def aplicar_mapa(reg, mapa, ev_ref):
           "campos": {}, "entidades": [], "nativo": reg}
     if assumido:
         ev["ts_assumido"] = True
+    campos_regra = {}
     for regra in mapa.get("classificacao") or []:
         if _casa(reg, regra.get("quando") or {}):
+            campos_regra = regra.get("campos") or {}
             ev["classe"] = regra.get("classe", "outro")
             ev["acao"] = regra.get("acao")
             if "resultado" in regra:
@@ -191,7 +194,13 @@ def aplicar_mapa(reg, mapa, ev_ref):
             if regra.get("campos_fixos"):
                 ev["campos"].update(regra["campos_fixos"])
             break
+    for nome, specs in campos_regra.items():
+        v = _valor_campo(reg, specs) if specs is not None else None
+        if v is not None:
+            ev["campos"].setdefault(nome, v)
     for nome, specs in (mapa.get("campos") or {}).items():
+        if nome in campos_regra:
+            continue  # a regra decide este campo, inclusive para deixá-lo vazio (`campo: null`)
         v = _valor_campo(reg, specs)
         if v is not None:
             ev["campos"].setdefault(nome, v)

@@ -1,0 +1,96 @@
+# Exemplos de busca (não regra) parametrizados por técnica analítica. {{param}} é substituído antes de validar.
+# Construídos a partir da sintaxe documentada; nenhum foi executado contra tenant (estado nao-verificado).
+# Rode sempre `fonte validar secops --remoto` antes de `fonte executar`.
+versao: "1.0"
+origem:
+  tipo: manifesto-estatico
+  data: "2026-11-27"
+  estado: nao-verificado
+  url:
+    - https://docs.cloud.google.com/chronicle/docs/investigation/statistics-aggregations-in-udm-search
+    - https://github.com/chronicle/detection-rules
+exemplos:
+  - id: sonda-presenca-por-log-type
+    tecnica: cobertura.sonda
+    descricao: volume por log type e event type na janela (presença na janela e em UDM)
+    parametros: [event_type]
+    texto: |
+      metadata.event_type = "{{event_type}}"
+      match:
+          metadata.log_type, metadata.product_name
+      outcome:
+          $n = count(metadata.id)
+      order:
+          $n desc
+  - id: sonda-continuidade-por-host
+    tecnica: cobertura.sonda
+    descricao: eventos por host e hora, para buracos (a sonda calcula os buracos no motor)
+    parametros: [log_type]
+    texto: |
+      metadata.log_type = "{{log_type}}"
+      $h = principal.hostname
+      $dia = timestamp.get_date(metadata.event_timestamp.seconds, "UTC")
+      $hora = timestamp.get_hour(metadata.event_timestamp.seconds, "UTC")
+      match:
+          $h, $dia, $hora
+      outcome:
+          $n = count(metadata.id)
+  - id: stacking-processo
+    tecnica: estatistica.stacking
+    descricao: imagens de processo por número de hosts (as raras em poucos hosts no topo)
+    parametros: []
+    texto: |
+      metadata.event_type = "PROCESS_LAUNCH"
+      match:
+          target.process.file.full_path
+      outcome:
+          $hosts = count_distinct(principal.hostname)
+          $n = count(metadata.id)
+      order:
+          $hosts asc
+      limit:
+          100
+  - id: first-seen-destino
+    tecnica: raridade.first-seen
+    descricao: primeiro contato por par (host, IP de destino); a comparação com o aprendizado é feita no motor
+    parametros: []
+    nota: a busca não tem condition; filtre $primeiro >= início da avaliação no motor (raridade.first-seen)
+    texto: |
+      metadata.event_type = "NETWORK_CONNECTION"
+      match:
+          principal.hostname, target.ip
+      outcome:
+          $primeiro = min(metadata.event_timestamp.seconds)
+          $n = count(metadata.id)
+      order:
+          $primeiro desc
+  - id: spray-por-ip
+    tecnica: estatistica.stacking
+    descricao: password spray, logins bloqueados por IP de origem com usuários distintos
+    parametros: []
+    texto: |
+      metadata.event_type = "USER_LOGIN"
+      security_result.action = "BLOCK"
+      match:
+          principal.ip
+      outcome:
+          $usuarios = count_distinct(target.user.userid)
+          $falhas = count_distinct(metadata.id)
+      order:
+          $usuarios desc
+      limit:
+          50
+  - id: lolbin-linha-de-comando
+    tecnica: busca
+    descricao: execução de LOLBin com argumento de download
+    parametros: [binario, argumento]
+    texto: |
+      metadata.event_type = "PROCESS_LAUNCH"
+      target.process.file.full_path = /\\{{binario}}$/ nocase
+      target.process.command_line = /{{argumento}}/ nocase
+  - id: ioc-ip-qualquer-papel
+    tecnica: busca
+    descricao: IOC de IP em qualquer papel (campo agrupado ip)
+    parametros: [ip]
+    texto: |
+      ip = "{{ip}}"

@@ -1,0 +1,44 @@
+# Armadilhas de busca YARA-L 2.0 / UDM Search que mudam o que um resultado significa.
+# Estado nao-verificado (doc pública, 2026-11-27). Cada uma diz o efeito no resultado tipado do harness.
+versao: "1.0"
+origem:
+  tipo: manifesto-estatico
+  data: "2026-11-27"
+  estado: nao-verificado
+  url:
+    - https://docs.cloud.google.com/chronicle/docs/detection/yara-l-issues
+    - https://docs.cloud.google.com/chronicle/docs/investigation/statistics-aggregations-in-udm-search
+armadilhas:
+  - id: sem-page-token
+    texto: udmSearch não pagina; acima do limit só há moreDataAvailable
+    efeito: parcial(truncado); estreite a janela em vez de aumentar o limit
+  - id: unnesting
+    texto: campos repetidos (ip, security_result, email_addresses) são desaninhados e inflam count, sum e array
+    efeito: use count_distinct/array_distinct ou count(metadata.id); contagem inflada não sustenta prevalência
+  - id: minusculas-em-match
+    texto: em busca sem distinção de maiúsculas, as variáveis de match vêm em minúsculas
+    efeito: Base64, tokens, URLs e caminhos mudam; projete o valor original no outcome
+  - id: array-truncado
+    texto: array/array_distinct truncam a 1.000 elementos aleatórios na busca (25 em dashboard e regra)
+    efeito: lista de outcome não é exaustiva
+  - id: latencia-estatistica
+    texto: a estatística fica disponível só depois do processamento da ingestão
+    efeito: janela que termina em "agora" subconta; a sonda corta a janela pela latência
+  - id: processo-alvo
+    texto: em PROCESS_LAUNCH o processo lançado é target.process e o pai é principal.process
+    efeito: filtrar command_line em principal.process erra o processo
+  - id: enriquecimento-nao-retroativo
+    texto: enriquecimento (geo, contexto de entidade) não é retroativo e pode faltar em eventos antigos
+    efeito: guarde o campo enriquecido com != "" antes de comparar
+  - id: escape
+    texto: string entre crases é literal; entre aspas exige \\ para barra invertida
+    efeito: caminho Windows errado vira zero falso
+  - id: curinga-inicial
+    texto: regex com curinga no início impede uso de índice e força varredura completa
+    efeito: timeout ou cota; prefira prefixo fixo
+  - id: current-seconds
+    texto: timestamp.current_seconds() é relativo ao momento da execução, não do evento
+    efeito: em busca retroativa, "recente" é medido a partir de hoje
+  - id: viewer-sem-catalogo
+    texto: roles/chronicle.viewer não tem chronicle.logTypes.list
+    efeito: catálogo sem-permissao no manifesto; presença se mede por estatística por metadata.log_type

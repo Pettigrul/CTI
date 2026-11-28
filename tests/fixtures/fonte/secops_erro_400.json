@@ -1,0 +1,1 @@
+{"error": {"code": 400, "message": "generic::invalid_argument: compilation error: parsing: syntax error at line 1 column 25", "status": "INVALID_ARGUMENT"}}

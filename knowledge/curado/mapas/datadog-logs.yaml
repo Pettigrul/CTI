@@ -1,0 +1,87 @@
+# Mapa de dados: log do Datadog -> evento normalizado (formato em scripts/cti/evento.py).
+# Entrada: o objeto `attributes` de cada item de `data[]` do Logs Search v2 (timestamp, host, service, status,
+# message, tags, attributes{...}), ou um log de archive (date, host, service, attributes{...}).
+# Atributos padrão do Datadog (usr.*, network.*, http.*, dns.*, evt.*) ficam em `attributes.` e correspondem ao
+# `@usr.id` etc. da sintaxe de busca. Pipelines do tenant remapeiam atributos de origem para esses nomes; o que não
+# foi remapeado fica no `nativo` e aparece no perfil do motor como campo sem mapa.
+# Armadilha: `status` é o nível do log (info, error), não o resultado da ação; o resultado vem de @evt.outcome.
+# Origem: https://docs.datadoghq.com/standard-attributes/ e https://docs.datadoghq.com/api/latest/logs/
+# (2026-11-27, nao-verificado).
+fonte: datadog-logs
+versao: "1.0"
+relogio:
+  campos: [timestamp, date, attributes.timestamp]
+  tz_padrao: UTC
+resultado:
+  campo: [attributes.evt.outcome]
+  sucesso: [success, succeeded, allow, allowed, ok]
+classificacao:
+  - quando:
+      attributes.evt.name: '~(login|log_in|logon|sign.?in|authentication|authenticate)'
+      attributes.evt.outcome: '~^(fail|failure|failed|denied|deny|block|blocked|error)$'
+    classe: autenticacao
+    acao: logon_falha
+    resultado: falha
+  - quando:
+      attributes.evt.name: '~(login|log_in|logon|sign.?in|authentication|authenticate)'
+    classe: autenticacao
+    acao: logon
+  - quando:
+      attributes.evt.name: '~(logout|log_out|logoff|sign.?out)'
+    classe: autenticacao
+    acao: logoff
+  - quando:
+      attributes.evt.name: '~(mfa|2fa|push)'
+      attributes.evt.outcome: '~^(fail|failure|failed|denied|deny|rejected)$'
+    classe: autenticacao
+    acao: mfa_negado
+    resultado: falha
+  - quando:
+      attributes.evt.name: '~(password.?(change|reset|update))'
+    classe: autenticacao
+    acao: senha_alterada
+  - quando:
+      attributes.dns.question.name: '*'
+    classe: dns
+    acao: consulta
+  - quando:
+      attributes.http.method: '*'
+    classe: http
+    acao: requisicao
+  - quando:
+      attributes.network.destination.ip: '*'
+    classe: rede
+    acao: conexao
+  - quando:
+      attributes.evt.name: '*'
+    classe: app
+    acao: acesso
+campos:
+  host: [host, attributes.host, attributes.syslog.hostname]
+  usuario: [attributes.usr.name, attributes.usr.id, attributes.usr.email]
+  src_ip: [attributes.network.client.ip]
+  src_porta: [attributes.network.client.port]
+  dst_ip: [attributes.network.destination.ip]
+  dst_porta: [attributes.network.destination.port]
+  bytes_out: [attributes.network.bytes_written]
+  bytes_in: [attributes.network.bytes_read]
+  dominio: [attributes.dns.question.name, attributes.http.url_details.host]
+  url: [attributes.http.url]
+  http.metodo: [attributes.http.method]
+  http.status: [attributes.http.status_code]
+  user_agent: [attributes.http.useragent]
+  geo.pais: [attributes.network.client.geoip.country.iso_code, attributes.network.client.geoip.country.name]
+  app.nome: [service, attributes.service]
+  sessao: [attributes.session_id, attributes.usr.session_id]
+  status_codigo: [attributes.evt.outcome]
+  motivo_falha: [attributes.error.message, attributes.error.kind]
+  cloud.operacao: [attributes.evt.name]
+entidades:
+  - {tipo: host, papel: observador, campo: host}
+  - {tipo: usuario, papel: principal, campo: usuario}
+  - {tipo: ip, papel: origem, campo: src_ip}
+  - {tipo: ip, papel: destino, campo: dst_ip}
+  - {tipo: dominio, papel: destino, campo: dominio}
+  - {tipo: url, papel: destino, campo: url}
+  - {tipo: app, papel: alvo, campo: app.nome}
+  - {tipo: sessao, papel: principal, campo: sessao}
