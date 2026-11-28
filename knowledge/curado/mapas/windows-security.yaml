@@ -78,9 +78,19 @@ classificacao:
     acao: logon
     campos:
       host: [winlog.event_data.Workstation, winlog.computer_name]
+  - quando: {winlog.event_id: [4697, 7045]}
+    classe: processo
+    acao: servico_instalado
+    resultado: sucesso
+    campos:
+      usuario: [winlog.event_data.SubjectUserName, winlog.user.name]
+      dominio_ad: [winlog.event_data.SubjectDomainName]
+      sessao: [winlog.event_data.SubjectLogonId]
+      arquivo.caminho: [winlog.event_data.ServiceFileName, winlog.event_data.ImagePath]
+      registro.valor: [winlog.event_data.ServiceName]
   - quando: {winlog.event_id: 1102}
     classe: outro
-    acao: log_apagado
+    acao: log_limpo
     resultado: sucesso
     campos:
       usuario: [winlog.user_data.SubjectUserName, winlog.event_data.SubjectUserName]

@@ -6,7 +6,7 @@
   `relacao-comprovada` e `relacao{rel, de, para, mecanismo}`; correlação como `correlacao-entidade` ou
   `correlacao-temporal`, nunca causal sem chave. A afirmação é do agente ou do especialista: a ferramenta só propõe.
 """
-from .. import forma_estado
+from .. import forma_estado, janela
 from ..ledger import Ledger
 from .base import TIPOS_HOST, causais, mecanica, refs_ordenadas, sha8, teto
 from .grafo import Grafo
@@ -88,7 +88,7 @@ def grafo_de_ledger(registros):
             lacunas.append({"id": r["id"], "tipo": "lacuna", "registro": r["id"], "classe": r["classe"],
                             "texto": r["texto"], "dados_que_fechariam": r["dados_que_fechariam"], "no": r.get("no"),
                             "motivo": r.get("motivo"), "tatica": r.get("tatica"), "host": r.get("subescopo"),
-                            "a_partir_de": (r.get("janela") or {}).get("de"), "sustentada_por": [r["id"]]})
+                            "a_partir_de": janela(r.get("janela"))[0], "sustentada_por": [r["id"]]})
         elif r["tipo"] == "hipotese":
             alvo = r.get("no") or (r.get("nos") or [None])[0]
             hipoteses.append({"id": r["id"], "tipo": "hipotese", "registro": r["id"], "texto": r["texto"],
@@ -104,11 +104,17 @@ def _rot(g, nid):
     return f"{n.get('tipo', '')} {r}".strip() + (f" ({n['host']})" if n.get("host") and n.get("tipo") != "host" else "")
 
 
-def propor_afirmacoes(g, evmap, linha=None, incluir_pistas=True):
-    """Corpos de `afirmacao` para as arestas da reconstrução. Devolve (propostas, pendentes{motivo: n})."""
+def propor_afirmacoes(g, evmap, linha=None, incluir_pistas=True, nos=None):
+    """Corpos de `afirmacao` para as arestas da reconstrução. Devolve (propostas, pendentes{motivo: n}).
+
+    `nos`: restringe às arestas com as duas pontas no subgrafo alcançado a partir da semente."""
     propostas, pendentes = [], {}
+    nos = set(nos) if nos is not None else None
     for a in g.lista_arestas():
         if a.get("afirmacao") or a["base"] in ("hipotese", "lacuna"):
+            continue
+        if nos is not None and not (a["de"] in nos and a["para"] in nos):
+            pendentes["fora-do-subgrafo-da-semente"] = pendentes.get("fora-do-subgrafo-da-semente", 0) + 1
             continue
         refs = sorted({evmap[r] for r in a.get("sustentada_por") or [] if r in evmap})
         if not refs:

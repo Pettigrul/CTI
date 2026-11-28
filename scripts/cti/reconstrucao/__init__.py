@@ -83,13 +83,13 @@ def _lacunas_parada(g, paradas, contexto):
         elif n["tipo"] == "sessao":
             texto = f"origem da sessão {n.get('valor')} em {n.get('host')} não explicada por mecanismo"
             fecharia = "4648/4624 com LogonGuid no host de origem, ou log de VPN/IdP"
-            fontes = ("winsec",)
+            fontes = ("windows-security",)
         else:
             texto = f"origem de {n.get('rotulo') or n['id']} não explicada por mecanismo"
             fecharia = "evento de origem com chave do catálogo"
             fontes = ()
         fh = (tele or {}).get(n.get("host")) if tele is not None else None
-        classe = "nao-observavel" if tele is not None and fontes and not set(fontes) & set(fh or []) \
+        classe = "nao-observavel" if tele is not None and fontes and not analises.cobre(fontes, fh) \
             else "necessario-nao-observado"
         out.append({"id": "lacuna:" + analises.sha8("parada", n["id"]), "tipo": "lacuna", "classe": classe,
                     "texto": texto, "dados_que_fechariam": fecharia, "no": n["id"], "host": n.get("host"),
@@ -111,7 +111,7 @@ def _lacunas_orfaos(g, nos, contexto):
         if any(a["rel"] == "originou" and mecanica(a) for a in entrada.get(nid, [])):
             continue
         fh = (tele or {}).get(n.get("host")) if tele is not None else None
-        classe = "nao-observavel" if tele is not None and not {"sysmon", "edr"} & set(fh or []) \
+        classe = "nao-observavel" if tele is not None and not analises.cobre(("sysmon", "edr"), fh) \
             else "necessario-nao-observado"
         out.append({"id": "lacuna:" + analises.sha8("orfao", nid), "tipo": "lacuna", "classe": classe,
                     "texto": f"início do processo pai {at.get('pai_nome') or '?'} de {n.get('rotulo')} em "
@@ -272,6 +272,7 @@ def reconstruir(eventos=(), registros=(), contexto=None, semente=None, de=None, 
                                  "pistas": sum(1 for a in arestas_out if not mecanica(a)),
                                  "lacunas": len(lacunas), "hipoteses": len(hipoteses), "sem_referencia": sem_ref}},
         "correlacao": {"contadores": corr["contadores"], "podados": corr["podados"]},
+        "_nos_rastreio": sorted(tras_nos | comprometidos | set(sementes)) if semente else None,
         "rastreio": {"sementes": sementes, "semente_nao_resolvida": nao_resolvida, "raizes": sorted(raizes),
                      "paradas": paradas, "para_tras": sorted(tras_nos), "comprometidos": sorted(comprometidos),
                      "podados_tras": dict(sorted(pod_tras.items())), "podados_frente": dict(sorted(pod_frente.items())),

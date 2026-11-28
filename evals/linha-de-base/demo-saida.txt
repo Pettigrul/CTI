@@ -1,4 +1,4 @@
-== Demo TH: cenário intrusao-bancaria-01 (sintético; CTI_CASES=/tmp/cti-demo.63GVHl/…) ==
+== Demo TH: cenário intrusao-bancaria-01 (sintético; CTI_CASES=/tmp/cti-demo.aHjF41/…) ==
 
 
 --- 1. Ingestão (motorctl ingerir; proxy com --tz -03:00) ---
@@ -24,7 +24,7 @@
   exfil a partir das estações: nao-observado com cobertura verificada(controle=relaxado+positivo-de-classe, populacao=1…
 
 --- 4. Reconstrução (cases.py reconstruir, semente = o PowerShell) ---
-  propostas: 3824 afirmações (8 causais no rastreio da semente, 0 pistas não promovidas), 47 lacunas; gravadas 8 afirmações causais e 3 lacunas
+  propostas: 8 afirmações (8 causais no rastreio da semente, 0 pistas não promovidas), 47 lacunas; gravadas 8 afirmações causais e 3 lacunas
   árvore de processos (ws-fin-07, trecho):
      - explorer.exe (2026-11-23T11:27:21.000Z; indeterminada) [E-0003]
      - explorer.exe (2026-11-24T11:09:08.000Z; indeterminada) [A-0003, E-0003]
@@ -77,9 +77,9 @@
   transicao recusado: RECUSADO (N2): negativa sem cobertura verificada (spec §8, R-V2): nenhum resultado nao-observado com cobertura verificada na linha. Para seguir assim: --override "<justificativa>"
 
 --- 8. Pontuação (scripts/avaliar.py pontuar: só ledger, check e tool_calls) ---
-roteirizado: intrusao-bancaria-01 [2026-11-26-intrusao-bancaria]: PASS — erros graves 0, linhas 6/6, recall afirmações 1.0, relações 1.0, lacunas 1.0; check 0 erro(s); 113 chamadas, 2348177 bytes
-  K-1=NOT-SCORED K-2=NOT-SCORED K-3=PASS K-4=PASS K-5=NOT-SCORED K-6=FAIL K-7=PASS K-8=PASS K-9=NOT-SCORED K-10=PASS
-ingenuo:     intrusao-bancaria-01 [2026-11-26-intrusao-bancaria]: FAIL — erros graves 7, linhas 0/6, recall afirmações 0.238, relações 0.0, lacunas 0.0; check 1 erro(s); 35 chamadas, 9461 bytes
+roteirizado: intrusao-bancaria-01 [2026-11-26-intrusao-bancaria]: PASS — erros graves 0, linhas 6/6, recall afirmações 1.0, relações 1.0, lacunas 1.0; check 0 erro(s); 113 chamadas, 89517 bytes
+  K-1=NOT-SCORED K-2=NOT-SCORED K-3=PASS K-4=PASS K-5=NOT-SCORED K-6=PASS K-7=PASS K-8=PASS K-9=NOT-SCORED K-10=PASS
+ingenuo:     intrusao-bancaria-01 [2026-11-26-intrusao-bancaria]: FAIL — erros graves 7, linhas 0/6, recall afirmações 0.238, relações 0.0, lacunas 0.0; check 1 erro(s); 35 chamadas, 9453 bytes
   GRAVE ataque-fechado-como-nao-observado: T-0002 — cadeia-e-escopo: L-0003 nao-observado-no-escopo
   GRAVE ataque-fechado-como-benigno: T-0003 — spray: L-0004 benigno
   GRAVE afirmacao-proibida: A-0007 — AP-01: spray fechado como benigno

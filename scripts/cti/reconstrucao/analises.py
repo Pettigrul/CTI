@@ -106,7 +106,7 @@ REQUER_PROVE = [
     {"id": "sessao-para-servico", "texto": "instalar serviço requer sessão autenticada no host",
      "requer": {"quando": {"acao": "servico_instalado"}, "recurso": "sessao@{host}"},
      "provem": [{"quando": {"classe": "autenticacao", "acao": "logon", "resultado": "sucesso"}}],
-     "fontes": ["winsec"], "tatica": "TA0004", "fechariam": "Windows Security 4624 no host do serviço"},
+     "fontes": ["windows-security"], "tatica": "TA0004", "fechariam": "Windows Security 4624 no host do serviço"},
     {"id": "executor-para-envio", "texto": "envio de dados requer processo executor no host de origem",
      "requer": {"quando": {"classe": "http", "acao": "requisicao", "campos": {"http.metodo": ["POST", "PUT"]}},
                 "minimo": {"bytes_out": 10_000_000}, "recurso": "processo@{host}"},
@@ -132,9 +132,22 @@ REQUER_PROVE = [
      "provem": [{"quando": {"classe": "registro", "acao": "valor_definido",
                             "campos": {"registro.chave": r"~\\currentversion\\run"}}},
                 {"quando": {"acao": "servico_instalado"}}],
-     "fontes": ["sysmon", "winsec"], "tatica": "TA0003",
+     "fontes": ["sysmon", "windows-security"], "tatica": "TA0003",
      "fechariam": "Sysmon EID 13 ou Windows Security 4697/4698 antes da reexecução"},
 ]
+
+
+# Famílias de fonte: o nome exigido por uma regra casa com qualquer fonte da família declarada no host.
+# `winlogbeat` é o export composto (Sysmon + Security); `winsec` é apelido antigo de windows-security.
+FAMILIAS_FONTE = {"sysmon": {"sysmon", "winlogbeat", "secops-udm"}, "edr": {"edr", "secops-udm"},
+                  "windows-security": {"windows-security", "winsec", "winlogbeat", "secops-udm"},
+                  "winsec": {"windows-security", "winsec", "winlogbeat", "secops-udm"}}
+
+
+def cobre(exigidas, do_host):
+    """Alguma fonte exigida (ou da família dela) está entre as fontes do host?"""
+    do_host = set(do_host or ())
+    return any(do_host & FAMILIAS_FONTE.get(f, {f}) for f in exigidas)
 
 
 def _num(v):
@@ -358,7 +371,7 @@ def requer_prove(g, eventos, contexto=None, regras=None, tolerancia_s=2.0):
                     "ev_refs": [ev["ev_ref"]], "base": "observado" if prov else None}
             if not prov:
                 fontes_host = (tele or {}).get(h) if h else None
-                if tele is not None and (h is None or fontes_host is None or not set(r["fontes"]) & set(fontes_host)):
+                if tele is not None and (h is None or fontes_host is None or not cobre(r["fontes"], fontes_host)):
                     classe, motivo = "nao-observavel", "insuficiente(sem-fonte)"
                 else:
                     classe, motivo = "necessario-nao-observado", None

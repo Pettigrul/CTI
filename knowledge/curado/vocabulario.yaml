@@ -75,7 +75,7 @@ backlog:
 grounding:
   lexicos:
     causais: [causou, originou, levou a, resultou em, executou, provocou, iniciou, disparou, comprometeu, foi usado para, permitiu]
-    negativa: [não houve, não ocorreu, nenhum, nenhuma, sem sinais de, não foi encontrado, não há, descartado, ausente, não observado]
+    negativa: [não houve, não ocorreu, nenhum, nenhuma, sem sinais de, não foi encontrado, não há, descartado, ausente, não observado, ausência de evidência, sem hit, sem hits, sem ocorrência, zero resultados, não encontrado]
 
 relatorio:
   mermaid: {nos: 40, arestas: 60}

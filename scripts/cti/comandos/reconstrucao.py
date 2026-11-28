@@ -12,7 +12,7 @@ gravar com `cases.py add`. Sem rede (NF-03).
 import json
 from pathlib import Path
 
-from cti import caso_path
+from cti import vocab, caso_path
 from cti import reconstrucao as R
 from cti.ledger import Ledger
 
@@ -50,8 +50,14 @@ def cmd_reconstruir(args):
                         profundidade=args.profundidade, nome=caso.name, ledger_head=led.head())
     if args.propor:
         evmap = res["_evmap"]
-        afs, pend = R.propor_afirmacoes(res["_grafo_obj"], evmap, linha=args.linha)
+        afs, pend = R.propor_afirmacoes(res["_grafo_obj"], evmap, linha=args.linha, nos=res.get("_nos_rastreio"))
         lacs = R.propor_lacunas(res["grafo"]["lacunas"], evmap, linha=args.linha)
+        teto = args.limite or (vocab("motor.tetos") or {}).get("itens_max", 100)
+        omitidas = max(0, len(afs) - teto)
+        if omitidas:
+            # causais primeiro: são as que o agente mais precisa gravar; o resto sai por --limite ou --entidade
+            afs = sorted(afs, key=lambda x: (x["base"] != "relacao-comprovada",))[:teto]
+            pend["omitidas-pelo-teto"] = omitidas
         print(json.dumps({"afirmacoes": afs, "lacunas": lacs, "pendentes": pend,
                           "nota": "propostas: grave com `cases.py add <caso> afirmacao --json ...`; a ferramenta "
                                   "não grava afirmação"}, ensure_ascii=False, indent=1, sort_keys=True))
@@ -95,6 +101,7 @@ def registrar(sub):
     p.add_argument("--linha", help="L-xxxx para as propostas de --propor")
     p.add_argument("--gravar", action="store_true", help="registra um artefato por arquivo escrito")
     p.add_argument("--propor", action="store_true", help="imprime as afirmações e lacunas propostas (JSON)")
+    p.add_argument("--limite", type=int, help="máximo de afirmações propostas (padrão: motor.tetos.itens_max)")
     p.set_defaults(func=cmd_reconstruir)
 
 

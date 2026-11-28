@@ -39,7 +39,7 @@ from datetime import datetime, timedelta, timezone
 CLASSES = ("processo", "autenticacao", "rede", "dns", "http", "arquivo", "registro", "cloud", "app", "email",
            "alerta", "identidade", "outro")
 ACOES = {
-    "processo": ["process_start", "process_end", "image_load", "remote_thread", "process_access"],
+    "processo": ["process_start", "process_end", "image_load", "remote_thread", "process_access", "servico_instalado"],
     "autenticacao": ["logon", "logon_falha", "logoff", "logon_explicito", "tgt", "tgs", "mfa_push", "mfa_negado",
                      "senha_alterada"],
     "rede": ["conexao", "conexao_negada", "fluxo"],
@@ -52,6 +52,7 @@ ACOES = {
     "app": ["acesso", "transacao", "erro"],
     "email": ["recebido", "clique", "anexo_aberto"],
     "alerta": ["disparado"],
+    "outro": ["log_limpo"],
 }
 CAMPOS = ("host", "usuario", "usuario.alvo", "dominio_ad", "sessao", "logon_tipo", "processo.nome",
           "processo.caminho", "processo.linha_comando", "processo.pid", "processo.guid", "processo.pai_nome",

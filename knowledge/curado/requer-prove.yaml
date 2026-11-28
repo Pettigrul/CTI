@@ -13,7 +13,7 @@ regras:
     texto: "instalar serviço requer sessão autenticada no host"
     requer: {"quando": {"acao": "servico_instalado"}, "recurso": "sessao@{host}"}
     provem: [{"quando": {"classe": "autenticacao", "acao": "logon", "resultado": "sucesso"}}]
-    fontes: ["winsec"]
+    fontes: ["windows-security"]
     tatica: "TA0004"
     fechariam: "Windows Security 4624 no host do serviço"
   - id: "executor-para-envio"
@@ -34,6 +34,6 @@ regras:
     texto: "reexecução automática a partir de caminho gravável requer persistência"
     requer: {"quando": {"acao": "process_start", "campos": {"processo.pai_nome": ["userinit.exe", "services.exe", "taskeng.exe", "taskhostw.exe"], "processo.linha_comando": "~\\\\(users\\\\public|temp|appdata)\\\\"}}, "recurso": "persistencia@{host}"}
     provem: [{"quando": {"classe": "registro", "acao": "valor_definido", "campos": {"registro.chave": "~\\\\currentversion\\\\run"}}}, {"quando": {"acao": "servico_instalado"}}]
-    fontes: ["sysmon", "winsec"]
+    fontes: ["sysmon", "windows-security"]
     tatica: "TA0003"
     fechariam: "Sysmon EID 13 ou Windows Security 4697/4698 antes da reexecução"

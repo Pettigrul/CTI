@@ -433,7 +433,7 @@ class Roteiro:
             out = self.tecnica(p, "estatistica.stacking", params={
                 "filtro": {"classe": "http", "campos": {"http.metodo": ["POST", "PUT"], "bytes_out": r"~^\d{8,}$",
                                                        "src_ip": r"~^192\.0\.2\.(57|1[01]\d)$"}},
-                "chave": ["src_ip"], "minimo": 1, "cobertura": self.sonda_proxy["cobertura"]})
+                "chave": ["src_ip"], "minimo": 1, "cobertura": self.sonda_proxy["cobertura"], "cobertura_de": self.sonda_proxy["resultado"]})
             self.neg_estacoes = {"passo": p, "resultado": out["resultado"], "observacao": out["observacao"]}
             if out["observacao"] == "nao-observado":
                 self.a_neg = self.afirmar({
@@ -527,7 +527,7 @@ class Roteiro:
         neg = self.tecnica(hp, "estatistica.stacking", params={
             "filtro": {"classe": "autenticacao", "acao": "logon", "resultado": "sucesso", "ts_de": jan["de"],
                        "ts_ate": jan["ate"], "campos": {"src_ip": "203.0.113.45"}}, "chave": ["usuario"], "minimo": 1,
-            "cobertura": son["cobertura"]})
+            "cobertura": son["cobertura"], "cobertura_de": son["resultado"]})
         refs = [neg["resultado"], son["resultado"]]
         if neg["observacao"] == "nao-observado" and son["cobertura"].startswith("verificada"):
             self.afirmar({"linha": L, "texto": "nenhum sign-in com sucesso a partir de 203.0.113.45 nas contas do "

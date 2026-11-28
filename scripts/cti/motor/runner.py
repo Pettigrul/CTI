@@ -13,13 +13,13 @@ Para `motorctl tecnica <id>[@versao] --passo P-…`:
 import time
 from pathlib import Path
 
-from .. import curado, knowledge_dir, vocab
+from .. import curado, forma_estado, knowledge_dir, vocab
 from ..ledger import Ledger
 from . import AUTOR, canon, duckdb_modulo, envelope, sha256, tetos, versao_nucleo
 from . import store as _store
 from . import tecnicas as _tecnicas
 
-CHAVES_RUNNER = ("cobertura", "semente")
+CHAVES_RUNNER = ("cobertura", "cobertura_de", "semente")
 OPS_IMPLICITAS = {"op.normalizar-chave", "op.serie"}  # feitas na ingestão ou dentro da técnica
 
 
@@ -130,9 +130,20 @@ def executar_tecnica(caso_dir, tecnica, passo, params=None, executor=None, limit
         raise ErroRunner(f"{tid}@{ver} indisponível (registrada: {mod.VERSAO})", motivo="versao-indisponivel")
     params = dict(params or {})
     cobertura = params.pop("cobertura", None)
+    cobertura_de = params.pop("cobertura_de", None)
     semente = params.pop("semente", 0)
     filtro = params.get("filtro")
     avisos = []
+    if cobertura and forma_estado(cobertura)[0] == "verificada":
+        # Cobertura verificada só vale apontando a sonda que a mediu (ADR 0010): declarar não basta.
+        sonda = next((r for r in regs if r["id"] == cobertura_de), None)
+        valida = bool(sonda) and sonda["tipo"] == "resultado" \
+            and forma_estado(sonda.get("cobertura"))[0] == "verificada" \
+            and (str(sonda.get("tecnica", "")).startswith("cobertura.sonda") or bool(sonda.get("avalia")))
+        if not valida:
+            avisos.append(f"cobertura declarada sem sonda verificada (cobertura_de={cobertura_de!r}): "
+                          "rebaixada a nao-verificada")
+            cobertura, cobertura_de = "nao-verificada", None
     entrada_cat, aviso_cat = _catalogo(tid)
     if aviso_cat:
         avisos.append(aviso_cat)
@@ -268,6 +279,8 @@ def executar_tecnica(caso_dir, tecnica, passo, params=None, executor=None, limit
                    "consulta_efetiva": f"motorctl tecnica {tid}@{mod.VERSAO} {canon(params)}",
                    "linhas_devolvidas": mostrados, "linhas_totais": res["n_total"],
                    "custo": {"bytes_contexto": bytes_ctx, "chamadas": 1, "tempo_s": round(time.monotonic() - t0, 3)}}
+        if cobertura_de:
+            corpo_x["cobertura_de"] = cobertura_de
         if avisos:
             corpo_x["avisos"] = avisos
         if receita:

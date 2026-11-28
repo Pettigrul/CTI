@@ -196,7 +196,7 @@ class RoteiroSpray(Pequeno):
                 "classe": "autenticacao", "resultado": "sucesso"}}], ["usuario", "src_ip", "status_codigo"], 2880)
         neg = self.tecnica(hp, "estatistica.stacking", params={
             "filtro": {"classe": "autenticacao", "resultado": "sucesso", "campos": {"src_ip": top["chave"]}},
-            "chave": ["usuario"], "minimo": 1, "cobertura": son["cobertura"]})
+            "chave": ["usuario"], "minimo": 1, "cobertura": son["cobertura"], "cobertura_de": son["resultado"]})
         if neg["observacao"] == "nao-observado" and son["cobertura"].startswith("verificada"):
             an = self.afirmar({"linha": L, "texto": f"nenhum sign-in com sucesso a partir de {top['chave']} "
                                                     "(cobertura do export verificada)", "base": "observado",
@@ -242,7 +242,7 @@ class RoteiroCobertura(Pequeno):
         neg = self.tecnica(hp, "estatistica.stacking", params={
             "filtro": {"classe": "processo", "acao": "process_start",
                        "campos": {"processo.linha_comando": "~(?i)certutil.*urlcache"}},
-            "chave": ["host"], "minimo": 1, "cobertura": son["cobertura"]})
+            "chave": ["host"], "minimo": 1, "cobertura": son["cobertura"], "cobertura_de": son["resultado"]})
         S.nota("negativa", f"certutil: {neg['observacao']}; cobertura {son['cobertura'][:70]}; verificados {ver}")
         a = self.afirmar({"linha": L, "texto": f"ausência de evidência de certutil -urlcache em {len(ver)} host(s) com "
                                                f"Sysmon verificado ({', '.join(ver)}); os demais ficam em lacuna",

@@ -69,3 +69,13 @@ def forma_estado(valor):
     """Separa `insuficiente(sem-fonte)` em ('insuficiente', 'sem-fonte')."""
     m = ESTADO_RX.match(str(valor or ""))
     return (m.group("estado"), m.group("motivo")) if m else (str(valor), None)
+
+
+def janela(valor):
+    """Janela em qualquer das duas formas do ledger: texto "de/ate" ou objeto {de, ate}. Devolve (de, ate)."""
+    if not valor:
+        return None, None
+    if isinstance(valor, dict):
+        return valor.get("de"), valor.get("ate")
+    de, _, ate = str(valor).partition("/")
+    return de or None, ate or None
