@@ -226,3 +226,50 @@ def entidades(ev, tipo=None, papel=None):
 
 def sha8(texto):
     return hashlib.sha256(str(texto).encode()).hexdigest()[:8]
+
+
+def casa_filtro(ev, filtro):
+    """Filtro comum de eventos (motor, reconstrução, detecção, sonda).
+
+    filtro = {"classe": "processo" | [..], "acao": .., "fonte": .., "resultado": ..,
+              "ts_de": iso, "ts_ate": iso (exclusivo),
+              "entidade": "tipo:valor" | [..]   (qualquer papel; "tipo:*" = tem a entidade),
+              "campos": {"processo.nome": "x" | ["x", "y"] | "~regex" | "*"}}
+    Comparações de texto são sem distinção de maiúsculas.
+    """
+    if not filtro:
+        return True
+    for k in ("classe", "acao", "fonte", "resultado"):
+        if k in filtro and filtro[k] is not None:
+            alvo = filtro[k] if isinstance(filtro[k], list) else [filtro[k]]
+            if ev.get(k) not in alvo:
+                return False
+    ts = ev.get("ts") or ""
+    if filtro.get("ts_de") and ts < filtro["ts_de"]:
+        return False
+    if filtro.get("ts_ate") and ts >= filtro["ts_ate"]:
+        return False
+    if filtro.get("entidade"):
+        alvos = filtro["entidade"] if isinstance(filtro["entidade"], list) else [filtro["entidade"]]
+        chaves = {f"{e['tipo']}:{e['valor']}" for e in ev.get("entidades", [])}
+        tipos = {e["tipo"] for e in ev.get("entidades", [])}
+        if not any(a in chaves or (a.endswith(":*") and a[:-2] in tipos) for a in alvos):
+            return False
+    for campo, esperado in (filtro.get("campos") or {}).items():
+        v = ev.get("campos", {}).get(campo)
+        if esperado == "*":
+            if v in (None, ""):
+                return False
+            continue
+        if v is None:
+            return False
+        sv = str(v).lower()
+        if isinstance(esperado, list):
+            if sv not in {str(x).lower() for x in esperado}:
+                return False
+        elif isinstance(esperado, str) and esperado.startswith("~"):
+            if not re.search(esperado[1:], str(v), re.I):
+                return False
+        elif sv != str(esperado).lower():
+            return False
+    return True
