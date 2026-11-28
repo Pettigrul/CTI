@@ -37,3 +37,8 @@ cases/.indice/
 
 # Disponibilidade medida por runtime (gerada pelo doctor, ADR 0022)
 .cti/
+
+# Avaliação (ADR 0021): brutos, datasets e suíte local fora do git
+evals/resultados/
+evals/dados/
+evals/local/

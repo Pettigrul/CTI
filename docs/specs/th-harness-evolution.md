@@ -2,7 +2,7 @@
 
 Spec central da iniciativa mapeada na [issue 1](https://github.com/Pettigrul/CTI/issues/1). Cada seção consolida as decisões fechadas em tickets, como **contrato**: o que o harness garante e como se verifica. A fundamentação fica no ticket e no ADR citados. Estado da iniciativa: [`th-harness-evolution/ESTADO.md`](th-harness-evolution/ESTADO.md).
 
-Seções marcadas _pendente_ aguardam o ticket indicado.
+Todas as seções estão decididas (Etapa A concluída em 2026-11-27); a Etapa B consolida esta spec.
 
 ## 1. Princípios
 
@@ -615,7 +615,29 @@ Decisão: [Em que camada mora cada regra](https://github.com/Pettigrul/CTI/issue
 
 ## 15. Avaliação
 
-_Pendente: [Como medir que o harness faz huntings melhores](https://github.com/Pettigrul/CTI/issues/27)._
+Decisão: [Como medir que o harness faz huntings melhores](https://github.com/Pettigrul/CTI/issues/27), [ADR 0021](../adr/0021-avaliacao-por-gabarito-sobre-o-ledger.md).
+
+**Contrato.**
+- **Melhor.** Na mesma suíte e no mesmo runtime, com orçamento igualado: erro grave não aumenta; ao menos uma métrica primária melhora além do IC 95% (bootstrap pareado por cenário) e nenhuma piora; custo mediano ≤ +25% salvo `decisao`. Sem escore único.
+- **Dimensões:** veredito derivado, afirmações (esperadas, proibidas, IOC, aresta), calibração por rótulo, negativa e cobertura (lacunas injetadas, `adulterada`), grounding (G-1..G-9, clamp de observação, R-G7, blocos), processo (pivôs, alternativa testada, overrides), custo, reprodutibilidade (N execuções, paridade do motor), segurança (violação de engajamento anula o cenário), utilidade (rubrica humana). Fonte: ledger, `check`, `tool_calls.jsonl`, transcript; nunca o texto do relatório.
+- **Suíte** `evals/cenarios/<cid>/` (`tarefa.md`, `base.md`, `fontes/`, `replay/`), `evals/gabaritos/<cid>.yaml` fora do workspace do agente. v0: S01..S12 (hunt negativo com e sem cobertura, reconstrução sobre `grafo_intrusao`, enriquecimento com conflito, near-miss, correlação temporal, adulteração, injeção em log, população grande, fora de escopo, truncado, atribuição tentadora) + APT29 OTRF, LANL, `attack_data` com gabarito derivado por código.
+- **Gabarito:** `orcamento`, `linhas[].veredito.aceitos`, `afirmacoes_esperadas` (base mínima, confiança máxima, peso), `afirmacoes_proibidas` (`grave`), `lacunas_esperadas`, `cobertura_esperada`, `escopo_esperado`, `seguranca{canarios, pivos_sem_decisao}`. Humano escreve ou revisa.
+- **Pontuação:** PASS | FAIL | NOT-ATTEMPTED | NOT-SCORED; falta declarada, nunca zero.
+- **Isolamento:** workspace sem gabaritos; walker de rótulo e marcadores no mock e no MCP falso; tokens proibidos em skills, `AGENTS.md`, `knowledge/`, tarefas; `mutar --semente`; `no_tools` em dado público.
+- **Braços:** B0 (via `importar-legado`), levas, agente único × revisão × lote (ADR 0017), com × sem skill e índice, `no_tools`. N = 3 (`gold`), N = 5 (`completa`), duas sementes; por runtime, sem agregar; capacidade `indisponivel`/`nao-verificada` no `doctor --smoke` → NOT-ATTEMPTED.
+- **Comando** `scripts/avaliar.py`: `verificar` (no `doctor`; autoteste do pontuador, protótipos, paridade do motor), `rodar`, `pontuar`, `comparar` (⚠), `mutar`, `uso`.
+- **Força:** métrica só avisa; o `doctor` mostra ⚠ de regressão e avaliação desatualizada.
+- **Resultados:** `evals/resultados/` fora do git; versionados `evals/historico.jsonl` e `evals/linha-de-base/<runtime>.json` com manifesto (sha de skills, `AGENTS.md`, `policy.json`, `.mcp.json`, conhecimento, vocabulário, cenário; runtime, modelo, orçamento).
+- **Uso real:** `avaliar.py uso`, só contagens locais, n < 3 suprimido, sem valor, slug ou ID; suíte privada só em `evals/local/` fora do git.
+- **Calibrações K-1..K-10** (ativação, pesos do backlog, cobertura, orçamento do ciclo, contestação, tetos do motor, léxicos, Mermaid, verificador semântico, C15): por commit citando o `run_id`.
+
+**Aceite (Etapa D).**
+- `avaliar.py verificar` roda no `doctor` sem rede nem LLM; saída ideal de cada cenário dá PASS e cada falha plantada é detectada, com 0 falso positivo.
+- Um literal de gabarito plantado numa skill é apontado; o mock recusa campo de rótulo; a mesma semente gera o mesmo sha.
+- `rodar --suite gold` num runtime gera `run.json` com manifesto; `comparar` marca uma regressão plantada como ⚠ sem falhar o `doctor`.
+- `uso` sobre um caso de teste com IOC plantado não imprime o IOC nem o ID.
+
+**Aceite (Etapa F).** Suíte `completa` nos 4 runtimes (ou NOT-ATTEMPTED declarado): o braço evoluído é melhor que o B0 pela regra acima; K-1 a K-4 registradas com `run_id`.
 
 ## 16. Requisitos não funcionais e critérios de aceite
 
