@@ -28,8 +28,20 @@ def run(fmt, stdin=None, argv_extra=()):
 
 # --- decisões básicas ------------------------------------------------------------
 
-def test_claude_nega_tool_destrutiva():
-    r = run("claude", json.dumps({"tool_name": "mcp__misp__delete_event", "tool_input": {}}))
+def politica_com_deny(tmp_path):
+    """A política real não nega nenhuma tool MCP; o mecanismo de deny é testado com uma sintética."""
+    pol = json.loads((ROOT / "scripts" / "policy.json").read_text())
+    pol["deny"] = {"exemplo": ["apagar_tudo"]}
+    p = tmp_path / "policy.json"
+    p.write_text(json.dumps(pol))
+    return {"CTI_POLICY": str(p)}
+
+
+def test_claude_nega_tool_destrutiva(tmp_path):
+    import os
+    r = subprocess.run([sys.executable, str(GUARD), "--format", "claude"], capture_output=True, text=True,
+                       input=json.dumps({"tool_name": "mcp__exemplo__apagar_tudo", "tool_input": {}}),
+                       env={**os.environ, **politica_com_deny(tmp_path)})
     assert r.returncode == 2
 
 
@@ -73,7 +85,9 @@ def test_claude_hook_nao_trava_e_deny_vem_das_permissoes():
     entry = settings["hooks"]["PreToolUse"][0]
     assert entry["matcher"] == "mcp__cti-extra__urlscan_submit"
     assert all("onFailure" not in h for h in entry["hooks"])
-    assert "mcp__misp__delete_event" in settings["permissions"]["deny"]
+    mod = load_sync()
+    mod.POLICY = {**mod.POLICY, "deny": {"cti-extra": ["apagar_tudo"]}}
+    assert "mcp__cti-extra__apagar_tudo" in json.loads(mod.claude_settings())["permissions"]["deny"]
 
 
 def test_codex_pede_aprovacao_nas_tools_ask():

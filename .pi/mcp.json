@@ -19,26 +19,6 @@
         "./vendor/shodan-mcp-server/build/index.js"
       ]
     },
-    "misp": {
-      "command": "uv",
-      "args": [
-        "--directory",
-        "./vendor/misp-mcp/server/",
-        "run",
-        "--python",
-        "3.12",
-        "server.py"
-      ],
-      "toolExposure": {
-        "delete_event": "hidden",
-        "delete_attribute": "hidden",
-        "delete_object": "hidden",
-        "delete_tag": "hidden",
-        "delete_user": "hidden",
-        "add_user": "hidden",
-        "edit_user": "hidden"
-      }
-    },
     "dnstwist": {
       "command": "mcp-dnstwist"
     },

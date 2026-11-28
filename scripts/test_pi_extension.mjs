@@ -6,6 +6,13 @@ import { dirname, join, resolve } from "node:path";
 import { realpathSync } from "node:fs";
 
 const root = resolve(dirname(new URL(import.meta.url).pathname), "..");
+// A política real não nega nenhuma tool MCP: o deny é testado com uma política sintética (CTI_POLICY).
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+const pol = JSON.parse(readFileSync(join(root, "scripts/policy.json"), "utf8"));
+pol.deny = { exemplo: ["apagar_tudo"] };
+process.env.CTI_POLICY = join(mkdtempSync(join(tmpdir(), "cti-pol-")), "policy.json");
+writeFileSync(process.env.CTI_POLICY, JSON.stringify(pol));
 const piBin = realpathSync(execFileSync("sh", ["-c", "command -v pi"]).toString().trim());
 const piPkg = resolve(dirname(piBin), "../..")  // dist/bundle/cli.js -> pacote;
 const { createJiti } = createRequire(join(piPkg, "package.json"))("jiti");
@@ -23,13 +30,13 @@ ext(fakePi);
 const ctx = (answer) => ({ cwd: root, hasUI: answer !== undefined, ui: { select: async () => answer } });
 
 const cases = [
-  ["destrutiva negada", { toolName: "mcp__misp__delete_event", input: {} }, "Sim", true],
+  ["destrutiva negada", { toolName: "mcp__exemplo__apagar_tudo", input: {} }, "Sim", true],
   ["urlscan público confirmado", { toolName: "mcp__cti_extra__urlscan_submit", input: { url: "x", visibility: "public" } }, "Sim", false],
   ["urlscan público recusado", { toolName: "mcp__cti_extra__urlscan_submit", input: { url: "x", visibility: "public" } }, "Não", true],
   ["urlscan privado aprovado", { toolName: "mcp__cti_extra__urlscan_submit", input: { url: "x", visibility: "private" } }, "Sim", false],
   ["urlscan privado recusado", { toolName: "mcp__cti_extra__urlscan_submit", input: { url: "x" } }, "Não", true],
-  ["escrita MISP sem UI", { toolName: "mcp__misp__create_event", input: {} }, undefined, true],
-  ["leitura MISP livre", { toolName: "mcp__misp__search_by_tags", input: {} }, undefined, false],
+  ["escrita GTI sem UI", { toolName: "mcp__gti__create_collection", input: {} }, undefined, true],
+  ["leitura livre", { toolName: "mcp__shodan__host_info", input: {} }, undefined, false],
   ["leitura de .env negada", { toolName: "read", input: { path: ".env" } }, undefined, true],
   [".env.example liberado", { toolName: "read", input: { path: ".env.example" } }, undefined, false],
   ["bash não interceptado", { toolName: "bash", input: { command: "ls" } }, undefined, false],

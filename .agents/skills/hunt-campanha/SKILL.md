@@ -13,7 +13,7 @@ Composição de C4 (derivar o que caçar), C1 (testar as hipóteses), C5 (varrer
 - **A derivação devolve dezenas de hipóteses e o caso abre com as primeiras** → o pacote sai na ordem do ATT&CK, não da relevância → priorize pelos gatilhos de prioridade do `cti-para-hunt` (detecção ausente, canal afetado, atividade recente) e escolha as hipóteses do caso; a prioridade ordena, não descarta: o resto fica no artefato de derivação.
 - **"O relatório não nos afeta" porque nada apareceu** → janela fora da retenção ou fonte que não registra o observável → cada hipótese leva o requisito de telemetria `nao-verificada` até a sonda; fora da retenção é lacuna, não negativa.
 - **A semelhança com o relatório vira atribuição** → TTP e ferramenta são compartilhadas → o hunt responde "ocorreu aqui?"; quem fez é da `ciclo-investigativo` com ACH, duas fontes e contestação.
-- **Intel de terceiro grava direto no MISP** → achado do hunt ainda não validado → só o validado vai ao MISP, por handover (`--destino misp`) e confirmação com `get_event_by_id`, como em `cti-investigation`.
+- **Achado do hunt exportado antes de validado** → indicador ainda hipótese ou pista sai do caso → só o validado vai adiante, por handover (`--destino misp` gera o evento em arquivo, sem envio), como em `cti-investigation`.
 
 ## Comece por
 

@@ -20,7 +20,7 @@ fail() { printf '  \033[31mFAIL\033[0m %s\n' "$*"; fails=$((fails+1)); }
 
 echo "== Ferramentas"
 for t in git python3 node npx uv uvx; do command -v "$t" >/dev/null && ok "$t" || fail "$t ausente"; done
-command -v docker >/dev/null && ok "docker" || warn "docker ausente (dnstwist e MISP local não sobem)"
+command -v docker >/dev/null && ok "docker" || warn "docker ausente (o dnstwist não sobe)"
 
 echo "== Segredos"
 tracked=$(git ls-files | grep -E '(^|/)\.env(\.[^/]*)?$|settings\.local\.json$|^\.codex/config\.toml$|(^|/)\.secrets/' | grep -vE '\.env\.example$|template\.env$' || true)

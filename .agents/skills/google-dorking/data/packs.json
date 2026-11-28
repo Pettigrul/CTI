@@ -183,7 +183,7 @@
   },
   "actor-reporting": {
     "mode": "hunt",
-    "description": "Relatórios públicos sobre ator ou família de malware, com IOCs e TTPs para o MISP.",
+    "description": "Relatórios públicos sobre ator ou família de malware, com IOCs e TTPs para o caso.",
     "queries": [
       {"q": "\"{actor}\" filetype:pdf (\"indicators of compromise\" OR IOC OR \"threat report\")", "sev": "medium", "why": "Relatórios técnicos em PDF", "fp": "Apresentações de marketing"},
       {"q": "\"{actor}\" (TTPs OR \"MITRE ATT&CK\" OR T1566 OR T1059) after:{since}", "sev": "medium", "why": "Análises recentes de TTP", "fp": "Resumos de terceiros"},

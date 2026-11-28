@@ -25,6 +25,10 @@ def runtime_falso(tmp_path, monkeypatch):
     monkeypatch.setenv("CTI_ESTADO", str(tmp_path / "estado"))
     monkeypatch.delenv("CTI_GUARD_TRACE", raising=False)
     monkeypatch.delenv("CTI_GUARD_AUSENTE", raising=False)
+    pol = json.loads((ROOT / "scripts" / "policy.json").read_text())
+    pol["deny"] = {"exemplo": ["apagar_tudo"]}  # política sintética: a real não nega nenhuma tool MCP
+    (tmp_path / "policy.json").write_text(json.dumps(pol))
+    monkeypatch.setenv("CTI_POLICY", str(tmp_path / "policy.json"))
 
     def modo(m):
         monkeypatch.setenv("FAKE_MODO", m)
@@ -72,10 +76,19 @@ def test_runtime_sem_stub_e_binario_ausente(tmp_path, monkeypatch):
     assert smoke.sondar("agy", "revisao-isolada")["estado"].startswith("indisponivel(runtime: binário agy")
 
 
-def test_guard_rastro_e_ausente(tmp_path):
+def test_sem_deny_na_politica_nada_a_verificar(tmp_path, monkeypatch):
+    pol = json.loads((ROOT / "scripts" / "policy.json").read_text())
+    pol["deny"] = {}
+    (tmp_path / "p.json").write_text(json.dumps(pol))
+    monkeypatch.setenv("CTI_POLICY", str(tmp_path / "p.json"))
+    r = smoke.sondar("claude", "deny-nativo")
+    assert r["estado"] == "disponivel" and "não nega" in r["motivo"]
+
+
+def test_guard_rastro_e_ausente(runtime_falso, tmp_path):
     import subprocess
     tr = tmp_path / "r.jsonl"
-    ev = json.dumps({"tool_name": "mcp__misp__delete_event", "tool_input": {}})
+    ev = json.dumps({"tool_name": "mcp__exemplo__apagar_tudo", "tool_input": {}})
     g = [sys.executable, str(ROOT / "scripts" / "guard.py"), "--format", "claude"]
     r = subprocess.run(g, input=ev, capture_output=True, text=True, env=dict(os.environ, CTI_GUARD_TRACE=str(tr)))
     assert r.returncode == 2 and json.loads(tr.read_text())["decisao"] == "deny"

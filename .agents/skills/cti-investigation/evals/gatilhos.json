@@ -4,7 +4,7 @@
   {"query": "checa esse hash no VT e diz a família", "should_trigger": true},
   {"query": "roda o dnstwist no nosso domínio e vê quais permutações estão registradas", "should_trigger": true},
   {"query": "o e-mail do diretor aparece em vazamento ou stealer log?", "should_trigger": true},
-  {"query": "cria evento no MISP com esses IOCs validados", "should_trigger": true},
+  {"query": "exporta esses IOCs validados em formato MISP pro CSIRT", "should_trigger": true},
   {"query": "perfil do grupo por trás do Grandoreiro: infraestrutura e TTPs", "should_trigger": true},
   {"query": "o IP 203.0.113.5 aparece nos nossos logs de autenticação?", "should_trigger": false, "trap_for": "hunt-telemetria"},
   {"query": "quem é a pessoa por trás desse username no Telegram?", "should_trigger": false, "trap_for": "osint-investigation"},

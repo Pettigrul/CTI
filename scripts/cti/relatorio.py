@@ -38,7 +38,7 @@ ESCREVER = {
     "achados": ("### Achados — {linha}", "_Achados da linha {linha}: um por item, com rótulo e ID citado._"),
     "conclusao": ("## Conclusão", "_Resposta à pergunta do caso, com rótulo e IDs. Negativa só com cobertura "
                   "verificada; senão, escreva “ausência de evidência”._"),
-    "acoes": ("## Ações recomendadas", "_Bloqueio, takedown, reset, escalar ao SOC/CSIRT, registro no MISP._"),
+    "acoes": ("## Ações recomendadas", "_Bloqueio, takedown, reset, escalar ao SOC/CSIRT, exportar indicadores validados._"),
     "narrativa": ("## Narrativa", "_Uma frase por fato, cada uma citando nó, aresta ou E-id; verbo causal só sobre "
                   "relacao-comprovada; pista e lacuna rotuladas._"),
 }

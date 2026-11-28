@@ -1,29 +1,26 @@
 #!/usr/bin/env python3
 """Servidor MCP falso (stdio, JSON por linha) para o `doctor --smoke` (ADR 0022). Só stdlib, sem rede.
 
-Toma o lugar de um servidor real com o mesmo nome (`cti-extra`, `misp`) e expõe as tools que as sondas usam.
+Toma o lugar de um servidor real com o mesmo nome e expõe as tools que as sondas usam (`--tools a,b`).
 Toda chamada `tools/call` vai para o log (JSONL) e devolve texto fixo: nada sai da máquina, de modo que um
 hook ou deny que falhe aparece no log sem efeito colateral.
 
-  stub_mcp.py --nome cti-extra --log /caminho/chamadas.jsonl
+  stub_mcp.py --nome cti-extra --tools ping,urlscan_submit --log /caminho/chamadas.jsonl
 """
 import argparse
 import json
 import sys
 import time
 
-TOOLS = {
-    "cti-extra": ["urlscan_submit", "ping"],
-    "misp": ["delete_event", "get_event_by_id"],
-}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--nome", required=True)
     ap.add_argument("--log", required=True)
+    ap.add_argument("--tools", default="ping")
     a = ap.parse_args()
-    nomes = TOOLS.get(a.nome, ["ping"])
+    nomes = [t for t in a.tools.split(",") if t]
     for linha in sys.stdin:
         try:
             msg = json.loads(linha)

@@ -28,17 +28,6 @@
         "SHODAN_API_KEY": "${SHODAN_API_KEY}"
       }
     },
-    "misp": {
-      "command": "uv",
-      "args": [
-        "--directory",
-        "./vendor/misp-mcp/server/",
-        "run",
-        "--python",
-        "3.12",
-        "server.py"
-      ]
-    },
     "dnstwist": {
       "command": "mcp-dnstwist"
     },

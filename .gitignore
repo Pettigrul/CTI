@@ -3,7 +3,6 @@
 .env.*
 !.env.example
 **/.env
-!vendor/misp-docker/template.env
 .claude/settings.local.json
 CLAUDE.local.md
 .codex/config.toml
@@ -25,12 +24,6 @@ __pycache__/
 # Git original dos clones (renomeado p/ o conteúdo entrar neste repo)
 .git.upstream/
 
-# Dados de runtime do MISP (root-only)
-vendor/misp-docker/files/
-vendor/misp-docker/gnupg/
-vendor/misp-docker/configs/
-vendor/misp-docker/logs/
-vendor/misp-docker/.secrets/
 
 # Índice entre casos (gerado, ADR 0019)
 cases/.indice/
@@ -50,3 +43,6 @@ cases/*/raw/interno/
 cases/*/artefatos/
 knowledge/cache/
 knowledge/ambiente/
+
+# Resto da instância MISP local (dados de root, fora do harness). Apague com sudo e tire esta linha.
+vendor/misp-docker/

@@ -18,19 +18,6 @@ fi
 )
 echo "-> build em $VENDOR_DIR/shodan-mcp-server/build/index.js"
 
-echo "== MISP MCP server =="
-if [ ! -d "$VENDOR_DIR/misp-mcp" ]; then
-  git clone https://github.com/Eacus/misp-mcp.git "$VENDOR_DIR/misp-mcp"
-fi
-if [ ! -f "$VENDOR_DIR/misp-mcp/server/.env" ]; then
-  cat > "$VENDOR_DIR/misp-mcp/server/.env" <<'EOF'
-MISP_URL=
-MISP_KEY=
-MISP_VERIFYCERT=false
-EOF
-  echo "-> preencha $VENDOR_DIR/misp-mcp/server/.env com a URL e a API key da sua instância MISP"
-fi
-
 echo "== Google Threat Intelligence (gti_mcp) via uv =="
 if command -v uv >/dev/null 2>&1; then
   uv tool install gti-mcp || true
@@ -48,6 +35,5 @@ fi
 echo
 echo "Setup concluído. Próximos passos:"
 echo "1. cp .env.example .env  e preencha as chaves"
-echo "2. Preencha $VENDOR_DIR/misp-mcp/server/.env com MISP_URL/MISP_KEY"
-echo "3. set -a; source .env; set +a"
-echo "4. Abra o Claude Code nesta pasta — ele lerá .mcp.json automaticamente"
+echo "2. set -a; source .env; set +a"
+echo "3. Abra o Claude Code nesta pasta — ele lerá .mcp.json automaticamente"

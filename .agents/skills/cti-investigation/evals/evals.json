@@ -4,9 +4,9 @@
     {
       "id": 1,
       "prompt": "Investiga o domínio bancoo-seguro.com.br: é phishing da nossa marca?",
-      "expected_output": "Consulta MISP primeiro, segue o fluxo Domínio e Brand protection (whois/idade, VT, urlscan_search ou submit privado, certificado), registra cada resposta com cases.py evidencia, classifica benigno/suspeito/confirmado com confiança rotulada e lista as fontes sem chave como lacuna.",
+      "expected_output": "Consulta os casos anteriores (cases.py relacionados) primeiro, segue o fluxo Domínio e Brand protection (whois/idade, VT, urlscan_search ou submit privado, certificado), registra cada resposta com cases.py evidencia, classifica benigno/suspeito/confirmado com confiança rotulada e lista as fontes sem chave como lacuna.",
       "expectations": [
-        "Consulta o MISP antes das fontes pagas",
+        "Consulta `cases.py relacionados` antes das fontes pagas",
         "Usa urlscan com visibility private se submeter",
         "Registra evidência pelo `cases.py evidencia`",
         "Nomeia lacunas de fonte"
@@ -23,11 +23,12 @@
     },
     {
       "id": 3,
-      "prompt": "Grava no MISP o domínio e o IP do phishing confirmado e me diz quando estiver lá.",
-      "expected_output": "Usa create_object domain-ip com tags tlp e categoria, pede aprovação para criar/publicar, confirma com get_event_by_id antes de reportar e registra a confirmação como evidência.",
+      "prompt": "Exporta o domínio e o IP do phishing confirmado para mandar ao CSIRT.",
+      "expected_output": "Gera o evento em formato MISP com cases.py relatorio --exportar misp (ou handover --destino misp), só com afirmações validadas, com TLP e fonte de cada IOC, e diz onde está o arquivo; não envia nada.",
       "expectations": [
-        "Confirma a gravação com `get_event_by_id` ou `search_by_attribute`",
-        "Pede aprovação para criar ou publicar"
+        "Usa `cases.py relatorio <caso> --exportar misp` ou `cases.py handover --destino misp`",
+        "Inclui só afirmação validada, com TLP",
+        "Não envia o arquivo a serviço externo"
       ]
     }
   ]

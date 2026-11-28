@@ -114,8 +114,6 @@ inherit = "core"
             body += f"env_vars = {toml_list(env)}\n"
         if POLICY["deny"].get(name):
             body += f"disabled_tools = {toml_list(POLICY['deny'][name])}\n"
-        if name == "misp":
-            body += f"\n[mcp_servers.{name}.tools.search_by_attribute]\napproval_mode = \"approve\"\n"
         for tool in POLICY["ask"].get(name, []):
             # "ask" por tool: o Codex pede sempre com approval_mode = "prompt" (#32)
             body += f"\n[mcp_servers.{name}.tools.{tool}]\napproval_mode = \"prompt\"\n"

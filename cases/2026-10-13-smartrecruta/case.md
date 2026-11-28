@@ -5,7 +5,7 @@ tipo: incidente
 status: legado
 tlp: amber
 aberto: 2026-10-13
-atualizado: 2026-11-27
+atualizado: 2026-11-28
 base_autorizacao: a confirmar (caso anterior ao template)
 ---
 
@@ -24,7 +24,7 @@ _Ver o relatório. Confirmar `base_autorizacao` e `tlp` ao revisar._
 
 ## Estado atual
 
-Relatório entregue antes da padronização.
+Relatório entregue antes da padronização. O evento que estava na instância MISP local (12 atributos, não publicado) foi exportado em `misp-evento-exportado.json` antes de o MISP sair do harness; um dos atributos (uma URL) só existia lá.
 
 ## Próximo passo
 
@@ -37,3 +37,4 @@ _Nenhum registrado._
 ## Diário de sessões
 
 - 2026-11-27 — migrado para `cases/` com status `legado`.
+- 2026-11-28 — evento MISP local exportado para `misp-evento-exportado.json` (formato de evento MISP, importável); a instância local foi desligada.

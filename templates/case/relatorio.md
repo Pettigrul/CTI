@@ -22,4 +22,4 @@ _Fontes não consultadas (sem chave, falha, cota) e o efeito disso na confiança
 
 ## 5. Ações recomendadas
 
-_Bloqueio, takedown, reset, escalar ao SOC/CSIRT, registro no MISP._
+_Bloqueio, takedown, reset, escalar ao SOC/CSIRT, exportar indicadores validados._

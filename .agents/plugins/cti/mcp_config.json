@@ -19,26 +19,6 @@
         "${PLUGIN_ROOT}/../../../vendor/shodan-mcp-server/build/index.js"
       ]
     },
-    "misp": {
-      "command": "uv",
-      "args": [
-        "--directory",
-        "${PLUGIN_ROOT}/../../../vendor/misp-mcp/server/",
-        "run",
-        "--python",
-        "3.12",
-        "server.py"
-      ],
-      "disabledTools": [
-        "delete_event",
-        "delete_attribute",
-        "delete_object",
-        "delete_tag",
-        "delete_user",
-        "add_user",
-        "edit_user"
-      ]
-    },
     "dnstwist": {
       "command": "mcp-dnstwist"
     },

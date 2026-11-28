@@ -21,9 +21,9 @@ ordem), veja [`SKILL.md`](../.agents/skills/cti-investigation/SKILL.md).
               │ quando o pedido do usuário bate                   │ Claude Code sobe um
               │ com a descrição da skill                          │ processo por servidor
               ▼                                                   ▼
-   instruções carregadas no contexto      virustotal · gti · shodan · misp · dnstwist
+   instruções carregadas no contexto      virustotal · gti · shodan · dnstwist
    (qual tool chamar, em que ordem,       cti-extra (custom) · darknet (66 tools/16 fontes)
-   quando gravar no MISP, como reportar)              │
+   quando parar, como reportar)                       │
               │                                       │ cada um fala MCP (JSON-RPC)
               └──────────────┬────────────────────────┘   via stdio com o Claude Code
                               ▼
@@ -32,15 +32,15 @@ ordem), veja [`SKILL.md`](../.agents/skills/cti-investigation/SKILL.md).
                               ▼
               servidor MCP faz a chamada HTTP real
               (VirusTotal, Shodan, Censys, urlscan.io,
-               WhoisXMLAPI, ThreatFox, HIBP, MISP, ...)
+               WhoisXMLAPI, ThreatFox, HIBP, ...)
                               │
                               ▼
               resposta volta, Claude correlaciona os
               achados de várias fontes e sintetiza
                               │
                               ▼
-              relatório estruturado para o usuário +
-              (opcional) grava IOCs como evento no MISP
+              ledger do caso + relatório com evidência
+              (opcional) evento em formato MISP, em arquivo
 ```
 
 Duas peças fazem o trabalho, com papéis diferentes:
@@ -50,8 +50,8 @@ Duas peças fazem o trabalho, com papéis diferentes:
   `mcp__cti-extra__whois_lookup`, etc). Sem instrução nenhuma sobre *quando* usar cada
   tool — só a capacidade de executá-la.
 - **Skill** (`SKILL.md`) = o *cérebro do procedimento* — texto que ensina em que ordem
-  chamar as tools pra cada tipo de investigação, quando parar, quando gravar no MISP, e
-  como formatar o relatório final. Só é carregada quando o pedido do usuário bate com a
+  chamar as tools pra cada tipo de investigação, quando parar, o que registrar no
+  ledger e como formatar o relatório final. Só é carregada quando o pedido do usuário bate com a
   `description` do frontmatter da skill.
 
 ## 2. Ciclo de vida de uma investigação (exemplo concreto)
@@ -60,15 +60,15 @@ Pedido: *"investiga esse domínio, parece phishing: pagbank-seguro.com.br"*
 
 1. Claude Code compara o pedido com as descrições de skills disponíveis. A descrição de
    `cti-investigation` menciona "phishing", "domínio suspeito" → a skill é carregada.
-2. A skill diz: comece pelo MISP (já foi visto?), depois VT/GTI, depois WHOIS, Shodan,
+2. A skill diz: comece pelos casos anteriores (`cases.py relacionados`: já foi visto?), depois VT/GTI, depois WHOIS, Shodan,
    fontes do `darknet`, e se parecer lookalike de marca, entre no fluxo de brand
    protection (`dnstwist` + Censys + urlscan).
-3. Claude vai chamando as tools na ordem sugerida — `mcp__misp__search_by_tags`,
-   `mcp__virustotal__get_domain_report`, `mcp__cti-extra__whois_lookup`,
+3. Claude vai chamando as tools na ordem sugerida — `mcp__virustotal__get_domain_report`, `mcp__cti-extra__whois_lookup`,
    `mcp__dnstwist__fuzz_domain` (se for candidato a typosquat), etc.
 4. Cada tool retorna JSON; Claude extrai o que importa (não despeja o JSON bruto).
-5. Se o achado for confirmado, Claude oferece registrar no MISP (cria evento + atributos
-   com tags e fonte de cada IOC).
+5. Cada resposta vira evidência no ledger do caso; o veredito vira afirmação com confiança.
+   Achado validado pode sair como arquivo de evento em formato MISP
+   (`cases.py relatorio <caso> --exportar misp`), sem nenhum servidor MISP.
 6. Entrega o relatório: resumo executivo, tabela de IOCs, achados, lacunas (fontes sem
    key configurada), ações recomendadas.
 
@@ -79,7 +79,6 @@ Pedido: *"investiga esse domínio, parece phishing: pagbank-seguro.com.br"*
 | `virustotal` | Relatórios de hash/URL/IP/domínio + relações (VT corpus) | `npx -y @burtthecoder/mcp-virustotal` | `VIRUSTOTAL_API_KEY` |
 | `gti` | Google Threat Intelligence — mesmos dados + threat actors/campanhas do GTI | `uvx gti_mcp` | `VT_APIKEY` (mesma chave do VT) |
 | `shodan` | Infra exposta, portas, banners, CVE/KEV/EPSS | `node vendor/shodan-mcp-server/build/index.js` (clonado por `setup.sh`) | `SHODAN_API_KEY` |
-| `misp` | Consulta/criação de eventos e atributos — fonte de verdade do caso | `uv --directory vendor/misp-mcp/server/ run --python 3.12 server.py` | `MISP_URL`, `MISP_KEY` (lidas de `vendor/misp-mcp/server/.env`) |
 | `dnstwist` | Permutações de domínio (typosquatting/brand abuse) | `mcp-dnstwist` (binário global via npm) | Docker rodando + seu usuário no grupo `docker` |
 | `cti-extra` | Censys (host/webproperty/certificate), urlscan.io (search/result/submit), WhoisXMLAPI | `uv --directory vendor/cti-extra-mcp run server.py` — custom, escrito pra este projeto | `CENSYS_API_KEY`, `URLSCAN_API_KEY`, `WHOISXMLAPI_KEY` |
 | `mitreattack` | MITRE ATT&CK estruturado (técnicas/táticas/grupos/mitigações) — [Montimage/mitre-mcp](https://github.com/Montimage/mitre-mcp) | `uvx --with "mcp<2" mitre-mcp` | Nenhuma — baixa e cacheia os bundles STIX oficiais do MITRE no primeiro uso |
@@ -96,7 +95,6 @@ morrer sozinho ou lançar exceção antes de "ficar esperando", o erro aparece n
 |---|---|---|
 | `VIRUSTOTAL_API_KEY` | `virustotal`, `gti` (como `VT_APIKEY`) | `.env` do projeto |
 | `SHODAN_API_KEY`, `SHODAN_MCP_DIR` | `shodan` | `.env` do projeto |
-| `MISP_URL`, `MISP_KEY`, `MISP_VERIFYCERT` | `misp` | **`vendor/misp-mcp/server/.env`** (o server lê daqui via `pydantic-settings`, não do `.env` do projeto — `scripts/setup.sh` já cria os dois em sincronia) |
 | `CENSYS_API_KEY`, `URLSCAN_API_KEY`, `WHOISXMLAPI_KEY` | `cti-extra` | `.env` do projeto |
 | `HIBP_API_KEY`, `INTELX_API_KEY`, `OTX_API_KEY`, `ABUSEIPDB_API_KEY`, `ABUSECH_AUTH_KEY`, `PULSEDIVE_API_KEY`, `HUDSONROCK_API_KEY`, `VULNERS_API_KEY`, `HYBRID_API_KEY`, `PHISHTANK_API_KEY`, `TOR_SOCKS_HOST`, `TOR_SOCKS_PORT` | `darknet` | `.env` do projeto — todas opcionais |
 | `GITHUB_TOKEN`, `BEVIGIL_API_KEY`, `BUILTWITH_API_KEY`, `DNSDUMPSTER_API_KEY`, `FOFA_API_KEY`, `FULLHUNT_API_KEY`, `NETLAS_API_KEY`, `REDHUNTLABS_API_KEY`, `THREATBOOK_API_KEY`, `ZOOMEYE_API_KEY` | ninguém ainda | guardadas no `.env` para uma futura integração (ex: subfinder-style subdomain enum) — não fazem nada hoje |
@@ -117,20 +115,12 @@ inteiro usando o mesmo arquivo.
 - `scripts/doctor.sh` falha se um arquivo de segredo voltar a ser rastreado ou se o
   valor de alguma chave do `.env` aparecer em arquivo versionável (inclusive `cases/`).
 - Guardrails de MCP: fonte única em `scripts/policy.json`, decididos por `scripts/guard.py`
-  e aplicados em cada agente (ver §8). Tools destrutivas e de usuário do MISP são negadas.
-  Escrita no MISP/GTI, `urlscan_submit`, Tor ativo, `wayback_save` e `scan_network_range`
+  e aplicados em cada agente (ver §8). Hoje nenhuma tool MCP é negada; o `deny` da política
+  continua suportado. Escrita na GTI, `urlscan_submit`, Tor ativo, `wayback_save` e `scan_network_range`
   pedem aprovação. `urlscan_submit` com `visibility` diferente de `"private"` é bloqueado,
   porque uma submissão pública alertaria o operador da campanha.
 
 ## 6. Troubleshooting — casos reais já resolvidos neste projeto
-
-**`misp` aparecia como "Connection closed"** — o `uv.lock` do `misp-mcp` trava
-`pydantic-core==2.33.1`, que não tem wheel pré-compilada para Python 3.14 (o padrão
-deste sistema); a build via Rust/maturin falhava e o processo morria antes de abrir o
-stdio. Corrigido fixando o servidor em `--python 3.12` no `.mcp.json`. Se isso voltar a
-acontecer com uma versão de Python ainda mais nova no futuro, o sintoma é o mesmo:
-rode o comando do servidor manualmente no shell e veja se o erro é uma falha de build
-(`maturin`/`cargo`) — se for, force uma versão de Python mais antiga com `--python`.
 
 **`dnstwist` aparecia como "Connection closed"** — usuário foi adicionado ao grupo
 `docker` (`getent group docker` já mostrava isso), mas a sessão de terminal atual foi
@@ -139,47 +129,14 @@ falhava com "permission denied" e o processo saía. **Correção definitiva: fec
 o terminal (ou faça logout/login) antes de abrir o Claude Code de novo** — não tem como
 consertar isso de dentro da sessão atual, é um estado do SO, não do projeto.
 
-**`mitre-mcp` (`mitreattack`) falharia do mesmo jeito que o `misp` se rodado com
-`uvx mitre-mcp` puro** — o pacote não trava a versão do `mcp` no PyPI, então `uvx`
-resolve a mais recente (`mcp` 2.x), que renomeou `FastMCP` para `MCPServer` e quebra o
-import (`ModuleNotFoundError: No module named 'mcp.server.fastmcp'`). É o mesmo bug de
-fundo do `misp`, causa diferente: lá era um lock travando uma versão *velha* demais pro
-Python novo; aqui é a ausência de lock deixando resolver uma versão *nova* demais do
-SDK. Corrigido fixando `uvx --with "mcp<2" mitre-mcp` no `.mcp.json`. **Regra geral daqui
+**`mitre-mcp` (`mitreattack`) falharia se rodado com `uvx mitre-mcp` puro** — o pacote
+não trava a versão do `mcp` no PyPI, então `uvx` resolve a mais recente (`mcp` 2.x), que
+renomeou `FastMCP` para `MCPServer` e quebra o import
+(`ModuleNotFoundError: No module named 'mcp.server.fastmcp'`): a ausência de lock deixa
+resolver uma versão *nova* demais do SDK. Corrigido fixando `uvx --with "mcp<2" mitre-mcp` no `.mcp.json`. **Regra geral daqui
 pra frente:** qualquer MCP server Python novo que for adicionado, teste primeiro com
 `uvx <pacote>` puro — se der esse erro de `fastmcp`/`MCPServer`, adicione
 `--with "mcp<2"`.
-
-**`misp` conectava e as ferramentas de leitura funcionavam, mas as de escrita mentiam
-sobre o resultado** — achado ao verificar de ponta a ponta (não só "conecta", mas
-"realmente grava"), rodando um cliente MCP de verdade contra o server (handshake +
-`list_tools` + `call_tool`), como o Claude Code faria:
-
-- `create_event` só montava um `MISPEvent()` em memória e devolvia o JSON dele — **nunca
-  chamava `misp.add_event()`**. Resultado: "criava" um evento que não existia no MISP
-  (confirmado batendo direto na API MISP depois — zero eventos).
-- `add_attribute`, `create_object`, `publish_event`, `delete_attribute` tinham o mesmo
-  padrão: carregavam o evento, mutavam um objeto `MISPEvent` local
-  (`me.add_attribute(...)`, `me.publish()`, `attr.delete()`), e devolviam esse resultado
-  local — sem chamar a API pra persistir. Um `add_attribute` "bem-sucedido" não aparecia
-  em `get_event_by_id` nem em `search_by_attribute` logo depois.
-- `delete_event`, `delete_object`, `delete_tag` iam na API de verdade, mas **ignoravam a
-  resposta e sempre diziam "Deleted..."**, mesmo quando a API retornava erro
-  (`{'saved': False, ...}`).
-- `get_event_by_uuid` passava `metadata=True` pro `PyMISP.get_event()`, kwarg que essa
-  versão do PyMISP (2.5.10) não aceita — `TypeError` toda vez que era chamado.
-
-**Isso é um bug do próprio `misp-mcp` upstream, não da nossa configuração.** Corrigido
-localmente em `vendor/misp-mcp/server/server.py` (comentários `# fix local:` marcam
-exatamente onde) trocando as chamadas locais por métodos da API do PyMISP que realmente
-persistem (`misp.add_event`, `misp.add_attribute`, `misp.add_object`, `misp.publish`,
-`misp.delete_attribute`) e checando o `result` antes de reportar sucesso. Testado de
-ponta a ponta depois do patch: criar evento → adicionar atributo → criar objeto
-`domain-ip` → publicar → confirmar via `get_event_by_id`/`search_by_attribute` que tudo
-realmente estava lá → deletar (limpeza). **Como `vendor/` é um clone git, um futuro
-`git pull` no `misp-mcp` vai sobrescrever esse patch** — se isso acontecer, reaplique
-usando este documento como referência, ou abra um PR pro upstream
-([Eacus/misp-mcp](https://github.com/Eacus/misp-mcp)) com o fix.
 
 Se outro servidor aparecer como falho, o procedimento de diagnóstico é sempre o mesmo:
 pegue o `command` + `args` exatos do `.mcp.json`, exporte as env vars do `.env`, e rode
@@ -221,11 +178,11 @@ a ver com aquilo. Efeitos concretos:
    — inclusive numa conversa sobre configuração de DNS de um app comum, sem relação com
    CTI.
 2. **Custo de inicialização.** Todo MCP server global sobe (ou tenta subir) em **toda**
-   sessão do Claude Code, em qualquer pasta. Sete processos (VT, GTI, Shodan, MISP,
+   sessão do Claude Code, em qualquer pasta. Sete processos (VT, GTI, Shodan,
    dnstwist, cti-extra, darknet) rodando quando você só queria editar um script Python
    não relacionado é desperdício de tempo de startup e, em alguns casos, de cota de API
    (alguns servers fazem uma chamada de validação da key ao subir).
-3. **Superfície de segredo desnecessariamente ampla.** Sua `MISP_KEY` e as chaves de
+3. **Superfície de segredo desnecessariamente ampla.** As chaves de
    Censys/Shodan/etc só fazem sentido existir no ambiente de processos CTI. Se elas
    vivessem no seu `~/.claude.json` global, qualquer sessão do Claude Code — em
    qualquer repo, inclusive um projeto de terceiros que você só está explorando —

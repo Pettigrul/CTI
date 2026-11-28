@@ -28,7 +28,7 @@ CAP_RUNTIME = ("hook-pre-tool", "deny-nativo", "subagente-restrito", "revisao-is
 SEV = {"disponivel": 0, "fallback": 1, "nao-verificada": 2, "degradada": 3, "indisponivel": 4}
 FERRAMENTAS = {"motorctl": "scripts/motorctl", "detctl": "scripts/detctl", "fonte": "scripts/fonte",
                "kbctl": "scripts/kbctl", "dorkctl": ".agents/skills/google-dorking/scripts/dorkctl.py"}
-MCP_TI = ("gti", "virustotal", "shodan", "censys", "urlscan", "cti-extra", "darknet", "whoisxml", "misp")
+MCP_TI = ("gti", "virustotal", "shodan", "censys", "urlscan", "cti-extra", "darknet", "whoisxml")
 CAP_RX = re.compile(r"^C\d{1,2}$")
 
 
@@ -376,6 +376,13 @@ def _hook_configurado(runtime):
     return None
 
 
+def _politica_nega():
+    try:
+        return any(json.loads((ROOT / "scripts" / "policy.json").read_text(encoding="utf-8")).get("deny", {}).values())
+    except (OSError, json.JSONDecodeError):
+        return True
+
+
 def _deny_configurado(runtime):
     if runtime == "claude":
         p = ROOT / ".claude" / "settings.json"
@@ -406,7 +413,10 @@ def medir(runtime):
                              {"estado": "degradada(runtime: hook-pre-tool ausente na config)",
                               "motivo": "runtime: nenhuma config de PreToolUse com guard.py", "verificacao": "config"})
     deny = _deny_configurado(runtime)
-    if deny:
+    if not _politica_nega():
+        caps["deny-nativo"] = {"estado": "disponivel", "motivo": "runtime: scripts/policy.json não nega nenhuma tool "
+                               "MCP; não há deny a garantir", "verificacao": "config"}
+    elif deny:
         caps["deny-nativo"] = {"estado": "nao-verificada", "motivo": "runtime: deny configurado; recusa não exercitada",
                                "verificacao": "config"}
     elif hook:

@@ -7,7 +7,6 @@ Inventário dos servidores de `.mcp.json` que a skill usa, o que cada um cobre e
 | `virustotal` | hash, URL, IP, domínio + relações (VT corpus) | sim |
 | `gti` | Google Threat Intelligence (mesmo dado do VT + threat actors/campanhas do GTI) | sim (mesma VT key) |
 | `shodan` | infraestrutura exposta, certificados SSL, CVE/KEV/EPSS | sim |
-| `misp` | consulta e criação de eventos/atributos (registro oficial) | sim |
 | `dnstwist` | permutações de domínio (typosquatting, brand abuse) | não |
 | `darknet` | ThreatFox, URLhaus, MalwareBazaar, OTX, GreyNoise, ransomware.live, RansomLook, Tor, blockchain, Vulners, CIRCL onion — sempre grátis; HIBP, AbuseIPDB, IntelligenceX, Hudson Rock, Hybrid Analysis, PhishTank — grátis com limites baixos ou exigem key | parcial |
 | `cti-extra` | `censys_host`/`censys_webproperty`/`censys_certificate` (infra + pivô de certificado), `urlscan_search`/`urlscan_result`/`urlscan_submit` (varredura real de página, screenshot, IOCs contatados), `whois_lookup` (idade/registrar do domínio via WhoisXMLAPI) | sim (por tool) |

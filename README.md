@@ -1,6 +1,6 @@
 # CTI — harness de threat intelligence e threat hunting
 
-Ambiente para agentes (Claude Code, Codex, pi e agy) investigarem IOCs, phishing e typosquatting de marca, exposição em vazamentos e infraestrutura adversária. Os achados são correlacionados no MISP e entregues como relatório com evidência.
+Ambiente para agentes (Claude Code, Codex, pi e agy) investigarem IOCs, phishing e typosquatting de marca, exposição em vazamentos e infraestrutura adversária. Os achados ficam no ledger de cada caso, são correlacionados entre casos e entregues como relatório com evidência.
 
 - **Instruções do agente:** [`AGENTS.md`](AGENTS.md) (o `CLAUDE.md` importa esse arquivo)
 - **Arquitetura, MCPs, variáveis, troubleshooting:** [`docs/AMBIENTE.md`](docs/AMBIENTE.md)
@@ -25,7 +25,7 @@ Ambiente para agentes (Claude Code, Codex, pi e agy) investigarem IOCs, phishing
 ├── knowledge/                   curado/ (vocabulário, técnicas, mapas, cartões) · catalogo/ (ATT&CK, OSINT) · dorks-corpus/
 ├── evals/                       cenários sintéticos com gabarito e demo.sh
 ├── tests/                       suíte do harness (rodada pelo doctor)
-├── vendor/                      MCPs e bases de terceiros (misp-mcp com patch local)
+├── vendor/                      MCPs e bases de terceiros
 └── docs/AMBIENTE.md             arquitetura, MCPs, variáveis, troubleshooting
 ```
 
@@ -36,7 +36,7 @@ Fora do git: `.env`, `.claude/settings.local.json`, `.codex/config.toml`, `refs/
 ```bash
 cp .env.example .env                              # preencha as chaves
 cp .codex/config.example.toml .codex/config.toml  # se usar Codex
-bash scripts/setup.sh                             # clona e builda shodan-mcp e misp-mcp
+bash scripts/setup.sh                             # builda o shodan-mcp e instala gti-mcp e dnstwist
 bash scripts/doctor.sh                            # tem que terminar em "doctor: OK"
 scripts/with-env.sh claude                        # ou: codex | pi | agy
 ```
@@ -56,7 +56,7 @@ Peça em linguagem natural. O agente abre ou retoma um caso e escolhe a skill:
 
 | Skill | Para |
 |---|---|
-| `cti-investigation` | Enriquecer IOC, brand protection, ator ou campanha, registro no MISP |
+| `cti-investigation` | Enriquecer IOC, brand protection, ator ou campanha, exportar indicadores validados |
 | `dork-exposure-audit` | Exposição de ativos próprios na web indexada |
 | `dork-threat-hunt` | Phishing, kits, apps falsos, IOC ou ator em fontes abertas |
 | `google-dorking` | Operadores, catálogo de 19 mil dorks, CLI `dorkctl` |

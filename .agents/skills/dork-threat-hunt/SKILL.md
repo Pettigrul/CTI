@@ -59,7 +59,7 @@ Cada validação e cada pivô entram no ledger: `python3 scripts/cases.py eviden
 
 ### 5. Conclua
 
-Grave cada veredito por candidato como afirmação (`python3 scripts/cases.py add <caso> afirmacao --json …`) e entregue o relatório de `references/handling.md`, abrindo pelo veredito da hipótese. Registre no MISP os IOCs validados e proponha takedown para o que estiver ativo. O hit de um dork isolado sustenta no máximo `não verificado`; atribuição a ator exige a análise estruturada citada em `handling.md`.
+Grave cada veredito por candidato como afirmação (`python3 scripts/cases.py add <caso> afirmacao --json …`) e entregue o relatório de `references/handling.md`, abrindo pelo veredito da hipótese. Exporte os IOCs validados (`cases.py relatorio <caso> --exportar misp`) e proponha takedown para o que estiver ativo. O hit de um dork isolado sustenta no máximo `não verificado`; atribuição a ator exige a análise estruturada citada em `handling.md`.
 
 ## Ponteiros
 

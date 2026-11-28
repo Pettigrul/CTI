@@ -15,7 +15,7 @@ Vale igual para Claude Code, Codex, pi e agy. Todos leem este arquivo e as skill
 2. **Investigue** com a skill do pedido: no máximo três por tarefa (método, capacidade ou composição, e plataforma).
    <!-- gerado:skills (scripts/sync-agents.py; não edite) -->
    - próximo passo, hipóteses, ACH, atribuição, julgar e encerrar → `ciclo-investigativo` (C14)
-   - IOC (domínio, IP, hash, URL, e-mail), typosquatting, ator, MISP → `cti-investigation` (C6 C7 C9 C10)
+   - IOC (domínio, IP, hash, URL, e-mail), typosquatting, ator, exportação → `cti-investigation` (C6 C7 C9 C10)
    - o que o Google indexou de ativo próprio → `dork-exposure-audit` (C11)
    - phishing, kits, apps falsos, menções a IOC ou ator em fonte aberta → `dork-threat-hunt` (C10)
    - vira regra, cria detecção, testa FP, revisa DET (offline) → `engenharia-deteccao` (C13)
@@ -44,7 +44,7 @@ Um caso está `concluido` quando o relatório responde à pergunta, cada afirma�
 - **Coleta passiva.** Consulte telemetria de terceiros (VT, Shodan, Censys, urlscan, OTX…). Pacote, login ou download contra infraestrutura adversária só com aprovação explícita e em sandbox aprovado.
 - **Discrição.** O `urlscan_submit` usa `visibility: "private"` por padrão; outro valor pede confirmação ao especialista. Amostra interna só vai para sandbox público (VT, Hybrid Analysis) com confirmação do usuário.
 - **Escopo ancorado.** Todo pivô precisa caber na base de autorização do caso. Para alvo novo fora dela, peça confirmação e grave a resposta como `decisao` (`tipo_decisao: pivo-fora-da-base`).
-- **MISP é o registro oficial.** Consulte-o primeiro. Grave só achados validados e confirme cada gravação com `get_event_by_id`. As tools destrutivas e de gestão de usuário estão bloqueadas; criar e publicar pede aprovação.
+- **O ledger é o registro oficial.** Antes de enriquecer, `cases.py relacionados <caso>` diz se o indicador já apareceu em outro caso. Só achado validado sai do caso, como arquivo: `cases.py relatorio <caso> --exportar misp` (evento em formato MISP, importável onde houver) ou `cases.py handover`.
 - **Lacuna explícita.** Fonte sem chave, falha ou cota esgotada vira registro `lacuna` no ledger (o `case.md` só resume). Nunca substitua uma fonte em silêncio. Zero resultados sem cobertura verificada é *ausência de evidência*, nunca negativa.
 - **Confiança rotulada.** Cada afirmação leva Confirmado, Provável ou Não verificado, e uma base epistêmica. Causalidade só com mecanismo (`relacao-comprovada`), nunca por proximidade temporal. Atribuição a ator exige ACH (`cases.py ach`), duas fontes independentes e contestação isolada (`cases.py pacote` + `cases.py revisar`).
 - **SIEM só leitura e detecção nunca publicada.** Os adaptadores de SecOps e Datadog só têm endpoints de leitura; o `detctl` vai no máximo a `testado-offline`.
@@ -65,7 +65,7 @@ Um caso está `concluido` quando o relatório responde à pergunta, cada afirma�
 | `evals/`, `scripts/avaliar.py` | Cenários com gabarito e pontuação sobre o ledger (ADR 0021). |
 | `templates/case/` | Modelo de caso usado por `cases.py new`. |
 | `scripts/` | `setup.sh` (MCPs locais), `doctor.sh` (verificação), `cases.py`, `with-env.sh`, `sync-agents.py`, `guard.py`. |
-| `vendor/` | MCPs e bases de terceiros. `misp-mcp` tem patch local: veja `docs/AMBIENTE.md` §6 antes de atualizá-lo. |
+| `vendor/` | MCPs e bases de terceiros. |
 | `knowledge/dorks-corpus/` | Corpus bruto que gera o catálogo do `google-dorking`. |
 | `docs/AMBIENTE.md` | Arquitetura, MCPs, variáveis e troubleshooting. |
 

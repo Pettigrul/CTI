@@ -1,7 +1,7 @@
 # Ficha da skill (ADR 0014; issue 20, decisão 8). Leva 0: skill existente migrada; depende de MCPs com chave.
 eixo: capacidade
 leva: 0
-gatilho: "IOC (domínio, IP, hash, URL, e-mail), typosquatting, ator, MISP"
+gatilho: "IOC (domínio, IP, hash, URL, e-mail), typosquatting, ator, exportação"
 serve:
   - {capacidade: C6, maturidade: estavel}
   - {capacidade: C7, maturidade: estavel}

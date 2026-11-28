@@ -51,26 +51,6 @@ env_vars = ["SHODAN_API_KEY"]
 [mcp_servers.shodan.tools.scan_network_range]
 approval_mode = "prompt"
 
-[mcp_servers.misp]
-command = "uv"
-args = ["--directory", "./vendor/misp-mcp/server/", "run", "--python", "3.12", "server.py"]
-disabled_tools = ["delete_event", "delete_attribute", "delete_object", "delete_tag", "delete_user", "add_user", "edit_user"]
-
-[mcp_servers.misp.tools.search_by_attribute]
-approval_mode = "approve"
-
-[mcp_servers.misp.tools.create_event]
-approval_mode = "prompt"
-
-[mcp_servers.misp.tools.add_attribute]
-approval_mode = "prompt"
-
-[mcp_servers.misp.tools.create_object]
-approval_mode = "prompt"
-
-[mcp_servers.misp.tools.publish_event]
-approval_mode = "prompt"
-
 [mcp_servers.dnstwist]
 command = "mcp-dnstwist"
 

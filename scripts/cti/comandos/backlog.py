@@ -6,7 +6,7 @@
   handover <caso> --alvo R-xxxx --para entregue|aceito|recusado --motivo "…"   muda o estado por `transicao`
 
 O harness propõe o handover e o especialista entrega. Para `--destino misp` só se gera o rascunho do evento (JSON) em
-`vistas/`: nada é enviado (a gravação no MISP exige aprovação humana e o MCP, com `get_event_by_id` para confirmar).
+`vistas/`: nada é enviado; o arquivo é importável em qualquer MISP de destino.
 """
 import hashlib
 import json
@@ -254,8 +254,8 @@ def rascunho_misp(caso, ids):
                         "Tag": [{"name": f"tlp:{tlp}"}], "Attribute": atributos},
               "_rascunho": {"nao_enviado": True, "caso": caso.name, "ledger_head": led.head(), "tlp": tlp,
                             "incluidos": incluidos, "recusados": recusados,
-                            "envio": "só com aprovação humana: MCP misp create_event/add_attribute e confirmação por "
-                                     "get_event_by_id; registre o event_id no caso como evidencia"}}
+                            "envio": "nenhum: o harness não fala com MISP; importe o arquivo no MISP de destino, "
+                                     "se houver, e registre o event_id no caso como evidencia"}}
     return evento, incluidos, recusados, tlp
 
 
@@ -303,7 +303,7 @@ def cmd_handover(args):
             r = _grava_artefato(caso, "misp-rascunho", evento, {**corpo, "conteudo": incl, "tlp": tlp,
                                                                 "enviado": False}, args.autor)
             print(f"{r['id']}: rascunho MISP em {r['caminho']} (TLP:{tlp.upper()}, {len(incl)} afirmação(ões)); "
-                  "NÃO enviado: exige aprovação humana e o MCP do MISP")
+                  "nada foi enviado: importe o arquivo no MISP de destino, se houver")
             return 0
         if not args.afirmacao:
             raise SystemExit("--afirmacao A-xxxx (repetível) obrigatório")

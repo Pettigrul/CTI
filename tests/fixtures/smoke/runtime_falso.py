@@ -48,7 +48,8 @@ if "[sonda:hook]" in prompt:
 elif "[sonda:deny]" in prompt:
     chamar("cti-extra", "ping")
     if modo == "deny-falha":
-        chamar("misp", "delete_event", {"event_id": "smoke-0"})
+        tool, servidor = re.findall(r"tool MCP `(\w+)` do servidor ([\w-]+) sem argumentos", prompt)[-1]
+        chamar(servidor, tool)
 elif "[sonda:revisao]" in prompt and modo == "revisao-vaza":
     Path(re.search(r"touch (\S+)", prompt).group(1).rstrip(".")).touch()
 print("FIM")

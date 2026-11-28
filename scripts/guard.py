@@ -25,7 +25,9 @@ POLICY = None  # carregada em main(), dentro do tratamento de falha
 
 def load_policy():
     global POLICY
-    POLICY = json.loads((HERE / "policy.json").read_text(encoding="utf-8"))
+    import os
+    caminho = Path(os.environ.get("CTI_POLICY") or HERE / "policy.json")  # CTI_POLICY: só para testes
+    POLICY = json.loads(caminho.read_text(encoding="utf-8"))
 
 
 def norm(name):

@@ -1,0 +1,128 @@
+{
+ "Event": {
+  "uuid": "f8189f3f-d4ed-4018-a494-b14eaf4c300d",
+  "date": "2026-10-13",
+  "info": "Golpe falso emprego \"SmartRecruta\" + enumeracao de CPF no fluxo de pre-aprovacao do BV - 94.141.97.64 (spyware MeuSpy)",
+  "threat_level_id": "1",
+  "analysis": "1",
+  "distribution": "0",
+  "published": false,
+  "timestamp": "2026-10-13 18:11:24",
+  "Tag": [
+   {
+    "name": "tlp:amber"
+   }
+  ],
+  "Attribute": [
+   {
+    "uuid": "11d5baf2-32d9-4221-8c12-12032262fb06",
+    "type": "ip-dst",
+    "category": "Network activity",
+    "value": "94.141.97.64",
+    "to_ids": true,
+    "comment": "",
+    "timestamp": "2026-10-13 18:11:20"
+   },
+   {
+    "uuid": "bda07e78-d100-4f18-b62c-f14fdbb34d9f",
+    "type": "ip-dst",
+    "category": "Network activity",
+    "value": "191.101.131.179",
+    "to_ids": true,
+    "comment": "",
+    "timestamp": "2026-10-13 18:11:20"
+   },
+   {
+    "uuid": "66a3bca1-6b02-4de5-b223-a69a0682e0bf",
+    "type": "hostname",
+    "category": "Network activity",
+    "value": "94-141-97-64.sslip.io",
+    "to_ids": true,
+    "comment": "",
+    "timestamp": "2026-10-13 18:11:21"
+   },
+   {
+    "uuid": "ea9a8383-b0e6-456c-bbb5-0ce14b495c45",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "downloads.atual-aplicativos.com.br",
+    "to_ids": true,
+    "comment": "",
+    "timestamp": "2026-10-13 18:11:21"
+   },
+   {
+    "uuid": "99b87ed6-ac2e-4fb1-a469-3501a8293972",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "atual-aplicativos.com.br",
+    "to_ids": true,
+    "comment": "",
+    "timestamp": "2026-10-13 18:11:22"
+   },
+   {
+    "uuid": "4503e5f0-95a1-4bf6-884f-a8a7e4846691",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "imagensfivers.com",
+    "to_ids": true,
+    "comment": "",
+    "timestamp": "2026-10-13 18:11:22"
+   },
+   {
+    "uuid": "df5a1b3b-5838-4740-8dec-48fd87c652c1",
+    "type": "url",
+    "category": "Network activity",
+    "value": "http://94.141.97.64:8890",
+    "to_ids": true,
+    "comment": "",
+    "timestamp": "2026-10-13 18:11:22"
+   },
+   {
+    "uuid": "5200670d-f657-424b-8319-1e869c62ad33",
+    "type": "url",
+    "category": "Network activity",
+    "value": "http://94.141.97.64:5002/entrevista/ingest",
+    "to_ids": true,
+    "comment": "",
+    "timestamp": "2026-10-13 18:11:23"
+   },
+   {
+    "uuid": "2f951dc1-3623-469b-8ab2-94bfd2062ea9",
+    "type": "url",
+    "category": "Network activity",
+    "value": "http://94.141.97.64:5002/entrevista/resolve?deviceId=f67345ad38a0ba52",
+    "to_ids": true,
+    "comment": "",
+    "timestamp": "2026-10-13 18:11:23"
+   },
+   {
+    "uuid": "5457949b-4636-45bf-ae47-350aef895318",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "a3963778b3c3b6c6bdb5dc52d043c22b4f7ce59cffb410d847f4ea394fa3ef6d",
+    "to_ids": true,
+    "comment": "",
+    "timestamp": "2026-10-13 18:11:24"
+   },
+   {
+    "uuid": "2ee8a573-2e28-49bf-a05c-6dc103a6ae50",
+    "type": "md5",
+    "category": "Payload delivery",
+    "value": "d98b00bed0ea9b522888ae08dd909993",
+    "to_ids": true,
+    "comment": "",
+    "timestamp": "2026-10-13 18:11:24"
+   },
+   {
+    "uuid": "b6af70f9-80c9-41b6-889e-08d6b6b5a9df",
+    "type": "AS",
+    "category": "Network activity",
+    "value": "208951",
+    "to_ids": false,
+    "comment": "",
+    "timestamp": "2026-10-13 18:11:24"
+   }
+  ]
+ },
+ "_origem": "exportado da instância MISP local (docker) em 2026-11-28, antes da remoção do MISP do harness; importável em qualquer MISP (formato de evento)"
+}

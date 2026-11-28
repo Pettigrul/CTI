@@ -1,4 +1,4 @@
-"""Backlog CTI→TH, derivação de abstract, handover e rascunho MISP sem envio (ADR 0018; spec §10)."""
+"""Backlog CTI→TH, derivação de abstract, handover e rascunho de evento MISP em arquivo, sem envio."""
 import json
 
 import pytest
@@ -65,7 +65,7 @@ def test_handover_e_misp_so_rascunho(caso, monkeypatch):
          "avaliacao": "maliciosa"})).stdout.strip()
     r = rodar("scripts/cases.py", "handover", c, "--destino", "misp", "--nivel", "report", "--dono", "cti",
               "--prazo", "2026-12-31", "--afirmacao", A)
-    assert "NÃO enviado" in r.stdout
+    assert "nada foi enviado" in r.stdout
     rasc = json.loads(next((caso / "vistas").glob("misp-rascunho-*.json")).read_text())
     corpo = rasc.get("conteudo", rasc)
     assert json.dumps(corpo).count("evil.xyz") >= 1 and "nao_enviado" in json.dumps(corpo)
