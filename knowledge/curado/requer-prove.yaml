@@ -1,0 +1,39 @@
+# Pré-condições requer → provê do grafo de intrusão (técnica grafo.requer-prove, ADR 0011).
+# Cada regra: o evento que `requer` um recurso e os eventos que o `provem`. Requer sem provê no
+# host vira pista com `fechariam` (os dados que mostrariam a pré-condição), nunca etapa preenchida.
+regras:
+  - id: "credencial-para-uso"
+    texto: "uso de credencial de outra conta requer material de credencial no host"
+    requer: {"quando": {"acao": "logon_explicito"}, "diferente": ["usuario", "usuario.alvo"], "recurso": "credencial@{host}"}
+    provem: [{"quando": {"acao": "process_access"}, "nativo": {"winlog.event_data.TargetImage": "~lsass\\.exe$"}}, {"quando": {"classe": "arquivo", "acao": "criado", "campos": {"arquivo.caminho": "~\\.dmp$"}}}]
+    fontes: ["sysmon", "edr"]
+    tatica: "TA0006"
+    fechariam: "Sysmon EID 10/11 ou EDR no host de origem antes do uso da credencial"
+  - id: "sessao-para-servico"
+    texto: "instalar serviço requer sessão autenticada no host"
+    requer: {"quando": {"acao": "servico_instalado"}, "recurso": "sessao@{host}"}
+    provem: [{"quando": {"classe": "autenticacao", "acao": "logon", "resultado": "sucesso"}}]
+    fontes: ["winsec"]
+    tatica: "TA0004"
+    fechariam: "Windows Security 4624 no host do serviço"
+  - id: "executor-para-envio"
+    texto: "envio de dados requer processo executor no host de origem"
+    requer: {"quando": {"classe": "http", "acao": "requisicao", "campos": {"http.metodo": ["POST", "PUT"]}}, "minimo": {"bytes_out": 10000000}, "recurso": "processo@{host}"}
+    provem: [{"quando": {"classe": "processo", "acao": "process_start"}}, {"quando": {"classe": "rede", "acao": "conexao"}}]
+    fontes: ["sysmon", "edr"]
+    tatica: "TA0002"
+    fechariam: "telemetria de endpoint (Sysmon EID 1/3 ou EDR) no host de origem do envio"
+  - id: "coleta-para-envio"
+    texto: "exfiltração requer dados coletados ou preparados (staging)"
+    requer: {"quando": {"classe": "http", "acao": "requisicao", "campos": {"http.metodo": ["POST", "PUT"]}}, "minimo": {"bytes_out": 10000000}, "recurso": "dados@{host}"}
+    provem: [{"quando": {"classe": "arquivo", "acao": "criado", "campos": {"arquivo.caminho": "~\\.(zip|7z|rar|tar|gz|cab)$"}}}, {"quando": {"classe": "arquivo", "acao": "lido"}}]
+    fontes: ["sysmon", "edr"]
+    tatica: "TA0009"
+    fechariam: "eventos de arquivo (Sysmon EID 11, auditoria de acesso a objeto) no host de origem"
+  - id: "persistencia-para-reexecucao"
+    texto: "reexecução automática a partir de caminho gravável requer persistência"
+    requer: {"quando": {"acao": "process_start", "campos": {"processo.pai_nome": ["userinit.exe", "services.exe", "taskeng.exe", "taskhostw.exe"], "processo.linha_comando": "~\\\\(users\\\\public|temp|appdata)\\\\"}}, "recurso": "persistencia@{host}"}
+    provem: [{"quando": {"classe": "registro", "acao": "valor_definido", "campos": {"registro.chave": "~\\\\currentversion\\\\run"}}}, {"quando": {"acao": "servico_instalado"}}]
+    fontes: ["sysmon", "winsec"]
+    tatica: "TA0003"
+    fechariam: "Sysmon EID 13 ou Windows Security 4697/4698 antes da reexecução"
