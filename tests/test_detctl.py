@@ -297,11 +297,11 @@ def test_g3_campos_contra_o_catalogo(caso, kb):
     (d / "regra.yaml").write_text(original.replace("host|startswith: ti-auto-", "host|gte: 3"))
     doc = G.validar(caso, d)
     assert any("comparação numérica" in x for x in doc["gates"]["G3"]["detalhes"])
-    # extensão local (fora de evento.CAMPOS) é aceita com aviso
+    # processo.alvo_nome entrou em evento.CAMPOS: aprovado sem aviso de extensão local
     d3 = copiar(caso, DETS[2])
     doc = G.validar(caso, d3)
     assert doc["gates"]["G3"]["resultado"] == "aprovado"
-    assert any("processo.alvo_nome: extensão local" in x for x in doc["gates"]["G3"]["avisos"])
+    assert not any("processo.alvo_nome: extensão local" in x for x in doc["gates"]["G3"]["avisos"])
     # com mapa secops-udm: divergência avisada e campo ausente na tabela derivado do mapa
     (kb / "curado/mapas").mkdir()
     (kb / "curado/mapas/secops-udm.yaml").write_text(
