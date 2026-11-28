@@ -1,0 +1,1321 @@
+# Catálogo de técnicas analíticas v0 (ADR 0011; spec §7; resolução da issue 15).
+# Fonte única: nenhum outro lugar redefine técnica. Subconjunto de YAML lido por scripts/cti/miniyaml.py
+# (validado por knowledge/curado/tecnicas.schema.json e tests/test_tecnicas_catalogo.py).
+# IDs `<familia>.<slug>` são estáveis (P-15.1): nunca renomeie nem reaproveite; aposente com `substituida_por`.
+# `parametros` traz as faixas que o código valida; nas técnicas com executor stdlib elas espelham `PARAMETROS`
+# do módulo em scripts/cti/motor/tecnicas/ (o teste confere). Limites nativos em `executores` são
+# manifesto-estatico em estado nao-verificado (P-15.3).
+
+versao: "1.0"
+
+familias: [estatistica, raridade, comparacao, temporal, sequencia, correlacao, grafo, julgamento, cobertura]
+
+executores:
+  - {id: L-D, descricao: "motor local determinístico (DuckDB ou Python stdlib); a referência transparente"}
+  - {id: L-F, descricao: "motor local com dependência opcional; sem ela, indisponivel"}
+  - {id: "N:S", descricao: "consulta nativa gerada para o SecOps, com o limite do destino"}
+  - {id: "N:D", descricao: "consulta nativa gerada para o Datadog, com o limite do destino"}
+  - {id: LLM+V, descricao: "o LLM preenche um artefato estruturado e o código o verifica (só julgamento)"}
+
+ciclos: [experimental, estavel, aposentada]
+
+bases: [observado, relacao-comprovada, correlacao-entidade, correlacao-temporal, inferencia, hipotese]
+
+operacoes:
+  - {id: op.perfil, descricao: "presença, cardinalidade, janela e buracos por fonte e campo"}
+  - {id: op.normalizar-chave, descricao: "normaliza valores de chave (caixa, domínio, usuário, IP)"}
+  - {id: op.serie, descricao: "série regular; preenche bucket vazio só onde a cobertura do bucket é conhecida"}
+  - {id: op.entidade, descricao: "resolução de entidade com alias de validade temporal"}
+  - {id: op.arestas, descricao: "arestas pelo catálogo de chaves (chaves.yaml)"}
+  - {id: op.templates, descricao: "templates de mensagem (Drain3)"}
+
+tecnicas:
+  # --- estatistica -----------------------------------------------------------------------------------------
+  - id: estatistica.stacking
+    nome: Stacking
+    versao: "1.0"
+    ciclo: experimental
+    recebe: "eventos e chave[] (campos normalizados)"
+    devolve: contagem-por-chave
+    parametros:
+      chave: {tipo: lista, obrigatorio: true}
+      contar_distintos: {tipo: campo, padrao: null}
+      bucket_s: {tipo: inteiro, padrao: null, faixa: [60, 2592000]}
+      minimo: {tipo: inteiro, padrao: 1, faixa: [1, 100000000]}
+      ordem: {tipo: enum, padrao: raros, valores: [raros, frequentes]}
+      top_n: {tipo: inteiro, padrao: 50, faixa: [1, 1000]}
+      minusculas: {tipo: booleano, padrao: true}
+      denominador: {tipo: mapa, padrao: null}
+      denominador_fonte: {tipo: texto, padrao: null}
+    denominador: linhas, chaves e entidades totais
+    aprendizado: null
+    corte_minimo: {linhas: 1}
+    base_maxima: observado
+    executores:
+      - {tipo: L-D, runtime: stdlib, transparencia: transparente, nota: "motor: executor stdlib e DuckDB"}
+      - {tipo: L-D, runtime: duckdb, transparencia: transparente}
+      - tipo: "N:S"
+        forma: busca estatística (stats)
+        transparencia: transparente
+        estado: nao-verificado
+        limite: "100 mil linhas, 90 d"
+      - tipo: "N:D"
+        forma: DDSQL ou Top List
+        transparencia: transparente
+        estado: nao-verificado
+        limite: só logs indexados
+    depende_de: [op.perfil, op.normalizar-chave]
+    serve_a: [C2, C3, C4, C12]
+    armadilhas:
+      - chave sem normalização divide a mesma entidade em várias
+      - host barulhento infla a contagem; conte entidades distintas, não só linhas
+    controle:
+      positivo: valor presente em 1 de 20 hosts aparece entre os raros
+      negativo: valor presente em todos os hosts não aparece entre os raros
+    onda: 1
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15", "https://github.com/Pettigrul/CTI/issues/10"]
+  - id: estatistica.baseline-robusto
+    nome: Baseline e desvio robusto
+    versao: "1.0"
+    ciclo: experimental
+    recebe: série regular por entidade ou par (op.serie)
+    devolve: desvios
+    parametros:
+      entidade: {tipo: campo, padrao: host}
+      metrica: {tipo: texto, padrao: contagem}
+      bucket_s: {tipo: inteiro, padrao: 3600, faixa: [60, 86400]}
+      aprendizado: {tipo: mapa, padrao: null}
+      avaliacao: {tipo: mapa, padrao: null}
+      avaliacao_s: {tipo: inteiro, padrao: 86400, faixa: [60, 2592000]}
+      min_buckets: {tipo: inteiro, padrao: 20, faixa: [5, 100000]}
+      limiar_z: {tipo: numero, padrao: 3.5, faixa: [2.0, 50.0]}
+      direcao: {tipo: enum, padrao: acima, valores: [acima, abaixo, ambas]}
+      zerar_buckets_vazios: {tipo: booleano, padrao: false}
+      top_n: {tipo: inteiro, padrao: 50, faixa: [1, 1000]}
+    denominador: buckets de baseline, buckets zerados e buckets sem cobertura, por entidade
+    aprendizado: {minimo: "20 buckets cobertos", sazonal: "3 semanas se há sazonalidade semanal", escala_mad: 1.4826}
+    corte_minimo: {buckets_baseline: 20}
+    base_maxima: observado
+    executores:
+      - tipo: L-D
+        runtime: stdlib
+        transparencia: transparente
+        nota: mediana e MAD, z robusto; MAD = 0 vira insuficiente(mad-zero)
+      - tipo: "N:S"
+        forma: busca multi-stage (só na busca, não na regra)
+        transparencia: transparente
+        estado: nao-verificado
+        limite: "30 d"
+      - tipo: "N:D"
+        forma: anomalies ou outliers sobre métrica
+        transparencia: transparente
+        estado: nao-verificado
+        limite: métrica sem backfill
+    depende_de: [op.serie]
+    serve_a: [C1, C2, C3]
+    armadilhas:
+      - MAD = 0 vira insuficiente, nunca z = 0
+      - a escala 1,4826 é declarada no aprendizado
+      - bucket sem evento é buraco, não zero, se a cobertura do bucket não é conhecida
+      - baseline contaminado pelo próprio ataque
+    controle:
+      positivo: host com 10 eventos/h por 3 dias e pico de 200 numa hora da avaliação
+      negativo: mesmo host sem pico; e série constante devolve insuficiente(mad-zero)
+      teste: tests/test_tecnicas_estatistica.py
+    onda: 1
+    referencias:
+      - "https://github.com/Pettigrul/CTI/issues/15"
+      - "https://github.com/Pettigrul/CTI/issues/10"
+      - Rousseeuw e Croux (1993), Alternatives to the Median Absolute Deviation
+  - id: estatistica.anomalia-sazonal
+    nome: Anomalia sazonal
+    versao: "1.0"
+    ciclo: experimental
+    recebe: série regular (op.serie), por entidade ou global
+    devolve: desvios-sazonais
+    parametros:
+      entidade: {tipo: campo, padrao: null}
+      metrica: {tipo: texto, padrao: contagem}
+      periodo: {tipo: enum, padrao: hora, valores: [hora, hora-semana]}
+      fuso_h: {tipo: numero, padrao: 0, faixa: [-12, 14]}
+      aprendizado: {tipo: mapa, padrao: null}
+      avaliacao: {tipo: mapa, padrao: null}
+      avaliacao_s: {tipo: inteiro, padrao: 86400, faixa: [3600, 2592000]}
+      ciclos_minimos: {tipo: inteiro, padrao: 2, faixa: [2, 52]}
+      k_tukey: {tipo: numero, padrao: 3.0, faixa: [1.5, 20.0]}
+      direcao: {tipo: enum, padrao: acima, valores: [acima, abaixo, ambas]}
+      zerar_buckets_vazios: {tipo: booleano, padrao: false}
+      top_n: {tipo: inteiro, padrao: 50, faixa: [1, 1000]}
+    denominador: ciclos completos no aprendizado e buckets por slot
+    aprendizado: {minimo: "2 ciclos", sazonal: "3 semanas para sazonalidade semanal"}
+    corte_minimo: {ciclos: 2}
+    base_maxima: observado
+    executores:
+      - tipo: L-D
+        runtime: stdlib
+        transparencia: transparente
+        nota: "simplificação: sazonal = mediana por slot de hora ou hora-semana + cerca de Tukey nos resíduos; aproxima o STL"
+      - {tipo: L-F, dependencia: statsmodels, transparencia: transparente, nota: "STL + cerca de Tukey nos resíduos"}
+      - {tipo: "N:D", forma: "anomalies agile ou robust", transparencia: opaco, estado: nao-verificado}
+    depende_de: [op.serie, estatistica.baseline-robusto]
+    serve_a: [C2, C3]
+    armadilhas:
+      - baseline contaminado pelo próprio ataque
+      - fuso do analista em vez do fuso do ativo desloca os slots
+      - IQR = 0 vira insuficiente(iqr-zero)
+    controle:
+      positivo: série com ciclo diário e pico às 03h, hora normalmente baixa
+      negativo: mesma série seguindo o ciclo
+      teste: tests/test_tecnicas_estatistica.py
+    onda: 3
+    referencias:
+      - "https://github.com/Pettigrul/CTI/issues/15"
+      - "Cleveland et al. (1990), STL: A Seasonal-Trend Decomposition Procedure Based on Loess"
+  - id: estatistica.anomalia-multivariada
+    nome: Anomalia multivariada
+    versao: "1.0"
+    ciclo: experimental
+    recebe: matriz entidade × features na janela
+    devolve: escores-multivariados
+    parametros:
+      entidade: {tipo: campo, padrao: host}
+      features: {tipo: lista, obrigatorio: true}
+      min_entidades: {tipo: inteiro, padrao: 10, faixa: [5, 1000000]}
+      limiar: {tipo: numero, padrao: 3.0, faixa: [1.0, 50.0]}
+      direcao: {tipo: enum, padrao: acima, valores: [acima, ambas]}
+      top_features: {tipo: inteiro, padrao: 3, faixa: [1, 20]}
+      top_n: {tipo: inteiro, padrao: 50, faixa: [1, 1000]}
+    denominador: amostras (entidades) e features
+    aprendizado: {tipo: "janela de treino; no stdlib, transversal (população na mesma janela)"}
+    corte_minimo: {entidades: 10}
+    base_maxima: inferencia
+    executores:
+      - tipo: L-D
+        runtime: stdlib
+        transparencia: transparente
+        nota: z robusto combinado por entidade (raiz da média dos z²), com as features de maior peso
+      - tipo: L-F
+        dependencia: scikit-learn
+        transparencia: transparente
+        nota: IsolationForest ou HBOS, com semente registrada
+      - {tipo: "N:S", forma: UEBA, transparencia: opaco, estado: nao-verificado}
+      - {tipo: "N:D", forma: "Anomaly detection", transparencia: opaco, estado: nao-verificado}
+    depende_de: [op.normalizar-chave, op.entidade]
+    serve_a: [C3]
+    armadilhas:
+      - "escore sem explicação: é sempre lead"
+      - feature sem dispersão sai do escore e é declarada
+      - população heterogênea (servidor e estação juntos) gera desvio trivial
+    controle:
+      positivo: "1 host com 40 destinos e 20 MB contra 20 hosts com 3 destinos e 1 MB"
+      negativo: população homogênea não gera item
+      teste: tests/test_tecnicas_estatistica.py
+    onda: 3
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15", "Liu, Ting e Zhou (2008), Isolation Forest"]
+  # --- raridade --------------------------------------------------------------------------------------------
+  - id: raridade.prevalencia
+    nome: Prevalência populacional
+    versao: "1.0"
+    ciclo: experimental
+    recebe: valor × entidade
+    devolve: raros
+    parametros:
+      valor: {tipo: campo, obrigatorio: true}
+      entidade: {tipo: campo, padrao: host}
+      populacao: {tipo: numero, padrao: null, faixa: [1, 100000000]}
+      populacao_lista: {tipo: lista, padrao: null}
+      populacao_fonte: {tipo: texto, padrao: null}
+      limiar: {tipo: numero, padrao: 0.05, faixa: [0.0, 1.0]}
+      min_populacao: {tipo: inteiro, padrao: 10, faixa: [2, 100000000]}
+      top_n: {tipo: inteiro, padrao: 50, faixa: [1, 1000]}
+    denominador: população com fonte (inventário, CMDB ou entidades vistas, declarado)
+    aprendizado: {tipo: "janela da entrada"}
+    corte_minimo: {populacao: 10}
+    base_maxima: observado
+    executores:
+      - tipo: L-D
+        runtime: stdlib
+        transparencia: transparente
+        nota: população declarada ou vistas (aviso pre_requisito_ausente(populacao))
+      - {tipo: L-D, runtime: duckdb, transparencia: transparente}
+      - tipo: "N:S"
+        forma: prevalence.rolling_max
+        transparencia: transparente
+        estado: nao-verificado
+        limite: "10 d, cerca de 36 h para calcular, sem backfill"
+      - {tipo: "N:D", forma: "DDSQL + Reference Table", transparencia: transparente, estado: nao-verificado}
+    depende_de: [op.normalizar-chave, op.entidade]
+    serve_a: [C2, C3, C7]
+    armadilhas: ["população 'vistas na janela' superestima a prevalência", "raro legítimo pede comparacao.grupo-pares"]
+    controle:
+      positivo: processo em 1 de 20 hosts sai com prevalência 0,05
+      negativo: processo em todos os hosts não sai
+      teste: tests/test_tecnicas_raridade.py
+    onda: 1
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15", "https://github.com/Pettigrul/CTI/issues/10"]
+  - id: raridade.first-seen
+    nome: First seen e valor novo
+    versao: "1.0"
+    ciclo: experimental
+    recebe: "entidade (ou par) × valor, com aprendizado [t0, t1)"
+    devolve: novos
+    parametros:
+      entidade: {tipo: campo, padrao: host}
+      valor: {tipo: campo, obrigatorio: true}
+      aprendizado: {tipo: mapa, padrao: null}
+      avaliacao: {tipo: mapa, padrao: null}
+      avaliacao_s: {tipo: inteiro, padrao: 86400, faixa: [60, 2592000]}
+      min_dias_aprendizado: {tipo: numero, padrao: 3, faixa: [0.04, 365]}
+      baseline_vistos: {tipo: lista, padrao: null}
+      top_n: {tipo: inteiro, padrao: 50, faixa: [1, 1000]}
+    denominador: chaves no baseline e na avaliação
+    aprendizado: {intervalo: "[t0, t1) declarado; cold start declarado", minimo: "3 dias efetivos"}
+    corte_minimo: {dias_aprendizado: 3}
+    base_maxima: observado
+    executores:
+      - tipo: L-D
+        runtime: stdlib
+        transparencia: transparente
+        nota: baseline persistente do caso por baseline_vistos
+      - tipo: "N:S"
+        forma: "first_seen_time e metrics.*"
+        transparencia: transparente
+        estado: nao-verificado
+        limite: "30 d"
+      - tipo: "N:D"
+        forma: New Value
+        transparencia: transparente
+        estado: nao-verificado
+        limite: forget de 1 a 30 d
+    depende_de: [op.normalizar-chave, estatistica.baseline-robusto]
+    serve_a: [C1, C2, C3]
+    armadilhas:
+      - "'novo' num export de 3 dias é novo só nesses 3 dias"
+      - rotação de IP e de user agent gera novidade falsa
+    controle:
+      positivo: processo que só aparece na avaliação
+      negativo: processo visto no aprendizado; aprendizado curto devolve insuficiente(cold-start)
+      teste: tests/test_tecnicas_raridade.py
+    onda: 1
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15", "https://github.com/Pettigrul/CTI/issues/10"]
+  - id: raridade.prioridade-aresta
+    nome: Priorização por raridade de aresta (NoDoze)
+    versao: "1.0"
+    ciclo: experimental
+    recebe: ego-grafo + frequência histórica por tipo de aresta
+    devolve: escores-aresta
+    parametros:
+      iteracoes: {tipo: inteiro, padrao: 3, faixa: [1, 10]}
+      amortecimento: {tipo: numero, padrao: 0.5, faixa: [0.0, 1.0]}
+      top_n: {tipo: inteiro, padrao: 50, faixa: [1, 1000]}
+    denominador: frequência por tipo de aresta
+    aprendizado: {tipo: "janela da linha C2 que gerou a frequência"}
+    corte_minimo: {arestas_historicas: 1}
+    base_maxima: inferencia
+    executores:
+      - tipo: L-D
+        runtime: stdlib
+        transparencia: transparente
+        nota: frequência por tipo de aresta com difusão de iterações fixas (P-15.4)
+    depende_de: [op.arestas, correlacao.mecanismo, estatistica.baseline-robusto]
+    serve_a: [C7, C8, C15]
+    armadilhas: ["base de frequência contaminada", "aresta rara benigna"]
+    controle:
+      positivo: aresta processo→rede nunca vista recebe escore alto
+      negativo: aresta comum recebe escore baixo
+    onda: 1
+    referencias:
+      - "https://github.com/Pettigrul/CTI/issues/15"
+      - "Hassan et al. (2019), NoDoze: Combatting Threat Alert Fatigue with Automated Provenance Triage"
+  - id: raridade.poda-hubs
+    nome: Poda de hubs
+    versao: "1.0"
+    ciclo: experimental
+    recebe: grafo ou junção (valor de campo × contraparte)
+    devolve: podados
+    parametros:
+      campo: {tipo: campo, obrigatorio: true}
+      contraparte: {tipo: campo, padrao: host}
+      hubs_conhecidos: {tipo: lista, padrao: null}
+      grau_max: {tipo: inteiro, padrao: null, faixa: [1, 100000000]}
+      fracao_max: {tipo: numero, padrao: 0.5, faixa: [0.0, 1.0]}
+      min_populacao: {tipo: inteiro, padrao: 5, faixa: [1, 100000000]}
+      top_n: {tipo: inteiro, padrao: 200, faixa: [1, 10000]}
+    denominador: grau e prevalência totais; nós e linhas podados
+    aprendizado: null
+    corte_minimo: {contrapartes: 5}
+    base_maxima: observado
+    executores:
+      - tipo: L-D
+        runtime: stdlib
+        transparencia: transparente
+        nota: hubs conhecidos do conhecimento especializado + grau + fração da população
+    depende_de: [raridade.prevalencia]
+    serve_a: [C3, C7, C15]
+    armadilhas:
+      - "poda silenciosa esconde o ataque: o contador é obrigatório"
+      - atacante que usa serviço popular (CDN, nuvem) é podado junto
+    controle:
+      positivo: destino tocado por 18 de 20 hosts e hub conhecido saem podados com motivo
+      negativo: destino raro fica
+      teste: tests/test_tecnicas_raridade.py
+    onda: 1
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15"]
+  # --- comparacao ------------------------------------------------------------------------------------------
+  - id: comparacao.grupo-pares
+    nome: Grupo de pares
+    versao: "1.0"
+    ciclo: experimental
+    recebe: entidade, métrica e grupo
+    devolve: desvio-grupo
+    parametros:
+      entidade: {tipo: campo, padrao: usuario}
+      metrica: {tipo: texto, padrao: contagem}
+      grupo: {tipo: mapa, obrigatorio: true}
+      limiar_z: {tipo: numero, padrao: 3.5, faixa: [2.0, 50.0]}
+      min_grupo: {tipo: inteiro, padrao: 5, faixa: [3, 1000000]}
+      top_n: {tipo: inteiro, padrao: 50, faixa: [1, 1000]}
+    denominador: tamanho e fonte do grupo
+    aprendizado: {tipo: "janela do baseline"}
+    corte_minimo: {grupo: 5}
+    base_maxima: observado
+    executores:
+      - {tipo: L-D, runtime: stdlib, transparencia: transparente}
+    depende_de: [op.entidade, estatistica.baseline-robusto]
+    serve_a: [C2, C3]
+    armadilhas: ["grupo definido pelo mesmo dado que se quer testar"]
+    controle:
+      positivo: analista que acessa 10× mais registros que o grupo
+      negativo: membro dentro da faixa do grupo
+    onda: 2
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15"]
+  - id: comparacao.diferenca-recortes
+    nome: Diferença entre recortes A × B
+    versao: "1.0"
+    ciclo: experimental
+    recebe: dois recortes (filtros)
+    devolve: diferenca-recortes
+    parametros:
+      a: {tipo: mapa, obrigatorio: true}
+      b: {tipo: mapa, obrigatorio: true}
+      facetas: {tipo: lista, obrigatorio: true}
+      min_diferenca: {tipo: numero, padrao: 0.05, faixa: [0.0, 1.0]}
+      top_n: {tipo: inteiro, padrao: 50, faixa: [1, 1000]}
+    denominador: n em A e n em B
+    aprendizado: {tipo: "as duas janelas"}
+    corte_minimo: {n_a: 10, n_b: 10}
+    base_maxima: observado
+    executores:
+      - {tipo: L-D, runtime: stdlib, transparencia: transparente, nota: "diffpatterns do KQL como referência"}
+    depende_de: [op.perfil]
+    serve_a: [C3, C8, C15]
+    armadilhas: ["recortes com coberturas diferentes"]
+    controle: {positivo: "faceta presente só no recorte do incidente", negativo: "recortes com a mesma distribuição"}
+    onda: 2
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15"]
+  # --- temporal --------------------------------------------------------------------------------------------
+  - id: temporal.perfil-horario
+    nome: Perfil de horário
+    versao: "1.0"
+    ciclo: experimental
+    recebe: eventos da entidade
+    devolve: histograma-horario
+    parametros:
+      entidade: {tipo: campo, padrao: usuario}
+      granularidade: {tipo: enum, padrao: hora, valores: [hora, hora-semana]}
+      fuso_h: {tipo: numero, padrao: 0, faixa: [-12, 14]}
+      aprendizado: {tipo: mapa, padrao: null}
+      avaliacao: {tipo: mapa, padrao: null}
+      avaliacao_s: {tipo: inteiro, padrao: 86400, faixa: [3600, 2592000]}
+      min_dias: {tipo: numero, padrao: 14, faixa: [1, 365]}
+      min_eventos_aprendizado: {tipo: inteiro, padrao: 20, faixa: [1, 1000000]}
+      limiar_fracao: {tipo: numero, padrao: 0.02, faixa: [0.0, 0.5]}
+      top_n: {tipo: inteiro, padrao: 50, faixa: [1, 1000]}
+    denominador: eventos por slot de hora no aprendizado
+    aprendizado: {minimo: "2 semanas", fuso: "declarado (fuso_h)"}
+    corte_minimo: {dias_aprendizado: 14, eventos_aprendizado: 20}
+    base_maxima: observado
+    executores:
+      - {tipo: L-D, runtime: stdlib, transparencia: transparente}
+      - {tipo: "N:S", forma: timestamp.get_hour, transparencia: transparente, estado: nao-verificado}
+      - {tipo: "N:D", forma: DATE_BIN, transparencia: transparente, estado: nao-verificado}
+    depende_de: [op.serie, estatistica.baseline-robusto]
+    serve_a: [C1, C2, C3]
+    armadilhas: ["fuso do analista em vez do fuso do ativo", "horário de verão"]
+    controle:
+      positivo: usuário de horário comercial com logon às 03h
+      negativo: logon às 10h; aprendizado curto vai para insuficientes
+      teste: tests/test_tecnicas_temporal.py
+    onda: 2
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15"]
+  - id: temporal.periodicidade
+    nome: Periodicidade (beacon)
+    versao: "1.0"
+    ciclo: experimental
+    recebe: timestamps e bytes por par origem → destino
+    devolve: pares-periodicos
+    parametros:
+      origem: {tipo: campo, padrao: src_ip}
+      destino: {tipo: campo, padrao: dst_ip}
+      tamanho: {tipo: campo, padrao: bytes_out}
+      min_conexoes: {tipo: inteiro, padrao: 4, faixa: [4, 1000000]}
+      max_timestamps: {tipo: inteiro, padrao: 86400, faixa: [10, 1000000]}
+      limiar: {tipo: numero, padrao: 0.8, faixa: [0.0, 1.0]}
+      janela_s: {tipo: inteiro, padrao: null, faixa: [60, 31536000]}
+      excluir_destinos: {tipo: lista, padrao: null}
+      prevalencia_max: {tipo: numero, padrao: null, faixa: [0.0, 1.0]}
+      top_n: {tipo: inteiro, padrao: 50, faixa: [1, 1000]}
+    denominador: pares avaliados, pares abaixo do mínimo de conexões, prevalência do destino
+    aprendizado: {janela: "24 h típica"}
+    corte_minimo: {timestamps_por_par: 4}
+    base_maxima: observado
+    executores:
+      - tipo: L-D
+        runtime: stdlib
+        transparencia: transparente
+        nota: "método da RITA reimplementado da descrição: assimetria de Bowley, MAD/mediana, CV, duração e tamanho (P-15.5)"
+      - {tipo: L-F, dependencia: astropy, transparencia: transparente, nota: "periodograma de Lomb-Scargle"}
+      - {tipo: "N:S", forma: "só contagem por par", transparencia: transparente, estado: nao-verificado}
+      - {tipo: "N:D", forma: "LAG manual em DDSQL", transparencia: transparente, estado: nao-verificado}
+    depende_de: [raridade.prevalencia, raridade.poda-hubs]
+    serve_a: [C1, C3]
+    armadilhas:
+      - beacon legítimo quando raridade.prevalencia e raridade.poda-hubs não rodaram antes
+      - NAT colapsa pares
+      - beacon lento fica invisível abaixo do mínimo de conexões
+      - jitter alto derruba a dispersão
+    controle:
+      positivo: par com conexão a cada 60 s ± 3 s e tamanho constante por 24 h
+      negativo: par com intervalos exponenciais (Poisson) e tamanhos variados
+      teste: tests/test_tecnicas_temporal.py
+    onda: 2
+    referencias:
+      - "https://github.com/Pettigrul/CTI/issues/15"
+      - "https://github.com/Pettigrul/CTI/issues/10"
+      - "Active Countermeasures, RITA: beacon analysis (descrição pública do método)"
+  - id: temporal.mudanca-regime
+    nome: Mudança de regime
+    versao: "1.0"
+    ciclo: experimental
+    recebe: série regular (volume por entidade ou por fonte)
+    devolve: pontos-de-mudanca
+    parametros:
+      entidade: {tipo: campo, padrao: fonte}
+      metrica: {tipo: texto, padrao: contagem}
+      bucket_s: {tipo: inteiro, padrao: 3600, faixa: [60, 86400]}
+      janela: {tipo: mapa, padrao: null}
+      referencia_buckets: {tipo: inteiro, padrao: 24, faixa: [4, 100000]}
+      k: {tipo: numero, padrao: 0.5, faixa: [0.0, 5.0]}
+      h: {tipo: numero, padrao: 5.0, faixa: [1.0, 50.0]}
+      sigma_min: {tipo: numero, padrao: 1.0, faixa: [0.0, 1000000.0]}
+      zerar_buckets_vazios: {tipo: booleano, padrao: true}
+      top_n: {tipo: inteiro, padrao: 50, faixa: [1, 1000]}
+    denominador: série completa (buckets e buckets sem evento)
+    aprendizado: {referencia: "primeiros referencia_buckets", penalidade: "k e h fixados antes de ver o dado"}
+    corte_minimo: {buckets: 26}
+    base_maxima: observado
+    executores:
+      - tipo: L-D
+        runtime: stdlib
+        transparencia: transparente
+        nota: CUSUM bilateral com escala robusta e piso de Poisson
+      - {tipo: L-F, dependencia: ruptures, transparencia: transparente, nota: PELT}
+    depende_de: [op.serie, estatistica.baseline-robusto]
+    serve_a: [C2, C3, C12]
+    armadilhas:
+      - penalidade escolhida depois de ver o dado
+      - queda de volume é sinal de fonte silenciosa, não de calma
+    controle:
+      positivo: fonte com 50 eventos/h que cai para 0 (fonte silenciosa)
+      negativo: fonte estável com ruído
+      teste: tests/test_tecnicas_temporal.py
+    onda: 2
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15", "Page (1954), Continuous Inspection Schemes"]
+  - id: temporal.relogio
+    nome: Reconciliação de relógio
+    versao: "1.0"
+    ciclo: experimental
+    recebe: eventos-âncora vistos por duas fontes
+    devolve: tolerancias-de-relogio
+    parametros:
+      chave_ancora: {tipo: campo, padrao: null}
+      ancoras: {tipo: lista, padrao: null}
+      min_ancoras: {tipo: inteiro, padrao: 3, faixa: [1, 100000]}
+      margem_s: {tipo: numero, padrao: 1.0, faixa: [0.0, 3600.0]}
+      max_delta_s: {tipo: numero, padrao: 3600.0, faixa: [1.0, 604800.0]}
+      top_n: {tipo: inteiro, padrao: 200, faixa: [1, 10000]}
+    denominador: número de âncoras por par de fontes
+    aprendizado: null
+    corte_minimo: {ancoras: 3}
+    base_maxima: observado
+    executores:
+      - tipo: L-D
+        runtime: stdlib
+        transparencia: transparente
+        nota: "skew = mediana(Δ); tolerância = max|Δ| + margem; sem âncora, desconhecida (P-15.7)"
+    depende_de: []
+    serve_a: [C7, C8, C15]
+    armadilhas:
+      - sem âncora, a tolerância é desconhecida, e não zero
+      - âncora mal casada (valor reutilizado) infla a tolerância
+    controle:
+      positivo: duas fontes defasadas 30 s com 5 âncoras dão skew 30 s
+      negativo: par sem âncora sai desconhecida
+      teste: tests/test_tecnicas_temporal.py
+    onda: 1
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15"]
+  - id: temporal.timeline
+    nome: Timeline multifonte
+    versao: "1.0"
+    ciclo: experimental
+    recebe: eventos de N fontes + tolerâncias de relógio
+    devolve: timeline
+    parametros:
+      entidade: {tipo: campo, padrao: host}
+      tolerancias: {tipo: mapa, padrao: null}
+      mesma_fonte_s: {tipo: numero, padrao: 0.0, faixa: [0.0, 3600.0]}
+      lacuna_s: {tipo: numero, padrao: 3600.0, faixa: [1.0, 2592000.0]}
+      max_eventos: {tipo: inteiro, padrao: 500, faixa: [10, 100000]}
+      top_n: {tipo: inteiro, padrao: 50, faixa: [1, 1000]}
+    denominador: fontes × janela, relações e buracos
+    aprendizado: null
+    corte_minimo: {eventos: 1}
+    base_maxima: correlacao-temporal
+    executores:
+      - tipo: L-D
+        runtime: stdlib
+        transparencia: transparente
+        nota: ordem indeterminada abaixo da tolerância ou com tolerância desconhecida (R-T3)
+    depende_de: [temporal.relogio]
+    serve_a: [C8, C14]
+    armadilhas: ["ordem lida como causa", "buraco lido como silêncio"]
+    controle:
+      positivo: eventos de fontes com tolerância 2 s e Δt 60 s saem precede
+      negativo: "Δt 1 s ou tolerância desconhecida saem indeterminada"
+      teste: tests/test_tecnicas_temporal.py
+    onda: 1
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15"]
+  # --- sequencia -------------------------------------------------------------------------------------------
+  - id: sequencia.ordenada
+    nome: Sequência ordenada com janela
+    versao: "1.0"
+    ciclo: experimental
+    recebe: passos (filtro, chave, ordem) e janela total
+    devolve: instancias-sequencia
+    parametros:
+      passos: {tipo: lista, obrigatorio: true}
+      chave: {tipo: campo, obrigatorio: true}
+      janela_s: {tipo: numero, padrao: 3600, faixa: [1, 2592000]}
+      tolerancias: {tipo: mapa, padrao: null}
+      teto_estado: {tipo: inteiro, padrao: 100000, faixa: [100, 10000000]}
+      top_n: {tipo: inteiro, padrao: 50, faixa: [1, 1000]}
+    denominador: chaves ativas e teto de estado
+    aprendizado: null
+    corte_minimo: {passos: 2}
+    base_maxima: relacao-comprovada
+    executores:
+      - tipo: L-D
+        runtime: stdlib
+        transparencia: transparente
+        nota: "relação de cada par de passos: indeterminada, precede ou relacao-comprovada(chave)"
+      - tipo: "N:S"
+        forma: regra multi-evento match … over
+        transparencia: transparente
+        estado: nao-verificado
+        limite: "48 h"
+      - {tipo: "N:D", forma: Sequence, transparencia: transparente, estado: nao-verificado, limite: "24 h"}
+    depende_de: [op.normalizar-chave, temporal.relogio]
+    serve_a: [C1, C8, C13]
+    armadilhas: ["empate de timestamp", "chave ausente num passo", "teto de estado sem aviso"]
+    controle:
+      positivo: usuario_criado seguido de privilegio_concedido em 10 min
+      negativo: ordem inversa ou fora da janela
+    onda: 1
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15"]
+  - id: sequencia.ausencia
+    nome: Ausência depois de evento
+    versao: "1.0"
+    ciclo: experimental
+    recebe: A e o B esperado, chave e janela
+    devolve: ausencias
+    parametros:
+      a: {tipo: mapa, obrigatorio: true}
+      b: {tipo: mapa, obrigatorio: true}
+      chave: {tipo: campo, obrigatorio: true}
+      chave_b: {tipo: campo, padrao: null}
+      janela_s: {tipo: numero, padrao: 3600, faixa: [1, 2592000]}
+      tolerancia_s: {tipo: numero, padrao: 0, faixa: [0, 3600]}
+      fonte_b: {tipo: texto, padrao: null}
+      cobertura_b: {tipo: mapa, padrao: null}
+      controle_positivo_b: {tipo: mapa, padrao: null}
+      fim_dados: {tipo: texto, padrao: null}
+      top_n: {tipo: inteiro, padrao: 100, faixa: [1, 10000]}
+    denominador: instâncias de A e cobertura verificada da fonte de B
+    aprendizado: null
+    corte_minimo: {instancias_a: 1}
+    base_maxima: observado
+    executores:
+      - tipo: L-D
+        runtime: stdlib
+        transparencia: transparente
+        nota: sem cobertura verificada, cada A sem B sai sem-cobertura
+      - tipo: "N:S"
+        forma: "evento ausente !$e na regra"
+        transparencia: transparente
+        estado: nao-verificado
+        limite: "+1 h de latência"
+    depende_de: [cobertura.sonda]
+    serve_a: [C1, C12, C13]
+    armadilhas:
+      - vazio sem cobertura é ausência de evidência (R-V2)
+      - janela que passa do fim dos dados não é ausência
+    controle:
+      positivo: logon sem o evento de MFA esperado, com controle positivo da fonte de MFA
+      negativo: logon com MFA; sem controle, o resultado é sem-cobertura
+      teste: tests/test_tecnicas_sequencia.py
+    onda: 1
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15"]
+  # --- correlacao ------------------------------------------------------------------------------------------
+  - id: correlacao.mecanismo
+    nome: Junção por chave de mecanismo
+    versao: "1.0"
+    ciclo: experimental
+    recebe: eventos × catálogo de chaves (chaves.yaml)
+    devolve: arestas-mecanismo
+    parametros:
+      chaves: {tipo: lista, padrao: null}
+      descartar_sentinelas: {tipo: booleano, padrao: true}
+      top_n: {tipo: inteiro, padrao: 50, faixa: [1, 1000]}
+    denominador: linhas antes, depois e sem par; sentinelas descartadas
+    aprendizado: {tipo: "validade da chave (escopo host, boot, sessão)"}
+    corte_minimo: {linhas: 2}
+    base_maxima: relacao-comprovada
+    executores:
+      - {tipo: L-D, runtime: stdlib, transparencia: transparente, nota: "arestas relacao-comprovada(chave)"}
+      - {tipo: "N:S", forma: "busca pelo valor da chave", transparencia: transparente, estado: nao-verificado}
+      - {tipo: "N:D", forma: "busca pelo valor da chave", transparencia: transparente, estado: nao-verificado}
+    depende_de: [op.arestas]
+    serve_a: [C7, C8, C15]
+    armadilhas: ["sentinela casada cria arestas em massa", "escopo da chave (host, boot)"]
+    controle: {positivo: "processo pai e filho ligados por processo.guid", negativo: "GUID sentinela não gera aresta"}
+    onda: 1
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15", docs/adr/0009]
+  - id: correlacao.tolerante
+    nome: Junção tolerante por entidade e tempo
+    versao: "1.0"
+    ciclo: experimental
+    recebe: eventos A × B, chave de entidade, aliases ou lease
+    devolve: pistas-correlacao
+    parametros:
+      a: {tipo: mapa, obrigatorio: true}
+      b: {tipo: mapa, padrao: null}
+      chave: {tipo: campo, obrigatorio: true}
+      chave_b: {tipo: campo, padrao: null}
+      janela_s: {tipo: numero, padrao: 300, faixa: [0, 604800]}
+      tolerancias: {tipo: mapa, padrao: null}
+      mesma_fonte_s: {tipo: numero, padrao: 0.0, faixa: [0.0, 3600.0]}
+      aliases: {tipo: lista, padrao: null}
+      diferente_em: {tipo: campo, padrao: null}
+      max_pares_por_chave: {tipo: inteiro, padrao: 50, faixa: [1, 1000000]}
+      top_n: {tipo: inteiro, padrao: 100, faixa: [1, 10000]}
+    denominador: linhas antes, depois e sem par; pares podados por hub
+    aprendizado: {tipo: "validade do alias"}
+    corte_minimo: {linhas_a: 1, linhas_b: 1}
+    base_maxima: correlacao-entidade
+    executores:
+      - tipo: L-D
+        runtime: stdlib
+        transparencia: transparente
+        nota: pares correlacao-entidade com relação temporal pela tolerância de relógio
+      - tipo: L-F
+        dependencia: splink
+        transparencia: transparente
+        nota: resolução probabilística, só chega a provavel
+    depende_de: [op.entidade, temporal.relogio]
+    serve_a: [C3, C5, C7]
+    armadilhas: ["join perdido vira falso 'não observado'", "IP de NAT é hub"]
+    controle:
+      positivo: logon VPN e acesso a app pelo mesmo usuário em 2 min
+      negativo: usuários diferentes ou fora da janela
+      teste: tests/test_tecnicas_correlacao.py
+    onda: 1
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15"]
+  - id: correlacao.indicadores
+    nome: Casamento de indicadores
+    versao: "1.0"
+    ciclo: experimental
+    recebe: indicadores com janela de validade × fontes
+    devolve: matriz-indicadores
+    parametros:
+      indicadores: {tipo: lista, obrigatorio: true}
+      fontes: {tipo: lista, padrao: null}
+      campos_por_tipo: {tipo: mapa, padrao: null}
+      subdominios: {tipo: booleano, padrao: true}
+      cobertura_fontes: {tipo: mapa, padrao: null}
+      top_n: {tipo: inteiro, padrao: 500, faixa: [1, 100000]}
+    denominador: indicadores × fontes × janela, cobertura por fonte
+    aprendizado: null
+    corte_minimo: {indicadores: 1}
+    base_maxima: observado
+    executores:
+      - tipo: L-D
+        runtime: stdlib
+        transparencia: transparente
+        nota: matriz hit / sem-hit / sem-visibilidade / nao-executado
+      - {tipo: "N:S", forma: "IOC matching e busca UDM", transparencia: transparente, estado: nao-verificado}
+      - {tipo: "N:D", forma: busca, transparencia: transparente, estado: nao-verificado}
+    depende_de: [op.entidade, cobertura.sonda]
+    serve_a: [C5, C10]
+    armadilhas: ["indicador vencido", "'sem hit' sem cobertura"]
+    controle:
+      positivo: IP de documentação presente no proxy dentro da validade dá hit
+      negativo: IP ausente dá sem-hit; fonte sem o tipo dá sem-visibilidade
+      teste: tests/test_tecnicas_correlacao.py
+    onda: 1
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15"]
+  # --- grafo -----------------------------------------------------------------------------------------------
+  - id: grafo.ego
+    nome: Ego-grafo com orçamento
+    versao: "1.0"
+    ciclo: experimental
+    recebe: semente, saltos, tipos de aresta e teto de nós
+    devolve: subgrafo
+    parametros:
+      semente: {tipo: texto, obrigatorio: true}
+      tipos_aresta: {tipo: lista, padrao: null}
+      max_nos: {tipo: inteiro, padrao: 200, faixa: [1, 100000]}
+      max_saltos: {tipo: inteiro, padrao: 3, faixa: [1, 20]}
+    denominador: nós e arestas, totais e devolvidos
+    aprendizado: null
+    corte_minimo: {nos: 1}
+    base_maxima: relacao-comprovada
+    executores:
+      - {tipo: L-D, runtime: stdlib, transparencia: transparente, nota: "SQL recursivo ou stdlib; networkx opcional"}
+    depende_de: [correlacao.mecanismo]
+    serve_a: [C7, C10, C15]
+    armadilhas: ["fechamento sem teto explode num hub"]
+    controle:
+      positivo: semente com 2 saltos devolve os vizinhos por mecanismo
+      negativo: teto de nós respeitado e contado
+    onda: 1
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15", docs/adr/0007]
+  - id: grafo.rastreio-tras
+    nome: Rastreamento para trás
+    versao: "1.0"
+    ciclo: experimental
+    recebe: semente + arestas de mecanismo
+    devolve: caminho
+    parametros:
+      semente: {tipo: texto, obrigatorio: true}
+      max_nos: {tipo: inteiro, padrao: 200, faixa: [1, 100000]}
+      max_saltos: {tipo: inteiro, padrao: 3, faixa: [1, 20]}
+      janela_s: {tipo: numero, padrao: 604800, faixa: [60, 31536000]}
+    denominador: saltos e motivo de parada
+    aprendizado: {tipo: janela}
+    corte_minimo: {saltos: 1}
+    base_maxima: relacao-comprovada
+    executores:
+      - {tipo: L-D, runtime: stdlib, transparencia: transparente, nota: "só propaga por mecanismo (R-T4)"}
+    depende_de: [grafo.ego, temporal.relogio]
+    serve_a: [C8, C15]
+    armadilhas: ["aresta com t posterior ao do filho", "pai anterior à captura"]
+    controle:
+      positivo: processo filho rastreado até o primeiro pai com mecanismo
+      negativo: pista sem mecanismo vira fronteira, não é seguida
+    onda: 1
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15", docs/adr/0007]
+  - id: grafo.rastreio-frente
+    nome: Rastreamento para frente
+    versao: "1.0"
+    ciclo: experimental
+    recebe: nó comprometido + orçamento (nós, saltos, janela)
+    devolve: subgrafo-fronteira
+    parametros:
+      semente: {tipo: texto, obrigatorio: true}
+      max_nos: {tipo: inteiro, padrao: 200, faixa: [1, 100000]}
+      max_saltos: {tipo: inteiro, padrao: 3, faixa: [1, 20]}
+      janela_s: {tipo: numero, padrao: 604800, faixa: [60, 31536000]}
+    denominador: orçamento usado; podados por motivo
+    aprendizado: {tipo: "janela até agora"}
+    corte_minimo: {nos: 1}
+    base_maxima: relacao-comprovada
+    executores:
+      - tipo: L-D
+        runtime: stdlib
+        transparencia: transparente
+        nota: depois de raridade.poda-hubs e raridade.prioridade-aresta
+    depende_de: [raridade.prioridade-aresta, raridade.poda-hubs, temporal.relogio]
+    serve_a: [C7, C15]
+    armadilhas: ["explosão de dependências", "poda que esconde"]
+    controle:
+      positivo: nó comprometido propaga para os filhos por mecanismo dentro do orçamento
+      negativo: orçamento respeitado, podados contados, pistas não seguidas
+    onda: 1
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15", docs/adr/0007]
+  - id: grafo.deteccoes
+    nome: Grafo de detecções (RapSheet, HSG)
+    versao: "1.0"
+    ciclo: experimental
+    recebe: alertas + chaves
+    devolve: grafo-deteccoes
+    parametros:
+      janela_s: {tipo: numero, padrao: 172800, faixa: [60, 31536000]}
+      top_n: {tipo: inteiro, padrao: 50, faixa: [1, 1000]}
+    denominador: detecções totais e ligadas por mecanismo
+    aprendizado: null
+    corte_minimo: {deteccoes: 2}
+    base_maxima: relacao-comprovada
+    executores:
+      - {tipo: L-D, runtime: stdlib, transparencia: transparente, nota: "sobre alertas exportados"}
+      - tipo: "N:S"
+        forma: regras compostas, só como fonte
+        transparencia: transparente
+        estado: nao-verificado
+        limite: "48 h"
+    depende_de: [correlacao.mecanismo]
+    serve_a: [C3, C8, C15]
+    armadilhas: ["ordem por tática tratada como sequência obrigatória"]
+    controle:
+      positivo: alertas no mesmo host ligados por processo.guid
+      negativo: alertas sem chave comum ficam soltos
+    onda: 2
+    referencias:
+      - "https://github.com/Pettigrul/CTI/issues/15"
+      - Hassan et al. (2020), Tactical Provenance Analysis for Endpoint Detection and Response Systems
+  - id: grafo.requer-prove
+    nome: Requer/provê
+    versao: "1.0"
+    ciclo: experimental
+    recebe: nós observados × tabela de requisitos e provisões
+    devolve: lacunas
+    parametros:
+      tabela: {tipo: texto, padrao: curado/requer-prove.yaml}
+    denominador: requisitos sem provedor
+    aprendizado: null
+    corte_minimo: {nos: 1}
+    base_maxima: inferencia
+    executores:
+      - {tipo: L-D, runtime: stdlib, transparencia: transparente, nota: "sobre tabela do conhecimento especializado"}
+    depende_de: [grafo.rastreio-tras]
+    serve_a: [C8, C12, C15]
+    armadilhas: ["preencher a etapa em vez de abrir a lacuna"]
+    controle:
+      positivo: execução remota sem credencial observada abre lacuna necessario-nao-observado
+      negativo: requisito com provedor observado não abre lacuna
+    onda: 1
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15", docs/adr/0007]
+  - id: grafo.alcance-acesso
+    nome: Alcance em grafo de acesso
+    versao: "1.0"
+    ciclo: experimental
+    recebe: export de AD, IAM ou BloodHound + principal
+    devolve: alcance
+    parametros:
+      principal: {tipo: texto, obrigatorio: true}
+      max_nos: {tipo: inteiro, padrao: 200, faixa: [1, 100000]}
+      max_saltos: {tipo: inteiro, padrao: 3, faixa: [1, 20]}
+    denominador: data e cobertura do export
+    aprendizado: null
+    corte_minimo: {nos: 1}
+    base_maxima: inferencia
+    executores:
+      - {tipo: L-D, runtime: stdlib, transparencia: transparente}
+    depende_de: []
+    serve_a: [C15]
+    armadilhas: ["potencial lido como comprometimento"]
+    controle: {positivo: "principal membro de grupo admin alcança o DC", negativo: "principal sem caminho não alcança"}
+    onda: 2
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15"]
+  # --- julgamento ------------------------------------------------------------------------------------------
+  - id: julgamento.ach
+    nome: ACH
+    versao: "1.0"
+    ciclo: experimental
+    recebe: "3 ou mais hipóteses (uma benigna ou nula) × evidências (E-id)"
+    devolve: matriz-ach
+    parametros:
+      linha: {tipo: texto, padrao: null}
+      hipoteses: {tipo: lista, padrao: null}
+    denominador: null
+    aprendizado: null
+    corte_minimo: {hipoteses: 3}
+    base_maxima: inferencia
+    executores:
+      - {tipo: LLM+V, transparencia: transparente, nota: "o LLM preenche o artefato; o código verifica"}
+      - tipo: L-D
+        runtime: stdlib
+        transparencia: transparente
+        nota: o código calcula a diagnosticidade e a vencedora pelo menor número de inconsistências
+    depende_de: []
+    serve_a: [C1, C14]
+    armadilhas: ["vencedora escolhida pelo maior número de '+'"]
+    controle:
+      positivo: evidência inconsistente com H1 elimina H1
+      negativo: evidência consistente com todas tem diagnosticidade zero
+    onda: 2
+    referencias:
+      - "https://github.com/Pettigrul/CTI/issues/15"
+      - Heuer (1999), Psychology of Intelligence Analysis, cap. 8
+  - id: julgamento.premissas
+    nome: Checagem de premissas-chave
+    versao: "1.0"
+    ciclo: experimental
+    recebe: conclusão
+    devolve: premissas
+    parametros:
+      alvo: {tipo: texto, padrao: null}
+      linha: {tipo: texto, padrao: null}
+    denominador: null
+    aprendizado: null
+    corte_minimo: null
+    base_maxima: inferencia
+    executores:
+      - {tipo: LLM+V, transparencia: transparente, nota: "o LLM preenche o artefato; o código verifica"}
+      - tipo: L-D
+        runtime: stdlib
+        transparencia: transparente
+        nota: classifica premissas pela cadeia sustentada_por
+    depende_de: []
+    serve_a: [C1, C4, C14]
+    armadilhas: ["premissa implícita de relógio, geoIP ou log completo"]
+    controle: {positivo: "premissa especulativa vira lacuna", negativo: "premissa sustentada não vira lacuna"}
+    onda: 2
+    referencias:
+      - "https://github.com/Pettigrul/CTI/issues/15"
+      - Heuer e Pherson (2010), Structured Analytic Techniques
+  - id: julgamento.contestacao
+    nome: Contestação independente
+    versao: "1.0"
+    ciclo: experimental
+    recebe: tese + evidence-log, sem o raciocínio
+    devolve: contestacao
+    parametros:
+      alvo: {tipo: texto, obrigatorio: true}
+      papel: {tipo: texto, padrao: contestador}
+    denominador: null
+    aprendizado: null
+    corte_minimo: null
+    base_maxima: inferencia
+    executores:
+      - {tipo: LLM+V, transparencia: transparente, nota: "LLM em outro contexto; o código verifica o hash da entrada"}
+      - tipo: L-D
+        runtime: stdlib
+        transparencia: transparente
+        nota: monta e confere o pacote de revisão, sem o raciocínio
+    depende_de: [julgamento.ach, julgamento.premissas, julgamento.convergencia]
+    serve_a: [C14]
+    armadilhas: ["revisor no mesmo contexto"]
+    controle: {positivo: "objeção forte rebaixa a confiança um nível", negativo: "sem objeção, a confiança fica"}
+    onda: 2
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15"]
+  - id: julgamento.convergencia
+    nome: Convergência de fontes independentes
+    versao: "1.0"
+    ciclo: experimental
+    recebe: afirmação × fontes
+    devolve: convergencia
+    parametros:
+      alvos: {tipo: lista, padrao: null}
+      minimo: {tipo: inteiro, padrao: 2, faixa: [1, 10]}
+    denominador: fontes independentes por origem a montante
+    aprendizado: null
+    corte_minimo: {fontes: 2}
+    base_maxima: inferencia
+    executores:
+      - {tipo: L-D, runtime: stdlib, transparencia: transparente, nota: "conta fontes por origem a montante"}
+      - {tipo: LLM+V, transparencia: transparente, nota: "o LLM preenche o artefato; o código verifica"}
+    depende_de: []
+    serve_a: [C6, C9, C14]
+    armadilhas: ["duas fontes que copiam a mesma origem"]
+    controle: {positivo: "duas fontes com origens distintas contam 2", negativo: "duas fontes da mesma origem contam 1"}
+    onda: 2
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15"]
+  # --- cobertura -------------------------------------------------------------------------------------------
+  - id: cobertura.sonda
+    nome: Sonda de cobertura
+    versao: "1.0"
+    ciclo: experimental
+    recebe: plano do passo + cartão de fonte
+    devolve: cobertura
+    parametros:
+      escopo: {tipo: mapa, obrigatorio: true}
+      manifesto: {tipo: mapa, padrao: null}
+      controle: {tipo: controle, padrao: null}
+      limiares: {tipo: mapa, padrao: null}
+      top_n: {tipo: inteiro, padrao: 20, faixa: [1, 1000]}
+    denominador: definido em Consciência de telemetria (spec §8)
+    aprendizado: null
+    corte_minimo: null
+    base_maxima: observado
+    executores:
+      - tipo: L-D
+        runtime: stdlib
+        transparencia: transparente
+        nota: semântica, controles e perfil de conjunto definidos na spec §8, não aqui
+    depende_de: []
+    serve_a: [C1, C5, C12, C15]
+    armadilhas: ["vazio lido como não ocorrência sem a sonda"]
+    controle:
+      positivo: evento de controle presente dá verificada(positivo)
+      negativo: fonte sem o campo dá insuficiente(sem-campo)
+    onda: 1
+    referencias: ["https://github.com/Pettigrul/CTI/issues/15", "docs/specs/th-harness-evolution.md §8"]
+
+estrategias:
+  - id: afunilar
+    nome: Afunilar
+    descricao: parte do conjunto amplo e corta por raridade, desvio ou poda até sobrar o que se explica um a um
+    tecnicas_tipicas: [estatistica.stacking, raridade.prevalencia, raridade.poda-hubs, raridade.first-seen]
+  - id: expandir-por-pivo
+    nome: Expandir por pivô
+    descricao: de uma entidade conhecida, segue chaves e entidades compartilhadas para descobrir relações
+    tecnicas_tipicas: [correlacao.mecanismo, correlacao.tolerante, grafo.ego]
+  - id: varrer
+    nome: Varrer
+    descricao: aplica indicadores ou um padrão conhecido a todas as fontes e registra a matriz
+    tecnicas_tipicas: [correlacao.indicadores, sequencia.ordenada, cobertura.sonda]
+  - id: comparar-com-baseline
+    nome: Comparar com baseline
+    descricao: mede o desvio da entidade contra o próprio passado, com aprendizado declarado
+    tecnicas_tipicas:
+      - estatistica.baseline-robusto
+      - estatistica.anomalia-sazonal
+      - temporal.perfil-horario
+      - temporal.mudanca-regime
+      - raridade.first-seen
+  - id: comparar-com-par
+    nome: Comparar com par
+    descricao: mede o desvio da entidade contra o grupo de pares ou outro recorte
+    tecnicas_tipicas: [comparacao.grupo-pares, comparacao.diferenca-recortes, estatistica.anomalia-multivariada]
+  - id: reconstruir-em-timeline
+    nome: Reconstruir em timeline
+    descricao: ordena os eventos de várias fontes com a tolerância de relógio e marca lacunas
+    tecnicas_tipicas: [temporal.relogio, temporal.timeline, sequencia.ordenada]
+  - id: reaplicar-ao-passado
+    nome: Reaplicar ao passado
+    descricao: roda a mesma técnica e parâmetros sobre janela anterior para saber desde quando
+    tecnicas_tipicas: [correlacao.indicadores, raridade.first-seen, sequencia.ordenada]
+  - id: revisitar
+    nome: Revisitar
+    descricao: reexecuta uma linha encerrada quando a cobertura ou o conhecimento mudou
+    tecnicas_tipicas: [cobertura.sonda, sequencia.ausencia, correlacao.indicadores]
+  - id: rastrear-para-tras
+    nome: Rastrear para trás
+    descricao: da detecção até a entrada, só por mecanismo, com lacunas explícitas
+    tecnicas_tipicas: [temporal.relogio, correlacao.mecanismo, grafo.rastreio-tras, grafo.requer-prove]
+  - id: rastrear-para-frente
+    nome: Rastrear para frente
+    descricao: do nó comprometido ao alcance, com orçamento, poda e fronteira de pistas
+    tecnicas_tipicas: [raridade.poda-hubs, raridade.prioridade-aresta, grafo.rastreio-frente, grafo.alcance-acesso]
+
+receitas:
+  - id: password-spray
+    nome: Password spray
+    tecnica: estatistica.stacking
+    attack: [T1110.003]
+    serve_a: [C1, C3]
+    descricao: uma origem tenta poucas senhas em muitas contas
+    parametros:
+      filtro: {classe: autenticacao, acao: logon_falha}
+      chave: [src_ip]
+      contar_distintos: usuario
+      bucket_s: 1800
+      minimo: 10
+      ordem: frequentes
+    armadilhas: ["NAT ou proxy corporativo concentra origens", "falha por senha expirada em massa"]
+  - id: brute-force
+    nome: Força bruta
+    tecnica: estatistica.stacking
+    attack: [T1110.001]
+    serve_a: [C1, C3]
+    descricao: muitas falhas para a mesma conta a partir da mesma origem
+    parametros:
+      filtro: {classe: autenticacao, acao: logon_falha}
+      chave: [src_ip, usuario]
+      bucket_s: 600
+      minimo: 20
+      ordem: frequentes
+    armadilhas: ["serviço com senha antiga em cache repete falhas"]
+  - id: mfa-fatigue
+    nome: MFA fatigue
+    tecnica: estatistica.stacking
+    attack: [T1621]
+    serve_a: [C1, C3]
+    descricao: rajada de pushes de MFA negados ou ignorados para o mesmo usuário
+    parametros:
+      filtro: {classe: autenticacao, acao: [mfa_push, mfa_negado]}
+      chave: [usuario]
+      bucket_s: 600
+      minimo: 5
+      ordem: frequentes
+    armadilhas: ["app de MFA com falha de sincronização repete pushes"]
+  - id: impossible-travel
+    nome: Impossible travel
+    tecnica: correlacao.tolerante
+    attack: [T1078]
+    serve_a: [C1, C3]
+    descricao: logons do mesmo usuário em países diferentes num intervalo curto
+    parametros:
+      a: {classe: autenticacao, acao: logon, resultado: sucesso}
+      chave: usuario
+      diferente_em: geo.pais
+      janela_s: 3600
+      max_pares_por_chave: 50
+    armadilhas: ["VPN e proxy de saída mudam o país", "geoIP impreciso é premissa, não fato"]
+  - id: dga
+    nome: Domínios gerados por algoritmo
+    tecnica: estatistica.stacking
+    attack: [T1568.002]
+    serve_a: [C1, C3]
+    descricao: host que consulta muitos domínios distintos que não resolvem
+    parametros:
+      filtro:
+        classe: dns
+        campos: {status_codigo: NXDOMAIN}
+      chave: [host]
+      contar_distintos: dominio
+      bucket_s: 3600
+      minimo: 50
+      ordem: frequentes
+    armadilhas: ["antivírus e CDN geram nomes aleatórios legítimos"]
+  - id: tunelamento-dns
+    nome: Tunelamento DNS
+    tecnica: estatistica.baseline-robusto
+    attack: [T1071.004, T1048]
+    serve_a: [C1, C3]
+    descricao: volume de nomes distintos consultados pelo host desvia do próprio baseline
+    parametros:
+      filtro: {classe: dns}
+      entidade: host
+      metrica: "distintos:dominio"
+      bucket_s: 3600
+      limiar_z: 5.0
+      min_buckets: 48
+    armadilhas: ["resolvedor interno aparece como um único host"]
+  - id: beaconing-c2
+    nome: Beaconing de C2
+    tecnica: temporal.periodicidade
+    attack: [T1071, T1573]
+    serve_a: [C1, C3]
+    descricao: conexões periódicas de uma origem para um destino raro
+    parametros:
+      filtro: {classe: [rede, http]}
+      origem: src_ip
+      destino: dst_ip
+      tamanho: bytes_out
+      min_conexoes: 20
+      limiar: 0.8
+      prevalencia_max: 0.1
+    armadilhas: ["atualizador e telemetria legítimos são periódicos; rode raridade.poda-hubs antes"]
+  - id: fan-out-lateral
+    nome: Fan-out lateral
+    tecnica: estatistica.stacking
+    attack: [T1021]
+    serve_a: [C1, C3, C15]
+    descricao: uma conta autentica em muitos hosts distintos numa janela curta
+    parametros:
+      filtro:
+        classe: autenticacao
+        acao: logon
+        resultado: sucesso
+        campos: {logon_tipo: ["3", "10"]}
+      chave: [usuario]
+      contar_distintos: host
+      bucket_s: 1800
+      minimo: 3
+      ordem: frequentes
+    armadilhas: ["contas de serviço e de inventário tocam muitos hosts"]
+  - id: privilegio-cloud
+    nome: Privilégio novo em cloud
+    tecnica: raridade.first-seen
+    attack: [T1098, T1078.004]
+    serve_a: [C1, C3]
+    descricao: identidade que executa pela primeira vez operação de alteração de privilégio
+    parametros:
+      filtro:
+        classe: cloud
+        campos: {cloud.operacao: "~(Attach|Put|Create).*(Policy|Role)|AssumeRole|SetIamPolicy"}
+      entidade: usuario
+      valor: cloud.operacao
+      min_dias_aprendizado: 14
+    armadilhas: ["pipeline de infraestrutura como código executa essas operações legitimamente"]
+  - id: exfil-volume
+    nome: Exfiltração por volume
+    tecnica: estatistica.baseline-robusto
+    attack: [T1041, T1048]
+    serve_a: [C1, C3]
+    descricao: bytes de saída do host desviam do próprio baseline
+    parametros:
+      filtro: {classe: [rede, http]}
+      entidade: host
+      metrica: "soma:bytes_out"
+      bucket_s: 3600
+      limiar_z: 5.0
+      min_buckets: 48
+    armadilhas: ["backup e sincronização de nuvem"]
+  - id: lolbin-rara
+    nome: LOLBin rara
+    tecnica: raridade.prevalencia
+    attack: [T1218]
+    serve_a: [C1, C3]
+    descricao: binário nativo de abuso conhecido executado em poucos hosts
+    parametros:
+      filtro:
+        classe: processo
+        acao: process_start
+        campos:
+          processo.nome:
+            - certutil.exe
+            - mshta.exe
+            - regsvr32.exe
+            - rundll32.exe
+            - bitsadmin.exe
+            - msbuild.exe
+            - installutil.exe
+            - wmic.exe
+      valor: [processo.nome, processo.linha_comando]
+      entidade: host
+      limiar: 0.05
+    armadilhas: ["população vistas superestima; declare o inventário"]
+  - id: parent-child-rara
+    nome: Par pai-filho raro
+    tecnica: raridade.prevalencia
+    attack: [T1059, T1204]
+    serve_a: [C1, C3]
+    descricao: par processo pai → filho presente em poucos hosts (p.ex. winword.exe → powershell.exe)
+    parametros:
+      filtro: {classe: processo, acao: process_start}
+      valor: [processo.pai_nome, processo.nome]
+      entidade: host
+      limiar: 0.02
+    armadilhas: ["instaladores e ferramentas de TI geram pares raros legítimos"]
+  - id: kerberoasting
+    nome: Kerberoasting
+    tecnica: estatistica.stacking
+    attack: [T1558.003]
+    serve_a: [C1, C3]
+    descricao: conta que pede tickets de serviço com cifra RC4 para muitos SPNs distintos
+    parametros:
+      filtro:
+        classe: autenticacao
+        acao: tgs
+        campos: {kerberos.cifra: "0x17"}
+      chave: [usuario]
+      contar_distintos: usuario.alvo
+      bucket_s: 3600
+      minimo: 5
+      ordem: frequentes
+    armadilhas: ["o mapa precisa expor kerberos.cifra", "apps legados usam RC4 legitimamente"]
+  - id: conta-nova-privilegiada
+    nome: Conta nova privilegiada
+    tecnica: sequencia.ordenada
+    attack: [T1136, T1098]
+    serve_a: [C1, C13]
+    descricao: conta criada e incluída em grupo privilegiado em seguida
+    parametros:
+      passos:
+        - {classe: identidade, acao: usuario_criado}
+        - {classe: identidade, acao: [grupo_alterado, privilegio_concedido]}
+      chave: usuario.alvo
+      janela_s: 86400
+    armadilhas: ["onboarding em lote faz o mesmo; compare com o processo de RH"]

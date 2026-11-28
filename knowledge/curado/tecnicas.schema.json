@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Pettigrul/CTI/knowledge/curado/tecnicas.schema.json",
+  "title": "Catálogo de técnicas analíticas (ADR 0011)",
+  "type": "object",
+  "required": ["versao", "familias", "executores", "ciclos", "operacoes", "tecnicas", "estrategias", "receitas"],
+  "additionalProperties": false,
+  "properties": {
+    "versao": {"type": "string", "pattern": "^\\d+\\.\\d+$"},
+    "familias": {
+      "type": "array", "minItems": 9, "maxItems": 9,
+      "items": {"enum": ["estatistica", "raridade", "comparacao", "temporal", "sequencia", "correlacao", "grafo",
+                         "julgamento", "cobertura"]}
+    },
+    "executores": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["id", "descricao"], "additionalProperties": false,
+        "properties": {"id": {"$ref": "#/$defs/tipo_executor"}, "descricao": {"type": "string"}}
+      }
+    },
+    "ciclos": {"type": "array", "items": {"$ref": "#/$defs/ciclo"}},
+    "bases": {"type": "array", "items": {"$ref": "#/$defs/base"}},
+    "operacoes": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "descricao"], "additionalProperties": false,
+        "properties": {"id": {"type": "string", "pattern": "^op\\.[a-z][a-z0-9-]*$"}, "descricao": {"type": "string"}}
+      }
+    },
+    "tecnicas": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/tecnica"}},
+    "estrategias": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/estrategia"}},
+    "receitas": {"type": "array", "items": {"$ref": "#/$defs/receita"}}
+  },
+  "$defs": {
+    "id_tecnica": {
+      "type": "string",
+      "pattern": "^(estatistica|raridade|comparacao|temporal|sequencia|correlacao|grafo|julgamento|cobertura)\\.[a-z][a-z0-9-]*$"
+    },
+    "capacidade": {"type": "string", "pattern": "^C([1-9]|1[0-5])$"},
+    "ciclo": {"enum": ["experimental", "estavel", "aposentada"]},
+    "base": {"enum": ["observado", "relacao-comprovada", "correlacao-entidade", "correlacao-temporal", "inferencia",
+                      "hipotese"]},
+    "tipo_executor": {"enum": ["L-D", "L-F", "N:S", "N:D", "LLM+V"]},
+    "texto_ou_nulo": {"type": ["string", "null"]},
+    "parametro": {
+      "type": "object", "required": ["tipo"], "additionalProperties": false,
+      "properties": {
+        "tipo": {"enum": ["inteiro", "numero", "texto", "campo", "lista", "mapa", "booleano", "enum", "controle"]},
+        "obrigatorio": {"type": "boolean"},
+        "padrao": {},
+        "faixa": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": ["number", "null"]}},
+        "valores": {"type": "array", "minItems": 1},
+        "descricao": {"type": "string"}
+      }
+    },
+    "executor": {
+      "type": "object", "required": ["tipo", "transparencia"], "additionalProperties": false,
+      "properties": {
+        "tipo": {"$ref": "#/$defs/tipo_executor"},
+        "runtime": {"enum": ["stdlib", "duckdb"]},
+        "dependencia": {"type": "string"},
+        "forma": {"type": "string"},
+        "limite": {"type": "string"},
+        "transparencia": {"enum": ["transparente", "opaco"]},
+        "estado": {"enum": ["nao-verificado", "verificado"]},
+        "nota": {"type": "string"}
+      }
+    },
+    "tecnica": {
+      "type": "object",
+      "required": ["id", "nome", "versao", "ciclo", "recebe", "devolve", "parametros", "denominador", "aprendizado",
+                   "corte_minimo", "base_maxima", "executores", "depende_de", "serve_a", "armadilhas", "controle",
+                   "onda", "referencias"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id_tecnica"},
+        "nome": {"type": "string", "minLength": 1},
+        "versao": {"type": "string", "pattern": "^\\d+\\.\\d+$"},
+        "ciclo": {"$ref": "#/$defs/ciclo"},
+        "substituida_por": {"$ref": "#/$defs/id_tecnica"},
+        "recebe": {"type": "string"},
+        "devolve": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+        "parametros": {"type": "object", "additionalProperties": {"$ref": "#/$defs/parametro"}},
+        "denominador": {"$ref": "#/$defs/texto_ou_nulo"},
+        "aprendizado": {"type": ["object", "null"]},
+        "corte_minimo": {"type": ["object", "null"], "additionalProperties": {"type": "number"}},
+        "base_maxima": {"$ref": "#/$defs/base"},
+        "executores": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/executor"}},
+        "depende_de": {"type": "array", "items": {"type": "string"}},
+        "serve_a": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/capacidade"}},
+        "armadilhas": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "controle": {
+          "type": "object", "required": ["positivo", "negativo"], "additionalProperties": false,
+          "properties": {"positivo": {"type": "string"}, "negativo": {"type": "string"}, "teste": {"type": "string"}}
+        },
+        "onda": {"type": "integer", "minimum": 1, "maximum": 3},
+        "referencias": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      }
+    },
+    "estrategia": {
+      "type": "object", "required": ["id", "nome", "descricao", "tecnicas_tipicas"], "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+        "nome": {"type": "string"},
+        "descricao": {"type": "string"},
+        "tecnicas_tipicas": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/id_tecnica"}}
+      }
+    },
+    "receita": {
+      "type": "object", "required": ["id", "nome", "tecnica", "parametros", "descricao", "serve_a"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+        "nome": {"type": "string"},
+        "tecnica": {"$ref": "#/$defs/id_tecnica"},
+        "attack": {"type": "array", "items": {"type": "string", "pattern": "^T\\d{4}(\\.\\d{3})?$"}},
+        "serve_a": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/capacidade"}},
+        "descricao": {"type": "string"},
+        "parametros": {"type": "object"},
+        "armadilhas": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}
