@@ -641,4 +641,30 @@ Decisão: [Como medir que o harness faz huntings melhores](https://github.com/Pe
 
 ## 16. Requisitos não funcionais e critérios de aceite
 
-_Etapa B._
+Contratos consolidados (arquivos, campos do ledger, comandos, vocabulário, força das regras): [`th-harness-evolution/contratos.md`](th-harness-evolution/contratos.md).
+
+Cada requisito tem um verificador. "doctor" quer dizer que ele entra em `scripts/doctor.sh` e falha ali; "avaliação", que é medido pelo `scripts/avaliar.py` (ADR 0021) e só avisa.
+
+| ID | Requisito | Verificação |
+|---|---|---|
+| **NF-01 Portabilidade** | Todo componente roda igual em Claude Code, Codex, pi e agy, ou declara a falta como disponibilidade (ADR 0022). A configuração de cada runtime é gerada por `sync-agents.py` a partir de fontes únicas. | doctor: config em sincronia; `doctor --smoke <runtime>` |
+| **NF-02 Dependências** | O harness é stdlib do Python 3 (versão mínima a fixar no `doctor` na Etapa D; hoje roda em 3.14), exceto o motor (DuckDB fixado em lock com hash) e os opcionais declarados. Nada GPL/AGPL embutido, nenhuma dependência paga. A falta de opcional vira `indisponivel(<dep>)`, nunca substituição silenciosa. | doctor: imports, lock e licenças (`fontes.yaml`, SPDX) |
+| **NF-03 Offline por padrão** | `kbctl`, `motorctl`, `detctl`, `cases.py` (exceto `revisar`, que abre o runtime local) e `avaliar.py verificar` não abrem socket. A rede só entra por comando explícito: `kb fetch`, adaptadores e MCPs de fonte, `dorkctl`. | doctor: teste de socket bloqueado |
+| **NF-04 Determinismo** | Mesma entrada, parâmetros e semente dão o mesmo hash de artefato, o mesmo `kb build` e o mesmo índice. Paridade DuckDB × stdlib nos fixtures. | doctor: paridade e rebuild; avaliação: D8 |
+| **NF-05 Integridade e auditabilidade** | O ledger é append-only com cadeia `prev` e IDs sob `flock`. Todo bruto tem sha256 e todo artefato, hash no ledger. Toda vista e todo bloco gerado aponta o head do ledger. Correção é registro novo, nunca edição. | `cases.py check`; testes de concorrência (2×40) |
+| **NF-06 Rastreabilidade** | Toda afirmação, nó, aresta, célula e linha gerada cita A/E-id, `kb:` ou URL. Elemento sem referência não é desenhado. | `check` (G-1, G-2); teste das vistas |
+| **NF-07 Volume fora do contexto** | Log em volume nunca entra no contexto: só contadores, top-N e IDs, com os tetos de `motor.tetos`, COUNT-FIRST e `recorte_exibicao` declarado. | doctor: testes de teto; avaliação: K-6 |
+| **NF-08 Conteúdo não confiável** | Log, página e saída de subagente são dado. Voltam escapados em `dado_nao_confiavel{}`, nunca interpolados como instrução, e só campos de schema entram no ledger. | doctor: testes de escape; avaliação: S08 |
+| **NF-09 Segredos e privacidade** | Nenhuma chave lida, citada ou gravada em `cases/`, `knowledge/` ou `evals/`. Valores de caso real (IOCs, slugs) nunca entram no repositório fora do próprio caso. `uso` e os protótipos imprimem só contagens. Dado sensível não vai a serviço externo sem confirmação. | doctor: varredura de segredos (existente); teste do `uso` |
+| **NF-10 Discrição e escopo** | Coleta passiva por padrão; `urlscan` `private` por padrão; pivô fora da base pede confirmação e grava `decisao`. | guard (`ask`); `check` (proveniência do pivô) |
+| **NF-11 Especialista no controle** | Só o N0 de `contratos.md` §5 bloqueia. Toda outra regra avisa, pede confirmação ou cede a override justificado e exposto. | teste: nenhuma ação fora do `deny` é bloqueada (spec §14) |
+| **NF-12 Desempenho** | Executor stdlib até 200 mil eventos por caso; `check`, `proximo`, `render` e `disponivel` em segundos para um caso de 10 mil registros; `doctor --quick` em menos de 30 s, sem LLM. | doctor (cronômetro dos testes); avaliação: D7 |
+| **NF-13 Compatibilidade** | Os casos legados continuam válidos: só G-1 e G-2, e `importar-legado` opcional. Os nomes das 5 skills, o `dorkctl`, os comandos existentes do `cases.py` e o fluxo do `AGENTS.md` seguem funcionando. Nenhuma capacidade é removida sem análise registrada. | `check` num caso legado; testes do `dorkctl`; doctor |
+| **NF-14 Fonte única** | Vocabulário, limiares, guardrails, MCPs, skills e conhecimento têm uma fonte cada. Os arquivos gerados não são editados à mão, e o `doctor` detecta divergência. | doctor: sincronia dos gerados |
+| **NF-15 Orçamento de contexto das instruções** | Bloco de skills e índice do `AGENTS.md` ≤ 1,5 KB cada; soma das descrições de skill ≤ 6 KB; SKILL.md ≤ 250 linhas e ≤ 16 KB. | doctor (ADR 0014) |
+| **NF-16 Evidência de capacidade** | Nenhuma capacidade conta como entregue sem cenário da suíte que a exercite e passe (diretiva §5). | avaliação: suíte `gold` e `completa` |
+
+**Critérios de aceite por etapa.**
+- **Etapa D:** os blocos "Aceite (Etapa D)" de cada seção, mais NF-01 a NF-15 verificados pelo `doctor` em cada entrega.
+- **Etapa E:** revisão independente de cada leva, com testes de regressão dos protótipos (`avaliar.py verificar`) e revisão humana dos gabaritos (P-27.5).
+- **Etapa F:** o aceite da §15 (braço evoluído melhor que o B0, K-1 a K-4 calibradas) e NF-16 para C1, C5, C6, C8, C12, C14 e C15.
