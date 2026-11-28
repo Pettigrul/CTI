@@ -25,7 +25,7 @@ from pathlib import Path
 SKILL_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = SKILL_DIR / "data"
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
-DEFAULT_CASES = PROJECT_ROOT / "cases"
+DEFAULT_CASES = Path(os.environ.get("CTI_CASES") or PROJECT_ROOT / "cases")  # CTI_CASES: como o resto do harness
 
 SEVERITIES = {"critical": 4, "high": 3, "medium": 2, "low": 1, "info": 0}
 VALUE_OPS = r"allintitle|allinurl|allintext|allinanchor|intitle|inurl|intext|inanchor|site|filetype|ext"
@@ -373,7 +373,28 @@ def parse_results(name, raw):
             for i, item in enumerate(data.get(BACKENDS[name]["results"]) or [], 1) if item.get("link")]
 
 
+def ledger_lib():
+    """cti.ledger e cti.vistas do harness (ADR 0008), ou None fora do repositório."""
+    root = Path(__file__).resolve().parents[4] / "scripts"
+    if str(root) not in sys.path and (root / "cti" / "ledger.py").exists():
+        sys.path.insert(0, str(root))
+    try:
+        from cti import ledger, vistas
+    except ImportError:
+        return None
+    return ledger, vistas
+
+
 def evidence_row(case, qid, backend, query, count, digest, artifact):
+    lib = ledger_lib() if (case / "ledger.jsonl").exists() else None
+    if lib:  # caso com ledger: a evidência vai pelo ledger e evidence-log.md vira vista gerada
+        ledger, vistas = lib
+        ledger.Ledger(case).acrescentar(
+            "evidencia", {"fonte": f"google/{backend}", "consulta": query, "coletado_em": now_utc(),
+                          "raw_sha256": digest, "raw_ref": artifact, "resumo": f"{qid}: {count} resultados"},
+            autor="ferramenta:dorkctl", por="ferramenta")
+        vistas.render(case)
+        return
     log = case / "evidence-log.md"
     if not log.exists():
         write_private(log, "| ID | Timestamp (UTC) | Fonte | Consulta | Resumo | SHA-256 | Artefato |\n|---|---|---|---|---|---|---|\n")

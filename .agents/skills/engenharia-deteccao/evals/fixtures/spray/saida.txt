@@ -1,0 +1,14 @@
+DET-002-password-spray: testado-offline — G1–G5 aprovados; G6 pendente_online
+  G1: aprovado
+  G2: aprovado
+  G3: aprovado
+      ! catalogo_udm: nao-verificado(sem-udm-proto); caminhos conferidos só quanto à forma
+  G4: aprovado
+  G5: aprovado
+  G6: pendente_online
+  gates.json gravado; artefato R-0001 no ledger
+DET-002: 1 disparo(s) em 10 evento(s) de .agents/skills/engenharia-deteccao/evals/fixtures/spray/DET-002-password-spray/testes/positivos/spray-10-usuarios.jsonl (10 casam a lógica)
+  - {"grupo": {"src_ip": "203.0.113.50"}, "valor": 10, "inicio": "2026-01-02T03:00:30Z", "fim": "2026-01-02T03:09:30Z", "eventos": ["fixture:spray-10-usuarios:2", "fixture:spray-10-usuarios:3", "fixture:spray-10-usuarios:4", "fixture:spray-10-usuarios:5", "fixture:spray-10-usuarios:6", "fixture:spray-10-usuarios:7", "fixture:spray-10-usuarios:8", "fixture:spray-10-usuarios:9", "fixture:spray-10-usuarios:10", "fixture:spray-10-usuarios:11"]}
+  estimativa de volume/FP no corpus informado; não é FP medido na população real
+DET-002: 0 disparo(s) em 12 evento(s) de .agents/skills/engenharia-deteccao/evals/fixtures/spray/DET-002-password-spray/testes/efetividade/filtro_senha_expirada.jsonl (0 casam a lógica)
+  estimativa de volume/FP no corpus informado; não é FP medido na população real

@@ -1,0 +1,22 @@
+# Regra de exemplo (dados sintéticos): password spray a partir de um único IP.
+id: DET-002
+titulo: Password spray - dez ou mais usuários com falha de logon a partir de um IP em 10 minutos
+tipo: regra
+status: candidato
+nivel: alto
+autor: agente:investigador
+origem: {caso: 2026-11-20-spray-det, afirmacoes: [A-0001]}
+attack: {tatica: credential-access, tecnicas: [T1110.003]}
+logsource: {classe: autenticacao, acao: logon_falha}
+deteccao:
+  selecoes:
+    sel_conta_identificada:
+      usuario|exists: true
+    filtro_senha_expirada:
+      motivo_falha: senha_expirada
+  condicao: sel_conta_identificada and not filtro_senha_expirada
+agregacao: "count(usuario) by src_ip >= 10 within 10m"
+falsos_positivos:
+  - proxy reverso ou concentrador VPN que agrega muitos usuários atrás de um IP
+  - troca em massa de senha expirada (filtro_senha_expirada)
+nativo: {yaral: {enabled: false}, datadog: {enabled: false}}

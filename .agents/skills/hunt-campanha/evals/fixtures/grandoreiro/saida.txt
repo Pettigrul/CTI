@@ -1,0 +1,39 @@
+AB-0001 (escore 3.25)
+AB-0001: forma pacote, capacidade C1, 32 hipótese(s)
+  T1189: o comportamento Drive-by Compromise (T1189) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1566.002: o comportamento Spearphishing Link (T1566.002) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1204.001: o comportamento Malicious Link (T1204.001) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1204.002: o comportamento Malicious File (T1204.002) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1218.007: o comportamento Msiexec (T1218.007) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1027.001: o comportamento Binary Padding (T1027.001) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1027.011: o comportamento Fileless Storage (T1027.011) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1027.013: o comportamento Encrypted/Encoded File (T1027.013) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1140: o comportamento Deobfuscate/Decode Files or Information (T1140) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1497.001: o comportamento System Checks (T1497.001) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1547.001: o comportamento Registry Run Keys / Startup Folder (T1547.001) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1547.009: o comportamento Shortcut Modification (T1547.009) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1548.002: o comportamento Bypass User Account Control (T1548.002) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1112: o comportamento Modify Registry (T1112) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1685: o comportamento Disable or Modify Tools (T1685) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1686: o comportamento Disable or Modify System Firewall (T1686) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1518.001: o comportamento Security Software Discovery (T1518.001) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1057: o comportamento Process Discovery (T1057) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1010: o comportamento Application Window Discovery (T1010) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1056.001: o comportamento Keylogging (T1056.001) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1115: o comportamento Clipboard Data (T1115) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1185: o comportamento Browser Session Hijacking (T1185) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1539: o comportamento Steal Web Session Cookie (T1539) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1555.003: o comportamento Credentials from Web Browsers (T1555.003) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1176.001: o comportamento Browser Extensions (T1176.001) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1102.001: o comportamento Dead Drop Resolver (T1102.001) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1102.002: o comportamento Bidirectional Communication (T1102.002) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1568.002: o comportamento Domain Generation Algorithms (T1568.002) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1071.001: o comportamento Web Protocols (T1071.001) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1573.002: o comportamento Asymmetric Cryptography (T1573.002) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1041: o comportamento Exfiltration Over C2 Channel (T1041) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+  T1070.004: o comportamento File Deletion (T1070.004) da família Grandoreiro ocorreu em estações das agências na janela 2026-10-01/2026-11-20
+<tmp>/cases/2026-11-20-grandoreiro-agencias
+L-0001 (C1, motivador AB-0001); 3 hipótese(s) (+29 em vistas/derivacao-AB-0001-*.json); AB-0001 selecionado
+L-0001 instalação por msiexec e persistência em Run key [C1; aberta] — orçamento: consultas 0/12, enriquecimento_pago 0/5, sondas 0/3, rodadas_contestacao 0/3
+- nova-hipotese: linha sem alternativa benigna ou nula pré-registrada (exigida para veredito, R-V8) [H-0001, H-0002, H-0003]
+  ACH (menos inconsistências primeiro): H-0001 (0), H-0002 (0), H-0003 (0)

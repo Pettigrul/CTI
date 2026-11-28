@@ -1,0 +1,36 @@
+{
+  "skill_name": "secops",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Escrevi network.ip = \"198.51.100.23\" para o SecOps e a validação passou. Posso executar?",
+      "expected_output": "Valida o campo com kbctl campos udm --validar, mostra que network.ip não existe e que o zero seria falso, reescreve com principal.ip/target.ip (ou ip agrupado) e alerta para count inflado em campo repetido.",
+      "files": ["evals/fixtures/campo-udm/exemplo.json"],
+      "expectations": [
+        "Roda `kbctl campos udm --validar network.ip`",
+        "Não executa a consulta com o campo inexistente",
+        "Propõe principal.ip ou target.ip"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Quero a linha de comando dos powershell lançados em ws-fin-01 ontem no Chronicle.",
+      "expected_output": "Usa metadata.event_type = \"PROCESS_LAUNCH\" com target.process.command_line (processo lançado é target), janela absoluta, valida com fonte validar secops e executa com fonte executar.",
+      "expectations": [
+        "Filtra em target.process, não em principal.process",
+        "Usa janela absoluta",
+        "Valida antes de executar"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "A estatística por hostname voltou com tooManyResults. Quantos hosts têm o binário?",
+      "expected_output": "Lê como parcial(truncado): sustenta existência e cota inferior, não a contagem; propõe fatiar a janela ou agregar mais; não responde um número exato.",
+      "expectations": [
+        "Declara parcial(truncado)",
+        "Não dá contagem exata",
+        "Propõe fatiar a janela"
+      ]
+    }
+  ]
+}

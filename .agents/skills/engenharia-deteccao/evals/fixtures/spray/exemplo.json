@@ -1,0 +1,8 @@
+{
+  "descricao": "DET-002 (password spray, sintético, de tests/fixtures/deteccao) copiada para um caso com a afirmação de origem: validar chega a testado-offline com G6 pendente_online; testar conta disparos no positivo e no filtro de efetividade.",
+  "preparo": [
+    "python3 scripts/cases.py new spray-det --tipo hunt --tlp amber --base 'linha de hunt de spray no bastion (ativo próprio)' --date 2026-11-20",
+    "python3 scripts/cases.py add 2026-11-20-spray-det afirmacao --json '{\"texto\":\"um IP falhou logon em dez contas em menos de dez minutos\",\"base\":\"observado\",\"confianca\":\"provavel\",\"sustentada_por\":[\"https://intel.example/relatorio-1\"]}'",
+    "mkdir -p \"$CTI_CASES/2026-11-20-spray-det/deteccoes\" && cp -r .agents/skills/engenharia-deteccao/evals/fixtures/spray/DET-002-password-spray \"$CTI_CASES/2026-11-20-spray-det/deteccoes/\""
+  ]
+}

@@ -1,0 +1,16 @@
+# Ficha da skill (ADR 0014; issue 20, decisão 8). Composição: consome C9 (perfil do ator) de cti-investigation.
+eixo: composicao
+leva: 1
+composicao: hunt-campanha
+gatilho: "esse relatório nos afeta, TTPs do grupo X, intel vira hunt"
+serve:
+  - {capacidade: C1, maturidade: experimental}
+  - {capacidade: C4, maturidade: experimental}
+  - {capacidade: C5, maturidade: experimental}
+  - {capacidade: C14, maturidade: experimental}
+usa:
+  tecnicas: [correlacao.indicadores@1.0, cobertura.sonda@1.0]
+  cartoes: [trojan-bancario-br, persistencia-servico-tarefa-runkey, phishing-de-marca, powershell-abuso]
+  ameacas: [grandoreiro, casbaneiro, mispadu-malteiro, astaroth]
+requer: [ferramenta:kbctl, ferramenta:fonte-ou-motor]
+evals: evals/

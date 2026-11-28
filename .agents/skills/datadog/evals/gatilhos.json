@@ -1,0 +1,14 @@
+[
+  {"query": "faz uma agregação no Datadog de falhas de login por IP", "should_trigger": true},
+  {"query": "busca nos logs do Datadog service:auth @evt.outcome:failure na última semana", "should_trigger": true},
+  {"query": "por que meu group_by no Datadog voltou vazio?", "should_trigger": true},
+  {"query": "a busca no Datadog deu zero; pode ser filtro de exclusão do índice?", "should_trigger": true},
+  {"query": "pagina o resultado do logs search com cursor até o fim", "should_trigger": true},
+  {"query": "*CertUtil* não acha nada nos logs do Datadog", "should_trigger": true},
+  {"query": "valida esse corpo de aggregate antes de rodar", "should_trigger": true},
+  {"query": "faz um stats UDM no Chronicle por hostname", "should_trigger": false, "trap_for": "secops"},
+  {"query": "importa esse export JSON de logs que o fornecedor mandou", "should_trigger": false, "trap_for": "logs-fornecidos"},
+  {"query": "o que caçar para beaconing de C2?", "should_trigger": false, "trap_for": "hunt-telemetria"},
+  {"query": "traduz essa DET para Datadog e testa offline", "should_trigger": false, "trap_for": "engenharia-deteccao"},
+  {"query": "o cliente fez um Pix depois de cadastrar dispositivo novo; investiga no app", "should_trigger": false, "trap_for": "fraude-canal-cliente"}
+]

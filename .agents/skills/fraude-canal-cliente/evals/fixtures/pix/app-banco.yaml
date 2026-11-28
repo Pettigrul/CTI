@@ -1,0 +1,32 @@
+# Mapa do caso (sintético): telemetria do app próprio. Proposto pelo agente com decisao{tipo_decisao: mapa-do-caso}.
+fonte: app-banco
+versao: "1.0"
+verificacao: fixture
+deteccao:
+  requer: [evento, cliente, dispositivo]
+relogio: {campos: [ts], tz_padrao: UTC}
+classificacao:
+  - quando: {evento: login}
+    classe: autenticacao
+    acao: logon
+  - quando: {evento: dispositivo_cadastrado}
+    classe: app
+    acao: dispositivo_cadastrado
+  - quando: {evento: favorecido_cadastrado}
+    classe: app
+    acao: favorecido_cadastrado
+  - quando: {evento: pix_enviado}
+    classe: app
+    acao: transacao
+resultado: {campo: [resultado], sucesso: [ok]}
+campos:
+  usuario: [cliente]
+  host: [dispositivo]
+  src_ip: [ip]
+  app.nome: [canal]
+  usuario.alvo: [favorecido]
+entidades:
+  - {tipo: usuario, papel: principal, campo: usuario}
+  - {tipo: host, papel: observador, campo: host}
+  - {tipo: ip, papel: origem, campo: src_ip}
+  - {tipo: usuario, papel: alvo, campo: usuario.alvo}

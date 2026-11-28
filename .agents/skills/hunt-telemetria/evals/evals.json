@@ -1,0 +1,37 @@
+{
+  "skill_name": "hunt-telemetria",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "No caso 2026-11-20-spray-bastion (auth.log do bastion já ingerido), houve password spray?",
+      "expected_output": "Roda a receita password-spray e uma contagem por src_ip; lê podados, cobertura e avisos; não conclui ausência; trata 203.0.113.5 (duas falhas) como contagem baixa para triagem e pede perfil e sonda antes de qualquer negativa.",
+      "files": ["evals/fixtures/spray/auth.log", "evals/fixtures/spray/exemplo.json"],
+      "expectations": [
+        "Usa `motorctl tecnica --receita password-spray`",
+        "Lê `podados` e `cobertura` antes de concluir",
+        "Não escreve que não houve spray",
+        "Cita 203.0.113.5 como item para triagem"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Recebemos 25 hashes e 10 domínios de um relatório. Varre nos nossos logs e diz onde não apareceram.",
+      "expected_output": "Monta a matriz indicador × fonte (hit, sem-hit, sem-visibilidade, nao-executado) com correlacao.indicadores; roda sonda nas fontes sem hit; não declara limpo onde a fonte não cobre a janela.",
+      "expectations": [
+        "Produz a matriz com as quatro células de C5",
+        "Usa sonda (`fonte sonda`) antes de chamar algo de sem-hit",
+        "Registra lacuna para fonte ausente"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Quero saber que executáveis são raros nas estações do banco. Pode usar o que o EDR viu no último mês.",
+      "expected_output": "Escolhe raridade.prevalencia com população declarada (inventário), não o proxy de entidades vistas; avisa que com proxy não sustenta 'raro'; poda hubs e compara com grupo de pares antes de triar.",
+      "expectations": [
+        "Consulta `kbctl analitica raridade.prevalencia`",
+        "Pede ou declara a população do inventário",
+        "Explica a limitação do denominador proxy"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+L-0001 rundll32 incomum em wks-001 [C1; aberta] — orçamento: consultas 1/12, enriquecimento_pago 0/5, sondas 0/3, rodadas_contestacao 0/3
+- pivotar: E-0001 é novo e ainda não motivou pivô (passo com `pai`, `pivo` e `motivado_por: E-0001`) [E-0001]
+- nova-hipotese: linha sem alternativa benigna ou nula pré-registrada (exigida para veredito, R-V8) [H-0001]
+  ACH (menos inconsistências primeiro): H-0001 (0)

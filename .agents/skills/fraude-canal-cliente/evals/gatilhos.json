@@ -1,0 +1,14 @@
+[
+  {"query": "cliente diz que não fez o Pix de R$ 4.800; investiga no app", "should_trigger": true},
+  {"query": "golpe da central falsa: o cliente recebeu ligação do 'banco' e depois sumiu o saldo", "should_trigger": true},
+  {"query": "suspeita de mão fantasma no celular do cliente durante a transação", "should_trigger": true},
+  {"query": "esse favorecido parece conta mula; quantos clientes pagaram para ele?", "should_trigger": true},
+  {"query": "cruza o domínio de phishing que achamos com os logins no app", "should_trigger": true},
+  {"query": "vários clientes caíram num app falso do banco; tem padrão na nossa telemetria?", "should_trigger": true},
+  {"query": "dispositivo novo cadastrado e Pix logo depois em várias contas: é campanha?", "should_trigger": true},
+  {"query": "o servidor srv-app-02 foi acessado por movimento lateral; reconstrói", "should_trigger": false, "trap_for": "reconstrucao-intrusao"},
+  {"query": "acha no Google sites clonando o internet banking", "should_trigger": false, "trap_for": "dork-threat-hunt"},
+  {"query": "esse domínio bancoo-seguro.com é malicioso? VT e urlscan", "should_trigger": false, "trap_for": "cti-investigation"},
+  {"query": "caça Grandoreiro nas estações das agências pelo relatório da ESET", "should_trigger": false, "trap_for": "hunt-campanha"},
+  {"query": "ingere esse CSV do antifraude e mostra o perfil dos campos", "should_trigger": false, "trap_for": "logs-fornecidos"}
+]

@@ -1,0 +1,10 @@
+# Ficha da skill (ADR 0014; issue 20, decisão 8). Plataforma: não serve capacidade.
+eixo: plataforma
+leva: 2
+plataforma: datadog
+gatilho: "Datadog Logs: busca, facetas, aggregate, cursor"
+serve: []
+usa:
+  mapas: [datadog-logs]
+requer: [ferramenta:fonte, permissao:datadog-logs-read]
+evals: evals/

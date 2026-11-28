@@ -1,0 +1,12 @@
+[
+  {"query": "o que o Google indexou do nosso domínio banco.com.br? segredos, backups, logs", "should_trigger": true},
+  {"query": "audita a exposição de dados pessoais (LGPD) no nosso portal via Google", "should_trigger": true},
+  {"query": "revisão mensal da superfície indexada dos nossos domínios", "should_trigger": true},
+  {"query": "tem chave de API nossa vazada no GitHub ou no Trello?", "should_trigger": true},
+  {"query": "acha painéis administrativos nossos indexados", "should_trigger": true},
+  {"query": "o Google indexou algum sinal de comprometimento (webshell, SEO spam) no nosso site?", "should_trigger": true},
+  {"query": "acha phishing que imita a nossa marca", "should_trigger": false, "trap_for": "dork-threat-hunt"},
+  {"query": "corrige esse dork: site:x.com.br ext:env", "should_trigger": false, "trap_for": "google-dorking"},
+  {"query": "o e-mail corporativo aparece em stealer log?", "should_trigger": false, "trap_for": "cti-investigation"},
+  {"query": "a credencial vazada foi usada nos nossos logins?", "should_trigger": false, "trap_for": "hunt-telemetria"}
+]

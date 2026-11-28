@@ -32,7 +32,7 @@ Corrobore vereditos de atribuição seguindo `vendor/osint-agent-skills/knowledg
 
 ## Evidência
 
-`run` e `ingest` mantêm `evidence-log.md` com timestamp UTC, consulta e SHA-256. Hashes de busca manual cobrem o arquivo importado, não a página do Google: diga isso ao citar. Acrescente uma linha para cada validação feita fora do `dorkctl`. Registre no MISP apenas achados validados, seguindo `cti-investigation`.
+`run` e `ingest` gravam cada consulta como evidência no ledger do caso (`ledger.jsonl`, autor `ferramenta:dorkctl`), com timestamp UTC, consulta e SHA-256, e regeneram `evidence-log.md` como vista; em caso antigo sem ledger, escrevem direto no `evidence-log.md`. Hashes de busca manual cobrem o arquivo importado, não a página do Google: diga isso ao citar. Cada validação feita fora do `dorkctl` (urlscan, VT, captura) entra por `python3 scripts/cases.py evidencia <caso> --fonte <fonte> --consulta "<consulta>" --arquivo <resposta> --classe externo`, e cada veredito por `python3 scripts/cases.py add <caso> afirmacao --json …`. Registre no MISP apenas achados validados, seguindo `cti-investigation`.
 
 ## Remediação por tipo
 

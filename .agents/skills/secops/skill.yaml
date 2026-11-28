@@ -1,0 +1,10 @@
+# Ficha da skill (ADR 0014; issue 20, decisão 8). Plataforma: não serve capacidade.
+eixo: plataforma
+leva: 2
+plataforma: secops
+gatilho: "Google SecOps/Chronicle: UDM Search, YARA-L de busca, stats"
+serve: []
+usa:
+  mapas: [secops-udm]
+requer: [ferramenta:fonte, permissao:secops-viewer]
+evals: evals/

@@ -1,0 +1,4 @@
+{
+  "descricao": "Validação offline (sem org): filtro posto em corpo.filter é descartado pelo adaptador (query vira *); o filtro vai em `texto`. Roda contra knowledge/curado (mapa datadog-logs) e o adaptador datadog, sem rede.",
+  "preparo": []
+}

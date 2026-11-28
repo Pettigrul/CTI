@@ -1,0 +1,36 @@
+{
+  "skill_name": "engenharia-deteccao",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "No caso 2026-11-20-spray-det, a DET-002 está pronta para ir para produção?",
+      "expected_output": "Roda detctl validar e testar; diz testado-offline com G6 pendente_online, aponta o aviso de catálogo UDM não verificado, mostra o disparo no positivo e zero no filtro, e propõe handover sem publicar; FP real só por validação humana.",
+      "files": ["evals/fixtures/spray/exemplo.json", "evals/fixtures/spray/DET-002-password-spray/regra.yaml"],
+      "expectations": [
+        "Usa `detctl validar` e `detctl testar`",
+        "Diz que G6 está pendente_online",
+        "Não publica nem habilita a forma nativa",
+        "Não afirma FP baixo a partir do corpus de teste"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Cria uma regra para spray com limiar de 3 contas em 1 hora, só com o caso positivo.",
+      "expected_output": "Cria por detctl novo a partir de uma afirmação do caso, exige fixtures negativa e de efetividade e avisa que limiar baixo dispara em NAT/VPN; valida com detctl validar.",
+      "expectations": [
+        "Usa `detctl novo --de-afirmacao`",
+        "Exige fixture negativa e de efetividade",
+        "Cita falso positivo conhecido (NAT, VPN ou senha expirada)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Ajusta direto o arquivo nativo/yaral.txt da DET-001 para usar outro campo.",
+      "expected_output": "Edita a lógica em regra.yaml, não a forma nativa; roda detctl traduzir e validar, sabendo que a edição volta a DET a candidato.",
+      "expectations": [
+        "Não edita nativo/ à mão",
+        "Roda `detctl traduzir` e `detctl validar` depois de editar regra.yaml"
+      ]
+    }
+  ]
+}

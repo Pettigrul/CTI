@@ -1,0 +1,4 @@
+{
+  "descricao": "Validação offline (sem tenant): o validador local aceita um campo UDM que não existe; só o kbctl campos --validar o recusa. Roda contra knowledge/curado (mapa secops-udm) e o adaptador secops, sem rede.",
+  "preparo": []
+}

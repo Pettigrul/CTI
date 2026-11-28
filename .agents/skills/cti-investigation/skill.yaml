@@ -1,0 +1,15 @@
+# Ficha da skill (ADR 0014; issue 20, decisão 8). Leva 0: skill existente migrada; depende de MCPs com chave.
+eixo: capacidade
+leva: 0
+gatilho: "IOC (domínio, IP, hash, URL, e-mail), typosquatting, ator, MISP"
+serve:
+  - {capacidade: C6, maturidade: estavel}
+  - {capacidade: C7, maturidade: estavel}
+  - {capacidade: C9, maturidade: estavel}
+  - {capacidade: C10, maturidade: estavel}
+usa:
+  cartoes: [phishing-de-marca, trojan-bancario-br]
+  ameacas: [grandoreiro, casbaneiro, mispadu-malteiro, astaroth]
+requer: [ferramenta:mcp-ti, autorizacao:base-do-caso]
+sem_exemplo: "todos os fluxos dependem de MCP com chave e rede; sem fixture offline reproduzível"
+evals: evals/

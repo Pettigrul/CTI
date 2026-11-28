@@ -120,7 +120,8 @@ for t in scripts/motorctl scripts/kbctl scripts/detctl scripts/fonte; do
 done
 if out=$(scripts/kbctl kb diff 2>&1); then ok "catálogo de conhecimento reconstrói igual (kb diff)"; else fail "kb diff: $(echo "$out" | tail -3)"; fi
 if [ -f scripts/skills_check.py ]; then
-  if out=$(python3 scripts/skills_check.py 2>&1); then ok "skills: $(echo "$out" | tail -1)"; else fail "skills: $(echo "$out" | tail -5)"; fi
+  sk_modo=""; [ "${1:-}" = "--quick" ] && sk_modo="--rapido"
+  if out=$(python3 scripts/skills_check.py $sk_modo 2>&1); then ok "skills: $(echo "$out" | tail -1)"; else fail "skills: $(echo "$out" | tail -5)"; fi
 fi
 if out=$(python3 - <<'PY' 2>&1
 import sys

@@ -1,0 +1,10 @@
+{"ts":"2026-11-20T13:58:10Z","evento":"login","cliente":"cli-0042","dispositivo":"dev-a1","ip":"198.51.100.7","canal":"app","resultado":"ok"}
+{"ts":"2026-11-20T14:02:00Z","evento":"login","cliente":"cli-0042","dispositivo":"dev-zz9","ip":"203.0.113.77","canal":"app","resultado":"ok"}
+{"ts":"2026-11-20T14:03:30Z","evento":"dispositivo_cadastrado","cliente":"cli-0042","dispositivo":"dev-zz9","ip":"203.0.113.77","canal":"app","resultado":"ok"}
+{"ts":"2026-11-20T14:06:45Z","evento":"favorecido_cadastrado","cliente":"cli-0042","dispositivo":"dev-zz9","ip":"203.0.113.77","canal":"app","favorecido":"fav-9001","resultado":"ok"}
+{"ts":"2026-11-20T14:08:05Z","evento":"pix_enviado","cliente":"cli-0042","dispositivo":"dev-zz9","ip":"203.0.113.77","canal":"app","favorecido":"fav-9001","valor":"4800.00","resultado":"ok"}
+{"ts":"2026-11-20T15:10:00Z","evento":"login","cliente":"cli-0107","dispositivo":"dev-b2","ip":"198.51.100.20","canal":"app","resultado":"ok"}
+{"ts":"2026-11-20T15:12:00Z","evento":"favorecido_cadastrado","cliente":"cli-0107","dispositivo":"dev-b2","ip":"198.51.100.20","canal":"app","favorecido":"fav-0300","resultado":"ok"}
+{"ts":"2026-11-20T15:20:00Z","evento":"pix_enviado","cliente":"cli-0107","dispositivo":"dev-b2","ip":"198.51.100.20","canal":"app","favorecido":"fav-0300","valor":"120.00","resultado":"ok"}
+{"ts":"2026-11-20T16:00:00Z","evento":"dispositivo_cadastrado","cliente":"cli-0200","dispositivo":"dev-c3","ip":"198.51.100.31","canal":"app","resultado":"ok"}
+{"ts":"2026-11-21T09:00:00Z","evento":"pix_enviado","cliente":"cli-0200","dispositivo":"dev-c3","ip":"198.51.100.31","canal":"app","favorecido":"fav-0555","valor":"60.00","resultado":"ok"}

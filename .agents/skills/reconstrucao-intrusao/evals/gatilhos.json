@@ -1,0 +1,14 @@
+[
+  {"query": "o EDR alertou em WS-FIN-01; reconstrói como o ataque aconteceu", "should_trigger": true},
+  {"query": "o que mais foi afetado depois que a conta suporte.tmp foi comprometida?", "should_trigger": true},
+  {"query": "monta a árvore de processos a partir desse ProcessGuid e vai até a raiz", "should_trigger": true},
+  {"query": "teve movimento lateral do ws-fin-01 para os servidores?", "should_trigger": true},
+  {"query": "qual foi o vetor de entrada desse incidente?", "should_trigger": true},
+  {"query": "delimita o escopo de comprometimento e o blast radius para o comitê de crise", "should_trigger": true},
+  {"query": "escreve a narrativa do incidente com a timeline e o ATT&CK", "should_trigger": true},
+  {"query": "caça movimento lateral em toda a rede, sem alerta específico", "should_trigger": false, "trap_for": "hunt-telemetria"},
+  {"query": "o cliente caiu no golpe da central falsa e fizeram Pix pelo app dele", "should_trigger": false, "trap_for": "fraude-canal-cliente"},
+  {"query": "esse domínio de C2 que achamos é conhecido? olha no VT", "should_trigger": false, "trap_for": "cti-investigation"},
+  {"query": "atribui esse incidente a um grupo com ACH", "should_trigger": false, "trap_for": "ciclo-investigativo"},
+  {"query": "ingere esse export do Sysmon que o cliente mandou", "should_trigger": false, "trap_for": "logs-fornecidos"}
+]

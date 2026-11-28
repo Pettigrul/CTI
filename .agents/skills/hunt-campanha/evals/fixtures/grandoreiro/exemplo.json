@@ -1,0 +1,4 @@
+{
+  "descricao": "Intel sintética sobre Grandoreiro vira abstract no backlog (cases/backlog.jsonl do diretório temporário), é derivada pelo cti-para-hunt e abre um caso de hunt; o proximo cobra a alternativa benigna. A derivação lê knowledge/curado/ameacas/grandoreiro.yaml e o ATT&CK compilado.",
+  "preparo": []
+}

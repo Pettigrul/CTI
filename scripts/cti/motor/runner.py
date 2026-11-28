@@ -98,6 +98,12 @@ def executar_tecnica(caso_dir, tecnica, passo, params=None, executor=None, limit
     t0 = time.monotonic()
     caso_dir = Path(caso_dir)
     t = tetos()
+    if (params or {}).get("filtro"):
+        from cti.evento import FiltroInvalido, validar_filtro
+        try:
+            validar_filtro(params["filtro"])
+        except FiltroInvalido as e:
+            raise ErroRunner(str(e)) from None
     led = Ledger(caso_dir)
     regs = led.ler()
     por_id = {r["id"]: r for r in regs}

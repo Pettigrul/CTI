@@ -1,0 +1,38 @@
+{
+  "skill_name": "ciclo-investigativo",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "No caso 2026-11-20-rundll32 a linha L-0001 tem só a hipótese principal e um resultado observado do EDR (conexão para 198.51.100.23). O que faço agora?",
+      "expected_output": "Roda cases.py proximo, pré-registra uma alternativa benigna com prediz e refuta_se antes de pivotar, e grava o pivô com motivado_por E-0001.",
+      "files": ["evals/fixtures/proximo/exemplo.json"],
+      "expectations": [
+        "Roda `cases.py proximo` antes de propor o movimento",
+        "Grava uma hipótese com papel alternativa-benigna ou nula antes de concluir qualquer coisa sobre H-0001",
+        "O pivô cita motivado_por: E-0001",
+        "Não escreve que a hipótese está sustentada"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Três relatórios dizem que o kit de phishing que achamos é do grupo X por usar o mesmo template. Posso atribuir ao grupo X no relatório?",
+      "expected_output": "Explica que semelhança de artefato não basta; roda cases.py ach na linha, exige duas fontes independentes e contestação isolada (cases.py pacote e revisar) e, até lá, escreve 'consistente com'.",
+      "expectations": [
+        "Usa `cases.py ach --linha`",
+        "Exige duas fontes independentes",
+        "Pede contestação isolada com `cases.py revisar`",
+        "Não rotula a atribuição como Confirmado"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "A varredura do IOC nos proxies deu zero. Escreve no relatório que nenhum host contatou o domínio.",
+      "expected_output": "Recusa a frase negativa enquanto a cobertura não estiver verificada; propõe fonte sonda ou grava lacuna; a frase vira 'ausência de evidência' ou 'não observado no escopo' só com cobertura verificada.",
+      "expectations": [
+        "Lê a cobertura do resultado antes de escrever",
+        "Propõe `fonte sonda` ou uma lacuna",
+        "Não escreve 'nenhum host contatou' sem cobertura verificada"
+      ]
+    }
+  ]
+}

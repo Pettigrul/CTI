@@ -1,0 +1,17 @@
+# Ficha da skill (ADR 0014; issue 20, decisão 8).
+eixo: capacidade
+leva: 1
+gatilho: "hunt por hipótese/TTP, IOC sweep, prevalência, outlier, cobertura"
+serve:
+  - {capacidade: C1, maturidade: experimental}
+  - {capacidade: C2, maturidade: experimental}
+  - {capacidade: C3, maturidade: experimental}
+  - {capacidade: C5, maturidade: experimental}
+  - {capacidade: C12, maturidade: experimental}
+usa:
+  tecnicas: [estatistica.stacking@1.0, estatistica.baseline-robusto@1.0, raridade.prevalencia@1.0, raridade.first-seen@1.0, raridade.poda-hubs@1.0, comparacao.grupo-pares@1.0, temporal.perfil-horario@1.0, temporal.periodicidade@1.0, sequencia.ordenada@1.0, sequencia.ausencia@1.0, correlacao.indicadores@1.0, cobertura.sonda@1.0]
+  receitas: [password-spray, brute-force, mfa-fatigue, impossible-travel, dga, tunelamento-dns, beaconing-c2, fan-out-lateral, privilegio-cloud, exfil-volume, lolbin-rara, parent-child-rara, kerberoasting, conta-nova-privilegiada]
+  cartoes: [beaconing-c2, conta-privilegiada-cloud, exfiltracao-http-cloud, kerberoasting, lsass-dump, mfa-fatigue, movimento-lateral, password-spray-credential-stuffing, persistencia-servico-tarefa-runkey, powershell-abuso, tunelamento-dns]
+  chaves: [ProcessGuid, LogonId@host-processo, Logon-conta, Kerberos-TGT-TGS, IP-origem-http, DNS-conexao, Community-ID, AssumeRole-accessKeyId, Entra-sid, Okta-rootSessionId]
+requer: [ferramenta:fonte-ou-motor, ferramenta:kbctl]
+evals: evals/

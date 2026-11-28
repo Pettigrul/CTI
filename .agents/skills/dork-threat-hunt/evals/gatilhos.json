@@ -1,0 +1,12 @@
+[
+  {"query": "acha phishing e clones da nossa marca no Google", "should_trigger": true},
+  {"query": "tem kit de phishing do banco em diretório aberto?", "should_trigger": true},
+  {"query": "busca app falso do nosso banco fora da loja oficial", "should_trigger": true},
+  {"query": "quem já citou publicamente esse IOC 185.220.101.47?", "should_trigger": true},
+  {"query": "procura fraude bancária em português mencionando a nossa marca", "should_trigger": true},
+  {"query": "acha ferramentas do Grandoreiro em open directories", "should_trigger": true},
+  {"query": "o que o Google indexou do nosso portal", "should_trigger": false, "trap_for": "dork-exposure-audit"},
+  {"query": "enriquece o domínio suspeito que o dork achou", "should_trigger": false, "trap_for": "cti-investigation"},
+  {"query": "explica a diferença entre inurl: e allinurl:", "should_trigger": false, "trap_for": "google-dorking"},
+  {"query": "o cliente caiu no app falso e fez Pix; cruza com a telemetria do app", "should_trigger": false, "trap_for": "fraude-canal-cliente"}
+]

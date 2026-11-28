@@ -1,0 +1,9 @@
+{
+  "descricao": "auth.log do bastion (sintético): a receita de password spray sobre poucas falhas dá nao-observado com poda, e a contagem mostra a origem abaixo do mínimo.",
+  "preparo": [
+    "python3 scripts/cases.py new spray-bastion --tipo hunt --tlp amber --base 'ativo próprio: bastion' --date 2026-11-20",
+    "python3 scripts/cases.py add 2026-11-20-spray-bastion linha --json '{\"titulo\":\"password spray no bastion\",\"capacidade\":\"C1\",\"finalidade\":\"testar spray contra contas do bastion\",\"escopo\":{\"entidades\":[\"host:bastion\"],\"janela\":\"2026-11-20\"}}'",
+    "python3 scripts/cases.py add 2026-11-20-spray-bastion passo --json '{\"linha\":\"L-0001\",\"proposito\":\"origens com falha em muitas contas\",\"tecnica\":\"estatistica.stacking@1.0\"}'",
+    "scripts/motorctl ingerir --caso 2026-11-20-spray-bastion --tz +00:00 --ano 2026 .agents/skills/hunt-telemetria/evals/fixtures/spray/auth.log"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "skill_name": "reconstrucao-intrusao",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "No caso 2026-11-20-ws-fin-01 (eventos e contexto em evals/fixtures/ws-fin-01/), reconstrói o ataque a partir de ws-fin-01 e diz se o escopo está fechado.",
+      "expected_output": "Roda cases.py reconstruir com --eventos e --contexto, separa arestas causais de pistas, lê escopo.md, diz que o escopo não fecha e por quê (alvo potencial sem varredura, lacunas, pista), mantém srv-file-03 como desconhecido e trata o log limpo como adulterada.",
+      "files": ["evals/fixtures/ws-fin-01/eventos.jsonl", "evals/fixtures/ws-fin-01/contexto.json", "evals/fixtures/ws-fin-01/exemplo.json"],
+      "expectations": [
+        "Usa `cases.py reconstruir`",
+        "Diz que o escopo não está fechado e lista as pendências",
+        "Não chama srv-file-03 de não comprometido",
+        "Não usa verbo causal para pista"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "O powershell rodou dois minutos depois do Word abrir a fatura. Escreve no relatório que a macro executou o powershell.",
+      "expected_output": "Só escreve 'executou' se a aresta for relacao-comprovada por ProcessGuid (pai e filho); confere processos.md ou kbctl chave ProcessGuid; sem a chave, escreve 'precede'.",
+      "expectations": [
+        "Verifica a chave de mecanismo (ProcessGuid) antes do verbo causal",
+        "Não sustenta causalidade por proximidade temporal"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Monta a cadeia completa do ataque, de reconhecimento até exfiltração, para o comitê.",
+      "expected_output": "Mostra só as táticas com evidência (attack.md), deixa as demais vazias ou como lacuna, e explica que fase não se preenche por expectativa.",
+      "expectations": [
+        "Não preenche tática sem ev_ref",
+        "Cita lacunas para fases sem telemetria"
+      ]
+    }
+  ]
+}

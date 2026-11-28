@@ -1,0 +1,8 @@
+# Ficha da skill (ADR 0014; issue 20, decisão 8). Plataforma: o Google como fonte, pelo dorkctl.
+eixo: plataforma
+leva: 0
+plataforma: google
+gatilho: "escrever, explicar ou executar dork; catálogo; dorkctl"
+serve: []
+requer: [ferramenta:dorkctl]
+evals: evals/

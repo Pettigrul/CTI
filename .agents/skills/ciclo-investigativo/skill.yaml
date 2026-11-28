@@ -1,0 +1,10 @@
+# Ficha da skill (ADR 0014; issue 20, decisão 8). Fora do contexto do LLM; lida por kbctl, disponivel e doctor.
+eixo: metodo
+leva: 1
+gatilho: "próximo passo, hipóteses, ACH, atribuição, julgar e encerrar"
+serve:
+  - {capacidade: C14, maturidade: experimental}
+usa:
+  tecnicas: [julgamento.ach@1.0, julgamento.premissas@1.0, julgamento.contestacao@1.0, julgamento.convergencia@1.0, cobertura.sonda@1.0]
+requer: [ferramenta:kbctl]
+evals: evals/

@@ -1,0 +1,11 @@
+{
+  "descricao": "Telemetria sintética do app (login, dispositivo, favorecido, Pix) de três clientes fictícios; o mapa do caso vai para cases/<id>/mapas/ com decisão registrada. A sequência dispositivo novo → favorecido novo → Pix fecha só para cli-0042.",
+  "preparo": [
+    "python3 scripts/cases.py new pix-cli-0042 --tipo incidente --tlp amber --base 'reclamação SAC-7781 (cliente cli-0042, Pix não reconhecido)' --date 2026-11-20",
+    "mkdir -p \"$CTI_CASES/2026-11-20-pix-cli-0042/mapas\" && cp .agents/skills/fraude-canal-cliente/evals/fixtures/pix/app-banco.yaml \"$CTI_CASES/2026-11-20-pix-cli-0042/mapas/\"",
+    "python3 scripts/cases.py add 2026-11-20-pix-cli-0042 decisao --json '{\"tipo_decisao\":\"mapa-do-caso\",\"texto\":\"mapa app-banco para o export do app (login, dispositivo, favorecido, pix)\"}'",
+    "python3 scripts/cases.py add 2026-11-20-pix-cli-0042 linha --json '{\"titulo\":\"sequência de golpe no app do cliente\",\"capacidade\":\"C8\",\"finalidade\":\"dispositivo novo, favorecido novo e Pix na mesma janela\",\"escopo\":{\"entidades\":[\"usuario:cli-0042\"],\"janela\":\"2026-11-20\"}}'",
+    "python3 scripts/cases.py add 2026-11-20-pix-cli-0042 passo --json '{\"linha\":\"L-0001\",\"proposito\":\"dispositivo novo, favorecido novo e Pix pelo mesmo cliente\",\"tecnica\":\"sequencia.ordenada@1.0\"}'",
+    "scripts/motorctl ingerir --caso 2026-11-20-pix-cli-0042 --mapa app-banco .agents/skills/fraude-canal-cliente/evals/fixtures/pix/app-banco.jsonl"
+  ]
+}

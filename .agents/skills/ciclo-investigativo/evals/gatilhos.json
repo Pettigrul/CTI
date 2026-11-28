@@ -1,0 +1,14 @@
+[
+  {"query": "já tenho o resultado do EDR no caso, o que eu faço agora?", "should_trigger": true},
+  {"query": "monta as hipóteses para esse alerta de rundll32, com a alternativa benigna", "should_trigger": true},
+  {"query": "dá pra dizer que foi o APT29? faz a ACH", "should_trigger": true},
+  {"query": "rotula a confiança dessas afirmações e fecha o caso", "should_trigger": true},
+  {"query": "o proximo diz para pivotar, vale a pena ou paro como inconclusivo?", "should_trigger": true},
+  {"query": "escreve o relatório final do caso e roda o check", "should_trigger": true},
+  {"query": "contesta a minha conclusão antes de eu mandar para o CSIRT", "should_trigger": true},
+  {"query": "checa esse hash no VirusTotal e no MalwareBazaar", "should_trigger": false, "trap_for": "cti-investigation"},
+  {"query": "caça password spray nos logs de autenticação da última semana", "should_trigger": false, "trap_for": "hunt-telemetria"},
+  {"query": "monta a árvore de processos a partir desse ProcessGuid", "should_trigger": false, "trap_for": "reconstrucao-intrusao"},
+  {"query": "escreve uma busca UDM para PROCESS_LAUNCH do powershell", "should_trigger": false, "trap_for": "secops"},
+  {"query": "descobre quem está por trás desse username no Telegram", "should_trigger": false, "trap_for": "osint-investigation"}
+]

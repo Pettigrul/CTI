@@ -1,0 +1,14 @@
+[
+  {"query": "quem está por trás do username golpista_pix no Telegram e no Instagram?", "should_trigger": true},
+  {"query": "esse telefone que ligou como central do banco: a quem pertence?", "should_trigger": true},
+  {"query": "levanta a empresa que registrou esses domínios: CNPJ, sócios, endereço", "should_trigger": true},
+  {"query": "de onde foi tirada essa foto do perfil falso?", "should_trigger": true},
+  {"query": "rastreia essa carteira de bitcoin que recebeu o resgate", "should_trigger": true},
+  {"query": "histórico do domínio no Wayback e no crt.sh", "should_trigger": true},
+  {"query": "planeja a coleta OSINT sobre esse e-mail e avalia as fontes", "should_trigger": true},
+  {"query": "esse hash é malware? checa no VT", "should_trigger": false, "trap_for": "cti-investigation"},
+  {"query": "faz ACH entre as hipóteses de atribuição do caso", "should_trigger": false, "trap_for": "ciclo-investigativo"},
+  {"query": "escreve um dork para achar o CPF exposto em PDFs do nosso site", "should_trigger": false, "trap_for": "google-dorking"},
+  {"query": "o que o Google indexou do nosso portal?", "should_trigger": false, "trap_for": "dork-exposure-audit"},
+  {"query": "o cliente sofreu golpe do Pix; cruza com os logins no app", "should_trigger": false, "trap_for": "fraude-canal-cliente"}
+]

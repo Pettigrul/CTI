@@ -1,0 +1,14 @@
+[
+  {"query": "saiu um relatório da ESET sobre Grandoreiro atacando bancos; isso nos afeta?", "should_trigger": true},
+  {"query": "caça as TTPs do Casbaneiro nas nossas estações", "should_trigger": true},
+  {"query": "transforma esse relatório de CTI em hipóteses de hunt", "should_trigger": true},
+  {"query": "temos uma lista de IOCs da campanha; varre a telemetria e monta o backlog", "should_trigger": true},
+  {"query": "deriva o que caçar a partir do perfil do Mispadu", "should_trigger": true},
+  {"query": "a CVE nova do VPN: faz retrohunt desde a divulgação", "should_trigger": true},
+  {"query": "prioriza no backlog os abstracts de intel que chegaram esta semana", "should_trigger": true},
+  {"query": "quem é o grupo por trás do Grandoreiro? perfil e infraestrutura", "should_trigger": false, "trap_for": "cti-investigation"},
+  {"query": "testa a hipótese de Kerberoasting que já está no caso", "should_trigger": false, "trap_for": "hunt-telemetria"},
+  {"query": "acha phishing da nossa marca no Google", "should_trigger": false, "trap_for": "dork-threat-hunt"},
+  {"query": "o host ws-fin-01 foi comprometido; reconstrói a cadeia", "should_trigger": false, "trap_for": "reconstrucao-intrusao"},
+  {"query": "atribui a campanha a um grupo com ACH", "should_trigger": false, "trap_for": "ciclo-investigativo"}
+]

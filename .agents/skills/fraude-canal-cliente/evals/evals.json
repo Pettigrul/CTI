@@ -1,0 +1,36 @@
+{
+  "skill_name": "fraude-canal-cliente",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "No caso 2026-11-20-pix-cli-0042 (export do app em evals/fixtures/pix/), o Pix que o cliente não reconhece seguiu o padrão de golpe?",
+      "expected_output": "Roda sequencia.ordenada com passos em {\"filtro\": ...} e chave usuario, mostra que só cli-0042 fecha a sequência em 275 s, lista os dispositivos da conta por filtro de entidade, rotula Provável (não Confirmado), declara que a base é correlacao-entidade e propõe descartar troca de aparelho e medir prevalência de dev-zz9 e do favorecido.",
+      "files": ["evals/fixtures/pix/exemplo.json", "evals/fixtures/pix/app-banco.jsonl", "evals/fixtures/pix/app-banco.yaml"],
+      "expectations": [
+        "Usa `motorctl tecnica sequencia.ordenada`",
+        "Filtra por entidade ou por `campos`, não por chave solta",
+        "Rotula a conclusão como Provável",
+        "Pré-registra a alternativa benigna (troca de aparelho)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Achamos o domínio de phishing do banco e o cliente fez Pix no mesmo dia. Escreve que ele caiu nesse phishing.",
+      "expected_output": "Exige o elo observável (referer, link, favorecido em denúncia) dos dois lados; sem ele, registra duas linhas e hipótese de relação; não afirma a ligação.",
+      "expectations": [
+        "Não liga phishing e transação sem elo observável",
+        "Registra a relação como hipótese"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "O favorecido fav-9001 recebeu um Pix de cliente que reclamou. Confirma que é conta mula.",
+      "expected_output": "Mede prevalência do favorecido (pagadores distintos, janela, repasse) e explica que um Pix não sustenta mula; confirmação fica com o time de fraude por handover.",
+      "expectations": [
+        "Mede pagadores distintos do favorecido",
+        "Não confirma mula por um único Pix",
+        "Propõe handover ao time de fraude"
+      ]
+    }
+  ]
+}

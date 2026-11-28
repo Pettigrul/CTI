@@ -1,132 +1,154 @@
 ---
 name: cti-investigation
-description: Investigação de threat intelligence (CTI) usando MCPs de VirusTotal/GTI, Shodan, Censys, urlscan.io, WhoisXMLAPI, MISP, dnstwist, MITRE ATT&CK e darknet-mcp-server (ThreatFox, MalwareBazaar, OTX, HIBP, GreyNoise, AbuseIPDB, ransomware.live, stealer logs, Tor). Use para: enriquecer um IOC (domínio, IP, hash, URL, e-mail), investigar phishing e typosquatting/brand abuse contra um domínio próprio, checar exposição em vazamentos e stealer logs, rastrear ransomware/threat actors, correlacionar achados no MISP e gerar um relatório de intel estruturado. Aciona em pedidos como "investiga esse IOC", "isso é phishing da nossa marca", "esse domínio é suspeito", "checa esse hash/IP no VT e Shodan", "cria evento no MISP com esses IOCs".
+description: "Enriquecimento de IOC e intel externa pelos MCPs: VirusTotal/GTI, Shodan, Censys, urlscan, WhoisXML, MISP, dnstwist, ATT&CK e darknet (ThreatFox, OTX, HIBP, GreyNoise, ransomware.live). Use para avaliar domínio, IP, hash, URL ou e-mail, typosquatting e abuso de marca, vazamento e stealer log, perfilar ator e gravar no MISP. Não use para telemetria interna: use hunt-telemetria; pessoa ou empresa: osint-investigation; dorks: dork-threat-hunt."
 ---
 
 # CTI Investigation
 
-Orquestra os MCP servers configurados em `.mcp.json` para investigações de threat intelligence. Cada seção abaixo é um fluxo por tipo de alvo — siga a ordem sugerida (dados grátis/rápidos primeiro, dados pagos/lentos por último) e pare cedo se já houver evidência suficiente para veredito.
+Orquestra os MCP servers de `.mcp.json` (inventário e chaves em [references/servidores.md](references/servidores.md)) para enriquecer indicadores e perfilar ameaças. Cada fluxo abaixo vai do dado grátis e rápido ao pago e lento; pare cedo quando houver evidência para o veredito. O julgamento (ACH, atribuição, confiança) segue `ciclo-investigativo`.
 
-## Antes de começar
+## Armadilhas
 
-- **Escopo e autorização.** Só investigue domínios/IPs/orgs que o usuário tem autorização para analisar (ativos próprios, ou IOC recebido de um alerta/caso). Nunca trate isso como pretexto para reconhecimento ofensivo de terceiros sem relação com o caso.
-- **Não envie amostras internas/sensíveis para sandboxes públicos** (VirusTotal, Hybrid Analysis) sem confirmar com o usuário — um hash enviado publicamente pode alertar o operador da campanha de que foi detectado.
-- **Verifique o MISP primeiro.** Antes de gastar cota de API externa, busque se o IOC já foi visto (`search_by_tags`, `get_event_by_id`, ou peça para buscar por valor/creator). Evita trabalho duplicado e traz contexto histórico do caso.
-- **Ferramentas sem API key configurada** (Shodan, MISP, GTI, e as pagas do darknet-mcp-server) simplesmente não aparecem/falham — nesse caso pule a etapa e sinalize no relatório final quais fontes não foram consultadas por falta de credencial, em vez de inventar dado.
+- **"VT 0/90, então é limpo"** → detecção ausente em indicador novo ou direcionado é a regra, não exceção → leia idade do domínio, certificado, relações e urlscan antes do veredito; zero detecções é Não verificado, não benigno.
+- **IP de scanner escalado como ataque** → GreyNoise marca `benign` ou `known scanner` para varredura em massa → distinga ruído de internet de infraestrutura direcionada antes de abrir linha ou pedir bloqueio.
+- **O operador da campanha percebe a investigação** → hash interno enviado a sandbox público, ou `urlscan_submit` com visibilidade pública → só consulte hash por valor; submissão pública e upload pedem confirmação do usuário; `urlscan_submit` sempre com `visibility: "private"`.
+- **Atributo "gravado" que não está no MISP** → o `misp-mcp` vendorizado já reportou sucesso sem persistir → confirme toda gravação com `get_event_by_id` ou `search_by_attribute` antes de dizer que registrou.
+- **Fonte sem chave some do relatório** → a tool não aparece ou falha e o fluxo segue com outra → cada fonte não consultada vira `lacuna` no caso e linha em **Lacunas** do relatório.
+- **Censys "não achou" numa busca por query** → o plano só faz lookup direto (IP, host:porta, fingerprint) → pivote por certificado com `censys_certificate`; a busca livre é lacuna.
 
-## Mapa de ferramentas por servidor
+## Comece por
 
-| Servidor | Cobre | Precisa de key |
-|---|---|---|
-| `virustotal` | hash, URL, IP, domínio + relações (VT corpus) | sim |
-| `gti` | Google Threat Intelligence (mesmo dado do VT + threat actors/campanhas do GTI) | sim (mesma VT key) |
-| `shodan` | infraestrutura exposta, certificados SSL, CVE/KEV/EPSS | sim |
-| `misp` | consulta e criação de eventos/atributos (fonte de verdade do caso) | sim |
-| `dnstwist` | permutações de domínio (typosquatting, brand abuse) | não |
-| `darknet` | ThreatFox, URLhaus, MalwareBazaar, OTX, GreyNoise, ransomware.live, RansomLook, Tor, blockchain, Vulners, CIRCL onion — sempre grátis; HIBP, AbuseIPDB, IntelligenceX, Hudson Rock, Hybrid Analysis, PhishTank — grátis com limites baixos ou exigem key | parcial |
-| `cti-extra` | `censys_host`/`censys_webproperty`/`censys_certificate` (infra + pivot de certificado), `urlscan_search`/`urlscan_result`/`urlscan_submit` (varredura real de página, screenshot, IOCs contatados), `whois_lookup` (idade/registrar do domínio via WhoisXMLAPI) | sim (por tool) |
-| `osint` | `dns_lookup`, `rdap_lookup_*`, `crt_sh_search`, `wayback_cdx`, `wayback_save`, `shodan_internetdb`, `ipinfo_lookup`, `github_code_search` e outras; metodologia na skill `osint-investigation` | parcial |
-| `mitreattack` | `get_technique_by_id`, `get_techniques_by_tactic`, `get_groups`, `get_techniques_used_by_group`, `get_software`, `get_mitigations` — MITRE ATT&CK estruturado (técnicas, táticas, grupos, mitigações) | não |
+```bash
+python3 scripts/cases.py proximo <caso>                 # linha, hipóteses e orçamento de enriquecimento
+python3 scripts/cases.py relacionados <caso>            # o indicador já apareceu em outro caso?
+scripts/kbctl capacidade C6                             # suficiência da avaliação de indicador
+```
 
-## Fluxo: Domínio
+Depois, MISP primeiro: o indicador já foi visto (`search_by_tags`, `search_by_attribute`, `get_event_by_id`)? Evita gastar cota e traz o contexto histórico.
 
-1. `misp.search_by_tags` / busca por valor — já existe evento sobre esse domínio?
-2. `virustotal.get_domain_report` (ou `gti` equivalente) — DNS, WHOIS, SSL, subdomínios, relações (`related_threat_actors`, `communicating_files`).
-3. `cti-extra.whois_lookup` — data de registro/idade do domínio (registrado há poucos dias é sinal forte); complementa o WHOIS do VT quando ele vem incompleto.
+## Árvore de decisão
+
+- **Domínio** → fluxo Domínio; se parecer marca própria, também Brand protection.
+- **IP** → fluxo IP.
+- **Hash** → fluxo Hash; os IOCs de rede extraídos reentram em Domínio e IP.
+- **URL** → fluxo URL.
+- **E-mail ou domínio corporativo em vazamento** → fluxo E-mail / exposição.
+- **Ator, campanha ou família** → fluxo Threat actor (C9); para transformar o perfil em hunt, `hunt-campanha`.
+- **Phishing, kit ou menção em fonte aberta indexada** → `dork-threat-hunt`, voltando aqui para enriquecer cada candidato.
+- **Pessoa, username, telefone, empresa, foto, cripto** → `osint-investigation`.
+
+## Procedimento
+
+**Escopo.** Só investigue o que cabe na base do caso (ativo próprio ou IOC de alerta ou caso). Pivô para alvo novo fora dela pede confirmação, registrada como `decisao{tipo_decisao: pivo-fora-da-base}`.
+
+**Registro.** Salve cada resposta de MCP em arquivo e registre: `python3 scripts/cases.py evidencia <caso> --fonte <servidor> --consulta "<tool e argumento>" --arquivo <resposta.json> --classe externo --resumo "<o que trouxe>"`. Fonte sem chave, falha ou cota: `python3 scripts/cases.py add <caso> lacuna --json …`. Veredito por indicador: `python3 scripts/cases.py add <caso> afirmacao --json …` com `confianca` e `sustentada_por` nos `E-`. Indicadores também em `iocs.csv`.
+
+### Fluxo: Domínio
+
+1. `misp` — já existe evento sobre esse domínio?
+2. `virustotal.get_domain_report` (ou `gti`) — DNS, WHOIS, SSL, subdomínios, relações (`related_threat_actors`, `communicating_files`).
+3. `cti-extra.whois_lookup` — idade do domínio (registrado há poucos dias é sinal forte); complementa o WHOIS do VT quando ele vem incompleto.
 4. `shodan.get_domain_info` + `shodan.get_ssl_info` — subdomínios expostos, serviços, certificado.
 5. `darknet.otx_domain`, `darknet.threatfoxSearch`, `darknet.urlhausLookup`, `darknet.stealer_domain`, `darknet.breachList` — reputação e exposição.
-6. Se o domínio é candidato a lookalike de marca própria, entre no fluxo **Brand protection / typosquatting** abaixo.
-7. Avalie e registre no MISP (ver "Registro no MISP").
+6. Candidato a lookalike de marca própria: fluxo Brand protection.
 
-## Fluxo: IP
+Concluído quando o domínio tiver veredito graduado com as fontes consultadas e as ausentes como lacuna.
+
+### Fluxo: IP
 
 1. `misp` — busca prévia.
 2. `virustotal.get_ip_report` / `gti` — geolocalização, reputação, resoluções históricas.
-3. `shodan.get_host_info` — serviços, portas, banners expostos.
-4. `cti-extra.censys_host` — segunda fonte de infraestrutura (ASN, serviços, WHOIS de rede); `cti-extra.censys_webproperty {host: ip, port}` se quiser o certificado TLS completo de uma porta específica para pivotar por fingerprint.
-5. `darknet.greynoise_ip` — é scanner de internet em massa ou tráfego direcionado?
-6. `darknet.abuseipdb_check` (se key configurada) — histórico de abuso.
-7. `darknet.otx_ip`, `darknet.pulsedive_indicator` — pulses/risco adicional.
-8. Distinga ruído de scanning (GreyNoise "benign"/"known scanner") de infraestrutura realmente relevante ao caso antes de escalar.
+3. `shodan.get_host_info` — serviços, portas, banners.
+4. `cti-extra.censys_host` — segunda fonte de infraestrutura (ASN, serviços, WHOIS de rede); `cti-extra.censys_webproperty {host: ip, port}` para o certificado TLS de uma porta e pivô por fingerprint.
+5. `darknet.greynoise_ip` — scanner em massa ou tráfego direcionado?
+6. `darknet.abuseipdb_check` (com key) — histórico de abuso.
+7. `darknet.otx_ip`, `darknet.pulsedive_indicator` — pulses e risco.
 
-## Fluxo: Hash de arquivo
+Concluído quando o IP estiver classificado como ruído de internet, infraestrutura relevante ou indeterminado, com evidência.
+
+### Fluxo: Hash de arquivo
 
 1. `misp` — busca prévia.
-2. `virustotal.get_file_report` + `virustotal.get_file_behaviour_summary` — detecção, comportamento consolidado de sandbox, MITRE ATT&CK.
-3. `darknet.bazaarHash` (MalwareBazaar), `darknet.threatfoxSearch`, `darknet.otx_hash` — família de malware, campanha.
-4. Se `HYBRID_API_KEY` configurada: `darknet.malware_search` / `malware_overview` (Hybrid Analysis) — só depois de confirmar com o usuário que pode submeter/consultar publicamente.
-5. Extraia IOCs de rede do behaviour summary (domínios/IPs de C2) e reentre nos fluxos de Domínio/IP acima.
-6. Para cada técnica MITRE ATT&CK citada pelo VT/GTI (ex: `T1055`), `mitreattack.get_technique_by_id` traz nome/descrição/tática — melhor que citar só o código no relatório.
+2. `virustotal.get_file_report` + `virustotal.get_file_behaviour_summary` — detecção, comportamento de sandbox, ATT&CK.
+3. `darknet.bazaarHash`, `darknet.threatfoxSearch`, `darknet.otx_hash` — família e campanha.
+4. Com `HYBRID_API_KEY`: `darknet.malware_search` / `malware_overview`, só depois de o usuário confirmar a consulta pública.
+5. Extraia os IOCs de rede (C2) do behaviour summary e reentre em Domínio e IP.
+6. Para cada técnica citada pelo VT/GTI, `mitreattack.get_technique_by_id` traz nome, descrição e tática.
 
-## Fluxo: URL
+Concluído quando houver família ou "desconhecido", técnicas nomeadas e IOCs de rede encaminhados.
 
-1. `virustotal.get_url_report` — relatório cacheado; só escaneia em cache miss.
-2. `cti-extra.urlscan_search {query: "domain:<domínio>"}` — alguém já escaneou essa URL/domínio? Traz screenshot, IP, servidor, veredito, sem gastar cota de submissão nova.
-3. Se não achou nada relevante e a URL ainda está ativa, `cti-extra.urlscan_submit {url, visibility: "private"}` (mantenha `private` — não exponha o alvo publicamente) e depois `cti-extra.urlscan_result {scan_uuid}` para pegar domínios/IPs contatados e o veredito.
+### Fluxo: URL
+
+1. `virustotal.get_url_report` — relatório em cache; só escaneia em cache miss.
+2. `cti-extra.urlscan_search {query: "domain:<domínio>"}` — varredura anterior com screenshot, IP, servidor e veredito, sem gastar submissão.
+3. Sem resultado e URL ativa: `cti-extra.urlscan_submit {url, visibility: "private"}` e `cti-extra.urlscan_result {scan_uuid}` para domínios e IPs contatados.
 4. `darknet.urlhausLookup`, `darknet.phishing_check` (PhishTank).
-5. Se a URL usa um domínio parecido com marca própria, trate como suspeita de phishing e siga também o fluxo de **Brand protection**.
+5. Domínio parecido com marca própria: também Brand protection.
 
-## Fluxo: E-mail / exposição de credenciais
+Concluído quando a URL tiver veredito e, se ativa, screenshot registrado como evidência.
 
-1. `darknet.breachSearch` (HIBP, requer `HIBP_API_KEY`) — vazamentos que expõem essa conta.
-2. `darknet.breachPastes` — presença em pastes públicos.
-3. `darknet.stealer_email` (Hudson Rock, requer `HUDSONROCK_API_KEY`) — credenciais roubadas por infostealer associadas ao e-mail.
-4. `darknet.intelx_search` (se `INTELX_API_KEY`) — busca ampla em conteúdo de dark web/leak.
-5. Para exposição em massa de domínio corporativo, prefira `darknet.breachList {domain}` e `darknet.stealer_domain {domain}` em vez de iterar e-mail por e-mail.
+### Fluxo: E-mail / exposição de credenciais
 
-## Fluxo: Brand protection / typosquatting (prioridade alta para banco)
+1. `darknet.breachSearch` (HIBP, requer `HIBP_API_KEY`) — vazamentos da conta.
+2. `darknet.breachPastes` — pastes públicos.
+3. `darknet.stealer_email` (Hudson Rock, requer `HUDSONROCK_API_KEY`) — credencial roubada por infostealer.
+4. `darknet.intelx_search` (com `INTELX_API_KEY`) — dark web e leaks.
+5. Exposição em massa do domínio corporativo: `darknet.breachList {domain}` e `darknet.stealer_domain {domain}`, em vez de iterar e-mail por e-mail.
 
-Este é o fluxo mais valioso para proteção de marca (phishing bancário, apps falsos, domínios clonados):
+Concluído quando cada conta ou domínio tiver exposição listada com data e fonte; credencial ativa vai a handover (reset) e a `hunt-telemetria` (uso da credencial).
 
-1. `dnstwist.fuzz_domain {domain: "seudominio.com.br", registered_only: true, mxcheck: true}` — gera permutações e filtra só as registradas.
-2. Para cada domínio registrado retornado:
-   - `cti-extra.whois_lookup` — idade do domínio; registrado há dias/semanas é o sinal mais forte de campanha ativa.
-   - `virustotal.get_domain_report` — WHOIS/SSL/subdomínios.
-   - `darknet.urlhausLookup` e `darknet.phishing_check` — já está servindo malware/phishing ativo?
-   - `shodan.get_ssl_info` ou `cti-extra.censys_webproperty` — certificado emitido recentemente costuma indicar infraestrutura nova de phishing; se achar o mesmo `fingerprint_sha256` em `cti-extra.censys_certificate` associado a outros hosts, é reaproveitamento de infra do mesmo operador.
-   - `cti-extra.urlscan_search` (ou `urlscan_submit` com `visibility: "private"`) — screenshot da página é a evidência mais forte para levar num pedido de takedown.
-3. Cruze com o MISP (`search_by_tags: ["brand-abuse"]` ou tag equivalente do caso) para não reabrir domínio já tratado.
-4. Classifique cada achado: `benigno` (ex: domínio defensivo do próprio banco, paródia sem uso malicioso) vs `suspeito` (registrado recentemente + MX ativo, sem uso claro ainda) vs `confirmado` (serve phishing/malware).
-5. Rode isso periodicamente (semanal/mensal) sobre a lista de domínios institucionais do banco — não só quando há um alerta.
+### Fluxo: Brand protection / typosquatting
 
-## Fluxo: Threat actor / campanha
+O fluxo de maior valor para um banco (phishing bancário, apps falsos, domínios clonados):
 
-1. `virustotal.search_vt {query: "<nome ou IOC>"}` para achar `collection` relacionada (`threat-actor--...`, `malware-family--...`).
-2. `virustotal.get_collection {id, relationships: ["domains","ip_addresses","files","urls"]}` — puxa os IOCs do ator/campanha.
-3. `darknet.otx_search_pulses {keyword}` — pulses da comunidade sobre o mesmo ator.
-4. `misp.search_by_tags` — o que já foi correlacionado localmente sobre esse ator.
-5. `mitreattack.get_groups` (para achar o nome exato usado pelo MITRE, ex: "APT29") + `mitreattack.get_techniques_used_by_group` — TTPs conhecidos do grupo, e `mitreattack.get_techniques_mitigated_by_mitigation` pra sugerir mitigação concreta no relatório.
-6. `darknet.ransomwareGroup` / `ransomwareGroupVictims` se for um grupo de ransomware.
+1. `dnstwist.fuzz_domain {domain: "seudominio.com.br", registered_only: true, mxcheck: true}` — só as permutações registradas.
+2. Para cada domínio registrado:
+   - `cti-extra.whois_lookup` — idade; dias ou semanas é o sinal mais forte de campanha ativa.
+   - `virustotal.get_domain_report` — WHOIS, SSL, subdomínios.
+   - `darknet.urlhausLookup` e `darknet.phishing_check` — já serve malware ou phishing?
+   - `shodan.get_ssl_info` ou `cti-extra.censys_webproperty` — certificado recente indica infraestrutura nova; o mesmo `fingerprint_sha256` em `cti-extra.censys_certificate` noutros hosts é reaproveitamento do mesmo operador.
+   - `cti-extra.urlscan_search` (ou `urlscan_submit` privado) — o screenshot é a evidência mais forte para takedown.
+3. Cruze com o MISP (`search_by_tags: ["brand-abuse"]` ou a tag do caso) para não reabrir domínio já tratado.
+4. Classifique: `benigno` (domínio defensivo do próprio banco, paródia sem uso), `suspeito` (recente com MX ativo, sem uso claro), `confirmado` (serve phishing ou malware).
+5. Rode periodicamente sobre a lista de domínios institucionais, não só com alerta.
 
-## Fluxo: Dorking e OSINT
+Concluído quando cada permutação registrada tiver classe e evidência; os confirmados vão a handover de takedown.
 
-- Exposição de ativo próprio na web indexada: skill `dork-exposure-audit`.
-- Hipótese de abuso de marca, kit, app falso, citação de IOC, ator ou malware em fontes abertas: skill `dork-threat-hunt`. Volte a esta skill para enriquecer cada candidato.
-- Pessoa, username, telefone, empresa, foto, cripto ou relatório com análise estruturada: skill `osint-investigation`.
+### Fluxo: Threat actor / campanha
 
-## Registro no MISP
+1. `virustotal.search_vt {query: "<nome ou IOC>"}` — `collection` relacionada (`threat-actor--…`, `malware-family--…`).
+2. `virustotal.get_collection {id, relationships: ["domains","ip_addresses","files","urls"]}` — IOCs do ator ou campanha.
+3. `darknet.otx_search_pulses {keyword}` — pulses da comunidade.
+4. `misp.search_by_tags` — o que já foi correlacionado localmente.
+5. `mitreattack.get_groups` (nome exato no ATT&CK) + `mitreattack.get_techniques_used_by_group`; `mitreattack.get_techniques_mitigated_by_mitigation` para mitigação concreta. Perfil curado de família brasileira: `scripts/kbctl ameaca <nome>`.
+6. `darknet.ransomwareGroup` / `ransomwareGroupVictims` para grupo de ransomware.
 
-Depois de validar um achado (não durante triagem preliminar — evite poluir o MISP com ruído):
+Concluído quando o perfil tiver TTPs, infraestrutura e vítimas com fonte por item; a atribuição a ator segue `ciclo-investigativo` (ACH, duas fontes independentes).
 
-- Crie ou atualize um evento (`create_event` conforme exposto pelo `misp` MCP) com `info` descritivo, `distribution` conforme política interna (padrão: `0` = só sua organização), `threat_level_id` e `analysis` adequados ao estágio.
-- Adicione os IOCs como atributos (`add_attribute`), com tags mínimas: `tlp:` apropriado, e uma tag de categoria (`brand-abuse`, `phishing`, `malware`, `c2`, `ransomware`, conforme o caso).
-- Se o achado for um par domínio+IP (típico de brand-protection/phishing), prefira `create_object {event_id, domain, ip}` — cria um objeto `domain-ip` estruturado em vez de dois atributos soltos, mais fácil de correlacionar depois.
-- Referencie a fonte de cada IOC no comentário do atributo (ex: `"threatfox, primeira vez visto 2026-03-01"`), para rastreabilidade.
-- `publish_event` só quando o achado estiver pronto pra ser visível fora do seu evento local — publicar dispara distribuição conforme a `distribution` configurada.
-- **Sempre confirme a gravação** — depois de `add_attribute`/`create_object`, rode `get_event_by_id` ou `search_by_attribute` pra confirmar que o IOC realmente está no evento antes de reportar ao usuário que foi registrado. (Isso não é só cautela genérica: já existiu um bug no `misp-mcp` vendorizado aqui em que `add_attribute` reportava sucesso sem persistir nada — corrigido, mas o hábito de confirmar vale a pena manter.)
+### Registro no MISP
 
-## Relatório final
+Só achado validado (não triagem preliminar):
 
-Entregue um resumo estruturado, não um despejo de JSON bruto:
+- Crie ou atualize um evento (`create_event`) com `info` descritivo, `distribution` conforme a política (padrão `0`, só a organização), `threat_level_id` e `analysis` do estágio.
+- Atributos (`add_attribute`) com tags mínimas: `tlp:` e uma categoria (`brand-abuse`, `phishing`, `malware`, `c2`, `ransomware`).
+- Par domínio+IP: `create_object {event_id, domain, ip}` (objeto `domain-ip`) em vez de dois atributos soltos.
+- Fonte de cada IOC no comentário do atributo (ex.: `"threatfox, primeira vez visto 2026-03-01"`).
+- `publish_event` só quando o achado puder ser visto fora do evento local; criar e publicar pedem aprovação.
+- Confirme com `get_event_by_id` ou `search_by_attribute` e registre a confirmação como evidência.
 
-1. **Resumo executivo** — 2-4 frases, veredito e severidade.
-2. **IOCs analisados** — tabela: IOC | tipo | fontes consultadas | veredito | confiança.
-3. **Achados relevantes** — o que cada fonte trouxe de novo (evite repetir "VirusTotal: 0/90" se não for informativo).
-4. **Lacunas** — quais fontes não puderam ser consultadas (sem key) e o que isso significa para a confiança do veredito.
-5. **Ações recomendadas** — takedown, bloqueio, reset de senha, escalar para SOC/CSIRT, registrar no MISP, etc.
+## Interpretação
 
-## Gaps conhecidos (fora do escopo desta skill por enquanto)
+- **Zero resultados numa fonte:** ausência naquela base, não benignidade; diga qual base e quando.
+- **Contagem baixa de detecções:** indicador novo ou direcionado; pese idade, certificado e relações.
+- **Ruído:** scanner em massa (GreyNoise), CDN e hospedagem compartilhada multiplicam relações sem ligação com o caso.
+- **Truncado ou cota:** resposta parcial vira lacuna nomeada com o que faltou.
 
-Sem MCP configurado ainda para: **SecurityTrails/passive DNS dedicado**, **Timesketch** (timeline de incidente) e **OpenCTI** (knowledge graph de campanhas). Se o usuário pedir algo que dependa dessas fontes, diga explicitamente que não estão disponíveis neste ambiente em vez de tentar substituir silenciosamente por outra fonte.
+## Suficiência e parada
 
-Note também que `cti-extra.censys_*` só cobre lookup direto por IP/host:porta/fingerprint de certificado — não há busca livre por query (`services.port:443 AND ...`) porque isso exige organization ID de plano pago no Censys Platform API.
+Cada indicador com veredito graduado (Confirmado, Provável, Não verificado), as fontes consultadas como `E-` e as não consultadas como lacuna; o orçamento de enriquecimento pago da linha é o do `proximo`. Relatório pelo `python3 scripts/cases.py relatorio <caso>` (`--publico misp` para o pacote do MISP), no formato de `templates/case/relatorio.md`: resumo executivo, IOCs (IOC, tipo, fontes, veredito, confiança), achados por fonte, lacunas e ações recomendadas.
+
+## Ponteiros
+
+- Servidores, chaves e gaps: [references/servidores.md](references/servidores.md), quando uma tool faltar ou falhar.
+- Exposição de ativo próprio na web indexada: `dork-exposure-audit`; abuso de marca e kits em fonte aberta: `dork-threat-hunt`.
+- Intel que deve virar hunt na telemetria: `hunt-campanha`; golpe que termina no app do cliente: `fraude-canal-cliente`.

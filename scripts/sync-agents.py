@@ -138,6 +138,18 @@ def claude_settings():
     return json.dumps(settings, ensure_ascii=False, indent=2) + "\n"
 
 
+def agents_md():
+    """AGENTS.md com o bloco de skills gerado de .agents/skills/*/skill.yaml (ADR 0014)."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from skills_check import bloco_agents
+    texto = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    ini, fim = "<!-- gerado:skills (scripts/sync-agents.py; não edite) -->", "<!-- /gerado:skills -->"
+    a, b = texto.index(ini) + len(ini), texto.index(fim)
+    recuo = texto[texto.rindex("\n", 0, b) + 1:b]
+    linhas = [recuo + x for x in bloco_agents().strip().splitlines()]
+    return texto[:a] + "\n" + "\n".join(linhas) + "\n" + recuo + texto[b:]
+
+
 def outputs():
     aliases, literals = env_plan()
     js = lambda o: json.dumps(o, ensure_ascii=False, indent=2) + "\n"
@@ -147,6 +159,7 @@ def outputs():
         ROOT / ".agents" / "plugins" / "cti" / "mcp_config.json": js(agy_config(literals)),
         ROOT / ".codex" / "config.example.toml": codex_example(),
         ROOT / "scripts" / "env-aliases.sh": env_aliases_sh(aliases),
+        ROOT / "AGENTS.md": agents_md(),
     }
 
 

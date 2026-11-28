@@ -1,0 +1,14 @@
+[
+  {"query": "caça Kerberoasting no AD na última semana", "should_trigger": true},
+  {"query": "esses 40 IOCs do relatório apareceram nos nossos logs nos últimos 90 dias? faz o retrohunt", "should_trigger": true},
+  {"query": "quais binários rodam em menos de 1% das estações? stacking por hash", "should_trigger": true},
+  {"query": "a conta svc-backup mudou de comportamento? compara com o baseline dela", "should_trigger": true},
+  {"query": "tem beaconing saindo das estações da agência?", "should_trigger": true},
+  {"query": "a gente conseguiria ver um dump de lsass com a telemetria que temos?", "should_trigger": true},
+  {"query": "behavioral hunt: powershell codificado filho de Office", "should_trigger": true},
+  {"query": "o host WS-FIN-01 foi comprometido; reconstrói o que o atacante fez depois", "should_trigger": false, "trap_for": "reconstrucao-intrusao"},
+  {"query": "esse IP 203.0.113.5 é malicioso? olha no VT e no GreyNoise", "should_trigger": false, "trap_for": "cti-investigation"},
+  {"query": "corrige a sintaxe dessa busca UDM com match e outcome", "should_trigger": false, "trap_for": "secops"},
+  {"query": "o cliente recebeu ligação da central falsa e fez um Pix; olha a telemetria do app", "should_trigger": false, "trap_for": "fraude-canal-cliente"},
+  {"query": "transforma esse achado de spray numa regra testada", "should_trigger": false, "trap_for": "engenharia-deteccao"}
+]

@@ -1,0 +1,16 @@
+{
+ "query": "site:empresa.com.br ext:sql \"INSERT INTO\"",
+ "findings": [
+  {
+   "level": "warn",
+   "code": "ext-unreliable",
+   "message": "ext: não filtrou por tipo no teste real; use filetype:"
+  }
+ ],
+ "url": "https://www.google.com/search?q=site%3Aempresa.com.br+ext%3Asql+%22INSERT+INTO%22&filter=0"
+}
+{
+ "query": "site:empresa.com.br filetype:sql \"INSERT INTO\"",
+ "findings": [],
+ "url": "https://www.google.com/search?q=site%3Aempresa.com.br+filetype%3Asql+%22INSERT+INTO%22&filter=0"
+}

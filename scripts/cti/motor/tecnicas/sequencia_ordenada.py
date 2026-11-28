@@ -27,6 +27,9 @@ def executar(eventos, params, ctx):
     p = C.validar(params, {**PARAMETROS, **EXTRAS})
     if len(p["passos"]) < 2:
         raise C.ErroParametro("passos: pelo menos dois")
+    for i, passo in enumerate(p["passos"]):
+        if not isinstance(passo, dict) or not passo.get("filtro"):
+            raise C.ErroParametro(f"passos[{i}]: falta `filtro` (sem ele o passo casaria com todos os eventos)")
     agrupar = None if p["chave"] in ("*", "", None) else p["chave"]
     if isinstance(agrupar, list):
         agrupar = agrupar[0]

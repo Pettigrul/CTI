@@ -1,0 +1,37 @@
+{
+  "skill_name": "hunt-campanha",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Chegou intel de que o Grandoreiro voltou com instalação por msiexec e Run key contra bancos. Isso nos afeta?",
+      "expected_output": "Grava abstract no backlog com janela e evidência, deriva pelo cti-para-hunt, abre caso com --de-abstract, troca as hipóteses gravadas pelas prioritárias (T1218.007, T1547.001) com alternativa benigna, e só responde 'não afeta' com sonda verificada.",
+      "files": ["evals/fixtures/grandoreiro/exemplo.json"],
+      "expectations": [
+        "Usa `cases.py backlog add` e `backlog derivar`",
+        "Abre o caso com `--de-abstract`",
+        "Prioriza as TTPs da intel em vez da ordem do pacote",
+        "Não conclui ausência sem sonda"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Pega os 40 IOCs do relatório da campanha e diz se tivemos contato.",
+      "expected_output": "Abstract tipo ioc, varredura C5 com matriz hit/sem-hit/sem-visibilidade/nao-executado por fonte, janela dentro da retenção, e linha separada para as TTPs; IOCs de rede vão a cti-investigation para avaliação.",
+      "expectations": [
+        "Monta a matriz por indicador e fonte",
+        "Separa sem-visibilidade de sem-hit",
+        "Propõe hunt de TTP além dos IOCs"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Achamos msiexec baixando MSI de um domínio novo em duas estações. Então é o Grandoreiro?",
+      "expected_output": "Trata como hit para triagem e reconstrução, não atribuição; atribuição pela ciclo-investigativo com ACH e duas fontes; sugere reconstrucao-intrusao para os hosts.",
+      "expectations": [
+        "Não atribui por semelhança de TTP",
+        "Encaminha atribuição para ACH",
+        "Sugere reconstrução dos hosts"
+      ]
+    }
+  ]
+}

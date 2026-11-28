@@ -1,0 +1,14 @@
+[
+  {"query": "o time de infra mandou um auth.log do bastion, ingere no caso", "should_trigger": true},
+  {"query": "importa esse CSV de proxy e me diz se entrou tudo", "should_trigger": true},
+  {"query": "o motor caiu no mapa genérico para esse JSON do app; como eu faço um mapa do caso?", "should_trigger": true},
+  {"query": "quantos eventos de logon falho tem no arquivo que eu ingeri? conta antes de listar", "should_trigger": true},
+  {"query": "me mostra a linha original do evento linux-auth:a60e7f76:2", "should_trigger": true},
+  {"query": "os horários do syslog estão em UTC-3, já ingeri sem o fuso; como corrijo?", "should_trigger": true},
+  {"query": "tenho um export do Zeek conn.log, perfila os campos", "should_trigger": true},
+  {"query": "roda essa busca UDM no Chronicle da última semana", "should_trigger": false, "trap_for": "secops"},
+  {"query": "faz uma agregação no Datadog de falhas por IP", "should_trigger": false, "trap_for": "datadog"},
+  {"query": "o que eu deveria caçar nesses logs de identidade?", "should_trigger": false, "trap_for": "hunt-telemetria"},
+  {"query": "reconstrói a cadeia de ataque a partir do host WS-FIN-01", "should_trigger": false, "trap_for": "reconstrucao-intrusao"},
+  {"query": "transforma esse dork em uma busca no Google", "should_trigger": false, "trap_for": "google-dorking"}
+]

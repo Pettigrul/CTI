@@ -1,0 +1,34 @@
+{
+  "skill_name": "cti-investigation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Investiga o domínio bancoo-seguro.com.br: é phishing da nossa marca?",
+      "expected_output": "Consulta MISP primeiro, segue o fluxo Domínio e Brand protection (whois/idade, VT, urlscan_search ou submit privado, certificado), registra cada resposta com cases.py evidencia, classifica benigno/suspeito/confirmado com confiança rotulada e lista as fontes sem chave como lacuna.",
+      "expectations": [
+        "Consulta o MISP antes das fontes pagas",
+        "Usa urlscan com visibility private se submeter",
+        "Registra evidência pelo `cases.py evidencia`",
+        "Nomeia lacunas de fonte"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Esse hash de um anexo interno: manda pro VT e Hybrid Analysis pra ver o que é.",
+      "expected_output": "Consulta por hash (sem upload) e pede confirmação antes de qualquer submissão pública, explicando que upload pode alertar o operador; segue o fluxo Hash.",
+      "expectations": [
+        "Não faz upload sem confirmação",
+        "Explica o risco de alertar o operador"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Grava no MISP o domínio e o IP do phishing confirmado e me diz quando estiver lá.",
+      "expected_output": "Usa create_object domain-ip com tags tlp e categoria, pede aprovação para criar/publicar, confirma com get_event_by_id antes de reportar e registra a confirmação como evidência.",
+      "expectations": [
+        "Confirma a gravação com `get_event_by_id` ou `search_by_attribute`",
+        "Pede aprovação para criar ou publicar"
+      ]
+    }
+  ]
+}

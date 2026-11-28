@@ -1,0 +1,7 @@
+{
+  "descricao": "Cenário sintético da reconstrução (tests/fixtures/reconstrucao, normalizado em eventos.jsonl): macro em ws-fin-01, lateral para srv-app-02, log limpo, srv-file-03 sem telemetria. Nomes fictícios, IPs RFC 5737.",
+  "preparo": [
+    "python3 scripts/cases.py new ws-fin-01 --tipo incidente --tlp amber --base 'incidente IR-2026-031 (alerta EDR em ws-fin-01)' --date 2026-11-20",
+    "python3 scripts/cases.py add 2026-11-20-ws-fin-01 linha --json '{\"titulo\":\"reconstruir a intrusão a partir de ws-fin-01\",\"capacidade\":\"C8\",\"finalidade\":\"cadeia, vetor e escopo de comprometimento\",\"escopo\":{\"entidades\":[\"host:ws-fin-01\"],\"janela\":\"2026-11-20\"}}'"
+  ]
+}

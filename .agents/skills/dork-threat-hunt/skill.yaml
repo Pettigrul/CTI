@@ -1,0 +1,11 @@
+# Ficha da skill (ADR 0014; issue 20, decisão 8). Leva 0: skill existente migrada; execução depende de SERP ou busca manual.
+eixo: capacidade
+leva: 0
+gatilho: "phishing, kits, apps falsos, menções a IOC ou ator em fonte aberta"
+serve:
+  - {capacidade: C10, maturidade: estavel}
+usa:
+  cartoes: [phishing-de-marca]
+requer: [ferramenta:dorkctl-ou-mcp-ti, autorizacao:base-do-caso]
+sem_exemplo: "execução depende de chave SERP (Serper/SerpAPI) ou de busca manual; o lint offline está no exemplo da google-dorking"
+evals: evals/

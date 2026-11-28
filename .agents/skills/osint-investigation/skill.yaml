@@ -1,0 +1,9 @@
+# Ficha da skill (ADR 0014; issue 20, decisão 8). Leva 0: skill existente migrada; depende do MCP osint e de rede.
+eixo: capacidade
+leva: 0
+gatilho: "pessoa, username, telefone, empresa, foto, cripto"
+serve:
+  - {capacidade: C7, maturidade: estavel}
+requer: [ferramenta:mcp-ti, autorizacao:base-do-caso]
+sem_exemplo: "coleta depende do MCP osint e de rede; sem fixture offline reproduzível"
+evals: evals/

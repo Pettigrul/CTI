@@ -1,0 +1,10 @@
+# Ficha da skill (ADR 0014; issue 20, decisão 8). Plataforma: não serve capacidade.
+eixo: plataforma
+leva: 1
+plataforma: arquivo
+gatilho: "arquivo de log entregue: ingerir, perfilar, mapa, contar, bruto"
+serve: []
+usa:
+  mapas: [generico, linux-auth, sysmon, windows-security, winlogbeat, zeek-conn, zeek-dns, proxy, okta, entra-signin, cloudtrail]
+requer: [ferramenta:motorctl]
+evals: evals/

@@ -238,6 +238,26 @@ def sha8(texto):
     return hashlib.sha256(str(texto).encode()).hexdigest()[:8]
 
 
+CHAVES_FILTRO = frozenset({"classe", "acao", "fonte", "resultado", "ts_de", "ts_ate", "entidade", "campos"})
+
+
+class FiltroInvalido(ValueError):
+    pass
+
+
+def validar_filtro(filtro):
+    """Chave desconhecida no filtro é erro: ignorá-la faria a consulta contar o store inteiro em silêncio."""
+    if not isinstance(filtro, dict):
+        raise FiltroInvalido(f"filtro deve ser objeto, não {type(filtro).__name__}")
+    extra = set(filtro) - CHAVES_FILTRO
+    if extra:
+        dica = " (campo normalizado vai em \"campos\": {...})" if any("." in k or k in CAMPOS for k in extra) else ""
+        raise FiltroInvalido(f"chaves desconhecidas no filtro: {sorted(extra)}; válidas: {sorted(CHAVES_FILTRO)}{dica}")
+    if "campos" in filtro and not isinstance(filtro["campos"], dict):
+        raise FiltroInvalido("filtro.campos deve ser objeto {campo: valor}")
+    return filtro
+
+
 def casa_filtro(ev, filtro):
     """Filtro comum de eventos (motor, reconstrução, detecção, sonda).
 
@@ -249,6 +269,7 @@ def casa_filtro(ev, filtro):
     """
     if not filtro:
         return True
+    validar_filtro(filtro)
     for k in ("classe", "acao", "fonte", "resultado"):
         if k in filtro and filtro[k] is not None:
             alvo = filtro[k] if isinstance(filtro[k], list) else [filtro[k]]

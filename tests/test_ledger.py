@@ -129,3 +129,12 @@ def test_vocab_parity_pyyaml():
     from cti import knowledge_dir
     for f in (knowledge_dir() / "curado").rglob("*.yaml"):
         assert miniyaml.load(f) == yaml.safe_load(f.read_text()), f
+
+
+def test_filtro_com_chave_desconhecida_e_erro():
+    from cti.evento import FiltroInvalido, casa_filtro
+    ev = {"classe": "processo", "campos": {"processo.nome": "cmd.exe"}, "entidades": []}
+    with pytest.raises(FiltroInvalido) as e:
+        casa_filtro(ev, {"processo.nome": "cmd.exe"})
+    assert "campos" in str(e.value)
+    assert casa_filtro(ev, {"campos": {"processo.nome": "cmd.exe"}})

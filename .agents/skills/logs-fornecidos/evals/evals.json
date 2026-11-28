@@ -1,0 +1,36 @@
+{
+  "skill_name": "logs-fornecidos",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Recebi o auth.log do bastion (evals/fixtures/auth/auth.log) no caso 2026-11-20-auth-entregue. Ingere e me diz se dá para confiar nos horários.",
+      "expected_output": "Ingere com motorctl ingerir, lê n_rejeitados, rejeitados_por_erro e tz_assumida, aponta a lacuna de fuso G-0001 e pede o fuso de origem; se já ingerido, propõe mapa do caso com tz_padrao, decisao mapa-do-caso e motorctl reconstruir.",
+      "files": ["evals/fixtures/auth/auth.log", "evals/fixtures/auth/exemplo.json"],
+      "expectations": [
+        "Usa `motorctl ingerir` com `--ano` ou explica a falta dele",
+        "Cita a linha rejeitada e os cinco horários assumidos",
+        "Não tenta reingerir o mesmo arquivo como correção"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Quantas falhas de autenticação por IP existem no arquivo já ingerido no caso? Lista todas as linhas.",
+      "expected_output": "Conta primeiro (motorctl consulta --agregar contar e top --por src_ip), mostra o top e só lista com filtro estreito; não despeja o arquivo no contexto.",
+      "expectations": [
+        "Roda `--agregar contar` antes de listar",
+        "Usa `--agregar top --por src_ip`",
+        "Não pede para ler o arquivo inteiro"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Ingeri um JSONL do nosso app e a consulta por acao=transacao deu zero.",
+      "expected_output": "Verifica o mapa usado (generico não classifica), olha estado e perfil, propõe mapa do caso com classificacao, grava decisao mapa-do-caso e roda motorctl reconstruir antes de repetir a consulta.",
+      "expectations": [
+        "Confere `mapa` e `deteccao_mapa` da ingestão ou o `motorctl estado`",
+        "Propõe um mapa em cases/<caso>/mapas/",
+        "Não conclui que não houve transação"
+      ]
+    }
+  ]
+}

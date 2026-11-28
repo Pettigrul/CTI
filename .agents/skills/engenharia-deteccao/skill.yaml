@@ -1,0 +1,12 @@
+# Ficha da skill (ADR 0014; issue 20, decisão 8).
+eixo: capacidade
+leva: 2
+gatilho: "vira regra, cria detecção, testa FP, revisa DET (offline)"
+serve:
+  - {capacidade: C13, maturidade: experimental}
+usa:
+  tecnicas: [sequencia.ordenada@1.0, estatistica.stacking@1.0]
+  receitas: [password-spray, brute-force, fan-out-lateral]
+  cartoes: [password-spray-credential-stuffing, powershell-abuso, lsass-dump, movimento-lateral]
+requer: [ferramenta:detctl]
+evals: evals/

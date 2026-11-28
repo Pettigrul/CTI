@@ -55,6 +55,8 @@ def filtro_sql(filtro):
     """Compila o filtro comum para uma expressão WHERE (literais escapados). Mesma semântica de casa_filtro."""
     if not filtro:
         return "true"
+    from cti.evento import validar_filtro
+    validar_filtro(filtro)
     conds = []
     for k in ("classe", "acao", "fonte", "resultado"):
         if k in filtro and filtro[k] is not None:
@@ -160,6 +162,12 @@ def comum(caso_dir, filtro=None, agregar=None, por=None, bucket=None, limite=Non
     """Forma comum. Devolve (meta, itens, total_itens). `itens` são valores de log (vão para o envelope)."""
     t0 = time.monotonic()
     t = tetos()
+    if filtro:
+        from cti.evento import FiltroInvalido, validar_filtro
+        try:
+            validar_filtro(filtro)
+        except FiltroInvalido as e:
+            raise ErroConsulta(str(e)) from None
     if agregar not in (None,) + AGREGACOES:
         raise ErroConsulta(f"agregação desconhecida: {agregar} (use {', '.join(AGREGACOES)})")
     if agregar in ("top", "distintos") and not por:

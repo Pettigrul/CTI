@@ -1,0 +1,11 @@
+{
+  "descricao": "Linha C1 com uma hipótese principal, um passo e um resultado observado: o proximo pede pivô e alternativa benigna.",
+  "preparo": [
+    "python3 scripts/cases.py new rundll32 --tipo hunt --tlp amber --base 'alerta EDR-1234' --date 2026-11-20",
+    "python3 scripts/cases.py add 2026-11-20-rundll32 linha --json '{\"titulo\":\"rundll32 incomum em wks-001\",\"capacidade\":\"C1\",\"finalidade\":\"explicar o alerta EDR-1234\",\"escopo\":{\"entidades\":[\"host:wks-001\"],\"janela\":\"2026-11-20\"}}'",
+    "python3 scripts/cases.py add 2026-11-20-rundll32 hipotese --json '{\"linha\":\"L-0001\",\"texto\":\"rundll32 carregou DLL maliciosa gravada em C:/Users/Public\",\"prediz\":[\"conexão de saída rara do processo\"],\"refuta_se\":[\"DLL assinada de software inventariado\"],\"papel\":\"principal\"}'",
+    "python3 scripts/cases.py add 2026-11-20-rundll32 passo --json '{\"linha\":\"L-0001\",\"testa\":\"H-0001\",\"proposito\":\"conexões de rede do processo\"}'",
+    "python3 scripts/cases.py evidencia 2026-11-20-rundll32 --fonte edr --consulta 'rede por ProcessGuid' --arquivo .agents/skills/ciclo-investigativo/evals/fixtures/proximo/rede.json --classe telemetria --autor ferramenta:edr",
+    "python3 scripts/cases.py add 2026-11-20-rundll32 resultado --autor ferramenta:edr --json '{\"passo\":\"P-0001\",\"execucao\":\"completo\",\"observacao\":\"observado(1)\",\"cobertura\":\"nao-verificada\",\"evidencias\":[\"E-0001\"]}'"
+  ]
+}

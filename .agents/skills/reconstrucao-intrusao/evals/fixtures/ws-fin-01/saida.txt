@@ -1,0 +1,7 @@
+eventos: 26 (arquivo); nós 30, arestas 35 (causais 22, pistas 12), lacunas 5, hipóteses 3
+escopo: comprometido=4, desconhecido=2, nao-comprometido=1, suspeito=1; fechado: não
+  pendência (d) 1 alvo(s) potencial(is) sem varredura com cobertura verificada
+  pendência lacunas abertas no escopo: 5
+  pendência fronteira de pistas não seguidas: 1 (podem abrir linha C1)
+mermaid: 38 nós, 42 arestas; recorte {'omitidos_nos': 0, 'omitidos_arestas': 0, 'sem_referencia': 0}
+gerados: vistas/reconstrucao/alcance.json, vistas/reconstrucao/attack.json, vistas/reconstrucao/attack.md, vistas/reconstrucao/correlacao.json, vistas/reconstrucao/deteccoes.json, vistas/reconstrucao/escopo.json, vistas/reconstrucao/escopo.md, vistas/reconstrucao/fases.json, vistas/reconstrucao/grafo.json, vistas/reconstrucao/grafo.mmd, vistas/reconstrucao/identidade.json, vistas/reconstrucao/identidade.md, vistas/reconstrucao/lateral.json, vistas/reconstrucao/lateral.md, vistas/reconstrucao/lateral.mmd, vistas/reconstrucao/navigator.json, vistas/reconstrucao/processos.json, vistas/reconstrucao/processos.md, vistas/reconstrucao/rastreio.json, vistas/reconstrucao/requer_prove.json, vistas/reconstrucao/timeline.json, vistas/reconstrucao/timeline.md, vistas/reconstrucao/timelines_entidade.json, vistas/reconstrucao/vetor.json, vistas/reconstrucao/vetor.md

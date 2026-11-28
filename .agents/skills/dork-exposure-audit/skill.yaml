@@ -1,0 +1,9 @@
+# Ficha da skill (ADR 0014; issue 20, decisão 8). Leva 0: skill existente migrada; execução depende de SERP ou busca manual.
+eixo: capacidade
+leva: 0
+gatilho: "o que o Google indexou de ativo próprio"
+serve:
+  - {capacidade: C11, maturidade: estavel}
+requer: [ferramenta:dorkctl-ou-mcp-ti, autorizacao:ativo-proprio]
+sem_exemplo: "execução depende de chave SERP (Serper/SerpAPI) ou de busca manual; o lint offline está no exemplo da google-dorking"
+evals: evals/

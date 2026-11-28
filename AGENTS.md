@@ -12,15 +12,25 @@ Vale igual para Claude Code, Codex, pi e agy. Todos leem este arquivo e as skill
 ## Fluxo de um caso
 
 1. **Abra.** `python3 scripts/cases.py new <slug> --tipo <incidente|hunt|exposicao|enriquecimento|osint> --tlp <amber|...> --base "<ticket, alerta ou ativo próprio>"` (de um abstract do backlog: `--de-abstract AB-xxxx`). Pronto quando `case.md` tiver a base de autorização e o ledger tiver ao menos uma `linha` com capacidade, pergunta e escopo (`cases.py add <caso> linha --json ...`). Sem base clara, faça uma única pergunta ao usuário.
-2. **Investigue** com a skill do tipo de alvo:
-   - IOC (domínio, IP, hash, URL, e-mail), typosquatting, ator, MISP: `cti-investigation`
-   - o que o Google indexou de um ativo próprio: `dork-exposure-audit`
-   - phishing, kits, apps falsos, menções a IOC ou ator em fontes abertas: `dork-threat-hunt`
-   - escrever ou explicar um dork, ou consultar o catálogo: `google-dorking`
-   - pessoa, username, telefone, empresa, foto, cripto, análise estruturada: `osint-investigation`
+2. **Investigue** com a skill do pedido: no máximo três por tarefa (método, capacidade ou composição, e plataforma).
+   <!-- gerado:skills (scripts/sync-agents.py; não edite) -->
+   - próximo passo, hipóteses, ACH, atribuição, julgar e encerrar → `ciclo-investigativo` (C14)
+   - IOC (domínio, IP, hash, URL, e-mail), typosquatting, ator, MISP → `cti-investigation` (C6 C7 C9 C10)
+   - o que o Google indexou de ativo próprio → `dork-exposure-audit` (C11)
+   - phishing, kits, apps falsos, menções a IOC ou ator em fonte aberta → `dork-threat-hunt` (C10)
+   - vira regra, cria detecção, testa FP, revisa DET (offline) → `engenharia-deteccao` (C13)
+   - hunt por hipótese/TTP, IOC sweep, prevalência, outlier, cobertura → `hunt-telemetria` (C1 C2 C3 C5 C12)
+   - pessoa, username, telefone, empresa, foto, cripto → `osint-investigation` (C7)
+   - golpe do Pix, central falsa, mão fantasma, conta mula, app falso → `fraude-canal-cliente` (C1 C3 C7 C8 C10 C14)
+   - esse relatório nos afeta, TTPs do grupo X, intel vira hunt → `hunt-campanha` (C1 C4 C5 C14)
+   - como o ataque aconteceu, o que mais foi afetado, escopo, vetor → `reconstrucao-intrusao` (C7 C8 C12 C14 C15)
+   - Datadog Logs: busca, facetas, aggregate, cursor → `datadog` (plataforma)
+   - escrever, explicar ou executar dork; catálogo; dorkctl → `google-dorking` (plataforma)
+   - arquivo de log entregue: ingerir, perfilar, mapa, contar, bruto → `logs-fornecidos` (plataforma)
+   - Google SecOps/Chronicle: UDM Search, YARA-L de busca, stats → `secops` (plataforma)
+   <!-- /gerado:skills -->
 
-   O `dorkctl plan --case <id>` grava no mesmo `cases/<id>/`.
-   - logs fornecidos ou exportados: `scripts/motorctl ingerir` e técnicas do catálogo (`scripts/motorctl tecnicas`, `scripts/kbctl analitica`); SIEM só leitura: `scripts/fonte executar secops|datadog`; cobertura antes de negativa: `scripts/fonte sonda`; cadeia de ataque e escopo: `cases.py reconstruir`; detecção offline: `scripts/detctl`. O próximo movimento: `cases.py proximo <caso>`.
+   Ferramentas: logs fornecidos em `scripts/motorctl` (ingerir, consultar, técnicas do catálogo: `scripts/kbctl analitica`); SIEM só leitura em `scripts/fonte executar secops|datadog`; cobertura antes de negativa em `scripts/fonte sonda`; cadeia de ataque e escopo em `cases.py reconstruir`; detecção offline em `scripts/detctl`; o próximo movimento em `cases.py proximo <caso>`. O `dorkctl plan --case <id>` grava no mesmo caso.
 3. **Registre no ledger** (`cases/<id>/ledger.jsonl`, append-only). Coleta é gravada por ferramenta: `motorctl`, `fonte`, `dorkctl` ou, para um bruto qualquer, `cases.py evidencia <caso> --fonte --consulta --arquivo`. Linhas, hipóteses, passos, afirmações (com `base` e `confianca`), lacunas e decisões vão por `cases.py add`. `evidence-log.md`, `linhas.md` e `iocs.csv` são vistas geradas por `cases.py render`: não edite. Recusa N2 se resolve com evidência ou `--override "<justificativa>"`, que fica exposto.
 4. **Entregue** com `cases.py relatorio <caso>`: os blocos gerados vêm do ledger, e você escreve só os blocos `escrever:` (resumo, conclusão, ações), citando IDs.
 5. **Feche a sessão.** Atualize em `case.md` os campos `atualizado`, **Estado atual**, **Próximo passo** e **Bloqueios e lacunas**, e acrescente uma linha ao **Diário de sessões**. Rode `python3 scripts/cases.py check <id>` e `python3 scripts/cases.py index`. Pronto quando o `check` não tiver erro (com o caso aberto, os avisos são a lista do que falta para concluir) e outra sessão, lendo só o `case.md`, souber o que fazer.

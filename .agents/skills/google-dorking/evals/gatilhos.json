@@ -1,0 +1,14 @@
+[
+  {"query": "escreve um dork para achar PDFs com 'confidencial' no nosso domínio", "should_trigger": true},
+  {"query": "por que site:empresa.com.br ext:sql não filtra arquivos SQL?", "should_trigger": true},
+  {"query": "busca no catálogo de dorks os de painéis de login do Grafana", "should_trigger": true},
+  {"query": "explica o que faz intitle:\"index of\" \"parent directory\"", "should_trigger": true},
+  {"query": "roda o plano de dorks do caso com a Serper", "should_trigger": true},
+  {"query": "trie os resultados do dorkctl e gera o triage.md", "should_trigger": true},
+  {"query": "o dork voltou zero; isso quer dizer que não está indexado?", "should_trigger": true},
+  {"query": "faz uma auditoria completa do que o Google indexou do nosso portal", "should_trigger": false, "trap_for": "dork-exposure-audit"},
+  {"query": "caça kits de phishing da nossa marca em open directory", "should_trigger": false, "trap_for": "dork-threat-hunt"},
+  {"query": "esse domínio é malicioso? checa no VT", "should_trigger": false, "trap_for": "cti-investigation"},
+  {"query": "busca UDM no Chronicle por esse IP", "should_trigger": false, "trap_for": "secops"},
+  {"query": "levanta o perfil público desse username", "should_trigger": false, "trap_for": "osint-investigation"}
+]

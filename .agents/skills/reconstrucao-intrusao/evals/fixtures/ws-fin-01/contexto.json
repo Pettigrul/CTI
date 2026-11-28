@@ -1,0 +1,87 @@
+{
+ "acesso_potencial": {
+  "suporte.tmp": {
+   "admin_em": [
+    "srv-app-02"
+   ],
+   "apps": [],
+   "fonte": "export-ad-sintetico",
+   "ref": "kb:export-ad-sintetico"
+  },
+  "svc-backup": {
+   "admin_em": [
+    "srv-app-02",
+    "srv-file-03",
+    "srv-db-04"
+   ],
+   "apps": [],
+   "fonte": "export-ad-sintetico",
+   "ref": "kb:export-ad-sintetico"
+  }
+ },
+ "cobertura_fase": {
+  "TA0040": {
+   "cobertura": "verificada(declarado, ws-fin-01+srv-app-02, 2026-11-20)",
+   "ref": "kb:sonda-impacto-sintetica"
+  }
+ },
+ "inventario": {
+  "192.0.2.15": {
+   "host": "ws-fin-01",
+   "ref": "kb:cmdb-sintetico"
+  },
+  "192.0.2.40": {
+   "host": "srv-app-02",
+   "ref": "kb:cmdb-sintetico"
+  },
+  "192.0.2.60": {
+   "host": "srv-bkp-05",
+   "ref": "kb:cmdb-sintetico"
+  }
+ },
+ "ref": "kb:contexto-sintetico-reconstrucao",
+ "relogios": {
+  "dns": 1,
+  "edr": 2,
+  "email": 5,
+  "proxy": 60,
+  "sysmon": 1,
+  "winsec": 2
+ },
+ "telemetria": {
+  "dc-01": [
+   "winsec"
+  ],
+  "srv-app-02": [
+   "winsec",
+   "proxy"
+  ],
+  "srv-db-04": [
+   "sysmon",
+   "winsec"
+  ],
+  "srv-file-03": [],
+  "ws-fin-01": [
+   "sysmon",
+   "winsec",
+   "dns",
+   "proxy",
+   "edr"
+  ]
+ },
+ "varreduras": [
+  {
+   "alvo": "srv-db-04",
+   "cobertura": "verificada(positivo, srv-db-04, 2026-11-20)",
+   "evidencia_benigna": "kb:baseline-backup-db04",
+   "execucao": "completo",
+   "observacao": "nao-observado",
+   "ref": "kb:varredura-sintetica-db04"
+  },
+  {
+   "alvo": "srv-file-03",
+   "cobertura": "insuficiente(sem-fonte)",
+   "execucao": "nao-executado"
+  }
+ ]
+}

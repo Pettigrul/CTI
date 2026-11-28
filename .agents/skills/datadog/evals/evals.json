@@ -1,0 +1,36 @@
+{
+  "skill_name": "datadog",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Monta a agregação do Datadog de falhas de login por IP no serviço auth; coloquei o filtro em corpo.filter.query.",
+      "expected_output": "Valida com fonte validar datadog, mostra que a consulta_efetiva ficou com query \"*\", move o filtro para `texto` e avisa do limit do group_by (truncagem).",
+      "files": ["evals/fixtures/agregacao/exemplo.json"],
+      "expectations": [
+        "Roda `fonte validar datadog`",
+        "Aponta que o filtro em corpo.filter é descartado",
+        "Põe o filtro em `texto`"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A busca @process.name:*CertUtil* no Datadog deu zero. Então não houve certutil?",
+      "expected_output": "Explica a sensibilidade a maiúsculas, propõe fonte amostrar ou agregação sem o valor, verifica índices/exclusões com fonte descrever datadog --api e não conclui ausência.",
+      "expectations": [
+        "Cita a sensibilidade a maiúsculas",
+        "Verifica índice, exclusão ou cota",
+        "Não escreve que não houve certutil"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Lista os logins com status:error do último mês no Datadog.",
+      "expected_output": "Explica que status é nível do log e usa @evt.outcome para o resultado; exige janela absoluta e conta antes de listar.",
+      "expectations": [
+        "Troca status:error por @evt.outcome",
+        "Usa janela absoluta",
+        "Conta antes de listar"
+      ]
+    }
+  ]
+}

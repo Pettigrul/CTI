@@ -1,0 +1,17 @@
+# Ficha da skill (ADR 0014; issue 20, decisão 8). Composição: absorve o escopo de comprometimento (C15).
+eixo: composicao
+leva: 1
+composicao: reconstrucao-intrusao
+gatilho: "como o ataque aconteceu, o que mais foi afetado, escopo, vetor"
+serve:
+  - {capacidade: C7, maturidade: experimental}
+  - {capacidade: C8, maturidade: experimental}
+  - {capacidade: C12, maturidade: experimental}
+  - {capacidade: C14, maturidade: experimental}
+  - {capacidade: C15, maturidade: experimental}
+usa:
+  tecnicas: [correlacao.mecanismo@1.0, temporal.relogio@1.0, temporal.timeline@1.0, sequencia.ordenada@1.0, grafo.ego@1.0, grafo.rastreio-tras@1.0, grafo.rastreio-frente@1.0, grafo.requer-prove@1.0, grafo.alcance-acesso@1.0, grafo.deteccoes@1.0, raridade.prioridade-aresta@1.0, raridade.poda-hubs@1.0]
+  cartoes: [movimento-lateral, lsass-dump, persistencia-servico-tarefa-runkey, powershell-abuso]
+  chaves: [ProcessGuid, ProcessGuid-rede, ProcessGuid-arquivo, ProcessGuid-registro, ProcessGuid-acesso, ProcessId@host-credencial, LogonId@host-processo, LogonId@host-acao, LogonGuid, LogonGuid-lateral, LogonRemoto-ip-origem, Kerberos-TGT-TGS, DNS-conexao, Community-ID]
+requer: [ferramenta:motorctl, dado:telemetria-no-caso]
+evals: evals/

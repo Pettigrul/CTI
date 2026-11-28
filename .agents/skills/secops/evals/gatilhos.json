@@ -1,0 +1,14 @@
+[
+  {"query": "escreve uma busca UDM de PROCESS_LAUNCH com powershell -enc nas estações", "should_trigger": true},
+  {"query": "faz um stats no Chronicle: contagem por principal.hostname de conexões para esse IP", "should_trigger": true},
+  {"query": "minha busca no SecOps deu zero, o campo network.ip está certo?", "should_trigger": true},
+  {"query": "valida essa consulta YARA-L de busca antes de executar", "should_trigger": true},
+  {"query": "o resultado do udmSearch veio com moreDataAvailable, e agora?", "should_trigger": true},
+  {"query": "converte essa regra YARA-L em busca para eu rodar no Chronicle", "should_trigger": true},
+  {"query": "quero a sonda de presença por log_type no Google SecOps", "should_trigger": true},
+  {"query": "faz uma agregação no Datadog por @network.client.ip", "should_trigger": false, "trap_for": "datadog"},
+  {"query": "ingere esse CSV exportado do SIEM no caso", "should_trigger": false, "trap_for": "logs-fornecidos"},
+  {"query": "que hipóteses eu deveria caçar para Kerberoasting?", "should_trigger": false, "trap_for": "hunt-telemetria"},
+  {"query": "cria uma regra de detecção YARA-L testada para esse comportamento", "should_trigger": false, "trap_for": "engenharia-deteccao"},
+  {"query": "escreve um dork site:empresa.com.br filetype:sql", "should_trigger": false, "trap_for": "google-dorking"}
+]

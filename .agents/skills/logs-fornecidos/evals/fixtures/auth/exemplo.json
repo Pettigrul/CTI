@@ -1,0 +1,6 @@
+{
+  "descricao": "auth.log entregue sem fuso: a ingestão rejeita uma linha, assume UTC em cinco e grava a lacuna; reingerir o mesmo arquivo com --tz é recusado.",
+  "preparo": [
+    "python3 scripts/cases.py new auth-entregue --tipo incidente --tlp amber --base 'chamado SOC-881: auth.log entregue pelo time de infra' --date 2026-11-20"
+  ]
+}

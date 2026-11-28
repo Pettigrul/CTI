@@ -1,0 +1,14 @@
+[
+  {"query": "transforma o achado de spray do caso numa regra de detecção", "should_trigger": true},
+  {"query": "cria uma DET para powershell -enc filho de Office com testes", "should_trigger": true},
+  {"query": "essa regra vai dar muito falso positivo? testa offline", "should_trigger": true},
+  {"query": "gera a versão YARA-L desabilitada da DET-002", "should_trigger": true},
+  {"query": "revisa a DET-003 de acesso ao lsass e diz por que está candidato", "should_trigger": true},
+  {"query": "prepara o pacote para a engenharia de detecção implantar no SIEM", "should_trigger": true},
+  {"query": "vira regra: conta nova adicionada a grupo privilegiado", "should_trigger": true},
+  {"query": "caça powershell codificado nas estações agora", "should_trigger": false, "trap_for": "hunt-telemetria"},
+  {"query": "corrige a sintaxe dessa busca UDM", "should_trigger": false, "trap_for": "secops"},
+  {"query": "monta a agregação do Datadog por IP", "should_trigger": false, "trap_for": "datadog"},
+  {"query": "deriva hipóteses de hunt das TTPs do Grandoreiro", "should_trigger": false, "trap_for": "hunt-campanha"},
+  {"query": "escreve o relatório do caso e fecha", "should_trigger": false, "trap_for": "ciclo-investigativo"}
+]
