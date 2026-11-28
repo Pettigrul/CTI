@@ -234,6 +234,10 @@ O abstract do ADR 0020 usava `superficie ∈ {corporativo, canal-digital, extern
 
 O G6 (paridade da forma nativa com a lógica de referência) depende da plataforma. Por isso fica em `pendente_online`, e `testado-offline` exige G1–G5.
 
+### 6.16 `decisao.tipo_decisao` (Etapa C)
+
+O campo `tipo` da `decisao` (`override`, `atestacao`, …) colidia com o `tipo` reservado do envelope. Por isso passa a ser `tipo_decisao`, em paralelo a `tipo_artefato`. Isso vale onde quer que este arquivo, a spec ou um ADR escreva `decisao{tipo: …}`.
+
 ### 6.15 Catálogo de capacidades
 
 Os IDs `C1`–`C15` são estáveis desde a Etapa B. O catálogo mora em `knowledge/curado/capacidades.yaml`, e a tabela está na spec §2.

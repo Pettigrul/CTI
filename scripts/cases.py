@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
 """Ciclo de vida dos casos em cases/<id>/ (somente stdlib).
 
-  new <slug>     cria cases/AAAA-MM-DD-<slug>/ a partir de templates/case/
-  status         lista casos não encerrados com o próximo passo (rotina de início)
-  check [id...]  valida estrutura e estado; sai com 1 se houver erro
-  index          regenera cases/INDEX.md
+  new <slug>                 cria cases/AAAA-MM-DD-<slug>/ a partir de templates/case/, com ledger
+  status                     casos não encerrados com o próximo passo (rotina de início)
+  check [id...]              estrutura, ledger e regras epistêmicas; sai com 1 se houver erro
+  index                      regenera cases/INDEX.md (e o índice entre casos)
+  add <caso> <tipo> ...      grava um registro no ledger (agente ou especialista); aceita --override
+  evidencia <caso> ...       autocaptura universal: grava o bruto e o registro `evidencia`
+  importar-legado <caso>     importa o evidence-log.md manual para o ledger
+  render <caso>              regenera as vistas (evidence-log.md, linhas.md, iocs.csv, grafo...)
+  ledger <caso>              mostra registros do ledger (filtros --tipo, --id)
+Os demais subcomandos (proximo, relatorio, disponivel, pacote, revisar, relacionados, backlog...) vêm de
+scripts/cti/comandos/.
 """
 import argparse
 import csv
@@ -15,7 +22,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CASES = ROOT / "cases"
+sys.path.insert(0, str(ROOT / "scripts"))
+import cti  # noqa: E402
+from cti import plugins, vistas  # noqa: E402
+from cti.ledger import Ledger, Recusado, importar_legado, registrar_evidencia  # noqa: E402
+
+CASES = cti.casos_dir()
 TEMPLATES = ROOT / "templates" / "case"
 
 STATUS = {"aberto", "em-andamento", "aguardando", "concluido", "arquivado", "legado"}
@@ -72,7 +84,7 @@ def is_placeholder(text):
 def case_dirs(ids=None):
     if ids:
         return [CASES / i for i in ids]
-    return sorted(p for p in CASES.iterdir() if p.is_dir()) if CASES.exists() else []
+    return sorted(p for p in CASES.iterdir() if p.is_dir() and not p.name.startswith(".")) if CASES.exists() else []
 
 
 def cmd_new(args):
@@ -93,7 +105,13 @@ def cmd_new(args):
         for key, value in values.items():
             text = text.replace(key, value)
         (dest / tpl.name).write_text(text, encoding="utf-8")
-    print(dest.relative_to(ROOT))
+    led = Ledger(dest)
+    led.path.touch()
+    vistas.render(dest)
+    for mod in plugins.modulos():
+        if hasattr(mod, "ao_criar"):
+            mod.ao_criar(dest, args)
+    print(dest.relative_to(ROOT) if dest.is_relative_to(ROOT) else dest)
 
 
 def cmd_status(_args):
@@ -105,6 +123,9 @@ def cmd_status(_args):
         if meta.get("status") in OPEN:
             nxt = section(body, "Próximo passo").splitlines()
             rows.append(f"- {path.name} [{meta.get('status')}] → {nxt[0] if nxt else '(sem próximo passo)'}")
+    for mod in plugins.modulos():
+        if hasattr(mod, "status_linhas"):
+            rows += mod.status_linhas()
     text = "\n".join(["Casos abertos:" if rows else "Nenhum caso aberto. Novo caso: python3 scripts/cases.py new <slug>"] + rows)
     if getattr(_args, "format", "text") == "agy":
         print(json.dumps({"injectSteps": [{"systemMessage": {"systemMessage": text}}]}, ensure_ascii=False))
@@ -132,6 +153,16 @@ def check_case(path, secrets=()):
     legacy = status == "legado"
     report = path / "relatorio.md"
     reports = [report] if report.exists() else sorted(path.glob("relatorio*.md"))
+    led = Ledger(path)
+    if led.existe():
+        ok, msg = led.verificar_cadeia()
+        if not ok:
+            errors.append(f"ledger: {msg}")
+        for mod in plugins.modulos():
+            if hasattr(mod, "checar"):
+                e, w = mod.checar(path, meta, led, status == "concluido")
+                errors += e
+                warnings += w
     if status in OPEN and is_placeholder(section(body, "Próximo passo")):
         errors.append("caso aberto sem 'Próximo passo'")
     if status == "concluido":
@@ -140,7 +171,10 @@ def check_case(path, secrets=()):
         if is_placeholder(section(body, "Estado atual")):
             errors.append("concluído sem 'Estado atual' com evidências")
     log = path / "evidence-log.md"
-    if log.exists():
+    if led.existe():
+        if log.exists() and f"ledger={led.head()} " not in log.read_text(encoding="utf-8"):
+            warnings.append("vistas desatualizadas: rode `cases.py render`")
+    elif log.exists():
         if not log.read_text(encoding="utf-8").startswith(EVIDENCE_HEADER):
             (warnings if legacy else errors).append("evidence-log.md fora do formato padrão")
     elif not legacy:
@@ -186,6 +220,97 @@ def cmd_index(_args):
                          f"{m.get('tlp', '').upper()} | {m.get('atualizado', '')} | {m.get('titulo', '')} |")
     (CASES / "INDEX.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("cases/INDEX.md atualizado")
+    for mod in plugins.modulos():
+        if hasattr(mod, "ao_indexar"):
+            mod.ao_indexar(case_dirs())
+
+
+def _caso(caso):
+    path = cti.caso_path(caso)
+    if not (path / "case.md").exists():
+        raise SystemExit(f"caso não encontrado: {caso} (em {CASES})")
+    return path
+
+
+def _corpo(args):
+    corpo = json.loads(args.json) if args.json else {}
+    for kv in args.campo or []:
+        k, _, v = kv.partition("=")
+        try:
+            corpo[k] = json.loads(v)
+        except json.JSONDecodeError:
+            corpo[k] = v
+    return corpo
+
+
+def cmd_add(args):
+    path = _caso(args.caso)
+    try:
+        r = Ledger(path).acrescentar(args.tipo, _corpo(args), autor=args.autor, override=args.override)
+    except Recusado as e:
+        print(f"RECUSADO ({e.nivel}): {e}", file=sys.stderr)
+        return 2
+    print(json.dumps(r, ensure_ascii=False) if args.verbose else r["id"])
+    return 0
+
+
+def cmd_evidencia(args):
+    path = _caso(args.caso)
+    extra = json.loads(args.json) if args.json else {}
+    r = registrar_evidencia(path, args.fonte, args.consulta, arquivo=args.arquivo, classe=args.classe,
+                            resumo=args.resumo or "", ferramenta=args.autor, **extra)
+    print(r["id"])
+
+
+def cmd_importar_legado(args):
+    path = _caso(args.caso)
+    print(f"{importar_legado(path)} evidências importadas do evidence-log.md")
+
+
+def cmd_render(args):
+    path = _caso(args.caso)
+    print("gerados: " + ", ".join(vistas.render(path)))
+
+
+def cmd_ledger(args):
+    led = Ledger(_caso(args.caso))
+    for r in led.estado().values() if args.vigente else led.ler():
+        if (not args.tipo or r["tipo"] == args.tipo) and (not args.id or r["id"] in args.id):
+            print(json.dumps(r, ensure_ascii=False))
+
+
+def _registrar_nucleo(sub):
+    p = sub.add_parser("add", help="grava um registro no ledger")
+    p.add_argument("caso")
+    p.add_argument("tipo")
+    p.add_argument("--json", help="corpo do registro em JSON")
+    p.add_argument("--campo", action="append", help="chave=valor (valor JSON ou texto); repetível")
+    p.add_argument("--autor", default="agente:investigador")
+    p.add_argument("--override", help="justificativa para gravar apesar de regra N2 (fica exposta)")
+    p.add_argument("-v", "--verbose", action="store_true")
+    p.set_defaults(func=cmd_add)
+    p = sub.add_parser("evidencia", help="autocaptura: grava bruto + evidencia")
+    p.add_argument("caso")
+    p.add_argument("--fonte", required=True)
+    p.add_argument("--consulta", required=True)
+    p.add_argument("--arquivo", required=True)
+    p.add_argument("--classe", choices=["externo", "interno", "telemetria"], default="externo")
+    p.add_argument("--resumo")
+    p.add_argument("--json", help="campos extras do envelope (ADR 0003)")
+    p.add_argument("--autor", default="ferramenta:cases")
+    p.set_defaults(func=cmd_evidencia)
+    p = sub.add_parser("importar-legado", help="importa evidence-log.md manual")
+    p.add_argument("caso")
+    p.set_defaults(func=cmd_importar_legado)
+    p = sub.add_parser("render", help="regenera vistas")
+    p.add_argument("caso")
+    p.set_defaults(func=cmd_render)
+    p = sub.add_parser("ledger", help="mostra registros")
+    p.add_argument("caso")
+    p.add_argument("--tipo")
+    p.add_argument("--id", nargs="*")
+    p.add_argument("--vigente", action="store_true", help="aplica correções e transições")
+    p.set_defaults(func=cmd_ledger)
 
 
 def main():
@@ -206,6 +331,10 @@ def main():
     p.add_argument("ids", nargs="*")
     p.set_defaults(func=cmd_check)
     sub.add_parser("index").set_defaults(func=cmd_index)
+    _registrar_nucleo(sub)
+    for mod in plugins.modulos():
+        if hasattr(mod, "registrar"):
+            mod.registrar(sub)
     args = ap.parse_args()
     sys.exit(args.func(args) or 0)
 

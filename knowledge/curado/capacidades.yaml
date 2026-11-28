@@ -1,0 +1,108 @@
+# Catálogo de capacidades investigativas v0 (ADR 0001; spec §2). IDs estáveis desde a Etapa B.
+# requer: pré-requisitos lidos por `cases.py disponivel` (ADR 0022). Classe:valor.
+capacidades:
+  - id: C1
+    nome: Testar hipótese de comportamento
+    pergunta: o comportamento X ocorreu no terreno Y na janela Z?
+    desfecho: ficha de hipótese, consultas e resultado, com alternativas e critério de refutação
+    suficiencia: predições testadas a favor e contra, cobertura verificada para negativas
+    requer: [ferramenta:fonte-ou-motor]
+    maturidade: estavel
+  - id: C2
+    nome: Caracterizar normalidade
+    pergunta: o que é normal nesta fonte, entidade ou população?
+    desfecho: baseline com validade, aprendizado, known-benign e cobertura
+    suficiencia: período de aprendizado declarado e denominador conhecido
+    requer: [ferramenta:motor, dado:telemetria-no-caso]
+    maturidade: estavel
+  - id: C3
+    nome: Triar desvios
+    pergunta: este desvio, raridade ou lead tem explicação?
+    desfecho: desvios triados (benigno explicado, derivado, sem explicação)
+    suficiencia: cada desvio com destino e eventos citados
+    requer: [ferramenta:motor, dado:telemetria-no-caso]
+    maturidade: estavel
+  - id: C4
+    nome: Derivar o que caçar
+    pergunta: o que, neste ambiente, mostraria esta ameaça, e com que dados?
+    desfecho: pacote de hipóteses com observáveis e requisitos de telemetria
+    suficiencia: requisito de telemetria por hipótese, com disponibilidade nao-verificada até verificar
+    requer: [conhecimento:cti-para-hunt]
+    maturidade: estavel
+  - id: C5
+    nome: Varrer indicadores
+    pergunta: estes indicadores aparecem nas nossas fontes nesta janela?
+    desfecho: matriz hit / sem-hit / sem-visibilidade / nao-executado
+    suficiencia: cada indicador × fonte com célula da matriz
+    requer: [ferramenta:fonte-ou-motor]
+    maturidade: estavel
+  - id: C6
+    nome: Avaliar indicador
+    pergunta: o que se sabe sobre este indicador, em que contexto e com que confiança?
+    desfecho: avaliação com contexto, temporalidade, procedência, A–F × 1–6 e conflitos
+    suficiencia: duas fontes ou lacuna declarada
+    requer: [ferramenta:mcp-ti]
+    maturidade: estavel
+  - id: C7
+    nome: Mapear relações de uma entidade
+    pergunta: o que se liga a esta entidade, com que confiança, em que janela?
+    desfecho: cadeia de pivô e grafo
+    suficiencia: cada aresta com base epistêmica e evidência
+    requer: [ferramenta:fonte-ou-motor]
+    maturidade: estavel
+  - id: C8
+    nome: Reconstruir sequência de atividade
+    pergunta: o que esta entidade ou evento fez, em que ordem e com que lacunas?
+    desfecho: timeline com origem por evento e lacunas; ordem, correlação e causalidade distintas
+    suficiencia: lacunas temporais declaradas; causalidade só com mecanismo
+    requer: [ferramenta:motor, dado:telemetria-no-caso]
+    maturidade: estavel
+  - id: C9
+    nome: Perfilar ator ou campanha
+    pergunta: quem, com que TTPs, infraestrutura e alvos, quando?
+    desfecho: dossiê; atribuição só via C14
+    suficiencia: técnica → uso → referência
+    requer: [ferramenta:mcp-ti, conhecimento:attack]
+    maturidade: beta
+  - id: C10
+    nome: Caçar infraestrutura adversária externa
+    pergunta: há infraestrutura ou conteúdo adversário contra nós em fontes externas?
+    desfecho: candidatos com veredito graduado e cadeia de pivô
+    suficiencia: veredito por candidato
+    requer: [ferramenta:dorkctl-ou-mcp-ti]
+    maturidade: estavel
+  - id: C11
+    nome: Mapear exposição própria
+    pergunta: o que de nós está visível ou explorável de fora?
+    desfecho: inventário por classe (achados / sem resultados / não executada) com risco e dono
+    suficiencia: classe com estado
+    requer: [ferramenta:dorkctl-ou-mcp-ti, autorizacao:ativo-proprio]
+    maturidade: estavel
+  - id: C12
+    nome: Avaliar visibilidade e cobertura
+    pergunta: conseguimos ver, detectar e investigar X? Onde está o buraco?
+    desfecho: matriz de cobertura nas quatro dimensões
+    suficiencia: sonda com controle por fonte
+    requer: [ferramenta:motor]
+    maturidade: estavel
+  - id: C13
+    nome: Traduzir achado em detecção
+    pergunta: que lógica detectaria isto, com que falsos positivos?
+    desfecho: DET com testes positivo e negativo
+    suficiencia: gates G1–G5 (testado-offline)
+    requer: [ferramenta:detctl]
+    maturidade: beta
+  - id: C14
+    nome: Consolidar e julgar
+    pergunta: que explicação dá conta do conjunto, com que confiança, e o que mudaria o julgamento?
+    desfecho: julgamento com confiança, alternativas descartadas e indicadores de mudança
+    suficiencia: alternativas avaliadas; ACH para atribuição
+    requer: []
+    maturidade: estavel
+  - id: C15
+    nome: Delimitar escopo de comprometimento
+    pergunta: até onde o comprometimento se estendeu e o que ele alcança?
+    desfecho: matriz entidade × estado (comprometida, exposta, alcançável, limpa, desconhecida)
+    suficiencia: cada entidade com estado e base; desconhecida declarada
+    requer: [ferramenta:motor, dado:telemetria-no-caso]
+    maturidade: experimental

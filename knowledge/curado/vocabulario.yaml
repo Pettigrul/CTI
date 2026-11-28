@@ -1,0 +1,104 @@
+# Vocabulário único do harness (ADR 0002; contratos.md §4).
+# Nenhum outro arquivo redefine estes valores. Formato: subconjunto de YAML lido por scripts/cti/miniyaml.py.
+versao: "1.0"
+
+eixos:
+  execucao: [nao-executado, falhou, parcial, completo]
+  execucao_parcial: [truncado, cota, timeout, sem-permissao]
+  cobertura: [desconhecida, nao-verificada, verificada, insuficiente]
+  cobertura_insuficiente: [sem-fonte, sem-campo, fora-da-retencao, buraco-temporal, populacao-parcial, sem-permissao, adulterada]
+  controle: [positivo, positivo-de-classe, relaxado, declarado]
+  observacao: [observado, nao-observado]
+  base: [observado, relacao-comprovada, correlacao-entidade, correlacao-temporal, inferencia, hipotese]
+  confianca: [nao-verificado, provavel, confirmado]
+  status_hipotese: [aberta, sustentada, refutada, inconclusiva, nao-testada]
+  papel_hipotese: [principal, concorrente, alternativa-benigna, nula]
+  veredito: [malicioso-confirmado, malicioso-suspeito, tentativa-contida, benigno, nao-observado-no-escopo, inconclusivo, nao-testado]
+  avaliacao_atividade: [maliciosa, suspeita, benigna, indeterminada]
+  estado_linha: [aberta, suspensa, encerrada]
+  confianca_analitica: [alta, media, baixa]
+  icd203:
+    - {palavra: quase-nenhuma-chance, faixa: "01-05"}
+    - {palavra: muito-improvavel, faixa: "05-20"}
+    - {palavra: improvavel, faixa: "20-45"}
+    - {palavra: chance-equilibrada, faixa: "45-55"}
+    - {palavra: provavel, faixa: "55-80"}
+    - {palavra: muito-provavel, faixa: "80-95"}
+    - {palavra: quase-certo, faixa: "95-99"}
+
+ledger:
+  prefixos: {linha: L, hipotese: H, passo: P, resultado: X, evidencia: E, afirmacao: A, lacuna: G, transicao: T, decisao: D, correcao: C, artefato: R}
+  id_regex: "^[LHPXEAGTDCR]-\\d{4}$"
+  gravado_por: [ferramenta, cli, legado]
+  classes_lacuna: [necessario-nao-observado, nao-observavel, lacuna-telemetria, telemetria-adulterada]
+  tipos_decisao: [override, atestacao, pivo-fora-da-base, tlp_representacao, rejeita-objecao, reordena-backlog, orcamento, promocao, mapa-do-caso, limiar]
+  tipos_artefato: [tecnica, vista, pacote-revisao, saida-revisao, handover, ficha-hunt, verificacao, julgamento.ach, sonda, deteccao, relatorio]
+  parecer: [aceita, rebaixa, sem-suporte, objeta]
+  objecao: [explicacao-alternativa, premissa-fragil, evidencia-insuficiente, cobertura, regra-mal-aplicada, ancoragem]
+  # Teto de confiança por base epistêmica (R-V6).
+  teto_confianca:
+    observado: confirmado
+    relacao-comprovada: confirmado
+    correlacao-entidade: provavel
+    inferencia: provavel
+    correlacao-temporal: nao-verificado
+    hipotese: nao-verificado
+  # Relações que afirmam causalidade (R-V5, R-G1): exigem relacao-comprovada com mecanismo.
+  relacoes_causais: [originou, executou, executou-em, conectou-a, acessou, autenticou-em, criou, modificou, degradou, escalou-para, moveu-para, exfiltrou-para]
+  relacoes_nao_causais: [mesma-entidade, co-ocorre, precede, resolve-para, hospeda, pertence-a, observado-em, relacionado]
+
+cobertura:
+  limiares: {populacao: 0.9, buraco_horas: 2, buraco_fator: 2, campos: 0.95}
+  frases:
+    negativa: "não observado em {escopo} na janela {janela}, com cobertura verificada ({controle})"
+    ausencia: "ausência de evidência: a cobertura não foi verificada"
+
+ciclo:
+  orcamento:
+    linha: {consultas: 12, enriquecimento_pago: 5, sondas: 3, rodadas_contestacao: 3}
+    pivos_sem_novidade: 3
+  hipoteses_abertas_max: 3
+
+agentes:
+  orcamento: {caso: 200}
+  simultaneos: 4
+  rodadas_contestacao: 3
+  amostra_semantica: 5
+
+motor:
+  versao_nucleo: "1.0"
+  tetos: {itens: 20, bytes: 8192, valor: 120, timeout_s: 30, eventos_stdlib: 200000}
+
+backlog:
+  pesos: {impacto: 1, probabilidade: 1, testabilidade: 1, custo: 1, frescor: 1}
+
+grounding:
+  lexicos:
+    causais: [causou, originou, levou a, resultou em, executou, provocou, iniciou, disparou, comprometeu, foi usado para, permitiu]
+    negativa: [não houve, não ocorreu, nenhum, nenhuma, sem sinais de, não foi encontrado, não há, descartado, ausente, não observado]
+
+relatorio:
+  mermaid: {nos: 40, arestas: 60}
+
+navigator:
+  estados:
+    - {estado: observado, cor: "#d62728", legenda: "observado com evidência"}
+    - {estado: inferido, cor: "#ff7f0e", legenda: "inferido (provável)"}
+    - {estado: hipotese, cor: "#ffdd57", legenda: "hipótese aberta"}
+    - {estado: nao-observado, cor: "#2ca02c", legenda: "não observado com cobertura verificada"}
+    - {estado: lacuna, cor: "#7f7f7f", legenda: "lacuna de telemetria"}
+
+skills:
+  ativacao: {positivos_min: 0.8, captura_max: 0.1}
+
+avaliacao:
+  custo_max: 0.25
+
+handover:
+  nivel: [report, dashboard, codigo, regra]
+  destino: [ir, de, cti, coleta, vuln, backlog, misp]
+  estado: [proposto, entregue, aceito, recusado]
+
+disponibilidade:
+  estados: [disponivel, fallback, degradada, indisponivel, nao-verificada]
+  classes: [dado, ferramenta, dependencia, conhecimento, autorizacao, permissao, runtime]

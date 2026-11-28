@@ -42,3 +42,9 @@ cases/.indice/
 evals/resultados/
 evals/dados/
 evals/local/
+# motor (ADR 0013)
+scripts/motor/.venv/
+cases/*/work/
+cases/*/raw/telemetria/
+cases/*/raw/interno/
+cases/*/artefatos/
