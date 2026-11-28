@@ -48,3 +48,5 @@ cases/*/work/
 cases/*/raw/telemetria/
 cases/*/raw/interno/
 cases/*/artefatos/
+knowledge/cache/
+knowledge/ambiente/

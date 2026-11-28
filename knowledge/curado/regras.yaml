@@ -1,0 +1,62 @@
+# Regras do harness com o nível de força (contratos.md §5). Servido por `kbctl regras`.
+# Texto resumido da spec (§3, §4, §7, §9, §10, §12); a fonte normativa é a spec e o contratos.md.
+# nivel null: a regra não está listada em contratos.md §5 (lacuna de consolidação, a corrigir lá, não aqui).
+verificacao: doc
+fontes:
+  - {url: "docs/specs/th-harness-evolution/contratos.md#5-força-de-cada-regra", lido_em: "2026-11-27"}
+  - {url: "docs/specs/th-harness-evolution.md", lido_em: "2026-11-27"}
+niveis:
+  N0: "bloqueio: a ação não acontece"
+  N1: "dado malformado: recusado na gravação, sem override"
+  N2: "julgamento na gravação: recusado com motivo; --override grava decisao{tipo_decisao: override}"
+  N3: "exigência de conclusão: aviso em caso aberto, erro só ao marcar concluido (override possível)"
+  N4: "aviso: só informa"
+regras:
+  - {id: N0-deny, nivel: N0, texto: "deny de scripts/policy.json", aplica_em: "config nativa + guard.py", fonte: "contratos §5"}
+  - {id: N0-siem-leitura, nivel: N0, texto: "SIEM só leitura: nenhum adaptador expõe escrita", aplica_em: "fonte, motor", fonte: "contratos §5"}
+  - {id: N0-sem-publicacao, nivel: N0, texto: "nenhuma forma de detecção habilitada; sem publicação automática", aplica_em: "detctl", fonte: "contratos §5"}
+  - {id: N0-chave, nivel: N0, texto: "chave nunca lida, citada nem gravada", aplica_em: "config nativa, doctor", fonte: "contratos §5"}
+  - {id: R-A5, nivel: N1, texto: "matriz papel × tipo: cada autor grava só os tipos do seu papel", aplica_em: "ledger", fonte: "contratos §2, §5"}
+  - {id: R-V1, nivel: null, texto: "passo não completo não sustenta observação; parcial(truncado) sustenta só observado (existência)", aplica_em: "check", fonte: "spec §3"}
+  - {id: R-V2, nivel: N2, texto: "vazio sem cobertura verificada é ausência de evidência; não refuta nem sustenta benigno (contenção da negativa)", aplica_em: "cases.py add", fonte: "spec §3, §8"}
+  - {id: R-V3, nivel: null, texto: "vazio com cobertura verificada é não observado no escopo", aplica_em: "check", fonte: "spec §3"}
+  - {id: R-V4, nivel: null, texto: "sem-fonte/sem-campo dão lacuna nao-observavel; adulterada dá telemetria-adulterada", aplica_em: "motor, sonda", fonte: "spec §3"}
+  - {id: R-V5, nivel: N2, texto: "relação causal exige relacao-comprovada com mecanismo; proximidade temporal nunca a sustenta", aplica_em: "cases.py add", fonte: "spec §3"}
+  - {id: R-V6, nivel: N2, texto: "teto de confiança pela base epistêmica (vocabulario ledger.teto_confianca)", aplica_em: "cases.py add", fonte: "spec §3"}
+  - {id: R-V7, nivel: N3, texto: "refutada exige item de refuta_se observado ou predição necessária não observada no escopo", aplica_em: "check", fonte: "spec §3"}
+  - {id: R-V8, nivel: N2, texto: "sustentada exige predições observadas e evidência diagnóstica contra alternativa testada", aplica_em: "cases.py add", fonte: "spec §3"}
+  - {id: R-V9, nivel: N3, texto: "benigno exige evidência benigna afirmativa e ao menos um pivô", aplica_em: "check", fonte: "spec §3"}
+  - {id: R-V10, nivel: N3, texto: "malicioso-confirmado exige confirmação fora do corpus atestada por outro", aplica_em: "check", fonte: "spec §3"}
+  - {id: R-V11, nivel: N3, texto: "inconclusivo e nao-testada levam motivo", aplica_em: "check", fonte: "spec §3"}
+  - {id: R-G1, nivel: N2, texto: "aresta causal exige relacao-comprovada com mecanismo do catálogo de chaves (só chave ativa)", aplica_em: "cases.py add", fonte: "spec §4"}
+  - {id: R-G2, nivel: null, texto: "pista (correlação entre entidades ou temporal) não propaga rastreamento", aplica_em: "motor", fonte: "spec §4"}
+  - {id: R-G3, nivel: null, texto: "recurso requerido e não provido gera lacuna necessario-nao-observado, nunca nó concreto", aplica_em: "motor", fonte: "spec §4"}
+  - {id: R-G4, nivel: null, texto: "Defense Impairment marca a entidade insuficiente(adulterada) a partir do seu timestamp", aplica_em: "motor", fonte: "spec §4"}
+  - {id: R-G5, nivel: N3, texto: "alvo sem cobertura verificada é desconhecido; nao-comprometido exige cobertura e evidência benigna", aplica_em: "check", fonte: "spec §4"}
+  - {id: R-G6, nivel: N3, texto: "escopo fechado de C15 exige as pendências (a)–(e)", aplica_em: "check", fonte: "spec §4"}
+  - {id: R-G7, nivel: N3, texto: "toda frase da narrativa cita nó, aresta ou E-id; verbo causal só sobre relacao-comprovada", aplica_em: "check", fonte: "spec §4"}
+  - {id: R-T1, nivel: null, texto: "contagem, raridade, novidade e desvio sem denominador ou aprendizado saem insuficiente", aplica_em: "motor", fonte: "spec §7"}
+  - {id: R-T2, nivel: null, texto: "entrada parcial(truncado) não sustenta contagem, prevalência, first seen, baseline nem ausência", aplica_em: "motor", fonte: "spec §7"}
+  - {id: R-T3, nivel: null, texto: "precede só acima da tolerância de relógio; entidade compartilhada é correlacao-entidade", aplica_em: "motor", fonte: "spec §7"}
+  - {id: R-T4, nivel: null, texto: "rastreamento só se propaga por mecanismo; pistas são fronteira contada", aplica_em: "motor", fonte: "spec §7"}
+  - {id: R-T5, nivel: null, texto: "sinal opaco sustenta só hipotese até ser reproduzido", aplica_em: "check", fonte: "spec §7"}
+  - {id: R-T6, nivel: null, texto: "o LLM não calcula, não conta, não ordena nem fixa limiar fora da faixa", aplica_em: "motor, técnicas LLM+V", fonte: "spec §7"}
+  - {id: R-T7, nivel: null, texto: "determinismo registrado; parâmetro mudado depois do resultado gera nova execução", aplica_em: "motor", fonte: "spec §7"}
+  - {id: R-X1, nivel: N2, texto: "base de outro caso vale só lá; sobre o caso atual o teto é provavel; origem aberta → provisoria", aplica_em: "cases.py add (recusa) e check (aviso, entre_casos)", fonte: "spec §10"}
+  - {id: R-A1, nivel: N3, texto: "contestação isolada obrigatória para atribuição (N4 nos outros vereditos); mesmo-contexto não conta", aplica_em: "check", fonte: "spec §9, contratos §6.4"}
+  - {id: R-A2, nivel: N3, texto: "hash e lint do pacote de revisão", aplica_em: "check", fonte: "spec §9"}
+  - {id: R-A3, nivel: N3, texto: "objeção do revisor respondida", aplica_em: "check", fonte: "spec §9"}
+  - {id: R-A4, nivel: N4, texto: "correcao que muda veredito ou confiança sem registro novo entre o original e ela", aplica_em: "check", fonte: "spec §9"}
+  - {id: R-A6, nivel: N3, texto: "revisor sem resultado, executor sem passo", aplica_em: "check", fonte: "spec §9"}
+  - {id: G-1, nivel: N3, texto: "afirmação do relatório tem referência (ID do ledger, kb: ou URL)", aplica_em: "check", fonte: "spec §12"}
+  - {id: G-2, nivel: N3, texto: "o ID existe, está vigente e o hash confere", aplica_em: "check", fonte: "spec §12"}
+  - {id: G-3, nivel: N3, texto: "rótulo não passa da confiança citada; Confirmado exige observação; kb: não sustenta sozinho", aplica_em: "check", fonte: "spec §12"}
+  - {id: G-4, nivel: N3, texto: "verbo causal só com relacao-comprovada", aplica_em: "check", fonte: "spec §12"}
+  - {id: G-5, nivel: N3, texto: "negativa só com cobertura verificada; fora disso, ausência de evidência", aplica_em: "check", fonte: "spec §12"}
+  - {id: G-6, nivel: N3, texto: "atribuição só com ACH e duas fontes independentes", aplica_em: "check", fonte: "spec §12"}
+  - {id: G-7, nivel: N3, texto: "contagens batem com as vistas", aplica_em: "check", fonte: "spec §12"}
+  - {id: G-8, nivel: N3, texto: "override citado aparece com ⚠", aplica_em: "check", fonte: "spec §12"}
+  - {id: G-9, nivel: N3, texto: "ICD 203 só com palavra e faixa coerentes", aplica_em: "check", fonte: "spec §12"}
+  - {id: N4-disponibilidade, nivel: N4, texto: "capacidade degradada ou indisponivel avisa e sugere alternativa", aplica_em: "cases.py add linha, status, proximo", fonte: "ADR 0022"}
+  - {id: N4-tlp, nivel: N4, texto: "citar conteúdo de TLP mais restrito num relatório de TLP mais aberto", aplica_em: "check", fonte: "spec §10"}
+  - {id: N4-hipoteses-abertas, nivel: N4, texto: "mais de 3 hipóteses abertas por linha (ciclo.hipoteses_abertas_max)", aplica_em: "check, proximo", fonte: "spec §9"}

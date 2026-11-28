@@ -1,0 +1,103 @@
+# Derivação CTI → hunt por tipo de objeto (ADR 0020; spec §11). Lido por `cases.py backlog derivar` e por
+# `cases.py new --de-abstract`. Placeholders entre chaves: {ator} {ttp} {ttp_nome} {local} {janela} {fontes_dados}
+# {indicador} {cve} {divulgacao}. Requisito de telemetria sai `nao-verificada` até a sonda (C4).
+versao: "1"
+verificacao: doc
+fontes:
+  - {url: "docs/adr/0020-cti-th-backlog-e-handover.md", lido_em: "2026-11-27"}
+  - {url: "docs/specs/th-harness-evolution.md#11-cti--th", lido_em: "2026-11-27"}
+  - {url: "https://www.betaalvereniging.nl/en/safety/tahiti/", lido_em: null}
+objetos:
+  - tipo_objeto: ator
+    forma: pacote
+    capacidade: C1
+    capacidade_derivacao: C4
+    por_ttp: true
+    hipotese: "o comportamento {ttp_nome} ({ttp}), usado por {ator}, ocorreu em {local} na janela {janela}"
+    prediz: ["eventos de {fontes_dados} compatíveis com {ttp} no escopo"]
+    refuta_se: ["cobertura verificada de {fontes_dados} no escopo, sem eventos compatíveis com {ttp}"]
+    semente: "TTPs do perfil curado (kbctl ameaca) ou do campo `usa` do ATT&CK"
+    eei: "que fonte do terreno {local} registra {fontes_dados}, com que retenção?"
+    gatilho_prioridade: ["ator com alvo no setor financeiro BR", "TTP com detecção ausente (gap)", "atividade recente do ator"]
+    candidato_deteccao: "uma por TTP com estratégia de detecção no ATT&CK (kbctl tecnica)"
+    armadilha: "a prioridade ordena, não descarta: toda TTP do pacote vira hipótese"
+    janela: "a da atividade conhecida do ator; sem ela, a retenção disponível"
+  - tipo_objeto: malware
+    forma: pacote
+    capacidade: C1
+    capacidade_derivacao: C4
+    por_ttp: true
+    hipotese: "o comportamento {ttp_nome} ({ttp}) da família {ator} ocorreu em {local} na janela {janela}"
+    prediz: ["eventos de {fontes_dados} compatíveis com {ttp} no escopo"]
+    refuta_se: ["cobertura verificada de {fontes_dados} no escopo, sem eventos compatíveis com {ttp}"]
+    semente: "TTPs do perfil da família (kbctl ameaca) e cartões ligados"
+    eei: "o EDR do terreno {local} registra {fontes_dados}?"
+    gatilho_prioridade: ["família ativa contra bancos no Brasil", "canal-cliente afetado"]
+    candidato_deteccao: "cadeia de comportamento (sequência), não hash"
+    armadilha: "IOC da família envelhece em dias; o comportamento é o que se caça"
+    janela: "a da campanha mais recente da família"
+  - tipo_objeto: campanha
+    forma: hipoteses
+    capacidade: C1
+    por_ttp: true
+    hipotese: "a campanha {ator} executou {ttp_nome} ({ttp}) em {local} dentro da janela da campanha {janela}"
+    prediz: ["eventos de {fontes_dados} compatíveis com {ttp} dentro de {janela}"]
+    refuta_se: ["cobertura verificada de {fontes_dados} em {janela}, sem eventos compatíveis"]
+    semente: "TTPs e infraestrutura do relatório da campanha"
+    eei: "a retenção das fontes cobre {janela}?"
+    gatilho_prioridade: ["campanha contra o setor", "janela dentro da retenção"]
+    candidato_deteccao: "TTP da campanha com detecção ausente"
+    armadilha: "janela fora da retenção vira lacuna, não negativa"
+    janela: "a da campanha (obrigatória)"
+  - tipo_objeto: ioc
+    forma: varredura
+    capacidade: C5
+    por_ttp: false
+    hipotese: "os indicadores de {ator} aparecem nas fontes de {local} na janela {janela}"
+    prediz: ["hit de {indicador} em fonte com visibilidade"]
+    refuta_se: ["sem hit em fonte com cobertura verificada para o tipo de indicador"]
+    semente: "lista de indicadores com validade"
+    eei: "que fonte vê este tipo de indicador (domínio: DNS/proxy; IP: firewall; hash: EDR)?"
+    gatilho_prioridade: ["indicador fresco", "fonte confiável (A–B)", "contexto do setor"]
+    candidato_deteccao: "nenhum (IOC não é detecção durável); vai para lista de bloqueio por handover"
+    armadilha: "IOC vira varredura, não hipótese; sem hit sem cobertura é sem-visibilidade"
+    janela: "a validade do indicador"
+  - tipo_objeto: ttp
+    forma: hipotese
+    capacidade: C1
+    por_ttp: true
+    hipotese: "o comportamento {ttp_nome} ({ttp}) ocorreu em {local} na janela {janela}"
+    prediz: ["eventos de {fontes_dados} compatíveis com {ttp}"]
+    refuta_se: ["cobertura verificada de {fontes_dados}, sem eventos compatíveis"]
+    semente: "a técnica e o cartão de hunting ligado (kbctl cartao)"
+    eei: "o terreno {local} registra {fontes_dados}?"
+    gatilho_prioridade: ["TTP sem detecção", "TTP de ator relevante"]
+    candidato_deteccao: "a própria TTP"
+    armadilha: "hunt sem alternativa benigna testada não sustenta"
+    janela: "a retenção disponível"
+  - tipo_objeto: vulnerabilidade
+    forma: retrohunt
+    capacidade: C1
+    por_ttp: false
+    hipotese: "a vulnerabilidade {cve} foi explorada em {local} antes ou depois da divulgação ({divulgacao})"
+    prediz: ["requisições ou processos compatíveis com a exploração de {cve} a partir de antes de {divulgacao}"]
+    refuta_se: ["cobertura verificada dos ativos vulneráveis desde antes de {divulgacao}, sem sinais de exploração"]
+    semente: "CVE do KEV, ativos expostos (C11) e assinatura pública de exploração"
+    eei: "quais ativos têm a versão vulnerável, e a retenção cobre desde antes da divulgação?"
+    gatilho_prioridade: ["CVE no KEV", "ativo exposto à internet", "exploração ativa relatada"]
+    candidato_deteccao: "regra de exploração e de pós-exploração"
+    armadilha: "começar na data da divulgação perde a exploração 0-day; o retrohunt começa antes"
+    janela: "de antes da divulgação até agora"
+  - tipo_objeto: credencial-vazada
+    forma: hipotese
+    capacidade: C1
+    por_ttp: false
+    hipotese: "as credenciais vazadas de {local} foram usadas na janela {janela}"
+    prediz: ["logon bem-sucedido das contas vazadas de origem nova depois do vazamento"]
+    refuta_se: ["cobertura verificada de autenticação das contas, sem uso de origem nova"]
+    semente: "contas do vazamento ou do stealer log (só contagem fora do caso)"
+    eei: "o IdP e o canal digital registram origem e dispositivo do logon?"
+    gatilho_prioridade: ["conta privilegiada", "senha ainda válida"]
+    candidato_deteccao: "logon de conta vazada de origem nova"
+    armadilha: "trocar a senha sem caçar o uso perde o acesso já obtido"
+    janela: "da data do vazamento até agora"

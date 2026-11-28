@@ -1,0 +1,25 @@
+# Perfil de ameaça (ADR 0009). Derivado do ATT&CK compilado (kb:attack-enterprise:S0455, Metamorfo/Casbaneiro).
+id: casbaneiro
+nome: Casbaneiro (Metamorfo)
+tipo: familia-malware
+aliases: [Metamorfo, Casbaneiro]
+attack_ids: [S0455]
+versao: "1"
+verificacao: doc
+relevancia: "operado por grupo de cibercrime brasileiro desde 2018; mira bancos e serviços de cripto no Brasil e no México"
+fronteira: [canal-cliente, interna]
+resumo: "Trojan bancário latino-americano. Entra por anexo, roda via msiexec, mshta ou script (VBS/JS), carrega DLL por side-loading em executável legítimo assinado, captura teclado e janelas falsas sobre o site do banco, troca dado transmitido (por exemplo endereço de carteira no clipboard) e fala com C2 por porta não padrão e dead drop."
+ttps: [T1566.001, T1204.002, T1218.007, T1218.005, T1059.003, T1059.005, T1059.007, T1574.001, T1055.001, T1553.002, T1027.002, T1027.013, T1140, T1497, T1564.003, T1547.001, T1112, T1685, T1518.001, T1057, T1010, T1056.001, T1056.002, T1113, T1115, T1119, T1565.002, T1102.001, T1102.003, T1071.001, T1095, T1571, T1573.001, T1573.002, T1041, T1070.004]
+observaveis:
+  - "msiexec.exe ou mshta.exe filho de cliente de e-mail ou de explorer.exe após abrir anexo (processo.pai_nome, processo.linha_comando) (T1218.007, T1218.005)"
+  - "executável legítimo assinado rodando fora do caminho padrão e carregando DLL não assinada do mesmo diretório (image_load) (T1574.001)"
+  - "janela sobreposta ao navegador quando o título indica banco; captura de tela e teclado pelo mesmo processo (T1056.002, T1113)"
+  - "processo lendo e reescrevendo o clipboard em sequência curta (troca de endereço de carteira) (T1115, T1565.002)"
+  - "conexão de saída a porta não padrão a partir de binário em AppData (dst_porta, processo.caminho) (T1571, T1095)"
+cartoes: [trojan-bancario-br, persistencia-servico-tarefa-runkey, beaconing-c2]
+fontes:
+  - {url: "https://attack.mitre.org/software/S0455/", lido_em: "2026-11-27", via: "kb:attack-enterprise:S0455@2026-11-04"}
+referencias_citadas_pelo_attack:
+  - "https://www.welivesecurity.com/2019/10/03/casbaneiro-trojan-dangerous-cooking/"
+  - "https://medium.com/@chenerlich/the-avast-abuser-metamorfo-banking-malware-hides-by-abusing-avast-executable-ac9b8b392767"
+revisar_em: "2027-05-27"

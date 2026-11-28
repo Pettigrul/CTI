@@ -1,0 +1,24 @@
+# Perfil de ameaça (ADR 0009). Derivado do ATT&CK compilado (kb:attack-enterprise:S0373, Astaroth/Guildma).
+id: astaroth
+nome: Astaroth (Guildma)
+tipo: familia-malware
+aliases: [Astaroth, Guildma]
+attack_ids: [S0373]
+versao: "1"
+verificacao: doc
+relevancia: "trojan e infostealer com histórico de campanhas contra empresas e usuários no Brasil; uso pesado de binários do sistema (LOLBins)"
+fronteira: [interna, canal-cliente]
+resumo: "Cadeia quase toda com binários do Windows: anexo com atalho ou script, cmd/WMIC com linha ofuscada, download por ferramenta do sistema, execução via regsvr32, CHM ou XSL, injeção por process hollowing, dados escondidos em ADS do NTFS e C2 resolvido por dead drop e DGA."
+ttps: [T1566.001, T1204.002, T1059.003, T1059.005, T1059.007, T1047, T1027.010, T1027.002, T1027.013, T1140, T1105, T1218.010, T1218.001, T1220, T1055.012, T1574.001, T1129, T1564.003, T1564.004, T1497.001, T1518.001, T1547.001, T1547.009, T1056.001, T1115, T1552, T1555, T1074.001, T1132.001, T1102.001, T1568.002, T1041]
+observaveis:
+  - "wmic.exe ou cmd.exe com linha de comando ofuscada (variáveis e concatenação) filho de wscript/cscript ou de atalho .lnk (T1047, T1027.010)"
+  - "binário do sistema baixando arquivo de URL externa (processo.nome de LOLBin; url) seguido de regsvr32.exe, hh.exe ou wmic com /format: XSL (T1105, T1218.010, T1218.001, T1220)"
+  - "processo legítimo com imagem em memória diferente do disco (process hollowing; remote_thread, process_access) (T1055.012)"
+  - "gravação em fluxo alternativo NTFS (arquivo.caminho com ':' depois do nome) (T1564.004)"
+cartoes: [trojan-bancario-br, powershell-abuso, persistencia-servico-tarefa-runkey]
+fontes:
+  - {url: "https://attack.mitre.org/software/S0373/", lido_em: "2026-11-27", via: "kb:attack-enterprise:S0373@2026-11-04"}
+referencias_citadas_pelo_attack:
+  - "https://www.cybereason.com/blog/information-stealing-malware-targeting-brazil-full-research"
+  - "https://securelist.com/the-tetrade-brazilian-banking-malware/97779/"
+revisar_em: "2027-05-27"

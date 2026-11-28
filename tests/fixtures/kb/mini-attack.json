@@ -1,0 +1,220 @@
+{
+ "type": "bundle",
+ "id": "bundle--1",
+ "objects": [
+  {
+   "type": "marking-definition",
+   "id": "marking-definition--x",
+   "definition_type": "statement",
+   "definition": {
+    "statement": "Copyright fixture."
+   }
+  },
+  {
+   "type": "x-mitre-matrix",
+   "id": "x-mitre-matrix--1",
+   "tactic_refs": [
+    "x-mitre-tactic--1"
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "enterprise-attack"
+    }
+   ]
+  },
+  {
+   "type": "x-mitre-tactic",
+   "id": "x-mitre-tactic--1",
+   "name": "Execution",
+   "x_mitre_shortname": "execution",
+   "description": "Run code.",
+   "modified": "2026-01-01T00:00:00Z",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "TA0002",
+     "url": "u"
+    }
+   ]
+  },
+  {
+   "type": "attack-pattern",
+   "id": "attack-pattern--1",
+   "name": "Velha",
+   "modified": "2026-01-02T00:00:00Z",
+   "description": "Desc (Citation: X) [link](http://x) primeira.\n\nSegunda.",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T9001",
+     "url": "https://attack.mitre.org/techniques/T9001"
+    }
+   ],
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "execution"
+    }
+   ],
+   "x_mitre_platforms": [
+    "Windows"
+   ],
+   "revoked": true
+  },
+  {
+   "type": "attack-pattern",
+   "id": "attack-pattern--2",
+   "name": "Nova",
+   "modified": "2026-01-02T00:00:00Z",
+   "description": "Desc (Citation: X) [link](http://x) primeira.\n\nSegunda.",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T9002",
+     "url": "https://attack.mitre.org/techniques/T9002"
+    }
+   ],
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "execution"
+    }
+   ],
+   "x_mitre_platforms": [
+    "Windows"
+   ]
+  },
+  {
+   "type": "attack-pattern",
+   "id": "attack-pattern--3",
+   "name": "Sub",
+   "modified": "2026-01-02T00:00:00Z",
+   "description": "Desc (Citation: X) [link](http://x) primeira.\n\nSegunda.",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T9002.001",
+     "url": "https://attack.mitre.org/techniques/T9002.001"
+    }
+   ],
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "execution"
+    }
+   ],
+   "x_mitre_platforms": [
+    "Windows"
+   ]
+  },
+  {
+   "type": "relationship",
+   "id": "relationship--1",
+   "relationship_type": "revoked-by",
+   "source_ref": "attack-pattern--1",
+   "target_ref": "attack-pattern--2"
+  },
+  {
+   "type": "relationship",
+   "id": "relationship--2",
+   "relationship_type": "subtechnique-of",
+   "source_ref": "attack-pattern--3",
+   "target_ref": "attack-pattern--2"
+  },
+  {
+   "type": "x-mitre-data-component",
+   "id": "x-mitre-data-component--1",
+   "name": "Process Creation",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "DC0032"
+    }
+   ]
+  },
+  {
+   "type": "x-mitre-analytic",
+   "id": "x-mitre-analytic--1",
+   "name": "A",
+   "description": "Detecta processo.",
+   "x_mitre_platforms": [
+    "Windows"
+   ],
+   "x_mitre_log_source_references": [
+    {
+     "x_mitre_data_component_ref": "x-mitre-data-component--1",
+     "name": "WinEventLog:Security",
+     "channel": "EventCode=4688"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "AN9001"
+    }
+   ]
+  },
+  {
+   "type": "x-mitre-detection-strategy",
+   "id": "x-mitre-detection-strategy--1",
+   "name": "Det",
+   "x_mitre_analytic_refs": [
+    "x-mitre-analytic--1"
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "DET9001"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "id": "relationship--3",
+   "relationship_type": "detects",
+   "source_ref": "x-mitre-detection-strategy--1",
+   "target_ref": "attack-pattern--2"
+  },
+  {
+   "type": "malware",
+   "id": "malware--1",
+   "name": "FixtureBanker",
+   "x_mitre_aliases": [
+    "FixtureBanker",
+    "FB"
+   ],
+   "description": "Trojan banc\u00e1rio de teste.",
+   "modified": "2026-01-03T00:00:00Z",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "S9001",
+     "url": "u"
+    },
+    {
+     "source_name": "Relato",
+     "url": "https://example.org/r"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "id": "relationship--4",
+   "relationship_type": "uses",
+   "source_ref": "malware--1",
+   "target_ref": "attack-pattern--2"
+  },
+  {
+   "type": "course-of-action",
+   "id": "course-of-action--1",
+   "name": "M",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "M9001"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+Conhecimento compilado de terceiros (knowledge/catalogo/). Gerado por `kbctl kb build`.
+Cada fonte fica num arquivo próprio; licenças GPL e ELv2 nunca dividem arquivo.
+
+- MITRE ATT&CK Enterprise (STIX 2.0, mitre/cti) (attack-enterprise): LicenseRef-MITRE-ATTACK; https://attack.mitre.org/
+  Copyright 2015-2026, The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation.
+- MITRE ATT&CK Mobile (STIX 2.0, mitre/cti) (attack-mobile): LicenseRef-MITRE-ATTACK; https://attack.mitre.org/
+  Copyright 2015-2026, The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation.
+- osint-agent-skills (base de método OSINT; índice de documentos) (osint-agent-skills): MIT; https://github.com/frangelbarrera/osint-agent-skills
+

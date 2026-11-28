@@ -1,0 +1,26 @@
+# Perfil de ameaça (ADR 0009). Derivado do ATT&CK compilado (kb:attack-enterprise:S1122 Mispadu e G1026 Malteiro).
+id: mispadu-malteiro
+nome: Mispadu (operado por Malteiro)
+tipo: familia-malware-e-grupo
+aliases: [Mispadu, URSA, Malteiro]
+attack_ids: [S1122, G1026]
+versao: "1"
+verificacao: doc
+relevancia: "trojan bancário em Delphi vendido como MaaS pelo grupo Malteiro, provavelmente baseado no Brasil; vítimas no Brasil e no México"
+fronteira: [canal-cliente, interna]
+resumo: "Distribuído por link ou anexo (inclusive anúncio falso), roda VBS e instala via msiexec ou rundll32, checa idioma e ambiente antes de agir, injeta em processo, instala extensão de navegador, captura teclado, tela e janelas falsas e rouba credenciais de navegador e de cofres de senha. Malteiro tem roubo financeiro (T1657) no ATT&CK."
+ttps: [T1566.001, T1566.002, T1204.002, T1059.005, T1218.007, T1218.011, T1614.001, T1497.001, T1518.001, T1027.013, T1140, T1055, T1055.001, T1547.001, T1176.001, T1217, T1056.001, T1056.002, T1113, T1115, T1555, T1555.003, T1573.002, T1041, T1657]
+observaveis:
+  - "wscript.exe executando VBS de Downloads ou Temp seguido de msiexec.exe ou rundll32.exe com DLL em diretório de usuário (T1059.005, T1218.007, T1218.011)"
+  - "consulta ao idioma ou à localidade do sistema antes da instalação; amostra que sai em sandbox fora de pt-BR/es-MX (T1614.001, T1497.001)"
+  - "extensão de navegador instalada fora da loja (arquivo.caminho em perfil do navegador; registro de política de extensão) (T1176.001)"
+  - "processo não-navegador lendo Login Data e Cookies dos perfis de navegador (T1555.003)"
+cartoes: [trojan-bancario-br, phishing-de-marca]
+fontes:
+  - {url: "https://attack.mitre.org/software/S1122/", lido_em: "2026-11-27", via: "kb:attack-enterprise:S1122@2026-11-04"}
+  - {url: "https://attack.mitre.org/groups/G1026/", lido_em: "2026-11-27", via: "kb:attack-enterprise:G1026@2026-11-04"}
+referencias_citadas_pelo_attack:
+  - "https://www.welivesecurity.com/2019/11/19/mispadu-advertisement-discounted-unhappy-meal/"
+  - "https://blog.scilabs.mx/en/cyber-threat-profile-malteiro/"
+  - "https://blog.scilabs.mx/en/evolution-of-banking-trojan-ursa-mispadu/"
+revisar_em: "2027-05-27"

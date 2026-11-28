@@ -1,0 +1,32 @@
+# Papéis (ADR 0019, contratos §6.13; spec §9). `entidade` é o papel_entidade do índice entre casos
+# (cases/.indice/entidades.jsonl). A seção `subagente` (papéis de subagente, ADR 0017) é de outra entrega e
+# entra neste mesmo arquivo, sem mudar `entidade`.
+versao: "1"
+verificacao: doc
+fontes:
+  - {url: "docs/specs/th-harness-evolution.md#entre-casos", lido_em: "2026-11-27"}
+  - {url: "docs/adr/0019-indice-entre-casos.md", lido_em: "2026-11-27"}
+entidade:
+  ordem: [ativo-proprio, adversaria, vitima, terceiro, desconhecido]
+  papeis:
+    - id: ativo-proprio
+      texto: "ativo do banco: domínio, IP, host ou conta do inventário ou da base de autorização do caso"
+      origem: "knowledge/ambiente/inventario.yaml (fora do git) ou domínio citado em base_autorizacao"
+      regra: "prevalece sobre a avaliação; separado das correspondências de ameaça em `relacionados`"
+    - id: adversaria
+      texto: "infraestrutura ou conta controlada pelo adversário"
+      origem: "afirmação sobre a entidade com avaliacao maliciosa ou suspeita"
+    - id: vitima
+      texto: "entidade afetada (cliente, funcionário, host comprometido) que não é infraestrutura adversária"
+      origem: "afirmação com papel_entidade: vitima explícito"
+    - id: terceiro
+      texto: "entidade legítima de terceiro (CDN, provedor, serviço de nuvem) sem papel adversário"
+      origem: "afirmação com avaliacao benigna ou papel_entidade: terceiro"
+    - id: desconhecido
+      texto: "sem inventário nem afirmação que diga o papel"
+      origem: "padrão"
+  avaliacao_para_papel:
+    maliciosa: adversaria
+    suspeita: adversaria
+    benigna: terceiro
+    indeterminada: desconhecido

@@ -1,0 +1,27 @@
+# Perfil de ameaça (ADR 0009). Conteúdo derivado do ATT&CK compilado (kb:attack-enterprise:S0531) e das
+# referências que ele cita; os observáveis são consequência direta das técnicas listadas, não de IOC.
+id: grandoreiro
+nome: Grandoreiro
+tipo: familia-malware
+aliases: []
+attack_ids: [S0531]
+versao: "1"
+verificacao: doc
+relevancia: "trojan bancário em Delphi, MaaS, com vítimas confirmadas no Brasil; mira cliente de internet banking"
+fronteira: [canal-cliente, interna]
+resumo: "Trojan bancário (Delphi, desde 2016, MaaS). Chega por link malicioso ou drive-by, instala via msiexec, persiste em Run key ou atalho, infla o binário (padding) para fugir de sandbox e varredura, sequestra a sessão do navegador e rouba cookie e credencial, e resolve o C2 por dead drop e DGA."
+ttps: [T1189, T1566.002, T1204.001, T1204.002, T1218.007, T1027.001, T1027.011, T1027.013, T1140, T1497.001, T1547.001, T1547.009, T1548.002, T1112, T1685, T1686, T1518.001, T1057, T1010, T1056.001, T1115, T1185, T1539, T1555.003, T1176.001, T1102.001, T1102.002, T1568.002, T1071.001, T1573.002, T1041, T1070.004]
+observaveis:
+  - "msiexec.exe instalando pacote baixado (processo.linha_comando com /i e URL ou caminho de usuário) logo após clique em link (T1218.007, T1204.001)"
+  - "executável recém-gravado em diretório de usuário com tamanho anômalo por padding (arquivo.caminho em AppData; tamanho em centenas de MB) (T1027.001)"
+  - "valor Run/RunOnce ou atalho na pasta Startup apontando para binário em AppData (registro.chave, arquivo.caminho) (T1547.001, T1547.009)"
+  - "processo não-navegador acessando banco de credenciais ou cookies do navegador (arquivo.caminho em perfis do Chrome/Edge/Firefox) (T1555.003, T1539)"
+  - "consultas DNS a muitos domínios gerados e acesso a serviço web legítimo usado como dead drop antes do C2 (dominio, url) (T1568.002, T1102.001)"
+  - "alteração de firewall ou de ferramenta de segurança no endpoint pouco antes da conexão de saída (T1686, T1685)"
+cartoes: [trojan-bancario-br, persistencia-servico-tarefa-runkey, beaconing-c2, phishing-de-marca]
+fontes:
+  - {url: "https://attack.mitre.org/software/S0531/", lido_em: "2026-11-27", via: "kb:attack-enterprise:S0531@2026-11-04"}
+referencias_citadas_pelo_attack:
+  - "https://www.welivesecurity.com/2020/04/28/grandoreiro-how-engorged-can-exe-get/"
+  - "https://securelist.com/the-tetrade-brazilian-banking-malware/97779/"
+revisar_em: "2027-05-27"

@@ -1,0 +1,3 @@
+MITRE ATT&CK Mobile (STIX 2.0, mitre/cti)
+Copyright 2015-2026, The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation.
+Termos: https://attack.mitre.org/resources/legal-and-branding/terms-of-use/

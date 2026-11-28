@@ -1,0 +1,16 @@
+# Fonte do bloco de índice de conhecimento do AGENTS.md (ADR 0009; spec §10). Renderizado por
+# cti.kb.indice_texto() (o sync-agents.py insere o bloco). Limite: 1,5 KB renderizado (NF-15).
+titulo: "Conhecimento (kbctl, offline)"
+intro: "Consulte antes de escrever consulta, citar técnica ou campo. `kb:` é link, não evidência."
+entradas:
+  - {cmd: "kbctl tecnica <T>", para: "ATT&CK: tática, detecção, fontes de dados; revogada → canônica"}
+  - {cmd: "kbctl fase <tática>", para: "técnicas de uma tática"}
+  - {cmd: "kbctl campos <fonte> --validar <campo>", para: "campo existe na fonte? (antes de gerar consulta)"}
+  - {cmd: "kbctl chave <id>", para: "chave de correlação; só `ativa` sustenta aresta causal (R-G1)"}
+  - {cmd: "kbctl cartao <nome>", para: "cartão de hunting: hipóteses, observáveis, benignos, lacunas"}
+  - {cmd: "kbctl ameaca <nome>", para: "perfil de ameaça (trojans bancários BR) e ATT&CK"}
+  - {cmd: "kbctl analitica <id> | exemplos <id>", para: "técnica analítica, receitas e exemplos"}
+  - {cmd: "kbctl capacidade <Cn>", para: "skills e técnicas que servem a C1–C15"}
+  - {cmd: "kbctl regras [R-xx]", para: "regras com nível N0–N4"}
+  - {cmd: "kbctl termo <termo> | lol <bin> | estado", para: "glossário, LOLBAS/GTFOBins, o que está compilado"}
+cartoes: [password-spray-credential-stuffing, mfa-fatigue, powershell-abuso, lsass-dump, movimento-lateral, persistencia-servico-tarefa-runkey, kerberoasting, beaconing-c2, tunelamento-dns, exfiltracao-http-cloud, conta-privilegiada-cloud, trojan-bancario-br, phishing-de-marca]

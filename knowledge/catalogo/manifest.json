@@ -1,0 +1,59 @@
+{
+ "fontes": {
+  "attack-enterprise": {
+   "arquivo": "attack/enterprise.jsonl",
+   "classe": "attack",
+   "data_origem": "2026-11-04",
+   "descartes": {
+    "nao-compilado:course-of-action": 268
+   },
+   "licenca": "LicenseRef-MITRE-ATTACK",
+   "origem_sha256": "1622b6bac9db1696af81a7c87419fd8847161ce6f3a500337854300684acd26b",
+   "por_tipo": {
+    "campanha": 57,
+    "grupo": 193,
+    "software": 845,
+    "tatica": 15,
+    "tecnica": 867
+   },
+   "registros": 1977,
+   "sha256": "7836299ab55bf6a03343e0468260d596a7321233e5cd60c76977153ece200fb0",
+   "versao": "2026-11-04"
+  },
+  "attack-mobile": {
+   "arquivo": "attack/mobile.jsonl",
+   "classe": "attack",
+   "data_origem": "2026-11-03",
+   "descartes": {
+    "nao-compilado:course-of-action": 15
+   },
+   "licenca": "LicenseRef-MITRE-ATTACK",
+   "origem_sha256": "8e08890d3df8d26a94b5a3083d3526b744d80b2f2d94dd9fdbb2b21ba71ac155",
+   "por_tipo": {
+    "campanha": 3,
+    "grupo": 22,
+    "software": 130,
+    "tatica": 14,
+    "tecnica": 190
+   },
+   "registros": 359,
+   "sha256": "d3d43aa159b6d8426671b6c409d8abce66efbc18ba7c90b6bd443daca33375e2",
+   "versao": "2026-11-03"
+  },
+  "osint-agent-skills": {
+   "arquivo": "metodo/osint-agent-skills.jsonl",
+   "classe": "metodo",
+   "data_origem": null,
+   "descartes": {},
+   "licenca": "MIT",
+   "origem_sha256": "90a9b97ced0d0d2a2554531853520d98353b182bfa92d0f359668bb3b221cda6",
+   "por_tipo": {
+    "documento": 44
+   },
+   "registros": 44,
+   "sha256": "dfd55ac31c1e51d34cab91cdc9c354276c2c6ff8e80819d466c482a46ae0680a",
+   "versao": "1.6.0"
+  }
+ },
+ "formato": 1
+}

@@ -1,0 +1,65 @@
+# Pins das fontes compiladas em knowledge/catalogo/ (ADR 0009). Editado à mão; mudança só por commit.
+# Cada fonte: um arquivo (GPL e ELv2 nunca juntos), licença SPDX, URL, origem local e, quando houver, o
+# sha256 da origem usada no último build (o pin). `kbctl kb fetch` mostra o download; `kb build` é offline.
+# versao "auto": derivada da origem (data de modificação mais recente no STIX; `version` do package.json).
+fontes:
+  - id: attack-enterprise
+    nome: MITRE ATT&CK Enterprise (STIX 2.0, mitre/cti)
+    classe: attack
+    arquivo: attack/enterprise.jsonl
+    compilador: attack-stix
+    licenca: LicenseRef-MITRE-ATTACK
+    termos: "https://attack.mitre.org/resources/legal-and-branding/terms-of-use/"
+    url: "https://attack.mitre.org/"
+    fetch: "https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json"
+    origem_local:
+      - knowledge/cache/attack-enterprise/enterprise-attack.json
+    sha256_origem: "1622b6bac9db1696af81a7c87419fd8847161ce6f3a500337854300684acd26b"
+    versao: auto
+    observacao: "o bundle do mitre/cti não traz o número da versão do ATT&CK; a versão é a data de modificação mais recente. A spec cita v20.1: conferir na página de releases antes de afirmar o número."
+  - id: attack-mobile
+    nome: MITRE ATT&CK Mobile (STIX 2.0, mitre/cti)
+    classe: attack
+    arquivo: attack/mobile.jsonl
+    compilador: attack-stix
+    licenca: LicenseRef-MITRE-ATTACK
+    termos: "https://attack.mitre.org/resources/legal-and-branding/terms-of-use/"
+    url: "https://attack.mitre.org/"
+    fetch: "https://raw.githubusercontent.com/mitre/cti/master/mobile-attack/mobile-attack.json"
+    origem_local:
+      - knowledge/cache/attack-mobile/mobile-attack.json
+    sha256_origem: "8e08890d3df8d26a94b5a3083d3526b744d80b2f2d94dd9fdbb2b21ba71ac155"
+    versao: auto
+  - id: osint-agent-skills
+    nome: osint-agent-skills (base de método OSINT; índice de documentos)
+    classe: metodo
+    arquivo: metodo/osint-agent-skills.jsonl
+    compilador: markdown
+    licenca: MIT
+    arquivo_licenca: vendor/osint-agent-skills/LICENSE
+    url: "https://github.com/frangelbarrera/osint-agent-skills"
+    origem_local:
+      - vendor/osint-agent-skills/knowledge
+    versao: auto
+  - id: lolbas
+    nome: LOLBAS (Living Off The Land Binaries, Scripts and Libraries)
+    classe: lol
+    arquivo: lol/lolbas.jsonl
+    compilador: lolbas-json
+    licenca: GPL-3.0-only
+    url: "https://lolbas-project.github.io/"
+    fetch: "https://lolbas-project.github.io/api/lolbas.json"
+    origem_local:
+      - knowledge/cache/lolbas/lolbas.json
+    versao: auto
+  - id: gtfobins
+    nome: GTFOBins
+    classe: lol
+    arquivo: lol/gtfobins.jsonl
+    compilador: gtfobins-json
+    licenca: GPL-3.0-only
+    url: "https://gtfobins.github.io/"
+    fetch: "https://gtfobins.github.io/api.json"
+    origem_local:
+      - knowledge/cache/gtfobins/api.json
+    versao: auto
