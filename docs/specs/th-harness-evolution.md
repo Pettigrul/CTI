@@ -254,7 +254,7 @@ Decisão: [Ciclo investigativo adaptativo: hipóteses, pivôs, refinamento e par
 - **Pivô:** `passo.pai` + `pivo{chave, alvo, motivado_por (E|A|D)}`. Classes: entidade, tempo, fonte, infraestrutura e mecanismo. Pivô fora da base de autorização → `ask` → `decisao`.
 - **ACH:** o código monta a matriz e ordena por menos inconsistências. É obrigatória na atribuição a ator.
 - **Key Assumptions Check:** antes do julgamento ICD 203.
-- **Contestação:** independente, até 3 rodadas, antes de veredito que não seja `inconclusivo`.
+- **Contestação:** independente, até 3 rodadas, antes de veredito que não seja `inconclusivo`. Obrigatória ao concluir só onde o ADR 0018 exige (R-A1); nos demais vereditos, sugerida.
 - **Refinamento:** `refina: P-…` + `mudou{o_que, por_que}`. Replanejamento por `decisao`/`transicao`; reformulação = hipótese nova com `deriva_de`.
 - **Parada:**
   - suficiência da capacidade + R-V7 a R-V10;
@@ -270,7 +270,42 @@ Decisão: [Ciclo investigativo adaptativo: hipóteses, pivôs, refinamento e par
 
 ### Agentes
 
-_Pendente: [Arquitetura de agentes: especialização, paralelismo, autocrítica e validação independente](https://github.com/Pettigrul/CTI/issues/19)._
+Decisão: [Arquitetura de agentes: especialização, paralelismo, autocrítica e validação independente](https://github.com/Pettigrul/CTI/issues/19), [ADR 0017](../adr/0017-agente-unico-com-revisao-isolada.md).
+
+**Contrato.**
+- **Topologia:** agente único (investigador) com executor determinístico e ledger. O especialista é a autoridade final.
+- **Papéis de subagente** (dado em `knowledge/curado/papeis.yaml`: tipos graváveis, tools, entrada):
+  - `executor` roda passos já gravados e grava só por autocaptura;
+  - `contestador`, `verificador` e `revisor-deteccao` gravam `artefato` e `afirmacao` de revisão.
+  - Paralelismo, nesta ordem: lote no código → tool calls paralelas → executor (≥ 3 passos independentes). Nunca em pivô, ACH, veredito ou narrativa.
+- **Pacote:** `cases.py pacote --papel` gera JSON canônico gravado como `artefato` antes da revisão. Leva tese, hipóteses, evidências citadas e trechos de bruto como dado não confiável. Exclui `case.md`, diário, relatório, conversa, `julgamento` e a `confianca` do investigador.
+- **Execução:**
+  - `cases.py revisar` abre o runtime em headless sem tools de coleta (`claude -p`, `codex exec -s read-only` sem MCP, `pi -p --tools read`, `agy -p`) e valida a saída contra um schema;
+  - fallback: subagente nativo restrito (Claude Code, agy) ou sessão nova (`sequencial-limpo`);
+  - `performer.contexto ∈ {isolado, sequencial-limpo, mesmo-contexto}`.
+- **Modelo:** outro modelo do mesmo provedor, quando houver. Provedor novo pede `ask` e fica registrado. `performer` leva `runtime`, `modelo` e `familia`.
+- **Revisão:** `afirmacao{revisa, julgamento ∈ {aceita, rebaixa, sem-suporte, objeta(tipo)}, entrada, confianca_propria}`.
+  - O revisor nunca grava `correcao`.
+  - O investigador responde por passo com `motivado_por`, por `correcao` ou por `decisao`.
+  - Objeção grave após 3 rodadas → `escalar`.
+- **Identidade e orçamento:** `autor` canônico (`agente:<papel>[#n]`, `especialista:<id>`, `ferramenta:<nome>`); `performer` em `resultado` e revisões. O passo reserva o orçamento sob lock. `orcamento.caso`, `simultaneos: 4` e `rodadas_contestacao: 3`; passar do teto exige `decisao`.
+- **Segurança:** subagente com coleta herda o deny e o hook, e não recebe tools com `ask` ou `require_args`. Revisor sem coleta por construção. Saída de subagente é dado; só os campos do schema entram.
+- **Regras R-A1 a R-A6** (aviso em caso aberto, erro ao concluir com override):
+  - R-A1: contestação isolada obrigatória para atribuição, `malicioso-confirmado` e escopo C15; aviso nos outros vereditos;
+  - R-A2: hash e lint do pacote;
+  - R-A3: objeção respondida;
+  - R-A4: mudança sem registro novo vira aviso;
+  - R-A5: matriz papel × tipo;
+  - R-A6: revisor sem `resultado`, executor sem `passo`.
+
+**Aceite (Etapa D).**
+- `cases.py revisar` roda nos 4 runtimes ou declara `indisponivel(runtime)` no `doctor`. O hash da entrada e o da saída conferem.
+- Um pacote com `julgamento` ou `confianca` plantados é recusado pelo lint.
+- Um veredito com objeção sem resposta falha ao concluir e passa com override.
+- Uma atribuição sem rodada isolada falha ao concluir; um veredito `refutada` sem rodada só avisa.
+- Um contestador que tenta chamar tool MCP não consegue, e o smoke test registra isso por runtime.
+- Um lote de 3 executores sobre a mesma linha grava sem colisão, com `autor` distinto e cadeia íntegra.
+- Mudar a confiança sem registro novo gera o aviso R-A4.
 
 ### Modo leve e modo completo
 
