@@ -1,0 +1,28 @@
+# Windows Security: eventos em que a conta do evento é a TargetUserName (4624, 4768, 4769).
+fonte: winsec
+versao: "1.0"
+relogio: {campos: ["@timestamp"], tz_padrao: UTC}
+classificacao:
+  - quando: {winlog.event_id: 4624}
+    classe: autenticacao
+    acao: logon
+    resultado: sucesso
+  - quando: {winlog.event_id: 4768}
+    classe: autenticacao
+    acao: tgt
+    resultado: sucesso
+  - quando: {winlog.event_id: 4769}
+    classe: autenticacao
+    acao: tgs
+    resultado: sucesso
+campos:
+  host: [winlog.computer_name]
+  usuario: [winlog.event_data.TargetUserName]
+  dominio_ad: [winlog.event_data.TargetDomainName]
+  sessao: [winlog.event_data.TargetLogonId]
+  logon_tipo: [winlog.event_data.LogonType]
+  src_ip: [winlog.event_data.IpAddress]
+entidades:
+  - {tipo: host, papel: observador, campo: host}
+  - {tipo: usuario, papel: principal, campo: usuario}
+  - {tipo: ip, papel: origem, campo: src_ip}

@@ -1,0 +1,3 @@
+{"c-ip": "192.0.2.15", "cs-bytes": 5120, "cs-host": "cdn-update.example", "cs-method": "CONNECT", "cs-uri": "cdn-update.example:443", "cs-username": "ana.souza", "sc-status": 200, "time": "2026-11-20 07:00:05"}
+{"c-ip": "192.0.2.15", "cs-bytes": 2048, "cs-host": "oneclient.vendor.example", "cs-method": "CONNECT", "cs-uri": "oneclient.vendor.example:443", "cs-username": "ana.souza", "sc-status": 200, "time": "2026-11-20 07:00:05"}
+{"c-ip": "192.0.2.40", "cs-bytes": 48211533, "cs-host": "files-drop.example", "cs-method": "POST", "cs-uri": "https://files-drop.example/upload", "cs-username": "-", "sc-status": 200, "time": "2026-11-20 07:25:00"}

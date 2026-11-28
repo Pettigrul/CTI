@@ -1,0 +1,456 @@
+# Catálogo de chaves de correlação (spec §4, ADR 0007; issues 36 e 37). Dado versionado, não código.
+# Lido por `cti.reconstrucao.chaves` e pela técnica `correlacao.mecanismo`. Subconjunto de YAML do miniyaml.
+#
+# Cada chave liga um evento `de` a um evento `para` pelo valor de `campo` e gera a aresta `rel` entre o
+# `nodo` de cada lado.
+#   estado      ativa (gera a `base` declarada) | candidata (a provar em fixture: só gera pista
+#               `correlacao-entidade`, com `rel` causal rebaixado a `relacionado` e guardado em `rel_proposta`)
+#   base        o que a chave sustenta quando ativa: relacao-comprovada (mecanismo) ou uma correlação
+#   escopo      host (o valor só vale dentro do mesmo host; LogonId também no mesmo boot) | global
+#   validade    de_antes_de_para (Δ = t_para - t_de >= -tolerancia_s; vence o `de` mais recente)
+#               janela (-tolerancia_s <= Δ <= janela_s; vence o mais próximo)
+#               janela_simetrica (|Δ| <= janela_s) | mesmo_registro (o próprio registro liga os dois lados)
+#   campo       lista de tokens; cada token é um nome normalizado de `cti/evento.py` CAMPOS ou
+#               "nativo:<caminho>[|<caminho>...]" quando a camada fina ainda não tem o campo. Lista = chave
+#               composta. Valor lista no evento = vários valores.
+#   numerico    tokens comparados como inteiro (aceita 0x hexadecimal e decimal, como o ProcessId do 4648)
+#   nodo        o nó de cada lado: {tipo, campo}; tipo `evento` usa o próprio ev_ref
+#   sentinelas  valores que nunca casam (contados em `podados.sentinela`), além de `evento.SENTINELAS`
+#   caminhos    caminho por plataforma (UDM, Datadog); `estado: nao-verificado` até haver cassete (P-37.4)
+versao: "1.0"
+
+chaves:
+  - id: ProcessGuid
+    mecanismo: ProcessGuid
+    estado: ativa
+    rel: originou
+    base: relacao-comprovada
+    escopo: host
+    validade: de_antes_de_para
+    tolerancia_s: 1
+    prova: o processo de origem criou o processo de destino (GUID único por host, imune a reúso de PID)
+    gera: Sysmon EID 1 no endpoint
+    de:
+      filtro: {classe: processo, acao: process_start}
+      campo: [processo.guid]
+      nodo: {tipo: processo, campo: processo.guid}
+    para:
+      filtro: {classe: processo, acao: process_start}
+      campo: [processo.pai_guid]
+      nodo: {tipo: processo, campo: processo.guid}
+    sentinelas: ["{00000000-0000-0000-0000-000000000000}"]
+    caminhos: {udm: principal.process.product_specific_process_id, datadog: "@Event.EventData.Data.ParentProcessGuid", estado: nao-verificado}
+
+  - id: ProcessGuid-rede
+    mecanismo: ProcessGuid
+    estado: ativa
+    rel: conectou-a
+    base: relacao-comprovada
+    escopo: host
+    validade: de_antes_de_para
+    tolerancia_s: 1
+    prova: a conexão de rede saiu do processo identificado pelo GUID
+    gera: Sysmon EID 1 e EID 3
+    de:
+      filtro: {classe: processo, acao: process_start}
+      campo: [processo.guid]
+      nodo: {tipo: processo, campo: processo.guid}
+    para:
+      filtro: {classe: rede, acao: conexao}
+      campo: [processo.guid]
+      nodo: {tipo: ip, campo: dst_ip}
+    sentinelas: ["{00000000-0000-0000-0000-000000000000}"]
+    caminhos: {udm: principal.process.product_specific_process_id, datadog: "@Event.EventData.Data.ProcessGuid", estado: nao-verificado}
+
+  - id: ProcessGuid-arquivo
+    mecanismo: ProcessGuid
+    estado: ativa
+    rel: criou
+    base: relacao-comprovada
+    escopo: host
+    validade: de_antes_de_para
+    tolerancia_s: 1
+    prova: o arquivo foi criado pelo processo identificado pelo GUID
+    gera: Sysmon EID 1 e EID 11
+    de:
+      filtro: {classe: processo, acao: process_start}
+      campo: [processo.guid]
+      nodo: {tipo: processo, campo: processo.guid}
+    para:
+      filtro: {classe: arquivo, acao: criado}
+      campo: [processo.guid]
+      nodo: {tipo: arquivo, campo: arquivo.caminho}
+    sentinelas: ["{00000000-0000-0000-0000-000000000000}"]
+
+  - id: ProcessGuid-registro
+    mecanismo: ProcessGuid
+    estado: ativa
+    rel: modificou
+    base: relacao-comprovada
+    escopo: host
+    validade: de_antes_de_para
+    tolerancia_s: 1
+    prova: o valor de registro foi definido pelo processo identificado pelo GUID
+    gera: Sysmon EID 1 e EID 13
+    de:
+      filtro: {classe: processo, acao: process_start}
+      campo: [processo.guid]
+      nodo: {tipo: processo, campo: processo.guid}
+    para:
+      filtro: {classe: registro, acao: valor_definido}
+      campo: [processo.guid]
+      nodo: {tipo: chave-registro, campo: registro.chave}
+    sentinelas: ["{00000000-0000-0000-0000-000000000000}"]
+
+  - id: ProcessGuid-acesso
+    mecanismo: SourceProcessGuid
+    estado: ativa
+    rel: acessou
+    base: relacao-comprovada
+    escopo: host
+    validade: de_antes_de_para
+    tolerancia_s: 1
+    prova: o processo de origem abriu um handle para o processo alvo (Sysmon EID 10)
+    gera: Sysmon EID 1 e EID 10
+    de:
+      filtro: {classe: processo, acao: process_start}
+      campo: [processo.guid]
+      nodo: {tipo: processo, campo: processo.guid}
+    para:
+      filtro: {classe: processo, acao: process_access}
+      campo: [processo.guid]
+      nodo: {tipo: processo, campo: "nativo:winlog.event_data.TargetProcessGuid", rotulo: "nativo:winlog.event_data.TargetImage"}
+    sentinelas: ["{00000000-0000-0000-0000-000000000000}"]
+
+  - id: ProcessId@host-credencial
+    mecanismo: ProcessId@host
+    estado: ativa
+    rel: executou
+    base: relacao-comprovada
+    escopo: host
+    validade: janela
+    tolerancia_s: 2
+    janela_s: 3600
+    prova: o uso de credencial explícita (4648) partiu do processo com o mesmo PID e imagem, iniciado antes e dentro da janela
+    sugere: fora da janela o PID é reutilizado e só sugere
+    gera: Windows Security 4648 e Sysmon EID 1
+    de:
+      filtro: {classe: processo, acao: process_start}
+      campo: [processo.pid, processo.nome]
+      numerico: [processo.pid]
+      nodo: {tipo: processo, campo: processo.guid}
+    para:
+      filtro: {classe: autenticacao, acao: logon_explicito}
+      campo: [processo.pid, processo.nome]
+      numerico: [processo.pid]
+      nodo: {tipo: evento}
+    sentinelas: ["0", "-1", "4"]
+
+  - id: LogonId@host-processo
+    mecanismo: LogonId@host
+    estado: ativa
+    rel: executou
+    base: relacao-comprovada
+    escopo: host
+    validade: de_antes_de_para
+    tolerancia_s: 1
+    prova: o processo rodou na sessão de logon criada pelo 4624 (LogonId só vale no mesmo host e boot)
+    gera: Windows Security 4624 e Sysmon EID 1 (LogonId)
+    de:
+      filtro: {classe: autenticacao, acao: logon}
+      campo: [sessao]
+      nodo: {tipo: sessao, campo: sessao}
+    para:
+      filtro: {classe: processo, acao: process_start}
+      campo: [sessao]
+      nodo: {tipo: processo, campo: processo.guid}
+    sentinelas: ["0x3e7", "0x3e4", "0x3e5"]
+    caminhos: {udm: principal.network.session_id, datadog: "@Event.EventData.Data.LogonId", estado: nao-verificado}
+
+  - id: LogonId@host-acao
+    mecanismo: LogonId@host
+    estado: ativa
+    rel: originou
+    base: relacao-comprovada
+    escopo: host
+    validade: de_antes_de_para
+    tolerancia_s: 1
+    prova: a ação foi feita pela sessão (SubjectLogonId = TargetLogonId do 4624, no mesmo host e boot)
+    gera: Windows Security 4624 e 4648, 4697, 4720, 4732, 1102
+    de:
+      filtro: {classe: autenticacao, acao: logon}
+      campo: [sessao]
+      nodo: {tipo: sessao, campo: sessao}
+    para:
+      filtro: {acao: [logon_explicito, servico_instalado, usuario_criado, grupo_alterado, privilegio_concedido, log_limpo]}
+      campo: [sessao]
+      nodo: {tipo: evento}
+    sentinelas: ["0x3e7", "0x3e4", "0x3e5"]
+
+  - id: Logon-conta
+    mecanismo: TargetLogonId (4624)
+    estado: ativa
+    rel: autenticou-em
+    base: relacao-comprovada
+    escopo: host
+    validade: mesmo_registro
+    prova: o próprio 4624 liga a conta autenticada à sessão criada
+    gera: Windows Security 4624
+    de:
+      filtro: {classe: autenticacao, acao: logon, resultado: sucesso}
+      campo: [sessao]
+      nodo: {tipo: usuario, campo: usuario}
+    para:
+      filtro: {classe: autenticacao, acao: logon, resultado: sucesso}
+      campo: [sessao]
+      nodo: {tipo: sessao, campo: sessao}
+    sentinelas: ["0x3e7", "0x3e4", "0x3e5"]
+
+  - id: Conta-criada
+    mecanismo: TargetUserName (4720)
+    estado: ativa
+    rel: criou
+    base: relacao-comprovada
+    escopo: host
+    validade: mesmo_registro
+    prova: o próprio 4720 liga a ação de criação à conta criada
+    gera: Windows Security 4720
+    de:
+      filtro: {classe: identidade, acao: usuario_criado}
+      campo: [usuario.alvo]
+      nodo: {tipo: evento}
+    para:
+      filtro: {classe: identidade, acao: usuario_criado}
+      campo: [usuario.alvo]
+      nodo: {tipo: usuario, campo: usuario.alvo}
+
+  - id: Grupo-alterado
+    mecanismo: MemberName (4728/4732/4756)
+    estado: ativa
+    rel: modificou
+    base: relacao-comprovada
+    escopo: host
+    validade: mesmo_registro
+    prova: o próprio registro liga a alteração de grupo à conta incluída
+    gera: Windows Security 4728, 4732, 4756
+    de:
+      filtro: {classe: identidade, acao: [grupo_alterado, privilegio_concedido]}
+      campo: [usuario.alvo]
+      nodo: {tipo: evento}
+    para:
+      filtro: {classe: identidade, acao: [grupo_alterado, privilegio_concedido]}
+      campo: [usuario.alvo]
+      nodo: {tipo: usuario, campo: usuario.alvo}
+
+  - id: LogonGuid
+    mecanismo: LogonGuid
+    estado: ativa
+    rel: autenticou-em
+    base: relacao-comprovada
+    escopo: global
+    validade: janela
+    tolerancia_s: 5
+    janela_s: 600
+    prova: o 4648 no cliente e o 4624 no servidor carregam o mesmo LogonGuid (Kerberos)
+    sugere: GUID zerado em NTLM não prova nada
+    gera: Windows Security 4648 (cliente) e 4624 (servidor); o 4769 do DC carrega o mesmo GUID
+    de:
+      filtro: {classe: autenticacao, acao: logon_explicito}
+      campo: ["nativo:winlog.event_data.LogonGuid"]
+      nodo: {tipo: evento}
+    para:
+      filtro: {classe: autenticacao, acao: logon}
+      campo: ["nativo:winlog.event_data.LogonGuid"]
+      nodo: {tipo: sessao, campo: sessao}
+    sentinelas: ["{00000000-0000-0000-0000-000000000000}"]
+
+  - id: LogonGuid-lateral
+    mecanismo: LogonGuid
+    estado: ativa
+    rel: moveu-para
+    base: relacao-comprovada
+    escopo: global
+    validade: janela
+    tolerancia_s: 5
+    janela_s: 600
+    prova: a sessão no host de destino foi aberta com a credencial usada no host de origem (mesmo LogonGuid)
+    gera: Windows Security 4648 (origem) e 4624 tipo 3/10 (destino)
+    de:
+      filtro: {classe: autenticacao, acao: logon_explicito}
+      campo: ["nativo:winlog.event_data.LogonGuid"]
+      nodo: {tipo: host, campo: host}
+    para:
+      filtro: {classe: autenticacao, acao: logon, campos: {logon_tipo: [3, 10]}}
+      campo: ["nativo:winlog.event_data.LogonGuid"]
+      nodo: {tipo: host, campo: host}
+    sentinelas: ["{00000000-0000-0000-0000-000000000000}"]
+
+  - id: LogonRemoto-ip-origem
+    mecanismo: IpAddress do 4624 = IP do host de origem
+    estado: candidata
+    rel: moveu-para
+    base: correlacao-entidade
+    escopo: global
+    validade: janela_simetrica
+    janela_s: 3600
+    prova: nada sozinha; o IP só vale no lease
+    sugere: o logon remoto (4624 tipo 3/10) partiu do host que usava o IP na janela; NAT, proxy e VPN quebram
+    gera: Windows Security 4624 (destino) e conexão de rede do host de origem
+    de:
+      filtro: {classe: rede, acao: conexao}
+      campo: [src_ip]
+      nodo: {tipo: host, campo: host}
+    para:
+      filtro: {classe: autenticacao, acao: logon, campos: {logon_tipo: [3, 10]}}
+      campo: [src_ip]
+      nodo: {tipo: host, campo: host}
+    sentinelas: ["127.0.0.1", "::1"]
+
+  - id: Kerberos-TGT-TGS
+    mecanismo: conta + IP do cliente (4768 -> 4769)
+    estado: candidata
+    rel: autenticou-em
+    base: correlacao-entidade
+    escopo: global
+    validade: janela
+    tolerancia_s: 5
+    janela_s: 36000
+    prova: nada sozinha; conta e IP repetem entre tickets
+    sugere: o TGS foi pedido com o TGT emitido para a mesma conta e IP dentro da validade do TGT
+    gera: Windows Security 4768 e 4769 no DC
+    de:
+      filtro: {classe: autenticacao, acao: tgt}
+      campo: [usuario, src_ip]
+      nodo: {tipo: evento}
+    para:
+      filtro: {classe: autenticacao, acao: tgs}
+      campo: [usuario, src_ip]
+      nodo: {tipo: evento}
+
+  - id: IP-origem-http
+    mecanismo: IP de origem na janela
+    estado: candidata
+    rel: conectou-a
+    base: correlacao-entidade
+    escopo: global
+    validade: janela_simetrica
+    janela_s: 900
+    prova: nada sozinha; o proxy vê o IP, não o processo nem o host
+    sugere: a requisição HTTP saiu do host que usava o IP de origem na janela
+    gera: log do proxy e conexão de rede do endpoint
+    de:
+      filtro: {classe: rede, acao: conexao}
+      campo: [src_ip]
+      nodo: {tipo: host, campo: host}
+    para:
+      filtro: {classe: http, acao: requisicao}
+      campo: [src_ip]
+      nodo: {tipo: evento}
+    sentinelas: ["127.0.0.1", "::1"]
+
+  - id: DNS-conexao
+    mecanismo: resposta DNS = destino da conexão (mesmo cliente, janela curta)
+    estado: ativa
+    rel: resolve-para
+    base: correlacao-temporal
+    escopo: global
+    validade: janela
+    tolerancia_s: 2
+    janela_s: 120
+    prova: o domínio resolveu para o IP que o mesmo cliente contatou logo depois; não prova que a conexão usou essa resposta
+    sugere: CDN e IP compartilhado servem vários domínios
+    gera: log do resolvedor DNS e conexão de rede do endpoint
+    de:
+      filtro: {classe: dns, acao: consulta}
+      campo: [src_ip, "nativo:answers|answer|dns.resolved_ip"]
+      nodo: {tipo: dominio, campo: dominio}
+    para:
+      filtro: {classe: rede, acao: conexao}
+      campo: [src_ip, dst_ip]
+      nodo: {tipo: ip, campo: dst_ip}
+    sentinelas: ["0.0.0.0", "127.0.0.1"]
+
+  - id: Community-ID
+    mecanismo: Community ID
+    estado: ativa
+    rel: mesma-entidade
+    base: relacao-comprovada
+    escopo: global
+    validade: janela_simetrica
+    janela_s: 300
+    prova: o mesmo fluxo de rede (hash da 5-tupla) visto por duas fontes
+    gera: Zeek, Suricata, Sysmon com enriquecimento
+    de:
+      filtro: {classe: rede, acao: conexao}
+      campo: ["nativo:network.community_id|community_id"]
+      nodo: {tipo: evento}
+    para:
+      filtro: {classe: rede, acao: fluxo}
+      campo: ["nativo:network.community_id|community_id"]
+      nodo: {tipo: evento}
+
+  - id: AssumeRole-accessKeyId
+    mecanismo: accessKeyId do AssumeRole
+    estado: candidata
+    rel: executou
+    base: relacao-comprovada
+    escopo: global
+    validade: janela
+    tolerancia_s: 5
+    janela_s: 43200
+    prova: a chamada de API usou a credencial temporária (ASIA) emitida pelo AssumeRole
+    sugere: inferência da pesquisa 36 a provar em fixture (P-37.3)
+    gera: AWS CloudTrail
+    de:
+      filtro: {classe: cloud, acao: papel_assumido}
+      campo: ["nativo:responseElements.credentials.accessKeyId"]
+      nodo: {tipo: sessao, campo: "nativo:responseElements.credentials.accessKeyId"}
+    para:
+      filtro: {classe: cloud, acao: api_call}
+      campo: ["nativo:userIdentity.accessKeyId"]
+      nodo: {tipo: evento}
+    sentinelas: [""]
+    caminhos: {udm: network.session_id, datadog: "@userIdentity.accessKeyId", estado: nao-verificado}
+
+  - id: Entra-sid
+    mecanismo: Entra sid (sessão)
+    estado: ativa
+    rel: acessou
+    base: relacao-comprovada
+    escopo: global
+    validade: janela
+    tolerancia_s: 5
+    janela_s: 86400
+    prova: o acesso ao aplicativo ocorreu na sessão do sign-in (sid; o uti identifica o token)
+    sugere: correlationId vem do cliente e só sugere
+    gera: Entra ID sign-in e auditoria do aplicativo
+    de:
+      filtro: {classe: autenticacao, acao: logon, fonte: entra}
+      campo: ["nativo:properties.sessionId|SessionId"]
+      nodo: {tipo: sessao, campo: "nativo:properties.sessionId|SessionId"}
+    para:
+      filtro: {classe: app, acao: acesso}
+      campo: ["nativo:properties.sessionId|SessionId"]
+      nodo: {tipo: app, campo: app.nome}
+    caminhos: {udm: network.session_id, datadog: "@properties.sessionId", estado: nao-verificado}
+
+  - id: Okta-rootSessionId
+    mecanismo: Okta rootSessionId
+    estado: ativa
+    rel: acessou
+    base: relacao-comprovada
+    escopo: global
+    validade: janela
+    tolerancia_s: 5
+    janela_s: 86400
+    prova: o SSO para o aplicativo pertence à sessão raiz do login (rootSessionId > externalSessionId > transaction.id)
+    gera: Okta System Log
+    de:
+      filtro: {classe: autenticacao, acao: logon, fonte: okta}
+      campo: ["nativo:authenticationContext.rootSessionId"]
+      nodo: {tipo: sessao, campo: "nativo:authenticationContext.rootSessionId"}
+    para:
+      filtro: {classe: app, acao: acesso, fonte: okta}
+      campo: ["nativo:authenticationContext.rootSessionId"]
+      nodo: {tipo: app, campo: app.nome}
+    caminhos: {udm: network.session_id, datadog: "@authenticationContext.rootSessionId", estado: nao-verificado}

@@ -1,0 +1,1 @@
+{"host": "WS-FIN-01.corp.banco.example", "process_guid": "{5e1d0000-0000-0000-0000-000000000102}", "rule": "Leitura suspeita da memoria do LSASS", "severity": "alta", "technique": "T1003.001", "time": "2026-11-20T10:07:41Z"}

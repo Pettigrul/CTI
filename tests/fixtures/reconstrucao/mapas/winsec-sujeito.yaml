@@ -1,0 +1,32 @@
+# Windows Security: eventos em que a conta do evento é a SubjectUserName (4648, 4697, 4720, 4732, 1102).
+fonte: winsec
+versao: "1.0"
+relogio: {campos: ["@timestamp"], tz_padrao: UTC}
+classificacao:
+  - quando: {winlog.event_id: 4648}
+    classe: autenticacao
+    acao: logon_explicito
+  - quando: {winlog.event_id: 4697}
+    classe: processo
+    acao: servico_instalado
+  - quando: {winlog.event_id: 4720}
+    classe: identidade
+    acao: usuario_criado
+  - quando: {winlog.event_id: 4732}
+    classe: identidade
+    acao: grupo_alterado
+  - quando: {winlog.event_id: 1102}
+    classe: outro
+    acao: log_limpo
+campos:
+  host: [winlog.computer_name]
+  usuario: [winlog.event_data.SubjectUserName, winlog.user_data.SubjectUserName]
+  usuario.alvo: [{caminho: winlog.event_data.MemberName, regex: "CN=([^,]+)"}, winlog.event_data.TargetUserName]
+  sessao: [winlog.event_data.SubjectLogonId, winlog.user_data.SubjectLogonId]
+  processo.pid: [winlog.event_data.ProcessId]
+  processo.nome: [{caminho: winlog.event_data.ProcessName, basename: true}]
+  arquivo.caminho: [winlog.event_data.ServiceFileName]
+entidades:
+  - {tipo: host, papel: observador, campo: host}
+  - {tipo: usuario, papel: principal, campo: usuario}
+  - {tipo: usuario, papel: alvo, campo: usuario.alvo}

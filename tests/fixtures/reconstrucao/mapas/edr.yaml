@@ -1,0 +1,14 @@
+fonte: edr
+versao: "1.0"
+relogio: {campos: [time], tz_padrao: UTC}
+classificacao:
+  - quando: {rule: "*"}
+    classe: alerta
+    acao: disparado
+campos:
+  host: [host]
+  alerta.nome: [rule]
+  tecnica_attack: [technique]
+  processo.guid: [process_guid]
+entidades:
+  - {tipo: host, papel: observador, campo: host}

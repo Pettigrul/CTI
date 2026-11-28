@@ -1,0 +1,46 @@
+# Mapa de teste (Sysmon via winlogbeat). Só para o cenário sintético da reconstrução.
+fonte: sysmon
+versao: "1.0"
+relogio: {campos: ["@timestamp"], tz_padrao: UTC}
+classificacao:
+  - quando: {winlog.event_id: 1}
+    classe: processo
+    acao: process_start
+  - quando: {winlog.event_id: 3}
+    classe: rede
+    acao: conexao
+  - quando: {winlog.event_id: 10}
+    classe: processo
+    acao: process_access
+  - quando: {winlog.event_id: 11}
+    classe: arquivo
+    acao: criado
+  - quando: {winlog.event_id: 13}
+    classe: registro
+    acao: valor_definido
+campos:
+  host: [winlog.computer_name]
+  usuario: [winlog.event_data.User]
+  sessao: [winlog.event_data.LogonId]
+  processo.guid: [winlog.event_data.ProcessGuid, winlog.event_data.SourceProcessGuid]
+  processo.pid: [winlog.event_data.ProcessId, winlog.event_data.SourceProcessId]
+  processo.nome: [{caminho: winlog.event_data.Image, basename: true}, {caminho: winlog.event_data.SourceImage, basename: true}]
+  processo.caminho: [winlog.event_data.Image, winlog.event_data.SourceImage]
+  processo.linha_comando: [winlog.event_data.CommandLine]
+  processo.pai_guid: [winlog.event_data.ParentProcessGuid]
+  processo.pai_nome: [{caminho: winlog.event_data.ParentImage, basename: true}]
+  src_ip: [winlog.event_data.SourceIp]
+  src_porta: [winlog.event_data.SourcePort]
+  dst_ip: [winlog.event_data.DestinationIp]
+  dst_porta: [winlog.event_data.DestinationPort]
+  arquivo.caminho: [winlog.event_data.TargetFilename]
+  registro.chave: [winlog.event_data.TargetObject]
+  registro.valor: [winlog.event_data.Details]
+entidades:
+  - {tipo: host, papel: observador, campo: host}
+  - {tipo: usuario, papel: principal, campo: usuario}
+  - {tipo: processo, papel: principal, campo: processo.nome}
+  - {tipo: ip, papel: origem, campo: src_ip}
+  - {tipo: ip, papel: destino, campo: dst_ip}
+  - {tipo: arquivo, papel: alvo, campo: arquivo.caminho}
+  - {tipo: chave-registro, papel: alvo, campo: registro.chave}

@@ -1,0 +1,2 @@
+{"answers": ["198.51.100.23"], "client": "192.0.2.15", "qtype": "A", "query": "cdn-update.example", "ts": "2026-11-20T10:00:03Z"}
+{"answers": ["203.0.113.80"], "client": "192.0.2.15", "qtype": "A", "query": "oneclient.vendor.example", "ts": "2026-11-20T10:00:03Z"}

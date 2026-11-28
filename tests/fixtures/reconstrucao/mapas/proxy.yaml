@@ -1,0 +1,21 @@
+# Proxy em hora local sem fuso: o fuso é assumido (-03:00) e o evento sai com ts_assumido.
+fonte: proxy
+versao: "1.0"
+relogio: {campos: [time], tz_padrao: "-03:00"}
+classificacao:
+  - quando: {cs-method: "*"}
+    classe: http
+    acao: requisicao
+campos:
+  src_ip: [c-ip]
+  dominio: [cs-host]
+  url: [cs-uri]
+  http.metodo: [cs-method]
+  http.status: [sc-status]
+  bytes_out: [cs-bytes]
+  usuario: [cs-username]
+entidades:
+  - {tipo: ip, papel: origem, campo: src_ip}
+  - {tipo: dominio, papel: destino, campo: dominio}
+  - {tipo: url, papel: destino, campo: url}
+  - {tipo: usuario, papel: principal, campo: usuario}

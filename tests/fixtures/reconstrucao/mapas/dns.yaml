@@ -1,0 +1,13 @@
+fonte: dns
+versao: "1.0"
+relogio: {campos: [ts], tz_padrao: UTC}
+classificacao:
+  - quando: {qtype: "*"}
+    classe: dns
+    acao: consulta
+campos:
+  src_ip: [client]
+  dominio: [query]
+entidades:
+  - {tipo: ip, papel: origem, campo: src_ip}
+  - {tipo: dominio, papel: alvo, campo: dominio}

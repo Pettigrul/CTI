@@ -1,0 +1,16 @@
+fonte: email
+versao: "1.0"
+relogio: {campos: [received], tz_padrao: UTC}
+classificacao:
+  - quando: {verdict: "*"}
+    classe: email
+    acao: recebido
+campos:
+  email.de: [from]
+  usuario: [to]
+  email.assunto: [subject]
+  arquivo.caminho: [attachments.0]
+entidades:
+  - {tipo: email, papel: origem, campo: email.de}
+  - {tipo: usuario, papel: alvo, campo: usuario}
+  - {tipo: arquivo, papel: alvo, campo: arquivo.caminho}
