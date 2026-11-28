@@ -243,7 +243,34 @@ Decisão: [Consciência de telemetria: cobertura, qualidade e suficiência](http
 
 ## 9. Ciclo investigativo e agentes
 
-_Pendente: [Ciclo investigativo adaptativo](https://github.com/Pettigrul/CTI/issues/18), [Arquitetura de agentes](https://github.com/Pettigrul/CTI/issues/19), [Modo leve e modo completo](https://github.com/Pettigrul/CTI/issues/28)._
+### Ciclo
+
+Decisão: [Ciclo investigativo adaptativo: hipóteses, pivôs, refinamento e parada](https://github.com/Pettigrul/CTI/issues/18), [ADR 0012](../adr/0012-ciclo-por-gatilhos.md). Protótipo: [`prototipos/ciclo/`](th-harness-evolution/prototipos/ciclo/).
+
+**Contrato.**
+- **Laço:** `cases.py proximo <caso> [--linha]` → movimento escolhido pelo LLM ou pelo especialista → `passo` com `motivado_por` → autocaptura → afirmações com `avalia_hipoteses` e lacunas.
+- **Menu de movimentos** (dado, extensível): `aprofundar, sondar, alargar, pivotar, redirecionar, testar-alternativa, reformular, nova-hipotese, abrir-linha, contestar, encerrar, parar-inconclusivo, escalar`. Cada gatilho cita o registro que o disparou.
+- **Hipótese:** `prediz[]`, `refuta_se[]`, `papel ∈ {principal, concorrente, alternativa-benigna, nula}`, `prioridade{impacto, testabilidade, custo, justificativa}`, `indicadores[{observavel, direcao, como_vigiar}]`. Pré-registro pela ordem do ledger; até 3 hipóteses abertas por linha, contando a benigna.
+- **Pivô:** `passo.pai` + `pivo{chave, alvo, motivado_por (E|A|D)}`. Classes: entidade, tempo, fonte, infraestrutura e mecanismo. Pivô fora da base de autorização → `ask` → `decisao`.
+- **ACH:** o código monta a matriz e ordena por menos inconsistências. É obrigatória na atribuição a ator.
+- **Key Assumptions Check:** antes do julgamento ICD 203.
+- **Contestação:** independente, até 3 rodadas, antes de veredito que não seja `inconclusivo`.
+- **Refinamento:** `refina: P-…` + `mudou{o_que, por_que}`. Replanejamento por `decisao`/`transicao`; reformulação = hipótese nova com `deriva_de`.
+- **Parada:**
+  - suficiência da capacidade + R-V7 a R-V10;
+  - ou orçamento por linha (consultas 12, enriquecimento pago 5, sondas 3, contestação 3; padrões do vocabulário) → `inconclusiva(orcamento)`;
+  - ou escopo fechado (C15).
+- **Sem trava:** gatilhos são sugestões. Pivô sem `motivado_por` é dado malformado. As regras de veredito aceitam `override`.
+
+**Aceite (Etapa D).**
+- `cases.py proximo` reproduz os oito gatilhos do protótipo sobre o mesmo cenário.
+- Hipótese sem `refuta_se` é recusada.
+- `sustentada` sem passo que teste a alternativa é recusada sem override e aceita com override.
+- Orçamento esgotado sugere `parar-inconclusivo`.
+
+### Agentes
+
+_Pendente: [Arquitetura de agentes: especialização, paralelismo, autocrítica e validação independente](https://github.com/Pettigrul/CTI/issues/19)._
 
 ## 10. Skills e conhecimento
 

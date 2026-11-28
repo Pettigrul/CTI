@@ -285,3 +285,16 @@ _Evite_: analítica (como entrada do catálogo), caso de uso
 **Sinal opaco**:
 Resultado de técnica cujo algoritmo não é publicado (UEBA curada, Anomaly do Datadog). Entra como alerta observado, e o que diz sobre a atividade é **hipótese**.
 _Evite_: detecção (para o sinal opaco)
+
+## Ciclo investigativo
+
+**Gatilho de movimento**:
+Condição calculada pelo código sobre o **ledger do caso** que sugere um movimento da linha (aprofundar, sondar, redirecionar, testar alternativa, reformular, encerrar, escalar…), com o registro que a disparou. Sugere, não obriga.
+
+**Pré-registro**:
+A gravação de `prediz` e `refuta_se` de uma hipótese antes do primeiro passo que a testa, comprovada pela ordem do ledger.
+
+**Plano de escopo**:
+O plano de uma linha: escopo, fontes, hipóteses e orçamento por classe de ação. Não é uma sequência de passos.
+_Evite_: roteiro, playbook (para o plano da linha)
+
