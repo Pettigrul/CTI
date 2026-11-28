@@ -1,0 +1,51 @@
+{
+ "value": [
+  {
+   "id": "s1",
+   "createdDateTime": "2026-11-20T10:00:00Z",
+   "userPrincipalName": "ana@empresa.example",
+   "appDisplayName": "Office 365",
+   "ipAddress": "203.0.113.21",
+   "status": {
+    "errorCode": 0
+   },
+   "location": {
+    "countryOrRegion": "BR"
+   },
+   "correlationId": "c-1",
+   "tenantId": "t-1"
+  },
+  {
+   "id": "s2",
+   "createdDateTime": "2026-11-20T10:05:00Z",
+   "userPrincipalName": "ana@empresa.example",
+   "appDisplayName": "Azure Portal",
+   "ipAddress": "198.51.100.77",
+   "status": {
+    "errorCode": 500121,
+    "failureReason": "Authentication failed during strong authentication request."
+   },
+   "location": {
+    "countryOrRegion": "NL"
+   },
+   "correlationId": "c-2",
+   "tenantId": "t-1"
+  },
+  {
+   "id": "s3",
+   "createdDateTime": "2026-11-20T10:06:00Z",
+   "userPrincipalName": "bruno@empresa.example",
+   "appDisplayName": "Office 365",
+   "ipAddress": "198.51.100.77",
+   "status": {
+    "errorCode": 50126,
+    "failureReason": "Invalid username or password."
+   },
+   "location": {
+    "countryOrRegion": "NL"
+   },
+   "correlationId": "c-3",
+   "tenantId": "t-1"
+  }
+ ]
+}

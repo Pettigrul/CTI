@@ -1,0 +1,34 @@
+# Mapa de reserva: JSON, CSV ou key=value com nomes de campo comuns. Usado quando nenhum mapa é reconhecido
+# (o motor avisa `mapa_generico`). Não tem `deteccao`: nunca é escolhido por assinatura. Não classifica.
+fonte: generico
+versao: "1.0"
+verificacao: doc
+relogio: {campos: ["@timestamp", timestamp, time, ts, eventTime, event_time, datetime, date, _time, TimeGenerated, published, createdDateTime], tz_padrao: UTC}
+campos:
+  host: [host, hostname, host.name, computer, computer_name, device, device_name]
+  usuario: [user, username, user.name, usuario, account, account_name, userPrincipalName]
+  src_ip: [src_ip, source_ip, src, client_ip, source.ip, srcip, ip]
+  src_porta: [src_port, source_port, sport, source.port]
+  dst_ip: [dst_ip, destination_ip, dst, dest_ip, destination.ip, dstip]
+  dst_porta: [dst_port, destination_port, dport, dest_port, destination.port]
+  protocolo: [protocol, proto, transport]
+  dominio: [domain, query, dns.question.name, fqdn]
+  url: [url, uri, request_url]
+  http.metodo: [method, http_method]
+  http.status: [status, status_code, http_status]
+  user_agent: [user_agent, useragent, userAgent]
+  processo.nome: [{caminho: process, basename: true}, process_name, process.name, {caminho: image, basename: true}]
+  processo.linha_comando: [command_line, cmdline, commandline, process.command_line]
+  arquivo.caminho: [file, file_path, path, file.path]
+  arquivo.hash: [sha256, hash, file.hash.sha256]
+  app.nome: [app, application, service, program]
+  alerta.nome: [alert, rule, rule_name, signature]
+  motivo_falha: [reason, error, failure_reason]
+entidades:
+  - {tipo: host, papel: observador, campo: host}
+  - {tipo: usuario, papel: principal, campo: usuario}
+  - {tipo: ip, papel: origem, campo: src_ip}
+  - {tipo: ip, papel: destino, campo: dst_ip}
+  - {tipo: dominio, papel: destino, campo: dominio}
+  - {tipo: url, papel: alvo, campo: url}
+  - {tipo: hash, papel: alvo, campo: arquivo.hash}

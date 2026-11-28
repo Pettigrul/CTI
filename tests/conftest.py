@@ -10,6 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 
+def pytest_configure(config):
+    config.addinivalue_line("markers", "lento: testes acima de 20 s (NF-12)")
+
+
 @pytest.fixture
 def casos(tmp_path, monkeypatch):
     d = tmp_path / "cases"

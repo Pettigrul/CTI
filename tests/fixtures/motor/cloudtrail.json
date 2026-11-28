@@ -1,0 +1,59 @@
+{
+ "Records": [
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-11-20T10:00:00Z",
+   "eventSource": "signin.amazonaws.com",
+   "eventName": "ConsoleLogin",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "203.0.113.9",
+   "userAgent": "Mozilla/5.0",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "ana",
+    "arn": "arn:aws:iam::111122223333:user/ana",
+    "accountId": "111122223333"
+   },
+   "responseElements": {
+    "ConsoleLogin": "Failure"
+   },
+   "errorMessage": "Failed authentication",
+   "recipientAccountId": "111122223333"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-11-20T10:01:00Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "CreateAccessKey",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "203.0.113.9",
+   "userAgent": "aws-cli/2",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "ana",
+    "arn": "arn:aws:iam::111122223333:user/ana",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAEXEMPLO000001"
+   },
+   "requestParameters": {
+    "userName": "bruno"
+   },
+   "recipientAccountId": "111122223333"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-11-20T10:02:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.40",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "arn": "arn:aws:sts::111122223333:assumed-role/leitor/sessao1",
+    "accountId": "111122223333"
+   },
+   "errorCode": "AccessDenied",
+   "recipientAccountId": "111122223333"
+  }
+ ]
+}

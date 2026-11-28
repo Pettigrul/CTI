@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""motorctl: motor local de logs do caso (ADR 0013; contratos.md §3). Sem rede (NF-03).
+
+Usa o Python de `scripts/motor/.venv` quando ele existe (executor DuckDB); senão roda no executor stdlib e avisa
+`fallback(dependencia: duckdb)` em cada resposta. `CTI_MOTOR_SEM_VENV=1` força o stdlib.
+"""
+import os
+import sys
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+VENV = AQUI / "motor" / ".venv"
+PY = VENV / "bin" / "python"
+
+if (PY.exists() and os.environ.get("CTI_MOTOR_SEM_VENV") != "1" and not os.environ.get("_MOTORCTL_VENV")
+        and Path(sys.prefix).resolve() != VENV.resolve()):
+    os.environ["_MOTORCTL_VENV"] = "1"
+    os.execv(str(PY), [str(PY), str(Path(__file__).resolve()), *sys.argv[1:]])
+
+sys.path.insert(0, str(AQUI))
+from cti.motor.cli import main  # noqa: E402
+
+sys.exit(main())

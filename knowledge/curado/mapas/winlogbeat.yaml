@@ -1,0 +1,9 @@
+# Export Winlogbeat com vários canais no mesmo arquivo: cada registro usa o primeiro componente cuja
+# `deteccao` casa (Sysmon, depois Security); os outros canais usam o `generico`, com fonte `winlogbeat`.
+fonte: winlogbeat
+versao: "1.0"
+verificacao: doc
+compoe: [sysmon, windows-security]
+deteccao:
+  requer: [winlog.event_id]
+relogio: {campos: ["@timestamp"], tz_padrao: UTC}

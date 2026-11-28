@@ -67,7 +67,7 @@ agentes:
 
 motor:
   versao_nucleo: "1.0"
-  tetos: {itens: 20, bytes: 8192, valor: 120, timeout_s: 30, eventos_stdlib: 200000}
+  tetos: {itens: 20, itens_max: 100, bytes: 8192, bytes_max: 32768, valor: 120, valor_max: 1024, timeout_s: 30, eventos_stdlib: 200000, artefato_itens: 1000, ev_refs_item: 3, bruto_max: 5, bruto_bytes: 8192}
 
 backlog:
   pesos: {impacto: 1, probabilidade: 1, testabilidade: 1, custo: 1, frescor: 1}

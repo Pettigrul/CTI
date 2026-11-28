@@ -1,0 +1,35 @@
+# conn.log do Zeek (TSV com #fields ou JSON). `sessao` é o uid, chave com dns.log/http.log.
+fonte: zeek-conn
+versao: "1.0"
+verificacao: doc
+deteccao:
+  requer: [uid, id.orig_h, id.resp_h, conn_state]
+relogio: {campos: [ts], tz_padrao: UTC}
+classificacao:
+  - quando: {conn_state: [REJ, RSTOS0, RSTRH, SH, SHR]}
+    classe: rede
+    acao: conexao_negada
+    resultado: falha
+  - quando: {conn_state: S0}
+    classe: rede
+    acao: conexao
+    resultado: falha
+  - quando: {uid: "*"}
+    classe: rede
+    acao: fluxo
+    resultado: sucesso
+campos:
+  src_ip: [id.orig_h]
+  src_porta: [id.orig_p]
+  dst_ip: [id.resp_h]
+  dst_porta: [id.resp_p]
+  protocolo: [proto]
+  bytes_out: [orig_bytes]
+  bytes_in: [resp_bytes]
+  sessao: [uid]
+  status_codigo: [conn_state]
+  app.nome: [service]
+entidades:
+  - {tipo: ip, papel: origem, campo: src_ip}
+  - {tipo: ip, papel: destino, campo: dst_ip}
+  - {tipo: sessao, papel: principal, campo: sessao}

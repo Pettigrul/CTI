@@ -1,0 +1,55 @@
+# Okta System Log (API /api/v1/logs ou export JSON). Resultado por outcome.result (SUCCESS/ALLOW = sucesso).
+fonte: okta
+versao: "1.0"
+verificacao: doc
+deteccao:
+  requer: [eventType, published, actor.alternateId]
+relogio: {campos: [published], tz_padrao: UTC}
+classificacao:
+  - quando: {eventType: user.session.start}
+    classe: autenticacao
+    acao: logon
+  - quando: {eventType: user.session.end}
+    classe: autenticacao
+    acao: logoff
+  - quando: {eventType: [user.authentication.auth_via_mfa, system.push.send_factor_verify_push]}
+    classe: autenticacao
+    acao: mfa_push
+  - quando: {eventType: user.mfa.okta_verify.deny_push}
+    classe: autenticacao
+    acao: mfa_negado
+    resultado: falha
+  - quando: {eventType: user.account.update_password}
+    classe: autenticacao
+    acao: senha_alterada
+  - quando: {eventType: user.lifecycle.create}
+    classe: identidade
+    acao: usuario_criado
+  - quando: {eventType: [group.user_membership.add, group.user_membership.remove]}
+    classe: identidade
+    acao: grupo_alterado
+  - quando: {eventType: [user.account.privilege.grant, group.privilege.grant]}
+    classe: identidade
+    acao: privilegio_concedido
+  - quando: {eventType: [app.oauth2.as.consent.grant, app.oauth2.consent.grant]}
+    classe: identidade
+    acao: app_consentido
+  - quando: {eventType: "~^user\\.authentication\\.sso"}
+    classe: app
+    acao: acesso
+resultado: {campo: [outcome.result], sucesso: [SUCCESS, ALLOW]}
+campos:
+  usuario: [actor.alternateId]
+  usuario.alvo: [target.0.alternateId]
+  src_ip: [client.ipAddress]
+  user_agent: [client.userAgent.rawUserAgent]
+  geo.pais: [client.geographicalContext.country]
+  sessao: [authenticationContext.externalSessionId]
+  cloud.operacao: [eventType]
+  status_codigo: [outcome.result]
+  motivo_falha: [outcome.reason]
+entidades:
+  - {tipo: usuario, papel: principal, campo: usuario}
+  - {tipo: usuario, papel: alvo, campo: usuario.alvo}
+  - {tipo: ip, papel: origem, campo: src_ip}
+  - {tipo: sessao, papel: principal, campo: sessao}

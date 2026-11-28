@@ -1,0 +1,48 @@
+# Proxy web: access.log nativo do Squid (lido pelo formato `squid`) e exports genéricos em CSV/JSON com nomes
+# comuns (url + método) ou W3C (cs-uri, cs-method). O código HTTP sai de `code_status` (TCP_MISS/200) no Squid.
+fonte: proxy
+versao: "1.0"
+verificacao: doc
+deteccao:
+  - requer: [code_status, url, client]
+  - requer: [url, method]
+  - requer: [url, http_method]
+  - requer: [cs-uri, cs-method]
+relogio: {campos: [time, timestamp, "@timestamp", datetime, date], tz_padrao: UTC}
+classificacao:
+  - quando: {code_status: "~DENIED"}
+    classe: http
+    acao: requisicao
+    resultado: falha
+  - quando: {action: "~^(block|blocked|deny|denied)$"}
+    classe: http
+    acao: requisicao
+    resultado: falha
+  - quando: {code_status: "*"}
+    classe: http
+    acao: requisicao
+    resultado: sucesso
+  - quando: {url: "*"}
+    classe: http
+    acao: requisicao
+  - quando: {cs-uri: "*"}
+    classe: http
+    acao: requisicao
+campos:
+  src_ip: [client, src_ip, client_ip, c-ip, source_ip]
+  usuario: [user, username, cs-username]
+  url: [url, cs-uri, uri]
+  dominio: [{caminho: url, regex: "^(?:[a-z]+://)?([^/:\\s]+)"}, host, cs-host]
+  http.metodo: [method, http_method, cs-method]
+  http.status: [{caminho: code_status, regex: "/(\\d{3})$"}, status, http_status, sc-status]
+  bytes_in: [bytes, sc-bytes, bytes_in]
+  bytes_out: [bytes_out, cs-bytes]
+  user_agent: [user_agent, useragent, cs(User-Agent)]
+  dst_ip: [{caminho: hierarchy, regex: "/(.+)$"}, dst_ip, server_ip, s-ip]
+  status_codigo: [code_status, action]
+entidades:
+  - {tipo: ip, papel: origem, campo: src_ip}
+  - {tipo: usuario, papel: principal, campo: usuario}
+  - {tipo: url, papel: alvo, campo: url}
+  - {tipo: dominio, papel: destino, campo: dominio}
+  - {tipo: ip, papel: destino, campo: dst_ip}

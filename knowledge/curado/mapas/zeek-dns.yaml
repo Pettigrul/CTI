@@ -1,0 +1,26 @@
+# dns.log do Zeek (TSV com #fields ou JSON).
+fonte: zeek-dns
+versao: "1.0"
+verificacao: doc
+deteccao:
+  requer: [uid, id.orig_h, query]
+relogio: {campos: [ts], tz_padrao: UTC}
+classificacao:
+  - quando: {query: "*"}
+    classe: dns
+    acao: consulta
+resultado: {campo: [rcode_name], sucesso: [NOERROR]}
+campos:
+  src_ip: [id.orig_h]
+  src_porta: [id.orig_p]
+  dst_ip: [id.resp_h]
+  dst_porta: [id.resp_p]
+  protocolo: [proto]
+  dominio: [query]
+  status_codigo: [rcode_name]
+  sessao: [uid]
+entidades:
+  - {tipo: ip, papel: origem, campo: src_ip}
+  - {tipo: ip, papel: destino, campo: dst_ip}
+  - {tipo: dominio, papel: alvo, campo: dominio}
+  - {tipo: sessao, papel: principal, campo: sessao}

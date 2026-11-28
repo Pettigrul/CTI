@@ -1,0 +1,2 @@
+{"ts": 1795168805.1, "uid": "CDns1", "id.orig_h": "192.0.2.13", "id.orig_p": 53001, "id.resp_h": "192.0.2.53", "id.resp_p": 53, "proto": "udp", "query": "c2.exemplo.example", "qtype_name": "A", "rcode_name": "NOERROR", "answers": ["198.51.100.23"]}
+{"ts": 1795168806.2, "uid": "CDns2", "id.orig_h": "192.0.2.14", "id.orig_p": 53002, "id.resp_h": "192.0.2.53", "id.resp_p": 53, "proto": "udp", "query": "naoexiste.example", "qtype_name": "A", "rcode_name": "NXDOMAIN"}

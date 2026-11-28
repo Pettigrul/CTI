@@ -1,0 +1,110 @@
+# Canal Security do Windows via Winlogbeat / Elastic Agent. Formato: docstring de scripts/cti/evento.py.
+# O principal muda por evento: no logon (4624, 4625, 4768, 4769, 4776) é a conta Target; no 4648, 4672, 4688,
+# 4720, 4728/4732/4756 e 1102 é a conta Subject. Por isso as regras desses eventos trazem `campos` próprios.
+# `sessao` é o LogonId (TargetLogonId no logon; SubjectLogonId nos demais): chave LogonId@host.
+fonte: windows-security
+versao: "1.0"
+verificacao: doc
+deteccao:
+  requer: [winlog.event_id]
+  quando: {winlog.channel: "~^security$"}
+relogio: {campos: ["@timestamp", event.created], tz_padrao: UTC}
+classificacao:
+  - quando: {winlog.event_id: 4624}
+    classe: autenticacao
+    acao: logon
+    resultado: sucesso
+  - quando: {winlog.event_id: 4625}
+    classe: autenticacao
+    acao: logon_falha
+    resultado: falha
+  - quando: {winlog.event_id: [4634, 4647]}
+    classe: autenticacao
+    acao: logoff
+    resultado: sucesso
+  - quando: {winlog.event_id: 4648}
+    classe: autenticacao
+    acao: logon_explicito
+    campos:
+      usuario: [winlog.event_data.SubjectUserName]
+      usuario.alvo: [winlog.event_data.TargetUserName]
+      dominio_ad: [winlog.event_data.SubjectDomainName]
+      sessao: [winlog.event_data.SubjectLogonId]
+  - quando: {winlog.event_id: 4672}
+    classe: identidade
+    acao: privilegio_concedido
+    resultado: sucesso
+    campos:
+      usuario: [winlog.event_data.SubjectUserName]
+      dominio_ad: [winlog.event_data.SubjectDomainName]
+      sessao: [winlog.event_data.SubjectLogonId]
+  - quando: {winlog.event_id: 4688}
+    classe: processo
+    acao: process_start
+    campos:
+      usuario: [winlog.event_data.SubjectUserName]
+      dominio_ad: [winlog.event_data.SubjectDomainName]
+      sessao: [winlog.event_data.SubjectLogonId]
+      processo.pid: [winlog.event_data.NewProcessId]
+      processo.pai_pid: [winlog.event_data.ProcessId]
+  - quando: {winlog.event_id: 4720}
+    classe: identidade
+    acao: usuario_criado
+    resultado: sucesso
+    campos:
+      usuario: [winlog.event_data.SubjectUserName]
+      usuario.alvo: [winlog.event_data.TargetUserName]
+      dominio_ad: [winlog.event_data.SubjectDomainName]
+      sessao: [winlog.event_data.SubjectLogonId]
+  - quando: {winlog.event_id: [4728, 4732, 4756]}
+    classe: identidade
+    acao: grupo_alterado
+    resultado: sucesso
+    campos:
+      usuario: [winlog.event_data.SubjectUserName]
+      usuario.alvo: [{caminho: winlog.event_data.MemberName, regex: "^([^-].*)$"}, winlog.event_data.MemberSid]
+      dominio_ad: [winlog.event_data.SubjectDomainName]
+      sessao: [winlog.event_data.SubjectLogonId]
+  - quando: {winlog.event_id: 4768}
+    classe: autenticacao
+    acao: tgt
+  - quando: {winlog.event_id: 4769}
+    classe: autenticacao
+    acao: tgs
+    campos:
+      usuario.alvo: [winlog.event_data.ServiceName]
+  - quando: {winlog.event_id: 4776}
+    classe: autenticacao
+    acao: logon
+    campos:
+      host: [winlog.event_data.Workstation, winlog.computer_name]
+  - quando: {winlog.event_id: 1102}
+    classe: outro
+    acao: log_apagado
+    resultado: sucesso
+    campos:
+      usuario: [winlog.user_data.SubjectUserName, winlog.event_data.SubjectUserName]
+      sessao: [winlog.user_data.SubjectLogonId, winlog.event_data.SubjectLogonId]
+resultado: {campo: [winlog.event_data.Status], sucesso: ["0x0", "0"]}
+campos:
+  host: [winlog.computer_name, host.name]
+  usuario: [{caminho: winlog.event_data.TargetUserName, regex: "^([^-].*)$"}, {caminho: winlog.event_data.SubjectUserName, regex: "^([^-].*)$"}, user.name]
+  usuario.alvo: []
+  dominio_ad: [{caminho: winlog.event_data.TargetDomainName, regex: "^([^-].*)$"}, winlog.event_data.SubjectDomainName]
+  sessao: [winlog.event_data.TargetLogonId, winlog.event_data.SubjectLogonId]
+  logon_tipo: [winlog.event_data.LogonType]
+  src_ip: [{caminho: winlog.event_data.IpAddress, regex: "^(?:::ffff:)?(.+)$"}, source.ip]
+  src_porta: [winlog.event_data.IpPort, source.port]
+  processo.nome: [{caminho: winlog.event_data.NewProcessName, basename: true}, {caminho: winlog.event_data.ProcessName, basename: true}]
+  processo.caminho: [winlog.event_data.NewProcessName, winlog.event_data.ProcessName]
+  processo.linha_comando: [winlog.event_data.CommandLine, process.command_line]
+  processo.pid: [winlog.event_data.ProcessId]
+  processo.pai_nome: [{caminho: winlog.event_data.ParentProcessName, basename: true}]
+  status_codigo: [winlog.event_data.Status]
+  motivo_falha: [winlog.event_data.SubStatus, winlog.event_data.FailureReason, winlog.event_data.Status]
+entidades:
+  - {tipo: host, papel: observador, campo: host}
+  - {tipo: usuario, papel: principal, campo: usuario}
+  - {tipo: usuario, papel: alvo, campo: usuario.alvo}
+  - {tipo: ip, papel: origem, campo: src_ip}
+  - {tipo: sessao, papel: principal, campo: sessao}

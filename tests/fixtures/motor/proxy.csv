@@ -1,0 +1,4 @@
+timestamp,src_ip,user,method,url,status,bytes,user_agent
+2026-11-20T10:00:00Z,192.0.2.10,alice,GET,https://loja.example/a,200,1000,Mozilla/5.0
+2026-11-20T10:00:01Z,192.0.2.11,bob,POST,https://c2.exemplo.example/up,201,52000,curl/8.0
+2026-11-20T10:00:02Z,192.0.2.12,carol,GET

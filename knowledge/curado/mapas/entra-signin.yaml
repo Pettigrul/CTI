@@ -1,0 +1,66 @@
+# Microsoft Entra ID (Azure AD) sign-in logs: Graph API (`value[]` ou JSONL), export de diagnóstico
+# (`properties.*`, category SignInLogs) e a tabela SigninLogs do Log Analytics (colunas em PascalCase).
+# errorCode 0 = sucesso; 500121 = falha na autenticação forte (mfa_negado); outro código = logon_falha.
+fonte: entra-signin
+versao: "1.0"
+verificacao: doc
+deteccao:
+  - requer: [userPrincipalName, createdDateTime, appDisplayName]
+  - requer: [properties.userPrincipalName, properties.createdDateTime]
+  - requer: [UserPrincipalName, ResultType, AppDisplayName]
+relogio: {campos: [createdDateTime, properties.createdDateTime, TimeGenerated, time], tz_padrao: UTC}
+classificacao:
+  - quando: {status.errorCode: 0}
+    classe: autenticacao
+    acao: logon
+    resultado: sucesso
+  - quando: {properties.status.errorCode: 0}
+    classe: autenticacao
+    acao: logon
+    resultado: sucesso
+  - quando: {ResultType: 0}
+    classe: autenticacao
+    acao: logon
+    resultado: sucesso
+  - quando: {status.errorCode: 500121}
+    classe: autenticacao
+    acao: mfa_negado
+    resultado: falha
+  - quando: {properties.status.errorCode: 500121}
+    classe: autenticacao
+    acao: mfa_negado
+    resultado: falha
+  - quando: {ResultType: 500121}
+    classe: autenticacao
+    acao: mfa_negado
+    resultado: falha
+  - quando: {status.errorCode: "*"}
+    classe: autenticacao
+    acao: logon_falha
+    resultado: falha
+  - quando: {properties.status.errorCode: "*"}
+    classe: autenticacao
+    acao: logon_falha
+    resultado: falha
+  - quando: {ResultType: "*"}
+    classe: autenticacao
+    acao: logon_falha
+    resultado: falha
+campos:
+  usuario: [userPrincipalName, properties.userPrincipalName, UserPrincipalName]
+  src_ip: [ipAddress, properties.ipAddress, IPAddress]
+  app.nome: [appDisplayName, properties.appDisplayName, AppDisplayName]
+  geo.pais: [location.countryOrRegion, properties.location.countryOrRegion, LocationDetails.countryOrRegion]
+  user_agent: [userAgent, properties.userAgent, UserAgent]
+  status_codigo: [status.errorCode, properties.status.errorCode, ResultType]
+  motivo_falha: [status.failureReason, properties.status.failureReason, ResultDescription]
+  sessao: [correlationId, properties.correlationId, CorrelationId]
+  host: [deviceDetail.displayName, properties.deviceDetail.displayName, DeviceDetail.displayName]
+  cloud.conta: [tenantId, properties.tenantId, TenantId]
+entidades:
+  - {tipo: usuario, papel: principal, campo: usuario}
+  - {tipo: ip, papel: origem, campo: src_ip}
+  - {tipo: app, papel: alvo, campo: app.nome}
+  - {tipo: sessao, papel: principal, campo: sessao}
+  - {tipo: host, papel: origem, campo: host}
+  - {tipo: conta-cloud, papel: observador, campo: cloud.conta}

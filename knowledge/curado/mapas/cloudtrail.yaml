@@ -1,0 +1,46 @@
+# AWS CloudTrail: arquivo com `Records[]` ou JSONL de registros (CloudTrail Lake). Resultado: `errorCode`
+# presente ou `ConsoleLogin: Failure` = falha; ausentes = sucesso (o eventVersion, sempre presente, é a reserva).
+fonte: cloudtrail
+versao: "1.0"
+verificacao: doc
+deteccao:
+  requer: [eventSource, eventName, eventTime]
+relogio: {campos: [eventTime], tz_padrao: UTC}
+classificacao:
+  - quando: {eventName: ConsoleLogin}
+    classe: cloud
+    acao: console_login
+  - quando: {eventName: "~^AssumeRole"}
+    classe: cloud
+    acao: papel_assumido
+  - quando: {eventName: "~^(CreateAccessKey|CreateLoginProfile|UpdateLoginProfile)$"}
+    classe: cloud
+    acao: chave_criada
+  - quando: {eventName: CreateUser}
+    classe: identidade
+    acao: usuario_criado
+  - quando: {eventName: "~^(AttachUserPolicy|AttachRolePolicy|AttachGroupPolicy|PutUserPolicy|PutRolePolicy|AddUserToGroup)$"}
+    classe: identidade
+    acao: privilegio_concedido
+  - quando: {eventName: "*"}
+    classe: cloud
+    acao: api_call
+resultado: {campo: [errorCode, responseElements.ConsoleLogin, {caminho: eventVersion, constante: Success}], sucesso: [Success]}
+campos:
+  usuario: [userIdentity.userName, {caminho: userIdentity.arn, regex: "/([^/]+)$"}, userIdentity.principalId]
+  usuario.alvo: [requestParameters.userName, {caminho: requestParameters.roleArn, regex: "/([^/]+)$"}]
+  src_ip: [sourceIPAddress]
+  user_agent: [userAgent]
+  cloud.servico: [eventSource]
+  cloud.operacao: [eventName]
+  cloud.conta: [recipientAccountId, userIdentity.accountId]
+  cloud.regiao: [awsRegion]
+  sessao: [userIdentity.accessKeyId]
+  status_codigo: [errorCode, responseElements.ConsoleLogin]
+  motivo_falha: [errorMessage]
+entidades:
+  - {tipo: usuario, papel: principal, campo: usuario}
+  - {tipo: usuario, papel: alvo, campo: usuario.alvo}
+  - {tipo: ip, papel: origem, campo: src_ip}
+  - {tipo: conta-cloud, papel: observador, campo: cloud.conta}
+  - {tipo: sessao, papel: principal, campo: sessao}

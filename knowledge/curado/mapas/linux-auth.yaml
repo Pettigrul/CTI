@@ -1,0 +1,51 @@
+# auth.log / secure do Linux lido como syslog (RFC 3164, RFC 5424 ou ISO do rsyslog) pelo motor.
+# sshd: Accepted / Failed / Invalid user; sudo: COMMAND e falhas; useradd. RFC 3164 não tem ano nem fuso:
+# o ano vem de `--ano` (registrado na evidência) e o fuso é assumido UTC salvo `--tz`.
+fonte: linux-auth
+versao: "1.0"
+verificacao: doc
+deteccao:
+  requer: [app, msg, formato_syslog]
+  quando: {app: "~^(sshd|sudo|su|login|systemd-logind|cron|CRON|useradd|usermod|groupadd|passwd|chpasswd|polkitd|pam_unix.*)$"}
+relogio: {campos: [timestamp], tz_padrao: UTC}
+classificacao:
+  - quando: {app: sshd, msg: "~^Accepted "}
+    classe: autenticacao
+    acao: logon
+    resultado: sucesso
+  - quando: {app: sshd, msg: "~^(Failed |Invalid user |Connection closed by authenticating user|.*authentication failure)"}
+    classe: autenticacao
+    acao: logon_falha
+    resultado: falha
+  - quando: {app: sshd, msg: "~session closed"}
+    classe: autenticacao
+    acao: logoff
+    resultado: sucesso
+  - quando: {app: sudo, msg: "~(NOT in sudoers|incorrect password|authentication failure)"}
+    classe: autenticacao
+    acao: logon_falha
+    resultado: falha
+  - quando: {app: sudo, msg: "~COMMAND="}
+    classe: processo
+    acao: process_start
+    resultado: sucesso
+  - quando: {app: useradd, msg: "~new user"}
+    classe: identidade
+    acao: usuario_criado
+    resultado: sucesso
+campos:
+  host: [host]
+  usuario: [{caminho: msg, regex: "for (?:invalid user )?(\\S+) from"}, {caminho: msg, regex: "^Invalid user (\\S+) from"}, {caminho: msg, regex: "^\\s*(\\S+) : "}, {caminho: msg, regex: "\\buser=(\\S+)"}, {caminho: msg, regex: "new user: name=([^,\\s]+)"}]
+  usuario.alvo: [{caminho: msg, regex: "USER=(\\S+)"}]
+  src_ip: [{caminho: msg, regex: "from (\\S+) port"}, {caminho: msg, regex: "rhost=(\\S+)"}]
+  src_porta: [{caminho: msg, regex: " port (\\d+)"}]
+  processo.nome: [{caminho: msg, regex: "COMMAND=(?:\\S*/)?([^\\s/]+)"}, app]
+  processo.linha_comando: [{caminho: msg, regex: "COMMAND=(.*)$"}]
+  processo.pid: [pid]
+  app.nome: [app]
+  motivo_falha: [{caminho: msg, regex: "^(Failed \\w+|Invalid user|authentication failure|Connection closed by authenticating user)"}, {caminho: msg, regex: "(user NOT in sudoers|incorrect password|authentication failure)"}]
+entidades:
+  - {tipo: host, papel: observador, campo: host}
+  - {tipo: usuario, papel: principal, campo: usuario}
+  - {tipo: usuario, papel: alvo, campo: usuario.alvo}
+  - {tipo: ip, papel: origem, campo: src_ip}

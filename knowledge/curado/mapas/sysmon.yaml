@@ -1,0 +1,78 @@
+# Sysmon via Winlogbeat / Elastic Agent (winlog.event_data e ECS). Formato: docstring de scripts/cti/evento.py.
+# EIDs: 1 process_start, 3 conexao, 5 process_end, 7 image_load, 8 remote_thread, 10 process_access,
+# 11 arquivo criado, 13 registro valor_definido, 22 dns consulta. No 8 e no 10, `processo.*` é a origem
+# (SourceImage/SourceProcessGuid); o alvo fica no nativo.
+fonte: sysmon
+versao: "1.0"
+verificacao: doc
+deteccao:
+  requer: [winlog.event_id]
+  quando: {winlog.channel: "~sysmon"}
+relogio: {campos: ["@timestamp", winlog.event_data.UtcTime, event.created], tz_padrao: UTC}
+classificacao:
+  - quando: {winlog.event_id: 1}
+    classe: processo
+    acao: process_start
+  - quando: {winlog.event_id: 3}
+    classe: rede
+    acao: conexao
+  - quando: {winlog.event_id: 5}
+    classe: processo
+    acao: process_end
+  - quando: {winlog.event_id: 7}
+    classe: processo
+    acao: image_load
+    campos:
+      arquivo.caminho: [winlog.event_data.ImageLoaded, dll.path]
+      arquivo.hash: [{caminho: winlog.event_data.Hashes, regex: "SHA256=([0-9A-Fa-f]{64})"}, dll.hash.sha256]
+      processo.hash: []
+  - quando: {winlog.event_id: 8}
+    classe: processo
+    acao: remote_thread
+  - quando: {winlog.event_id: 10}
+    classe: processo
+    acao: process_access
+  - quando: {winlog.event_id: 11}
+    classe: arquivo
+    acao: criado
+  - quando: {winlog.event_id: 13}
+    classe: registro
+    acao: valor_definido
+  - quando: {winlog.event_id: 22}
+    classe: dns
+    acao: consulta
+campos:
+  host: [winlog.computer_name, host.name, host.hostname]
+  usuario: [winlog.event_data.User, user.name]
+  processo.guid: [winlog.event_data.ProcessGuid, winlog.event_data.SourceProcessGuid, process.entity_id]
+  processo.pid: [winlog.event_data.ProcessId, winlog.event_data.SourceProcessId, process.pid]
+  processo.nome: [{caminho: winlog.event_data.Image, basename: true}, {caminho: winlog.event_data.SourceImage, basename: true}, process.name]
+  processo.caminho: [winlog.event_data.Image, winlog.event_data.SourceImage, process.executable]
+  processo.linha_comando: [winlog.event_data.CommandLine, process.command_line]
+  processo.hash: [{caminho: winlog.event_data.Hashes, regex: "SHA256=([0-9A-Fa-f]{64})"}, process.hash.sha256]
+  processo.pai_guid: [winlog.event_data.ParentProcessGuid, process.parent.entity_id]
+  processo.pai_pid: [winlog.event_data.ParentProcessId, process.parent.pid]
+  processo.pai_nome: [{caminho: winlog.event_data.ParentImage, basename: true}, process.parent.name]
+  processo.pai_linha_comando: [winlog.event_data.ParentCommandLine, process.parent.command_line]
+  src_ip: [winlog.event_data.SourceIp, source.ip]
+  src_porta: [winlog.event_data.SourcePort, source.port]
+  dst_ip: [winlog.event_data.DestinationIp, destination.ip]
+  dst_porta: [winlog.event_data.DestinationPort, destination.port]
+  protocolo: [winlog.event_data.Protocol, network.transport]
+  dominio: [winlog.event_data.QueryName, dns.question.name]
+  status_codigo: [winlog.event_data.QueryStatus]
+  arquivo.caminho: [winlog.event_data.TargetFilename, file.path]
+  registro.chave: [winlog.event_data.TargetObject, registry.path]
+  registro.valor: [winlog.event_data.Details, registry.data.strings]
+entidades:
+  - {tipo: host, papel: observador, campo: host}
+  - {tipo: usuario, papel: principal, campo: usuario}
+  - {tipo: processo, papel: principal, campo: processo.guid}
+  - {tipo: processo, papel: pai, campo: processo.pai_guid}
+  - {tipo: hash, papel: principal, campo: processo.hash}
+  - {tipo: ip, papel: origem, campo: src_ip}
+  - {tipo: ip, papel: destino, campo: dst_ip}
+  - {tipo: dominio, papel: destino, campo: dominio}
+  - {tipo: arquivo, papel: alvo, campo: arquivo.caminho}
+  - {tipo: hash, papel: alvo, campo: arquivo.hash}
+  - {tipo: chave-registro, papel: alvo, campo: registro.chave}
