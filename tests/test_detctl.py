@@ -4,6 +4,7 @@ Quatro regras de exemplo sobre dados sintéticos (nomes fictícios, IPs de docum
 DET-001 PowerShell -enc filho de Office (T1059.001), DET-002 password spray (T1110.003), DET-003 acesso ao lsass
 (T1003.001) e DET-004 serviço remoto (T1543.003/T1021.002).
 """
+import hashlib
 import json
 import shutil
 import socket
@@ -545,3 +546,279 @@ def test_codigo_do_detctl_nao_importa_rede():
         texto = p.read_text()
         for x in proibidos:
             assert x not in texto, (p.name, x)
+
+
+# ------------------------------------------------------------------ lint (estático, sem gravar)
+def _sem_escrita(caso_dir, det_dir):
+    """Fotografia do que o lint não pode tocar: árvore da DET e ledger."""
+    led = caso_dir / "ledger.jsonl"
+    return sha256_arvore(det_dir), led.read_bytes() if led.exists() else b""
+
+
+def test_lint_aprova_regra_de_exemplo_sem_gravar_nada(caso, capsys):
+    d = copiar(caso, DETS[0])
+    antes = _sem_escrita(caso, d)
+    assert detctl("lint", CASO_ID, "DET-001", "--json") == 0
+    r = json.loads(capsys.readouterr().out)
+    assert r["ok"] and not r["erros"]
+    assert r["verificacoes"]["forma"] == "ok" and r["verificacoes"]["n0"] == "ok"
+    assert r["verificacoes"]["testes"] == "ok" and r["verificacoes"]["origem"] == "ok"
+    # sem nativo/ gerado, o lint avisa e não gera
+    assert any("ainda não gerado" in a for a in r["avisos"])
+    assert _sem_escrita(caso, d) == antes
+    assert not (d / "gates.json").exists() and not (d / "nativo/yaral.txt").exists()
+    # depois do validar, as formas em disco batem com a tradução; editar à mão é apontado
+    G.validar(caso, d)
+    capsys.readouterr()
+    assert detctl("lint", CASO_ID, "DET-001", "--json") == 0
+    assert not any("nativo/" in a for a in json.loads(capsys.readouterr().out)["avisos"])
+    (d / "nativo/yaral.txt").write_text((d / "nativo/yaral.txt").read_text().replace("winword", "WINWORD"))
+    assert detctl("lint", CASO_ID, "DET-001", "--json") == 0
+    assert any("difere da tradução" in a for a in json.loads(capsys.readouterr().out)["avisos"])
+
+
+def test_lint_recusa_regra_quebrada(caso, capsys):
+    d = copiar(caso, DETS[0])
+    original = (d / "regra.yaml").read_text()
+    (d / "regra.yaml").write_text(original.replace("and not filtro_estacoes_automacao", "and not sel_inexistente")
+                                  .replace("yaral: {enabled: false}", "yaral: {enabled: true}"))
+    (d / "testes/efetividade/filtro_estacoes_automacao.jsonl").unlink()
+    for p in (d / "testes/negativos").glob("*.jsonl"):
+        p.unlink()
+    antes = _sem_escrita(caso, d)
+    assert detctl("lint", CASO_ID, "DET-001", "--json") == 1
+    r = json.loads(capsys.readouterr().out)
+    erros = " | ".join(r["erros"])
+    assert not r["ok"] and "seleção inexistente: sel_inexistente" in erros
+    assert "N0" in erros and "nenhuma fixture em testes/negativos" in erros
+    assert r["verificacoes"]["n0"] == "erro" and r["verificacoes"]["nativo"] == "nao-executado"
+    assert _sem_escrita(caso, d) == antes
+    # filtro sem prova de efetividade e origem com registro do tipo errado
+    (d / "regra.yaml").write_text(original.replace("evidencias: []", "evidencias: [A-0001]"))
+    assert detctl("lint", CASO_ID, "DET-001", "--json") == 1
+    erros = " | ".join(json.loads(capsys.readouterr().out)["erros"])
+    assert "filtro_estacoes_automacao sem prova de efetividade" in erros and "A-0001 é afirmacao" in erros
+    # YAML com chave duplicada: só a forma é conferida
+    (d / "regra.yaml").write_text(original.replace("nivel: alto\n", "nivel: alto\nnivel: baixo\n"))
+    assert detctl("lint", CASO_ID, "DET-001") == 1
+    assert "chave repetida 'nivel'" in capsys.readouterr().out
+    assert detctl("lint", CASO_ID, "DET-009") == 2
+
+
+# ------------------------------------------------------------------ estado
+def test_estado_mostra_o_que_falta_em_cada_status(caso, capsys):
+    d = copiar(caso, DETS[1])
+    assert detctl("estado", CASO_ID, "DET-002", "--json") == 0
+    e = json.loads(capsys.readouterr().out)
+    assert e["status"] == "candidato" and e["proximo"] == "testado-offline" and e["gates"] is None
+    assert any("sem gates.json" in f for f in e["falta"]) and e["historico"] == []
+    G.validar(caso, d)
+    capsys.readouterr()
+    assert detctl("estado", CASO_ID, "DET-002", "--json") == 0
+    e = json.loads(capsys.readouterr().out)
+    assert e["status"] == "testado-offline" and e["proximo"] == "validado-operacionalmente"
+    assert e["gates"]["G6"] == "pendente_online" and e["validacao_atual"] and e["pendente_online"]
+    falta = " | ".join(e["falta"])
+    assert "G6 pendente_online" in falta and "detctl pacote" in falta and "registrar-validacao" in falta
+    assert [h["tipo"] for h in e["historico"]] == ["artefato"]
+    # gate reprovado aparece no que falta
+    (d / "regra.yaml").write_text((d / "regra.yaml").read_text().replace(">= 10 within 10m", ">= 50 within 10m"))
+    G.validar(caso, d)
+    capsys.readouterr()
+    assert detctl("estado", CASO_ID, "DET-002") == 0
+    out = capsys.readouterr().out
+    assert "DET-002-password-spray: candidato" in out and "G5 reprovado" in out and "histórico:" in out
+    # edição depois da validação
+    (d / "regra.yaml").write_text((d / "regra.yaml").read_text().replace(">= 50 within 10m", ">= 10 within 10m"))
+    assert detctl("estado", CASO_ID, "DET-002", "--json") == 0
+    e = json.loads(capsys.readouterr().out)
+    assert not e["validacao_atual"] and "logica_sha256" in e["mudou"]
+    assert any("editado depois da validação" in f for f in e["falta"])
+
+
+def test_estado_recusa_det_ou_caso_inexistente(caso, capsys):
+    assert detctl("estado", CASO_ID, "DET-007") == 2
+    assert "DET-007" in capsys.readouterr().err
+    assert detctl("estado", "caso-que-nao-existe", "DET-001") == 2
+    assert "caso não encontrado" in capsys.readouterr().err
+
+
+# ------------------------------------------------------------------ descartado
+def test_descartado_grava_transicao_e_preserva_historico(caso, capsys):
+    d = copiar(caso, DETS[1])
+    G.validar(caso, d)
+    arvore_testes = sha256_arvore(d / "testes")
+    assert detctl("descartado", CASO_ID, "DET-002", "--motivo", "coberto pela regra corporativa CORP-17",
+                  "--autor", "especialista:ana") == 0
+    assert "testado-offline → descartado" in capsys.readouterr().out
+    assert G.status_calculado(d)[0] == "descartado"
+    assert "status: descartado" in (d / "regra.yaml").read_text()
+    assert sha256_arvore(d / "testes") == arvore_testes and (d / "gates.json").exists()
+    led = Ledger(caso)
+    regs = led.ler()
+    t = [r for r in regs if r["tipo"] == "transicao"]
+    assert len(t) == 1 and t[0]["autor"] == "especialista:ana" and t[0]["de"] == "testado-offline"
+    assert t[0]["para"] == "descartado(coberto pela regra corporativa CORP-17)"
+    arts = [r for r in regs if r["tipo"] == "artefato"]
+    assert t[0]["alvo"] == arts[0]["id"] and arts[-1]["autor"] == "ferramenta:detctl"
+    assert arts[-1]["status"].startswith("descartado(") and arts[-1]["transicao"] == t[0]["id"]
+    assert json.loads((d / "descarte.json").read_text())["transicao"] == t[0]["id"]
+    assert "descartado" in (d / "README.md").read_text()
+    assert led.verificar_cadeia()[0]
+    # terminal: revalidar não ressuscita, e a validação operacional e o pacote são recusados
+    assert detctl("validar", CASO_ID, "DET-002") == 1
+    assert G.status_calculado(d)[0] == "descartado"
+    capsys.readouterr()
+    assert detctl("registrar-validacao", CASO_ID, "DET-002", "--referencia", "CHG-1", "--autor",
+                  "especialista:ana") == 2
+    assert "descartado" in capsys.readouterr().err
+    assert detctl("estado", CASO_ID, "DET-002", "--json") == 0
+    e = json.loads(capsys.readouterr().out)
+    assert e["status"] == "descartado" and e["proximo"] is None and "terminal" in e["falta"][0]
+    assert any(h["tipo"] == "transicao" for h in e["historico"])
+    detctl("listar", CASO_ID)
+    assert "descartado" in capsys.readouterr().out
+    # o número não é reaproveitado
+    assert detctl("novo", CASO_ID, "outra") == 0
+    assert (caso / "deteccoes/DET-003-outra").is_dir()
+
+
+def test_descartado_de_candidato_sem_artefato_previo(caso, capsys):
+    assert detctl("novo", CASO_ID, "ideia-ruim") == 0
+    d = caso / "deteccoes/DET-001-ideia-ruim"
+    assert detctl("descartado", CASO_ID, "DET-001", "--motivo", "telemetria não existe no ambiente") == 0
+    regs = Ledger(caso).ler()
+    arts = [r for r in regs if r["tipo"] == "artefato"]
+    t = [r for r in regs if r["tipo"] == "transicao"][0]
+    assert len(arts) == 2 and arts[0]["status"] == "candidato" and t["alvo"] == arts[0]["id"]
+    assert t["autor"] == "agente:investigador" and t["de"] == "candidato"
+    assert G.status_calculado(d)[0] == "descartado"
+
+
+def test_descartado_recusas(caso, capsys):
+    d = copiar(caso, DETS[0])
+    for args, msg in [(["--motivo", ""], "--motivo"), (["--motivo", "  "], "--motivo"),
+                      (["--motivo", "ruim", "--autor", "ferramenta:detctl"], "--autor"),
+                      (["--motivo", "ruim", "--autor", "agente:revisor-deteccao"], "--autor"),
+                      (["--motivo", "ruim", "--autor", "qualquer"], "--autor")]:
+        assert detctl("descartado", CASO_ID, "DET-001", *args) == 2
+        assert msg in capsys.readouterr().err
+    with pytest.raises(SystemExit):
+        detctl("descartado", CASO_ID, "DET-001")
+    assert not (d / "descarte.json").exists() and not (caso / "ledger.jsonl").read_text().count('"transicao"')
+    assert detctl("descartado", CASO_ID, "DET-001", "--motivo", "duplicada da DET de outro caso") == 0
+    assert detctl("descartado", CASO_ID, "DET-001", "--motivo", "de novo") == 2
+    assert "já está descartado" in capsys.readouterr().err
+    assert detctl("descartado", CASO_ID, "DET-008", "--motivo", "x y z") == 2
+
+
+# ------------------------------------------------------------------ pacote
+def test_pacote_de_handover_completo_e_idempotente(caso, capsys, tmp_path):
+    d = copiar(caso, DETS[1])
+    Ledger(caso).acrescentar("evidencia", {"fonte": "mock", "consulta": "auth falhas por src_ip",
+                                           "coletado_em": "2026-01-02T04:00:00Z", "raw_sha256": "0" * 64},
+                             autor="ferramenta:fonte")
+    (d / "regra.yaml").write_text((d / "regra.yaml").read_text().replace("afirmacoes: [A-0001]}",
+                                                                         "afirmacoes: [A-0001], evidencias: [E-0001]}"))
+    G.validar(caso, d)
+    corpus = tmp_path / "corpus.jsonl"
+    shutil.copy(d / "testes/positivos/spray-10-usuarios.jsonl", corpus)
+    capsys.readouterr()
+    assert detctl("pacote", CASO_ID, "DET-002", "--dono", "time-deteccao", "--prazo", "2026-02-01",
+                  "--eventos", corpus, "--json") == 0
+    r = json.loads(capsys.readouterr().out)
+    assert not r["ja_registrado"] and r["status"] == "testado-offline" and r["decisao"] is None
+    p = caso / r["caminho"]
+    assert r["caminho"].startswith("handover/DET-002-")
+    for rel in ("regra.yaml", "gates.json", "README.md", "nativo/yaral.txt", "nativo/datadog-regra.json",
+                "testes/positivos/spray-10-usuarios.jsonl", "manifesto.json", "origem.json", "HANDOVER.md"):
+        assert (p / rel).exists(), rel
+    m = json.loads((p / "manifesto.json").read_text())
+    assert m["status"] == "testado-offline" and m["gates"]["G6"] == "pendente_online" and m["pendente_online"]
+    assert m["hashes"] == G.hashes(d) and m["tlp"] == "amber" and m["destino"] == "de" and m["nivel"] == "regra"
+    assert m["fp"]["declarados"] and m["fp"]["fixtures"]["positivos"] == {"spray-10-usuarios.jsonl": 1}
+    assert m["fp"]["corpus"]["disparos"] == 1 and m["fp"]["medido"] is None
+    assert all(v == {"enabled": False, "alerting": False} for v in m["formas_nativas"].values())
+    assert json.loads((p / "nativo/datadog-regra.json").read_text())["isEnabled"] is False
+    assert m["arquivos"]["regra.yaml"] == hashlib.sha256((p / "regra.yaml").read_bytes()).hexdigest()
+    org = json.loads((p / "origem.json").read_text())
+    assert {x["id"] for x in org["registros"]} == {"A-0001", "E-0001"}
+    assert "https://intel.example/relatorio-1" in org["referencias_externas"]
+    assert "registrar-validacao" in (p / "HANDOVER.md").read_text()
+    led = Ledger(caso)
+    h = [x for x in led.ler() if x["tipo"] == "artefato" and x["tipo_artefato"] == "handover"]
+    assert len(h) == 1 and h[0]["id"] == r["artefato"] and h[0]["autor"] == "ferramenta:detctl"
+    assert h[0]["estado"] == "proposto" and h[0]["destino"] == "de" and h[0]["dono"] == "time-deteccao"
+    assert h[0]["sha256"] == sha256_arvore(p) and h[0]["conteudo"] == ["A-0001"] and h[0]["derivado_de"]
+    # mesma DET, mesmo pacote: nenhum registro novo
+    assert detctl("pacote", CASO_ID, "DET-002", "--dono", "time-deteccao", "--prazo", "2026-02-01",
+                  "--eventos", corpus, "--json") == 0
+    assert json.loads(capsys.readouterr().out)["ja_registrado"]
+    assert len([x for x in Ledger(caso).ler() if x.get("tipo_artefato") == "handover"]) == 1
+    # o estado reconhece o pacote da lógica atual; a entrega segue pelo cases.py handover
+    assert detctl("estado", CASO_ID, "DET-002", "--json") == 0
+    e = json.loads(capsys.readouterr().out)
+    assert e["handovers"][0]["atual"] and not any("detctl pacote" in f for f in e["falta"])
+    rodar("scripts/cases.py", "handover", CASO_ID, "--alvo", r["artefato"], "--para", "entregue",
+          "--motivo", "levado ao time de detecção")
+    assert led.verificar_cadeia()[0]
+
+
+def test_pacote_recusas(caso, capsys):
+    d = copiar(caso, DETS[0])
+    # candidato sem override
+    assert detctl("pacote", CASO_ID, "DET-001") == 2
+    assert "candidato" in capsys.readouterr().err and not (caso / "handover").exists()
+    # com override: pacote marcado e decisão exposta
+    assert detctl("pacote", CASO_ID, "DET-001", "--override", "revisão antecipada pedida pelo time",
+                  "--json") == 0
+    r = json.loads(capsys.readouterr().out)
+    assert r["status"] == "candidato" and r["decisao"]
+    dec = Ledger(caso).por_id()[r["decisao"]]
+    assert dec["tipo_decisao"] == "override" and dec["alvo"] == "DET-001" and dec["autor"] == "agente:investigador"
+    m = json.loads((caso / r["caminho"] / "manifesto.json").read_text())
+    assert m["override"] == "revisão antecipada pedida pelo time"
+    assert "override" in (caso / r["caminho"] / "HANDOVER.md").read_text()
+    G.validar(caso, d)
+    # override de autor inválido, prazo malformado
+    (d / "regra.yaml").write_text((d / "regra.yaml").read_text().replace("mspub.exe", "visio.exe"))
+    assert detctl("pacote", CASO_ID, "DET-001", "--override", "x", "--autor", "ferramenta:detctl") == 2
+    assert "--autor" in capsys.readouterr().err
+    (d / "regra.yaml").write_text((d / "regra.yaml").read_text().replace("visio.exe", "mspub.exe"))
+    assert detctl("pacote", CASO_ID, "DET-001", "--prazo", "amanhã") == 2
+    assert "--prazo" in capsys.readouterr().err
+    # N0: forma habilitada nunca sai em pacote, nem com override
+    cfg = d / "nativo/yaral-config.json"
+    cfg.write_text(cfg.read_text().replace('"enabled": false', '"enabled": true'))
+    assert detctl("pacote", CASO_ID, "DET-001", "--override", "preciso muito") == 2
+    assert "N0" in capsys.readouterr().err
+    # descartada
+    copiar(caso, DETS[2])
+    G.validar(caso, caso / "deteccoes" / DETS[2])
+    assert detctl("descartado", CASO_ID, "DET-003", "--motivo", "EDR já cobre") == 0
+    assert detctl("pacote", CASO_ID, "DET-003") == 2
+    assert "descartado" in capsys.readouterr().err
+    assert len([x for x in Ledger(caso).ler() if x.get("tipo_artefato") == "handover"]) == 1
+
+
+def test_novos_subcomandos_sem_socket(caso, monkeypatch, capsys):
+    def proibido(*a, **k):
+        raise AssertionError("detctl tentou abrir socket (NF-03)")
+
+    monkeypatch.setattr(socket, "socket", proibido)
+    monkeypatch.setattr(socket, "create_connection", proibido)
+    monkeypatch.setattr(socket, "getaddrinfo", proibido)
+    copiar(caso, DETS[3])
+    assert detctl("lint", CASO_ID, "DET-004") == 0
+    assert detctl("validar", CASO_ID, "DET-004") == 0
+    assert detctl("estado", CASO_ID, "DET-004") == 0
+    assert detctl("pacote", CASO_ID, "DET-004") == 0
+    assert detctl("descartado", CASO_ID, "DET-004", "--motivo", "substituída") == 0
+    assert Ledger(caso).verificar_cadeia()[0]
+
+
+def test_ajuda_lista_os_subcomandos_da_spec():
+    r = rodar("scripts/detctl", "-h")
+    for sub in ("novo", "validar", "traduzir", "testar", "listar", "registrar-validacao", "lint", "estado",
+                "pacote", "descartado"):
+        assert sub in r.stdout

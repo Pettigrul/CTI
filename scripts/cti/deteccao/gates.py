@@ -5,7 +5,9 @@ Maturidade (ADR 0004 item 6; contratos §6.14):
   - qualquer edição na lógica, numa forma ou numa fixture devolve o artefato a `candidato`;
   - G6 (paridade) é sempre `pendente_online`;
   - `validado-operacionalmente` só existe com `validacao.json` (atestação humana com referência externa) para a
-    mesma lógica, e nunca é inferido.
+    mesma lógica, e nunca é inferido;
+  - `descartado(motivo)` só existe com `descarte.json` gravado por `detctl descartado` (com a `transicao` no
+    ledger) e é terminal: vale para qualquer versão da lógica, e a DET não volta a outro status.
 """
 import json
 from pathlib import Path
@@ -20,6 +22,7 @@ from .regra import ErroRegra, carregar, g1, gravar_status, logica_sha256
 
 ARQ_GATES = "gates.json"
 ARQ_VALIDACAO = "validacao.json"
+ARQ_DESCARTE = "descarte.json"
 NATIVOS = {"yaral": ("nativo/yaral.txt", "nativo/yaral-config.json"),
            "datadog": ("nativo/datadog.txt", "nativo/datadog-regra.json")}
 
@@ -54,9 +57,20 @@ def _ler_json(p):
         return None
 
 
+def descarte(det_dir):
+    """`descarte.json` válido (motivo, autor e transicao do ledger) ou None."""
+    d = _ler_json(Path(det_dir) / ARQ_DESCARTE)
+    if isinstance(d, dict) and str(d.get("motivo") or "").strip() and d.get("autor") and d.get("transicao"):
+        return d
+    return None
+
+
 def status_calculado(det_dir, regra=None):
     """Devolve (status, motivo). Recalcula a partir de gates.json, validacao.json e dos hashes atuais."""
     det_dir = Path(det_dir)
+    d = descarte(det_dir)
+    if d:
+        return "descartado", f"descartado por {d['autor']} ({d['transicao']}): {d['motivo']}"
     g = _ler_json(det_dir / ARQ_GATES)
     if not g:
         return "candidato", "sem gates.json (rode detctl validar)"
@@ -205,14 +219,16 @@ def validar(caso_dir, det_dir, registrar=True):
     return doc
 
 
-def registrar_artefato(caso_dir, det_dir, status, doc=None):
+def registrar_artefato(caso_dir, det_dir, status, doc=None, **extra):
     caso_dir, det_dir = Path(caso_dir), Path(det_dir)
     doc = doc or _ler_json(det_dir / ARQ_GATES) or {}
+    if status == "descartado" and descarte(det_dir):
+        status = f"descartado({descarte(det_dir)['motivo']})"
     corpo = {"tipo_artefato": "deteccao", "caminho": det_dir.relative_to(caso_dir).as_posix(),
              "sha256": sha256_arvore(det_dir), "det": det_dir.name[:7], "status": status,
              "gates": {k: (doc.get("gates") or {}).get(k, {}).get("resultado") for k in GATES},
              "logica_sha256": doc.get("logica_sha256"), "formas_sha256": doc.get("formas_sha256"),
-             "fixtures_sha256": doc.get("fixtures_sha256")}
+             "fixtures_sha256": doc.get("fixtures_sha256"), **extra}
     return Ledger(caso_dir).acrescentar("artefato", corpo, autor=FERRAMENTA, por="ferramenta")
 
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """detctl: engenharia de detecção offline (C13; ADR 0004). Sem rede (NF-03); nunca publica nem habilita detecção.
 
-Uso: scripts/detctl {novo|validar|traduzir|testar|listar|registrar-validacao} ... (veja --help)
+Uso: scripts/detctl {novo|validar|traduzir|testar|listar|registrar-validacao|lint|estado|pacote|descartado}
+     ... (veja --help)
 """
 import sys
 from pathlib import Path

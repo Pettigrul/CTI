@@ -21,3 +21,7 @@ Não existe executor offline de YARA-L, e regra com lint verde que não dispara 
 ## Emendas (Etapa B, 2026-11-27)
 
 - O G6 (paridade da forma nativa) depende da plataforma e fica em `pendente_online`; `testado-offline` exige G1–G5. Ver [`contratos.md` §6.14](../specs/th-harness-evolution/contratos.md).
+
+## Emendas (H-14, 2026-11-28)
+
+- `detctl lint`, `estado`, `pacote` e `descartado`: o pacote de handover mora em `handover/<DET>-<logica8>/` e é registrado como `artefato handover`; o descarte é terminal e gravado por `transicao` do autor sobre o artefato da DET. Ver [`contratos.md` §6.17](../specs/th-harness-evolution/contratos.md).

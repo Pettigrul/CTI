@@ -38,6 +38,7 @@ Os ADRs guardam a fundamentação de cada decisão. A partir da Etapa B, a spec 
 | `work/` (`motor.duckdb`, `tmp/`, `revisao/`, `journal.jsonl`) | store, pacotes de revisão e journal do hook (chamadas de tool, para a reconciliação passo × journal) | **não** | 0008, 0013, 0017 |
 | `mapas/` | mapa de dados do caso (proposto pelo agente, com `decisao`) | sim | 0013 |
 | `deteccoes/DET-NNN-<slug>/` | artefato de detecção | sim | 0004 |
+| `handover/DET-NNN-<logica8>/` | pacote de handover de uma DET (`detctl pacote`), um por versão da lógica | sim | 0004, §6.17 |
 
 ### 1.3 Entre casos
 
@@ -66,7 +67,7 @@ Na tabela, os campos em **negrito** são obrigatórios: a falta deles é dado ma
 | `afirmacao` (A) | **`texto`**, **`base`**, **`confianca`**, **`sustentada_por[]`** (E/X/A locais, `<caso>/<id>`, `kb:`, URL), `linha`, `relacao` ou `no` (entidade, evento, ação), `avaliacao`, `julgamento` (ICD 203: palavra, faixa, confiança analítica); † `avalia_hipoteses[]`, `provisoria` | 0007, 0008, 0012, 0019 |
 | `afirmacao` de revisão (A) | **`revisa: <id>`**, **`parecer ∈ {aceita, rebaixa(confianca_sugerida), sem-suporte, objeta(tipo)}`**, **`entrada: R-<pacote>`**, **`performer`**, `confianca_propria`, `sustentada_por[]`, `dados_que_fechariam`; `objeta(tipo)` com `tipo ∈ {explicacao-alternativa, premissa-fragil, evidencia-insuficiente, cobertura, regra-mal-aplicada, ancoragem}` | 0017, §6.1 |
 | `lacuna` (G) | **`classe ∈ {necessario-nao-observado, nao-observavel, lacuna-telemetria, telemetria-adulterada}`**, **`texto`**, **`dados_que_fechariam`**, `motivo` (um `insuficiente(...)` do ADR 0002 ou um pré-requisito do ADR 0022), `linha`, `no`, `subescopo`, `janela` | 0002, 0007, 0008, 0022 |
-| `transicao` (T) | **`alvo`** (L, H, AB ou R de handover), **`de`**, **`para`**, **`motivo`**; ao encerrar a linha, † `desfecho`, escopo com denominador e janela, fontes com cobertura, `revisar_quando`, `consumo_cti`, `pir{id, estado}` | 0008, 0020 |
+| `transicao` (T) | **`alvo`** (L, H, AB, ou R de handover ou de detecção, §6.17), **`de`**, **`para`**, **`motivo`**; ao encerrar a linha, † `desfecho`, escopo com denominador e janela, fontes com cobertura, `revisar_quando`, `consumo_cti`, `pir{id, estado}` | 0008, 0020 |
 | `decisao` (D) | **`texto`**, **`autor`**, `tipo ∈ {override, atestacao, pivo-fora-da-base, tlp_representacao, rejeita-objecao, reordena-backlog, orcamento, promocao, mapa-do-caso, limiar}`, `regras[]` (obrigatório no `override`), `alvo` | 0006, 0008, 0012, 0016, 0019, 0020 |
 | `correcao` (C) | **`supersede: <id>`**, **`motivo`**, o registro corrigido | 0008 |
 | `artefato` (R) | **`tipo_artefato`**, **`caminho`**, **`sha256`**; `tipo_artefato ∈ {tecnica, vista, pacote-revisao, saida-revisao, handover, ficha-hunt, verificacao, julgamento.ach, sonda}`; por tipo: técnica (`executor ∈ {duckdb, stdlib, …}`, `parametros`, `semente`, `versao_nucleo`, `ordem_entrada`, `threads`, `denominador`, `aprendizado`, `itens`, `n_total`, `corte`, `podados`); vista (`derivado_de`); handover (`destino`, `dono`, `conteudo[]`, `estado`, `nivel`, `prazo`, `motivo`; o estado muda por `transicao`); ficha de hunt (`hipotese`, `consultas`, `testado_em`, `veredito`, `cobertura_no_teste`, `revisar_quando`); reaproveitável (`validade{janela, fonte, denominador}`); verificação (`subtipo ∈ {narrativa, semantico}`) | 0008, 0011, 0016, 0017, 0019, 0020 |
@@ -111,7 +112,7 @@ Os registros do backlog (`cases/backlog.jsonl`, pela biblioteca do ledger) são 
 | `kb fetch` / `kb build` / `kb diff` | atualiza o catálogo; só o `fetch` usa rede, e só por comando | `knowledge/catalogo/` | só `fetch` | 0009 |
 | `motorctl ingerir\|reconstruir\|perfil\|op\|tecnica\|consulta\|bruto\|estado --caso` | motor local | `raw/telemetria/`, `work/`, `artefatos/`, ledger | **nunca** | 0013 |
 | `fonte descrever\|validar\|executar\|amostrar` (biblioteca e CLI) | contrato de fonte | `evidencia`, `resultado` | conforme o adaptador; só leitura | 0003 |
-| `detctl` | detecção offline | `deteccoes/` | **nunca** | 0004 |
+| `detctl novo\|validar\|traduzir\|testar\|listar\|registrar-validacao\|lint\|estado\|pacote\|descartado` | detecção offline | `deteccoes/`, `handover/`, ledger (`artefato`; `transicao` no descarte e `decisao` no override, do autor) | **nunca** | 0004, §6.17 |
 | `dorkctl` | dorks (mantido) | ledger pela biblioteca | Google, conforme a campanha | AGENTS.md, 0008 |
 | `scripts/avaliar.py verificar\|rodar\|pontuar\|comparar\|mutar\|uso` | avaliação | `evals/` | `rodar` abre o runtime local | 0021 |
 | `scripts/doctor.sh [--quick] [--smoke <runtime>]` | verificação do harness | `.cti/disponibilidade/` | não | AGENTS.md, 0022 |
@@ -241,6 +242,15 @@ O campo `tipo` da `decisao` (`override`, `atestacao`, …) colidia com o `tipo` 
 ### 6.15 Catálogo de capacidades
 
 Os IDs `C1`–`C15` são estáveis desde a Etapa B. O catálogo mora em `knowledge/curado/capacidades.yaml`, e a tabela está na spec §2.
+
+### 6.17 Subcomandos do `detctl` (H-14)
+
+A spec §13 e o ADR 0004 dão a maturidade e o handover, mas não os subcomandos. O que se decidiu:
+
+- **`lint`** é só leitura e não muda a maturidade. Reaproveita G1–G3, confere N0, traduz em memória e passa o lint estrutural das formas (aviso se `nativo/` difere da tradução), confere se as fixtures existem e se leem (sem executá-las) e se a origem cita afirmação e evidência vigentes e do tipo certo. Não grava `gates.json`, `nativo/`, `README.md`, `status:` nem ledger; sai 1 com erro.
+- **`estado`** é só leitura e usa o mesmo cálculo de maturidade do `validar`. Mostra o que falta para o próximo status: gates e edições em `candidato`; G6, pacote e atestação em `testado-offline`. O histórico são os artefatos da DET, as decisões com `alvo` nela e as transições sobre esses artefatos, na ordem do ledger.
+- **`descartado`** é decisão de `agente:investigador` ou `especialista:*`, nunca da ferramenta (R-A5). Grava `transicao{alvo: <último artefato deteccao da DET>, para: descartado(<motivo>)}` do autor, o que estende `transicao.alvo` R, antes só de handover. Grava também `descarte.json` e um `artefato` da ferramenta com esse status. O descarte é terminal e vale para qualquer versão da lógica: para retomar, abre-se outra DET, e o número não é reaproveitado. `registrar-validacao` e `pacote` passam a recusar a DET; o `validar` ainda roda, só como histórico. Handover aberto vira aviso.
+- **`pacote`** grava em `handover/<DET>-<logica8>/`, fora de `deteccoes/` para não mudar o hash da DET, um por versão da lógica. Leva a regra, as formas (todas desabilitadas), as fixtures, os gates, `origem.json` (os registros citados, copiados do ledger), `manifesto.json` (status, `pendente_online`, FP declarado, das fixtures, do corpus `--eventos` e o medido, hashes por arquivo, TLP) e `HANDOVER.md`. É registrado como `artefato handover` (destino `de`, nível `regra`, estado `proposto`) por `ferramenta:detctl`, e o estado muda pelo `cases.py handover`. O pacote é determinístico: repetir não grava registro novo. DET `candidato` só entra com `--override`, que grava `decisao{tipo_decisao: override, regras: [pacote-de-candidato]}` do autor, exposta no manifesto (ADR 0006). Forma habilitada (N0) e DET descartada são recusadas sem override.
 
 ## 7. Requisitos funcionais por componente
 

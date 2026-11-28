@@ -10,10 +10,15 @@ Artefato `cases/<id>/deteccoes/DET-NNN-<slug>/`:
     nativo/datadog.txt, nativo/datadog-regra.json         consulta e regra Datadog geradas, sempre desabilitadas
     gates.json                resultado de G1–G6 com data e hashes
     validacao.json            só por `registrar-validacao` (atestação humana com referência externa)
+    descarte.json             só por `descartado` (motivo, autor e a `transicao` do ledger); estado terminal
     README.md                 gerado
 
+Pacote de handover (`detctl pacote`): `cases/<id>/handover/DET-NNN-<logica8>/`, cópia da regra, das formas (todas
+desabilitadas), das fixtures e dos gates, mais `manifesto.json`, `origem.json` e `HANDOVER.md`. Um humano leva.
+
 Limites permanentes (N0): nenhuma forma nativa sai habilitada; nada é publicado; o pacote nunca abre socket (NF-03).
-O status máximo calculado pelo harness é `testado-offline`; `validado-operacionalmente` só é registrado.
+O status máximo calculado pelo harness é `testado-offline`; `validado-operacionalmente` só é registrado, e
+`descartado(motivo)` só por decisão de agente ou especialista (`detctl descartado`), nunca inferido.
 """
 import hashlib
 import json
@@ -22,7 +27,7 @@ from pathlib import Path
 
 VERSAO = "1"
 FERRAMENTA = "ferramenta:detctl"
-STATUS = ("candidato", "testado-offline", "validado-operacionalmente")
+STATUS = ("candidato", "testado-offline", "validado-operacionalmente", "descartado")
 NIVEIS = ("informativo", "baixo", "medio", "alto", "critico")
 TIPOS = ("regra", "consulta-hunt")
 ALVOS = ("yaral", "datadog")

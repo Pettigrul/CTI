@@ -7,6 +7,12 @@
   listar <caso>                                                  DETs do caso com status declarado e calculado
   registrar-validacao <caso> <DET> --referencia R --autor especialista:<id>
                                                                  única via para `validado-operacionalmente`
+  lint <caso> <DET>                                              checagens estáticas, sem eventos e sem gravar nada
+  estado <caso> <DET>                                            status calculado, gates, o que falta e histórico
+  pacote <caso> <DET> [--dono D] [--prazo AAAA-MM-DD] [--eventos arquivo.jsonl] [--override J]
+                                                                 pacote de handover em handover/ (nunca publica)
+  descartado <caso> <DET> --motivo M [--autor agente:investigador|especialista:<id>]
+                                                                 transição terminal, gravada no ledger
 
 O caso pode vir como primeiro argumento posicional ou em `--caso` (id em $CTI_CASES/cases/ ou caminho).
 """
@@ -22,6 +28,9 @@ from ..ledger import Ledger, Recusado
 from . import (DET_RX, DIR_RX, FERRAMENTA, SLUG_RX, achar_dir, deteccoes_dir, listar_dirs)
 from . import gates as G
 from .attack import TECNICA_RX
+from .ciclo import ErroCiclo, descartar, estado
+from .lint import lint
+from .pacote import ErroPacote, montar
 from .avaliador import ErroFixture, casa_evento, executar, ler_eventos
 from .regra import ErroRegra, carregar, compilar, gravar_status
 
@@ -137,7 +146,10 @@ def cmd_validar(args):
         print(f"{d.name}: {doc['status']} — {doc['motivo_status']}")
         print(_resumo_gates(doc))
         print(f"  gates.json gravado; artefato {doc.get('registro')} no ledger")
-    return 0 if doc["status"] != "candidato" else 1
+    if doc["status"] == "descartado":
+        print(f"  aviso: {d.name[:7]} está descartado (terminal); os gates foram registrados só como histórico",
+              file=sys.stderr)
+    return 0 if doc["status"] in ("testado-offline", "validado-operacionalmente") else 1
 
 
 def _compilado(d):
@@ -260,6 +272,8 @@ def cmd_registrar_validacao(args):
     status, motivo = G.status_calculado(d, regra)
     if status == "candidato":
         raise ErroCli(f"{d.name} está candidato ({motivo}); rode `detctl validar` até testado-offline antes")
+    if status == "descartado":
+        raise ErroCli(f"{d.name} está descartado ({motivo}): não se valida operacionalmente uma DET descartada")
     h = G.hashes(d, regra)
     try:
         dec = Ledger(caso_dir).acrescentar("decisao", {
@@ -280,6 +294,85 @@ def cmd_registrar_validacao(args):
     G.escrever_readme(d, regra, doc, status, motivo)
     r = G.registrar_artefato(caso_dir, d, status, doc)
     print(f"{d.name[:7]}: {status} — decisão {dec['id']}, artefato {r['id']}")
+    return 0
+
+
+def cmd_lint(args):
+    caso_dir, (det,) = _caso(args, args.pos, 1)
+    d = achar_dir(caso_dir, det)
+    r = lint(caso_dir, d)
+    if args.json:
+        print(json.dumps(r, ensure_ascii=False, indent=2, sort_keys=True))
+    else:
+        print(f"{d.name}: lint {'ok' if r['ok'] else 'com erros'} "
+              f"({', '.join(f'{k} {v}' for k, v in r['verificacoes'].items())})")
+        print("\n".join([f"  - {x}" for x in r["erros"]] + [f"  ! {x}" for x in r["avisos"]]) or "  sem achados")
+        print(f"  {r['nota']}")
+    return 0 if r["ok"] else 1
+
+
+def cmd_estado(args):
+    caso_dir, (det,) = _caso(args, args.pos, 1)
+    d = achar_dir(caso_dir, det)
+    e = estado(caso_dir, d)
+    if args.json:
+        print(json.dumps(e, ensure_ascii=False, indent=2, sort_keys=True))
+        return 0
+    div = "" if e["declarado"] in (e["status"], None) else f"  [declarado: {e['declarado']}]"
+    print(f"{e['dir']}: {e['status']} — {e['motivo']}{div}")
+    if e["gates"]:
+        atual = "atuais" if e["validacao_atual"] else f"desatualizados ({', '.join(e['mudou'])})"
+        print(f"  gates de {e['gates_em']} ({atual}): " + ", ".join(f"{k} {v}" for k, v in e["gates"].items()))
+    print(f"  próximo: {e['proximo'] or '-'}")
+    for f in e["falta"]:
+        print(f"    - {f}")
+    for h in e["handovers"]:
+        print(f"  handover {h['id']} {h['estado']} {h['caminho']}{'' if h['atual'] else ' (lógica antiga)'}")
+    if e["historico"]:
+        print("  histórico:")
+        for r in e["historico"]:
+            print(f"    {r['id']}  {r['ts']}  {r['autor']}  {r['resumo']}")
+    return 0
+
+
+def cmd_pacote(args):
+    caso_dir, (det,) = _caso(args, args.pos, 1)
+    d = achar_dir(caso_dir, det)
+    try:
+        r = montar(caso_dir, d, dono=args.dono, prazo=args.prazo, eventos=args.eventos, override=args.override,
+                   autor=args.autor)
+    except ErroPacote as e:
+        raise ErroCli(str(e)) from e
+    except Recusado as e:
+        raise ErroCli(f"ledger recusou: {e}") from e
+    if args.json:
+        print(json.dumps(r, ensure_ascii=False, indent=2, sort_keys=True))
+    else:
+        novo = "já registrado" if r["ja_registrado"] else "registrado"
+        print(f"{d.name[:7]} ({r['status']}): pacote em {r['caminho']}; artefato {r['artefato']} {novo}"
+              + (f"; override {r['decisao']}" if r["decisao"] else ""))
+        print("  nada foi publicado nem habilitado: um humano leva o pacote; a entrega muda por "
+              f"`cases.py handover {caso_dir.name} --alvo {r['artefato']} --para entregue --motivo …`")
+    return 0
+
+
+def cmd_descartado(args):
+    caso_dir, (det,) = _caso(args, args.pos, 1)
+    d = achar_dir(caso_dir, det)
+    try:
+        r = descartar(caso_dir, d, args.motivo, args.autor)
+    except ErroCiclo as e:
+        raise ErroCli(str(e)) from e
+    except Recusado as e:
+        raise ErroCli(f"ledger recusou: {e}") from e
+    if args.json:
+        print(json.dumps(r, ensure_ascii=False, indent=2, sort_keys=True))
+    else:
+        print(f"{d.name[:7]}: {r['de']} → descartado — transição {r['transicao']} sobre {r['alvo']}, "
+              f"artefato {r['artefato']}; histórico preservado")
+        for h in r["handovers_abertos"]:
+            print(f"  aviso: o handover {h} continua aberto; feche com `cases.py handover {caso_dir.name} --alvo {h} "
+                  "--para recusado --motivo …`", file=sys.stderr)
     return 0
 
 
@@ -312,6 +405,17 @@ def parser():
     s.add_argument("--autor", required=True)
     s.add_argument("--plataforma")
     s.add_argument("--fp", help="FP medido com janela e denominador (texto)")
+    novo_sub("lint", cmd_lint, "checagens estáticas da DET, sem eventos e sem gravar")
+    novo_sub("estado", cmd_estado, "status calculado, gates, o que falta para o próximo e histórico")
+    s = novo_sub("pacote", cmd_pacote, "pacote de handover para revisão humana (nunca publica)")
+    s.add_argument("--dono", help="time ou pessoa que recebe o handover")
+    s.add_argument("--prazo", help="AAAA-MM-DD")
+    s.add_argument("--eventos", help="corpus JSONL para a estimativa de volume no manifesto")
+    s.add_argument("--override", help="justificativa para empacotar DET candidata (grava decisao override)")
+    s.add_argument("--autor", default="agente:investigador", help="autor do override")
+    s = novo_sub("descartado", cmd_descartado, "descarta a DET com motivo (terminal, gravado no ledger)")
+    s.add_argument("--motivo", required=True)
+    s.add_argument("--autor", default="agente:investigador")
     return p
 
 
