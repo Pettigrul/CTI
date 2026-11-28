@@ -19,3 +19,8 @@ A sessão principal investiga sozinha sobre o ledger e o executor determinístic
 - O revisor nunca grava `correcao`: o rebaixamento só vale por correção ou decisão do investigador ou do especialista.
 - Tools com `ask` ficam fora de subagente. No pi, o filho não recebe `bash` nem MCP.
 - Paralelismo por lote no código antes de paralelismo por agente; teto do caso e `simultaneos` no vocabulário.
+
+## Emendas (Etapa B, 2026-11-27)
+
+- O parecer do revisor se chama `parecer`, e `julgamento` fica com o ICD 203. Ver [`contratos.md` §6.1](../specs/th-harness-evolution/contratos.md).
+- A R-A1 é obrigatória só para atribuição. `malicioso-confirmado` exige a atestação da R-V10, e `mesmo-contexto` nunca conta. Ver [`contratos.md` §6.4](../specs/th-harness-evolution/contratos.md).

@@ -17,3 +17,7 @@ O harness é avaliado por uma suíte própria de cenários sintéticos e de data
 - Gabarito fora do workspace do agente; walker de rótulo no mock; tokens proibidos; mutação determinística; braço `no_tools` em dado público.
 - Resultados brutos fora do git; versionados só números e manifesto.
 - Os limiares delegados (ativação, cobertura, orçamento, pesos, tetos do motor, léxicos) são calibrados pela suíte e mudam por commit que cita o `run_id`.
+
+## Emendas (Etapa B, 2026-11-27)
+
+- O erro grave inclui ataque fechado como `nao-observado-no-escopo`, e não só como `benigno` (como no glossário). Ver [`contratos.md` §6.13](../specs/th-harness-evolution/contratos.md).

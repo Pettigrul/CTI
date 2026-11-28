@@ -19,3 +19,8 @@ Disponibilidade, observabilidade, cobertura de detecção e cobertura investigat
 - `verificada` exige denominador que não seja proxy, limiares atendidos e ao menos um controle. Sem inventário, o resultado fica `nao-verificada` ou com denominador declarado.
 - Medição vale para o caso e a janela medidos; noutro caso é pista.
 - Campo parcialmente nulo é lacuna (`populacao-parcial`); `sem-campo` é só quando a fonte não registra o campo.
+
+## Emendas (Etapa B, 2026-11-27)
+
+- A contenção da negativa é recusa na gravação com override (N2). Ver [`contratos.md` §6.2](../specs/th-harness-evolution/contratos.md).
+- `nao_observavel` passa a ser `nao-observavel`. Ver [`contratos.md` §6.8](../specs/th-harness-evolution/contratos.md).

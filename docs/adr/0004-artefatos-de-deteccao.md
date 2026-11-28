@@ -17,3 +17,7 @@ Não existe executor offline de YARA-L, e regra com lint verde que não dispara 
 - O motor de logs precisa executar sequência, janela e limiar sobre fixtures UDM e Datadog.
 - A equivalência entre o YARA-L e a referência é só estrutural offline e fica declarada em `pendente_online`.
 - O harness nunca publica nem chama API de escrita. O handover é um pacote que um humano leva.
+
+## Emendas (Etapa B, 2026-11-27)
+
+- O G6 (paridade da forma nativa) depende da plataforma e fica em `pendente_online`; `testado-offline` exige G1–G5. Ver [`contratos.md` §6.14](../specs/th-harness-evolution/contratos.md).

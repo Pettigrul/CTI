@@ -25,3 +25,7 @@ O agente fica sabendo por uma linha no `status`, pelo retrato gravado na `linha`
 
 - O `doctor --smoke <runtime>` passa a existir. O bug do caminho do guard no agy vira o teste `hook-pre-tool` dele.
 - Disponível não é coberto: a sonda (ADR 0010) continua decidindo se o resultado sustenta negativa.
+
+## Emendas (Etapa B, 2026-11-27)
+
+- As capacidades de runtime são sete (inclui `executor-de-lote`). A forma é `<estado>(<classe>: <valor>)`. Ver [`contratos.md` §6.13](../specs/th-harness-evolution/contratos.md).

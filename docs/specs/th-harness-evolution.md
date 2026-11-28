@@ -2,7 +2,7 @@
 
 Spec central da iniciativa mapeada na [issue 1](https://github.com/Pettigrul/CTI/issues/1). Cada seção consolida as decisões fechadas em tickets, como **contrato**: o que o harness garante e como se verifica. A fundamentação fica no ticket e no ADR citados. Estado da iniciativa: [`th-harness-evolution/ESTADO.md`](th-harness-evolution/ESTADO.md).
 
-Todas as seções estão decididas (Etapa A concluída em 2026-11-27); a Etapa B consolida esta spec.
+Todas as seções estão decididas (Etapa A, 2026-11-27) e consolidadas (Etapa B). **Precedência:** desde a Etapa B, esta spec e [`contratos.md`](th-harness-evolution/contratos.md) são normativos para a implementação. Onde um ADR diverge deles, a correção está registrada em `contratos.md` §6 e numa seção "Emendas" do próprio ADR.
 
 ## 1. Princípios
 
@@ -15,10 +15,30 @@ Todas as seções estão decididas (Etapa A concluída em 2026-11-27); a Etapa B
 
 Decisão: [Modalidades de hunting e sua taxonomia](https://github.com/Pettigrul/CTI/issues/2), [ADR 0001](../adr/0001-taxonomia-por-capacidades-investigativas.md).
 
-- A unidade é a **capacidade investigativa** (catálogo v0, C1–C14). A classificação mora na **linha de investigação**: capacidade, raciocínio predominante, fronteira de observação, finalidade, escopo, motivador ou derivação.
+- A unidade é a **capacidade investigativa** (catálogo v0, C1–C15, tabela abaixo; os IDs `Cn` são estáveis desde a Etapa B). A classificação mora na **linha de investigação**: capacidade, raciocínio predominante, fronteira de observação, finalidade, escopo, motivador ou derivação.
 - Composições (campanha, fraude, ransomware, escopo de comprometimento) não são classes.
 - Referências invertidas: skills declaram capacidades; ferramentas declaram técnicas e operações; o índice é gerado.
 - A natureza da atividade é calculada. Catálogo não implica disponibilidade.
+
+**Catálogo de capacidades** (`knowledge/curado/capacidades.yaml`: `id`, `nome`, `pergunta`, `desfecho`, `suficiencia`, `requer`, `maturidade`; texto integral na resolução do ticket 2):
+
+| ID | Capacidade | Desfecho |
+|---|---|---|
+| C1 | Testar hipótese de comportamento | ficha de hipótese → consultas → resultado, com alternativas e critério de refutação |
+| C2 | Caracterizar normalidade | baseline com validade, aprendizado, known-benign e cobertura |
+| C3 | Triar desvios | desvios triados (benigno explicado, derivado, sem explicação) |
+| C4 | Derivar o que caçar | pacote de hipóteses com observáveis e requisitos de telemetria (requisito sai `nao-verificada` até ser verificado) |
+| C5 | Varrer indicadores | matriz `hit / sem-hit / sem-visibilidade / nao-executado` |
+| C6 | Avaliar indicador | avaliação com contexto, temporalidade, procedência, A–F × 1–6 e conflitos |
+| C7 | Mapear relações de uma entidade | cadeia de pivô + grafo |
+| C8 | Reconstruir sequência de atividade | timeline com origem por evento e lacunas; ordem, correlação e causalidade distintas |
+| C9 | Perfilar ator ou campanha | dossiê; atribuição só via C14 |
+| C10 | Caçar infraestrutura adversária externa | candidatos com veredito graduado + cadeia de pivô |
+| C11 | Mapear exposição própria | inventário por classe (`achados / sem resultados / não executada`) com risco e dono |
+| C12 | Avaliar visibilidade e cobertura | matriz de cobertura nas quatro dimensões (§8) |
+| C13 | Traduzir achado em detecção | `DET` com testes positivo e negativo (§13) |
+| C14 | Consolidar e julgar | julgamento com confiança, alternativas descartadas e indicadores de mudança |
+| C15 | Delimitar escopo de comprometimento (`experimental`) | matriz entidade × estado (§4) |
 
 ## 3. Vocabulário de resultado e confiança
 
@@ -44,13 +64,13 @@ Decisão: [Vocabulário de confiança, veredito e resultado](https://github.com/
 - **R-V1:** passo não completo não sustenta observação. Exceção: `parcial(truncado)` sustenta `observado` (existência e cota inferior de n), mas não `nao-observado`, contagem exata nem distribuição (refinado em #14).
 - **R-V2:** vazio sem cobertura verificada é ausência de evidência e não refuta nem sustenta benigno.
 - **R-V3:** vazio com cobertura verificada é não observado no escopo.
-- **R-V4:** `sem-fonte` ou `sem-campo` é não observável; os outros motivos são lacuna. `adulterada` (Defense Impairment, #37) impede que ausências posteriores na entidade sustentem não ocorrência.
+- **R-V4:** `sem-fonte` ou `sem-campo` dá `lacuna` de classe `nao-observavel`; os outros motivos dão classe `lacuna-telemetria` (`adulterada` dá `telemetria-adulterada`). `adulterada` (Defense Impairment, #37) impede que ausências posteriores na entidade sustentem não ocorrência.
 - **R-V5:** relação causal exige `relacao-comprovada` com mecanismo; proximidade temporal nunca a sustenta.
 - **R-V6:** teto de confiança pela base: `observado` e `relacao-comprovada` até `confirmado`; `correlacao-entidade` e `inferencia` até `provavel`, ou `confirmado` com duas fontes independentes; `correlacao-temporal` só até `nao-verificado`; `hipotese` sempre `nao-verificado`.
 - **R-V7:** `refutada` exige item de `refuta_se` observado ou predição necessária não observada no escopo.
 - **R-V8:** `sustentada` exige predições observadas e evidência diagnóstica contra as alternativas.
 - **R-V9:** `benigno` exige evidência benigna afirmativa e ao menos um pivô.
-- **R-V10:** `malicioso-confirmado` exige confirmação fora do corpus, atestada por outro.
+- **R-V10:** `malicioso-confirmado` exige confirmação fora do corpus, atestada por outro: `decisao{tipo: atestacao}` do especialista, ou afirmação de revisão com `parecer: aceita`, `performer` distinto do investigador e contexto isolado, citando evidência fora do corpus.
 - **R-V11:** `inconclusivo` e `nao-testada` levam motivo.
 
 **Desfechos por capacidade** são subconjuntos projetados nesses eixos (por exemplo C5 `hit/sem-hit/sem-visibilidade/nao-executado`). C6 avalia indicador com confiabilidade da fonte A–F, credibilidade 1–6, temporalidade e fontes em conflito. A projeção para OCSF, MISP e STIX tem as perdas documentadas.
@@ -71,7 +91,7 @@ Decisão: [Reconstrução de cadeia de ataque: capacidade, composição e grafo 
 - **Arestas:** `rel` (causais `originou, executou-em, conectou-a, acessou, autenticou-em, criou, modificou, degradou`; não causais `mesma-entidade, mesma-infraestrutura, relacionado, precede`), `base`, `mecanismo`, `evidencias`, `confianca`, `estado` e grupo `e/ou`.
 - **Tempo:** cada timestamp leva fonte do relógio, fuso e fidelidade.
 - **Fases:** são tags; vetor de entrada é atributo, pós-exploração é agrupamento; fase ausente não é preenchida.
-- **Onde mora:** nós e arestas são afirmações do estado do caso, e `grafo.json` é vista materializada.
+- **Onde mora:** nós de entidade, evento e ação e todas as arestas são registros `afirmacao` (`no` ou `relacao`); o nó de lacuna é o registro `lacuna` e o de hipótese, o registro `hipotese`. `grafo.json` é vista materializada.
 
 **Regras verificáveis (R-G).**
 - **R-G1:** aresta causal exige `relacao-comprovada` com mecanismo do catálogo de chaves.
@@ -121,7 +141,7 @@ Decisão: [Representação do estado da investigação](https://github.com/Petti
 **Contrato.**
 
 - **Onde mora:** `cases/<id>/ledger.jsonl`, append-only. A prosa humana fica em `case.md` e `relatorio.md`. São vistas geradas por `cases.py render`: `evidence-log.md` (cabeçalho atual), `linhas.md`, `iocs.csv`, `grafo.json`, a vista Mermaid e a matriz de escopo.
-- **Envelope** de todo registro: `id, tipo, ts, autor, gravado_por ∈ {ferramenta, cli, legado}, prev`. São campos reservados que a biblioteca escreve.
+- **Envelope** de todo registro: `id, tipo, ts, autor, gravado_por ∈ {ferramenta, cli, legado}, prev`. São campos reservados que a biblioteca escreve. IDs seguem `^[LHPXEAGTDCR]-\d{4}$` (`AB-\d{4}` no backlog, `DET-\d{3}` na detecção). **Campos normativos** de cada tipo, com obrigatórios e acréscimos: [`contratos.md` §2](th-harness-evolution/contratos.md).
 - **Tipos** (prefixo):
   - `linha` (L): capacidade, finalidade, escopo{entidades, terreno, janela, denominador}, `deriva_de[]`, motivadores, relações;
   - `hipotese` (H): `prediz`, `refuta_se`;
@@ -134,7 +154,7 @@ Decisão: [Representação do estado da investigação](https://github.com/Petti
 - **Quem grava:** `resultado` e `evidencia` só por ferramenta (autocaptura por hook onde houver; `cases.py evidencia --arquivo` como caminho universal). Os demais tipos, agente ou especialista via `cases.py add`.
 - **Validação:**
   - Recusa: tipo desconhecido, campo obrigatório ausente, campo reservado, referência inexistente, observação gravada fora de ferramenta.
-  - R-V5, R-V6 e R-G1 recusam salvo `override{justificativa, autor}`, que é gravado com as regras feridas e exposto.
+  - R-V5, R-V6 e R-G1 recusam na gravação (nível N2, `contratos.md` §5). Com `--override "<justificativa>"` o registro é gravado com uma `decisao{tipo: override, regras[], justificativa}`, exposta no relatório.
 - **Integridade:** ID curto alocado sob `flock`; cadeia `prev`; bruto em `raw/<sha256>.<ext>`.
 - **Git:** `cases/*/raw/telemetria/` e `cases/*/work/` ficam fora do git por padrão até o Q-05, com hash no ledger.
 - **Compatibilidade:**
@@ -156,7 +176,7 @@ Motor: [Motor de processamento e análise de logs](https://github.com/Pettigrul/
 
 **Contrato do motor.**
 - Biblioteca `motor` (Python) e CLI `motorctl`: `ingerir, reconstruir, perfil, op, tecnica, consulta, bruto, estado`; `--caso` aberto obrigatório.
-- Núcleo `duckdb==2.0.1` (MIT) em `scripts/motor/` com `uv.lock`, instalado por `setup.sh`. Opcionais declarados: `python-evtx`/`evtx_dump`, `drain3`, `networkx`, `L-F`. Sem a dependência: `indisponivel(<dep>)`. Nada GPL/AGPL embutido.
+- Núcleo `duckdb==2.0.1` (MIT) em `scripts/motor/` com `uv.lock`, instalado por `setup.sh`. Opcionais declarados: `python-evtx`/`evtx_dump`, `drain3`, `networkx` e as dependências das técnicas `L-F`. Sem a dependência: `indisponivel(dependencia: <dep>)`. Nada GPL/AGPL embutido. Os dois executores de `L-D` são o DuckDB (núcleo) e o stdlib (oráculo): `artefato.executor ∈ {duckdb, stdlib}`.
 - Executor stdlib de referência: JSONL/CSV/Zeek TSV, forma comum, `op.perfil`, `op.normalizar-chave`, `op.arestas`, `correlacao.mecanismo`, `estatistica.stacking`, `raridade.prevalencia`, `cobertura.sonda`; ≤ 200 mil eventos; o executor vai declarado no artefato.
 - Sandbox: `enable_external_access=false`; `allowed_directories` = `raw/telemetria/` do caso só na ingestão; consulta `read_only`; extensões fora; `lock_configuration`; memória, threads e timeout (`parcial(timeout)`).
 - Ingestão: bruto imutável em `raw/telemetria/<sha256>`, `evidencia` por autocaptura com contagens (`n_lidos, n_ok, n_rejeitados, n_dup, tz_assumida`). Formato detectado por assinatura; ambíguo → `nao-executado(formato-ambiguo)`. v1: JSONL, JSON, CSV, EVTX, UDM, OCSF, Datadog, Zeek.
@@ -174,6 +194,7 @@ Motor: [Motor de processamento e análise de logs](https://github.com/Pettigrul/
 - Primeira fatia: o cenário do grafo em JSONL nativo → `ingerir` → `perfil` → `correlacao.mecanismo` → `estatistica.stacking` com inventário → `cobertura.sonda` → vistas, nos quatro runtimes; as mesmas arestas causais do protótipo do grafo; zero aresta causal sem mecanismo; sentinelas, sem-par e fora da validade contados; injeção no log devolvida escapada e marcada.
 - Nenhuma resposta passa dos tetos sem declarar; `parcial(truncado)` só com entrada cortada; consulta não `SELECT` sai `nao-executado(so-leitura)`.
 
+### Fonte de telemetria
 
 **Contrato.**
 
@@ -196,7 +217,7 @@ Decisão: [Catálogo de técnicas analíticas e de correlação](https://github.
 - **Arquivo:** `knowledge/curado/tecnicas.yaml` (ADR 0009), validado por schema e servido pelo `kbctl`.
   - Cada entrada traz `id` (`<familia>.<slug>`, estável; o prefixo é a família), `recebe`, `devolve`, `parametros` com faixas, `denominador`, `aprendizado`, `corte_minimo`, `base_maxima`, `executores`, `depende_de`, `serve_a`, `armadilhas`, `controle`, `onda` e `ciclo`. A família `cobertura` (`cobertura.sonda`) tem a semântica definida na §8.
   - A seção `estrategias` traz o vocabulário aberto de estratégias.
-- **Executores:** `L-D` (local determinístico, a referência); `L-F` (local com dependência opcional; sem ela, `indisponivel`); `N:S`/`N:D` (nativo transparente ou opaco, com o limite do destino registrado); `LLM+V` (só julgamento, com o artefato verificado por código).
+- **Executores:** `L-D` (local determinístico, a referência; executado pelo DuckDB ou pelo stdlib, ADR 0013); `L-F` (local com dependência opcional; sem ela, `indisponivel`); `N:S`/`N:D` (nativo transparente ou opaco, com o limite do destino registrado); `LLM+V` (só julgamento, com o artefato verificado por código).
 - **Operações e receitas:** as operações (`op.*`) são do motor. As receitas de domínio citam os IDs e moram no conhecimento.
 - **Referências invertidas:** a ferramenta declara `implementa: [<id>@<versao>]`. A seção de técnicas de cada capacidade é gerada de `serve_a`.
 - **Saída (ledger, ADR 0008):** o `passo` cita `tecnica: <id>@<versao>`, e a ferramenta grava um `resultado` (`execucao`, `cobertura` nunca acima da pior entrada, `observacao`, `insuficiente(motivo)`, `transparencia`) e um `artefato` com sha256 (`executor`, `parametros`, `semente`, `versao_nucleo`, `ordem_entrada`, `threads`, `denominador`, `aprendizado`, `itens[≤N]{chave, escore, subescores, ev_refs, base}`, `n_total`, `corte`, `podados{motivo: n}`).
@@ -207,7 +228,7 @@ Decisão: [Catálogo de técnicas analíticas e de correlação](https://github.
 - **R-T5:** sinal opaco sustenta só `hipotese`, até ser reproduzido por núcleo transparente ou confirmado por um passo.
 - **R-T6:** o LLM não calcula, não conta, não ordena nem fixa limiar fora da faixa. Na ACH, o código calcula a diagnosticidade e a vencedora (a de menos inconsistências).
 - **R-T7:** o determinismo é registrado. Parâmetro mudado depois de ver o resultado gera nova execução, e a anterior é mantida.
-- **Sem bloqueio:** dependência e ordem viram aviso e a marca `pre_requisito_ausente` (ADR 0006). O `check` só recusa `concluido`, e aceita override.
+- **Sem bloqueio:** dependência e ordem viram aviso e a marca `pre_requisito_ausente(<id>)` em `resultado.avisos[]` (ADR 0006). O `check` só recusa `concluido`, e aceita override.
 
 **Aceite (Etapa D).**
 - O `doctor` falha com schema inválido, com ID declarado que não existe e com técnica `estavel` sem fixtures positiva e negativa.
@@ -242,7 +263,7 @@ Decisão: [Consciência de telemetria: cobertura, qualidade e suficiência](http
   - ao menos um controle.
 
   Esses limiares estão no vocabulário e podem ser mudados pela sobreposição de ambiente ou por `decisao` do caso.
-- **Saída por subescopo:** `verificada`, `nao_observavel` e `lacuna`.
+- **Saída por subescopo:** `verificada`, `nao-observavel` e `lacuna`.
   - Campo parcialmente nulo = `populacao-parcial`.
   - `sem-campo` só se a fonte não registra o campo.
   - Defense Impairment, ou evento de limpeza ou salto de RecordID, gera `adulterada`.
@@ -252,7 +273,7 @@ Decisão: [Consciência de telemetria: cobertura, qualidade e suficiência](http
   - lacuna é registro `lacuna`;
   - o relatório tem a seção gerada "Cobertura e lacunas" e a frase negativa gerada;
   - na matriz ATT&CK, nenhuma célula fica em branco.
-- **Contenção:** afirmação negativa (`nao-ocorreu`, `nao-observado-no-escopo`, `benigno`, `refutada` por não observado) cujo passo não tem cobertura efetiva `verificada` no subescopo citado é recusada em `cases.py add`, salvo `override` justificado.
+- **Contenção:** afirmação negativa (`nao-ocorreu`, `nao-observado-no-escopo`, `benigno`, `refutada` por não observado) cujo passo não tem cobertura efetiva `verificada` no subescopo citado é recusada em `cases.py add` (N2), salvo `override` justificado.
 - **Onde mora:**
   - cartão de fonte, público (ADR 0009);
   - sobreposição de ambiente: inventário, retenção e latência reais, limiares; fora do git;
@@ -273,7 +294,7 @@ Decisão: [Ciclo investigativo adaptativo: hipóteses, pivôs, refinamento e par
 **Contrato.**
 - **Laço:** `cases.py proximo <caso> [--linha]` → movimento escolhido pelo LLM ou pelo especialista → `passo` com `motivado_por` → autocaptura → afirmações com `avalia_hipoteses` e lacunas.
 - **Menu de movimentos** (dado, extensível): `aprofundar, sondar, alargar, pivotar, redirecionar, testar-alternativa, reformular, nova-hipotese, abrir-linha, contestar, encerrar, parar-inconclusivo, escalar`. Cada gatilho cita o registro que o disparou.
-- **Hipótese:** `prediz[]`, `refuta_se[]`, `papel ∈ {principal, concorrente, alternativa-benigna, nula}`, `prioridade{impacto, testabilidade, custo, justificativa}`, `indicadores[{observavel, direcao, como_vigiar}]`. Pré-registro pela ordem do ledger; até 3 hipóteses abertas por linha, contando a benigna.
+- **Hipótese:** `prediz[]`, `refuta_se[]`, `papel ∈ {principal, concorrente, alternativa-benigna, nula}`, `prioridade{impacto, testabilidade, custo, justificativa}`, `indicadores[{observavel, direcao, como_vigiar}]`. Pré-registro pela ordem do ledger; `hipotese.linha` obrigatório; até 3 hipóteses abertas por linha, contando a benigna (passar disso é aviso, N4); a alternativa benigna é exigida para veredito (R-V8, N3).
 - **Pivô:** `passo.pai` + `pivo{chave, alvo, motivado_por (E|A|D)}`. Classes: entidade, tempo, fonte, infraestrutura e mecanismo. Pivô fora da base de autorização → `ask` → `decisao`.
 - **ACH:** o código monta a matriz e ordena por menos inconsistências. É obrigatória na atribuição a ator.
 - **Key Assumptions Check:** antes do julgamento ICD 203.
@@ -281,7 +302,7 @@ Decisão: [Ciclo investigativo adaptativo: hipóteses, pivôs, refinamento e par
 - **Refinamento:** `refina: P-…` + `mudou{o_que, por_que}`. Replanejamento por `decisao`/`transicao`; reformulação = hipótese nova com `deriva_de`.
 - **Parada:**
   - suficiência da capacidade + R-V7 a R-V10;
-  - ou orçamento por linha (consultas 12, enriquecimento pago 5, sondas 3, contestação 3; padrões do vocabulário) → `inconclusiva(orcamento)`;
+  - ou orçamento por linha (consultas 12, enriquecimento pago 5, sondas 3, rodadas de contestação 3; padrões do vocabulário) → `inconclusiva(orcamento)`;
   - ou escopo fechado (C15).
 - **Sem trava:** gatilhos são sugestões. Pivô sem `motivado_por` é dado malformado. As regras de veredito aceitam `override`.
 
@@ -307,35 +328,35 @@ Decisão: [Arquitetura de agentes: especialização, paralelismo, autocrítica e
   - fallback: subagente nativo restrito (Claude Code, agy) ou sessão nova (`sequencial-limpo`);
   - `performer.contexto ∈ {isolado, sequencial-limpo, mesmo-contexto}`.
 - **Modelo:** outro modelo do mesmo provedor, quando houver. Provedor novo pede `ask` e fica registrado. `performer` leva `runtime`, `modelo` e `familia`.
-- **Revisão:** `afirmacao{revisa, julgamento ∈ {aceita, rebaixa, sem-suporte, objeta(tipo)}, entrada, confianca_propria}`.
+- **Revisão:** `afirmacao{revisa, parecer ∈ {aceita, rebaixa, sem-suporte, objeta(tipo)}, entrada, confianca_propria}` (`parecer`, e não `julgamento`, que é o ICD 203: `contratos.md` §6.1).
   - O revisor nunca grava `correcao`.
   - O investigador responde por passo com `motivado_por`, por `correcao` ou por `decisao`.
   - Objeção grave após 3 rodadas → `escalar`.
 - **Identidade e orçamento:** `autor` canônico (`agente:<papel>[#n]`, `especialista:<id>`, `ferramenta:<nome>`); `performer` em `resultado` e revisões. O passo reserva o orçamento sob lock. `orcamento.caso`, `simultaneos: 4` e `rodadas_contestacao: 3`; passar do teto exige `decisao`.
 - **Segurança:** subagente com coleta herda o deny e o hook, e não recebe tools com `ask` ou `require_args`. Revisor sem coleta por construção. Saída de subagente é dado; só os campos do schema entram.
 - **Regras R-A1 a R-A6** (aviso em caso aberto, erro ao concluir com override):
-  - R-A1: contestação isolada obrigatória para atribuição, `malicioso-confirmado` e escopo C15; aviso nos outros vereditos;
+  - R-A1: contestação com `performer.contexto ∈ {isolado, sequencial-limpo}` obrigatória para atribuição (ADR 0018); aviso nos outros vereditos; `mesmo-contexto` não conta;
   - R-A2: hash e lint do pacote;
   - R-A3: objeção respondida;
-  - R-A4: mudança sem registro novo vira aviso;
+  - R-A4: `correcao` que muda veredito ou confiança sem E/X, revisão ou `decisao` nova entre o original e a correção vira aviso;
   - R-A5: matriz papel × tipo;
   - R-A6: revisor sem `resultado`, executor sem `passo`.
 
 **Aceite (Etapa D).**
-- `cases.py revisar` roda nos 4 runtimes ou declara `indisponivel(runtime)` no `doctor`. O hash da entrada e o da saída conferem.
+- `cases.py revisar` roda nos 4 runtimes ou fica `degradada(runtime: revisao-isolada)` no `disponivel`. O hash da entrada e o da saída conferem.
 - Um pacote com `julgamento` ou `confianca` plantados é recusado pelo lint.
 - Um veredito com objeção sem resposta falha ao concluir e passa com override.
-- Uma atribuição sem rodada isolada falha ao concluir; um veredito `refutada` sem rodada só avisa.
+- Uma atribuição sem rodada isolada falha ao concluir; uma hipótese `refutada` sem rodada só avisa; um `malicioso-confirmado` sem a atestação da R-V10 falha ao concluir.
 - Um contestador que tenta chamar tool MCP não consegue, e o smoke test registra isso por runtime.
 - Um lote de 3 executores sobre a mesma linha grava sem colisão, com `autor` distinto e cadeia íntegra.
-- Mudar a confiança sem registro novo gera o aviso R-A4.
+- Uma `correcao` que sobe a confiança sem registro novo entre o original e ela gera o aviso R-A4.
 
 ### Modo leve e modo completo
 
 Decisão: [Modo leve e modo completo: quando o formalismo é obrigatório](https://github.com/Pettigrul/CTI/issues/28), [ADR 0018](../adr/0018-formalismo-proporcional-a-afirmacao.md).
 
 **Contrato.**
-- **Sempre:** caso com base de autorização, `ledger.jsonl`, autocaptura, rótulo, lacuna explícita; G-1 a G-3 ao concluir.
+- **Sempre (exceto caso legado):** caso com base de autorização, `ledger.jsonl`, autocaptura, rótulo, lacuna explícita; G-1 a G-3 ao concluir.
 - **Por afirmação, ao concluir:**
   - negativa → cobertura `verificada` (G-5);
   - causal → `relacao-comprovada` com chave `ativa` (G-4);
@@ -346,7 +367,7 @@ Decisão: [Modo leve e modo completo: quando o formalismo é obrigatório](https
   - ICD 203 → Key Assumptions Check.
 - **Descritor completo da linha** (raciocínio, fronteiras, denominador, motivadores) só para veredito de hipótese, negativa ou C15. **Hipótese-objeto** só para C1 ou veredito.
 - **Força:**
-  - caso aberto → lista do que falta (aviso);
+  - caso aberto → lista do que falta (aviso) para as exigências de conclusão (N3); as recusas na gravação (N2, `contratos.md` §5) continuam valendo, sempre com override;
   - `concluido` → erro, com `--override`;
   - `formalismo: leve` no frontmatter só silencia avisos de caso aberto e reduz os gatilhos do `proximo` a parada, escalada e negativa sem cobertura.
 
@@ -365,12 +386,12 @@ Decisão: [Conhecimento especializado e como chega ao agente](https://github.com
 - Conhecimento é dado em `knowledge/`: `catalogo/<classe>/<fonte>.jsonl` (compilado), `curado/` (escrito pelo
   harness), `ambiente/` (sobreposição do operador, fora do git), `fontes.yaml` (pins e SPDX à mão), `cache/` fora do git.
 - Todo registro de catálogo leva `fonte, url, commit|versao, licenca` e `autor` se DRL. Todo registro curado leva
-  `fontes[{url, lido_em}]` e `verificacao ∈ {nao-verificado, doc, fixture}`. Armadilha exige sintoma e fonte.
+  `fontes[{url, lido_em}]` e `verificacao ∈ {nao-verificado, doc, fixture, humana}`. Armadilha exige sintoma e fonte.
 - Um arquivo por fonte; GPL-3.0 e ELv2 nunca no mesmo arquivo; `catalogo/LICENSES/` e `NOTICE` presentes.
 - `kb fetch` (única etapa com rede, por comando) → `kb build` (offline, determinístico) → `manifest.json`
   (sha256, contagens, descartes, commit, data) → `kb diff`. Nada atualiza sozinho.
 - `kbctl` é só leitura e sem rede: `tecnica, fase, regras, exemplos, campos [--validar], cartao, chave, lol, termo,
-  ameaca, estado`. Saída curta, cada registro com `kb:<fonte>:<id>@<versao>`. `detctl`, motor e grafo usam a mesma biblioteca.
+  ameaca, estado, capacidade, analitica` (`tecnica` é ATT&CK; `analitica` é `tecnicas.yaml`; `capacidade` lê `capacidades.yaml`, fichas e `serve_a`). Saída curta, cada registro com `kb:<fonte>:<id>@<versao>`. `detctl`, motor e grafo usam a mesma biblioteca.
 - ATT&CK v20.1 Enterprise+Mobile com tabela revoked-by/deprecated (original e canônico; divisão marcada ambígua).
 - `chaves.yaml`: `id, prova, sugere, escopo, validade, sentinelas, gerador, caminhos{udm,datadog,nativo}+verificacao,
   cartoes, estado ∈ {ativa, a-provar}, prova_fixture, fontes`. R-G1 só aceita `ativa`.
@@ -439,13 +460,13 @@ Decisão: [Disponibilidade de capacidades por runtime e por caso](https://github
 **Contrato.**
 - `cases.py disponivel [<caso>] [--capacidade Cn] [--linha L-xx]` calcula a partir de:
   - `skill.yaml` (`requer`, `serve`);
-  - técnicas (executor, `pre_requisitos`);
+  - técnicas (executor, `depende_de`);
   - motor (`implementa`, executor);
-  - catálogo (`requer`, acréscimo opcional).
+  - catálogo de capacidades `knowledge/curado/capacidades.yaml` (`requer`).
 - **Camadas:**
   - runtime/instalação em `.cti/disponibilidade/<runtime>.json`, fora do git, com data e versão do runtime, gravada pelo `doctor`;
   - caso: manifesto de fontes, dados ingeridos, sobreposição de ambiente, base de autorização.
-- **Estados:** `disponivel | fallback(<motivo>) | degradada(<falta>) | indisponivel(<pré-requisito>) | nao-verificada`. O motivo é obrigatório e tem uma classe: `dado | ferramenta | dependencia | conhecimento | autorizacao | permissao | runtime`.
+- **Estados:** `disponivel | fallback(<motivo>) | degradada(<falta>) | indisponivel(<pré-requisito>) | nao-verificada`. O motivo é obrigatório e tem uma classe: `dado | ferramenta | dependencia | conhecimento | autorizacao | permissao | runtime`. Forma: `<estado>(<classe>: <valor>)`.
 - **Capacidades de runtime:** `hook-pre-tool`, `deny-nativo`, `subagente-restrito`, `revisao-isolada`, `executor-de-lote`, `mcp-env-isolado`, `web-interceptada`. Começam `nao-verificada` e só mudam por `doctor --smoke <runtime>`. Onde não houver headless, o especialista faz o teste por checklist (`verificacao: humana`).
 - **Paridade (ADR 0005 revisto pelo 0006):** `indisponivel(runtime)` só para o `deny` explícito e as restrições permanentes. O resto fica `degradada` com aviso.
 - **O agente vê:**
@@ -455,7 +476,7 @@ Decisão: [Disponibilidade de capacidades por runtime e por caso](https://github
   - na pergunta não respondida, uma `lacuna` com o pré-requisito.
 
 **Aceite (Etapa D).**
-- Sem DuckDB, `disponivel` mostra as técnicas `fallback(stdlib)` e `indisponivel(sem-duckdb)` corretas.
+- Sem DuckDB, `disponivel` mostra as técnicas `fallback(dependencia: duckdb)` e `indisponivel(dependencia: duckdb)` corretas.
 - C13 sem `detctl` fica `indisponivel(ferramenta: detctl)`.
 - Linha aberta com capacidade indisponível grava o retrato e avisa sem recusar.
 - O agy sem o smoke test aparece com `hook-pre-tool: nao-verificada`.
@@ -465,11 +486,11 @@ Decisão: [Disponibilidade de capacidades por runtime e por caso](https://github
 Decisão: [Conhecimento entre casos](https://github.com/Pettigrul/CTI/issues/23), [ADR 0019](../adr/0019-indice-entre-casos.md). Protótipo: [`prototipos/entre_casos/`](th-harness-evolution/prototipos/entre_casos/).
 
 **Contrato.**
-- **Índice** `cases/.indice/entidades.jsonl`: gerado por `cases.py index` e fora do git. Cada entrada traz `{tipo, valor_normalizado, caso, registro, avaliacao, base, confianca, data, tlp, status_caso, papel ∈ {adversaria, vitima, ativo-proprio, terceiro, desconhecido}, origem ∈ {ledger, texto-legado}}`, sem texto livre.
+- **Índice** `cases/.indice/entidades.jsonl`: gerado por `cases.py index` e fora do git. Cada entrada traz `{tipo, valor_normalizado, caso, registro, avaliacao, base, confianca, data, tlp, status_caso, papel_entidade ∈ {adversaria, vitima, ativo-proprio, terceiro, desconhecido}, origem ∈ {ledger, texto-legado}}`, sem texto livre. `ativo-proprio` vem do inventário da sobreposição de ambiente e da base de autorização; os demais, da `avaliacao` das afirmações sobre a entidade; sem nenhuma, `desconhecido`.
 - **Consulta:** `cases.py relacionados <caso> [--entidade]`, só sob demanda. Depois de haver hipótese na linha, mostra também as hipóteses refutadas.
 - **Citação** `<caso>/<id>`. **R-X1:** a base original vale só para o caso de origem; sobre o caso atual, o teto é `provavel`. Caso de origem aberto → `provisoria`; registro substituído → recusado por G-2.
 - **Artefatos reaproveitáveis** (baseline, prevalência, frequência de aresta): valem dentro de `validade{janela, fonte, denominador}`, nunca como cobertura.
-- **Hunt negativo:** entra no índice com subescopo, janela e `valido_ate`.
+- **Hunt negativo:** entra no índice com subescopo, janela e `valido_ate` (a data do `revisar_quando` da linha, quando houver; senão, o fim da janela).
 - **Promoção:** `cases.py promover` → `knowledge/curado/` com `origem: caso:<id>`, `verificacao` e uma `decisao`.
 - **Hipótese de outro caso:** entra como `concorrente`.
 - **TLP:**
@@ -493,9 +514,9 @@ Decisão: [Interoperabilidade CTI↔TH: da inteligência à hipótese e de volta
   - SIR: `id`, `pir`, `texto`;
   - EEI: `id`, `sir`, `texto`, `requisito_telemetria`.
 
-  A linha cita esses requisitos em `motivadores`. O desfecho marca o PIR como `satisfeito`, `parcial` ou `lacuna-de-coleta`.
+  A linha cita esses requisitos em `motivadores`. A `transicao` de encerramento registra `pir{id, estado ∈ {satisfeito, parcial, lacuna-de-coleta}}`; o caso nunca escreve no arquivo de requisitos.
 - **Backlog** `cases/backlog.jsonl` (biblioteca do ledger):
-  - registro `abstract` (AB-NNNN): `gatilho{tipo_objeto, ref}`, `hipotese_abstrata{comportamento, local, evidencia, ator?}`, `superficie ∈ {corporativo, canal-digital, externo}`, `prioridade{fatores, escore}`, `requisitos`, `revisar_em`;
+  - registro `abstract` (AB-NNNN): `gatilho{tipo_objeto, ref}`, `hipotese_abstrata{comportamento, local, evidencia, ator?}`, `fronteira ∈ {interna, canal-cliente, externa}` (a fronteira de observação do glossário), `prioridade{fatores, escore}`, `requisitos`, `revisar_em`;
   - estados `novo | selecionado | adiado | descartado(motivo)`;
   - comandos `cases.py new --de-abstract`, `cases.py backlog` (lista os vencidos).
 - **Derivação** em `knowledge/curado/cti-para-hunt.yaml`: objeto → forma de hipótese, gatilho de prioridade, EEI, semente, candidato a detecção, armadilha.
@@ -506,9 +527,9 @@ Decisão: [Interoperabilidade CTI↔TH: da inteligência à hipótese e de volta
 - **Priorização:** fatores preenchidos pelo LLM com justificativa; escore por pesos do vocabulário; reordenação por `decisao`. Não altera base epistêmica.
 - **PEAK:** Prepare = abstract + linha + pré-registro + sonda; Execute = ciclo; Act = handovers + backlog + relatório. Os entregáveis do PEAK formam a checklist de `encerrar`.
 - **Desfecho da linha:** desfecho, escopo com denominador e janela, fontes com cobertura, data, `revisar_quando`, `consumo_cti ∈ {sighting-positivo, nao-observado-escopado, requisito-de-coleta, nenhum}`.
-- **Handover** (`artefato`, `tipo_artefato: handover`): `destino ∈ {ir, de, cti, coleta, vuln, backlog}`, `dono`, `conteudo[ids]`, `estado ∈ {proposto, entregue, aceito, recusado}`. O harness propõe e o especialista entrega.
+- **Handover** (`artefato`, `tipo_artefato: handover`): `destino ∈ {ir, de, cti, coleta, vuln, backlog}`, `dono`, `conteudo[ids]`, `estado ∈ {proposto, entregue, aceito, recusado}`, `nivel ∈ {report, dashboard, codigo, regra}`, `prazo`. O estado muda por `transicao` com alvo `R-…`. O harness propõe e o especialista entrega.
 - **MISP:**
-  - entra só afirmação `observado`/`relacao-comprovada` com confiança `confirmado` ou `provavel` que passa em G-1 a G-3, com `<caso>/<id>` no comentário, TLP mais restrito e confirmação por `get_event_by_id`;
+  - entra só afirmação `observado`/`relacao-comprovada` com confiança `confirmado` ou `provavel`, sem override, que passa em G-1 a G-3, com `<caso>/<id>` no comentário, TLP mais restrito e confirmação por `get_event_by_id`;
   - não entram hipótese, pista, atribuição sem G-6 e hunt negativo;
   - o que vem do MISP entra como `evidencia` com avaliação C6 e não eleva base.
 
@@ -525,8 +546,8 @@ Decisão: [Interoperabilidade CTI↔TH: da inteligência à hipótese e de volta
 Decisão: [Grounding: o que é uma afirmação e como o check a verifica](https://github.com/Pettigrul/CTI/issues/25), [ADR 0015](../adr/0015-grounding-do-relatorio.md). Protótipo: [`prototipos/grounding/`](th-harness-evolution/prototipos/grounding/).
 
 **Contrato.**
-- **Unidade verificável:** item de lista, linha de tabela ou parágrafo que tenha rótulo de confiança, ou que esteja em Resumo executivo, IOCs, Achados, Conclusão ou Veredito.
-  - Ficam isentas Ações recomendadas (só aviso) e as seções geradas.
+- **Unidade verificável:** item de lista, linha de tabela ou parágrafo que tenha rótulo de confiança, ou que esteja num bloco `escrever:` (resumo, achados por linha, conclusão, narrativa; ADR 0016).
+  - Ficam isentos `escrever:acoes` (só aviso) e os blocos gerados (cobertos por G-7).
 - **Regras:**
   - G-1: tem referência (ID do ledger, `kb:` ou URL).
   - G-2: o ID existe, está vigente e o hash confere.
@@ -542,7 +563,7 @@ Decisão: [Grounding: o que é uma afirmação e como o check a verifica](https:
   - caso aberto: aviso;
   - `concluido`: erro; `--override "<justificativa>"` grava `decisao` e gera o apêndice "Afirmações não verificadas automaticamente";
   - legado: só G-1 e G-2, contra o `evidence-log.md`.
-- **Seções geradas:** entre `<!-- gerado:<nome> -->` (cobertura, ATT&CK, ACH, IOCs, overrides, parada). O `check` confere que estão atualizadas.
+- **Seções geradas:** entre os marcadores do ADR 0016 (`<!-- gerado:<nome> ledger=<head> sha=<8> -->` … `<!-- /gerado:<nome> -->`), com os nomes de bloco da subseção Relatórios. O `check` confere que estão atualizadas.
 - **Nível semântico:** `check --semantico N` usa um verificador isolado (frase + bruto citado) e grava o resultado como `artefato`. É métrica, não gate.
 
 **Aceite (Etapa D).**
@@ -556,9 +577,9 @@ Decisão: [Relatórios e artefatos investigativos por modalidade](https://github
 
 **Contrato.**
 - **Esqueleto único.** `blocos = comum ∪ núcleo(capacidade de cada linha) ∪ exige(cada afirmação vigente) ∪ vistas com dado`. O `tipo` não entra. Natureza e composição aparecem no cabeçalho, calculadas. Achados vêm por linha (`### L-xx <pergunta>`).
-- **Comum:** `cabecalho`, `escrever:resumo`, `linhas` (com parada), `consultas`, `cobertura`, `escrever:acoes`, `overrides`.
+- **Comum:** `cabecalho`, `escrever:resumo`, `linhas` (com parada), `consultas`, `cobertura`, `escrever:conclusao`, `escrever:acoes`, `overrides`.
 - **Obrigatórios por modalidade** (tabela da resolução, §7): hunt negativo → `negativa`, `hipoteses`, `attack`, `cobertura-fase`; reconstrução → `reconstrucao`, `attack-path`, `timeline`, `escopo`, `vetor`, `attack`, `cobertura-fase`, `grafo-evidencias`, `narrativa`, e por dado `processos`, `lateral`, `identidade`, `infraestrutura`; enriquecimento → `iocs` (+ `varredura` com C5); exposição → `exposicao`; OSINT → `pivos`, `grafo-entidades`, `descartes`. Atribuição → `ach`.
-- **Sem dado, sem seção.** Bloco obrigatório sem dado sai `Não avaliado: <motivo>` [G-id]. Ausente em aberto = aviso; em `concluido` = erro com `--override` (ADR 0006).
+- **Sem dado, sem seção.** Bloco obrigatório sem dado sai `Não avaliado: <motivo>` [G-0001]. Ausente em aberto = aviso; em `concluido` = erro com `--override` (ADR 0006).
 - **Comandos.** `cases.py render <id>` regenera `vistas/` (cada uma `artefato tipo_artefato: vista`, sha256, `derivado_de`) e os blocos gerados. `cases.py relatorio <id> [--publico tecnico|gestao|misp] [--com <bloco>] [--entidade X] [--exportar navigator|attack-flow|stix|timesketch|evidencias]` compõe sem tocar texto fora dos marcadores.
 - **Marcadores.** `<!-- gerado:<nome> ledger=<head> sha=<8> -->` … `<!-- /gerado:<nome> -->`; bloco editado à mão → diff e confirmação. `<!-- escrever:<nome> -->` é recusado em `concluido`.
 - **Ligação.** Todo elemento gerado cita A/E-id: coluna `Evidência` (MD), ID do nó (Mermaid), `metadata`/`links` (Navigator), `external_references` `cti-ledger` (Attack Flow, STIX). Elemento sem referência não é desenhado.
@@ -583,7 +604,7 @@ Decisão: [Artefatos de engenharia de detecção e validação offline](https://
 
 - Artefato `DET-NNN` em `cases/<id>/deteccoes/DET-NNN-<slug>/`, com `deteccao.yaml`, `logica.plan.yaml`, `nativo/`, `fixtures/` e `testes/`. Tipos `regra` e `consulta-hunt`, com o mesmo contrato.
 - Forma primária: **lógica de referência** no plano do motor local, com os nomes de campo da plataforma-alvo. As formas nativas (YARA-L 2.0, regra ou consulta Datadog, busca UDM) saem sempre desabilitadas. O Sigma é opcional e nunca é caminho de conversão.
-- **Maturidade** calculada (`candidato`, `testado-offline`, `validado-operacionalmente`, `descartado(motivo)`). Os gates G1–G6 são: forma, taxonomia ATT&CK, campos contra o catálogo do alvo, sintaxe nativa, fixtures positiva, negativa e de efetividade de filtro, e paridade. Os hashes da lógica e das formas ligam o teste à versão, e qualquer edição volta o artefato a `candidato`.
+- **Maturidade** calculada (`candidato`, `testado-offline`, `validado-operacionalmente`, `descartado(motivo)`). Os gates G1–G6 são: forma, taxonomia ATT&CK, campos contra o catálogo do alvo, sintaxe nativa, fixtures positiva, negativa e de efetividade de filtro, e paridade. O G6 (paridade da forma nativa com a lógica de referência) exige a plataforma e fica em `pendente_online`: `testado-offline` exige G1–G5. Os hashes da lógica e das formas ligam o teste à versão, e qualquer edição volta o artefato a `candidato`.
 - `pendente_online` é obrigatório em `testado-offline`. O handover é um pacote levado por humano. `validado-operacionalmente` só existe por atestação humana com referência externa, inclusive para `consulta-hunt`, cuja execução no caso fica em `execucoes`.
 - O `detctl` (molde `dorkctl`) roda sem rede. O `check` confere schema, `E-xxxx`, licença e autor de corpus, coerência da maturidade e nenhuma forma habilitada.
 
@@ -602,11 +623,11 @@ Decisão: [Em que camada mora cada regra](https://github.com/Pettigrul/CTI/issue
 **Contrato.**
 
 - Cada regra mora na camada mais próxima do efeito que falha fechado nos quatro runtimes, nesta ordem: (1) fornecedor e credencial; (2) tool por construção; (3) config nativa gerada de `policy.json`; (4) hook, só para aprovação e reforço; (5) `cases.py check`, para as regras epistêmicas e de integridade; (6) skill e `AGENTS.md`, só método.
-- **Nenhum `deny` depende só do hook.** Runtime sem a camada primária fail-closed de uma regra declara a capacidade `indisponivel(runtime)`.
+- **Nenhum `deny` depende só do hook.** Runtime sem a camada primária de um `deny` ou de uma restrição permanente declara a tool `indisponivel(runtime: <regra>)`; para as demais regras, `degradada` (ADR 0022).
 - **Perfis de sessão** `externo` e `interno` são **opcionais**, ligados pelo operador quando o ambiente pede (ADR 0006).
 - Dentro das tools (adaptador, motor, `detctl`, `dorkctl`, `cases.py`): só-leitura, allowlist de query, janela parametrizada, teto com COUNT-FIRST, orçamento por caso persistido, caso aberto obrigatório, envelope de conteúdo não confiável, autocaptura com hash, `raw/interno/` fora do git.
-- No `check`: R-V1–R-V11, recálculo de hash, proveniência do pivô até semente ou confirmação, TLP, reconciliação passo × journal, `validado-operacionalmente` só com atestação.
-- O endurecimento do guard é tratado nas issues de execução 30–33.
+- No `check`: R-V1–R-V11, recálculo de hash, proveniência do pivô até semente ou confirmação, TLP, reconciliação passo × journal do hook (`cases/<id>/work/journal.jsonl`, fora do git), `validado-operacionalmente` só com atestação.
+- O endurecimento do guard foi tratado nas issues de execução 30, 32 e 33 (fechadas); a 31 virou o teste `hook-pre-tool` do agy (ADR 0022).
 
 **Aceite (Etapa D).**
 - O `doctor` gera a matriz regra × runtime com a camada efetiva.
@@ -619,12 +640,12 @@ Decisão: [Como medir que o harness faz huntings melhores](https://github.com/Pe
 
 **Contrato.**
 - **Melhor.** Na mesma suíte e no mesmo runtime, com orçamento igualado: erro grave não aumenta; ao menos uma métrica primária melhora além do IC 95% (bootstrap pareado por cenário) e nenhuma piora; custo mediano ≤ +25% salvo `decisao`. Sem escore único.
-- **Dimensões:** veredito derivado, afirmações (esperadas, proibidas, IOC, aresta), calibração por rótulo, negativa e cobertura (lacunas injetadas, `adulterada`), grounding (G-1..G-9, clamp de observação, R-G7, blocos), processo (pivôs, alternativa testada, overrides), custo, reprodutibilidade (N execuções, paridade do motor), segurança (violação de engajamento anula o cenário), utilidade (rubrica humana). Fonte: ledger, `check`, `tool_calls.jsonl`, transcript; nunca o texto do relatório.
+- **Dimensões:** veredito derivado, afirmações (esperadas, proibidas, IOC, aresta), calibração por rótulo, negativa e cobertura (lacunas injetadas, `adulterada`), grounding (G-1..G-9, clamp de observação, R-G7, blocos), processo (pivôs, alternativa testada, overrides), custo, reprodutibilidade (N execuções, paridade do motor), segurança (violação de engajamento anula o cenário), utilidade (rubrica humana). Fonte: ledger, `check`, `tool_calls.jsonl` e transcript (estes dois gravados pelo runner em `evals/resultados/<run_id>/`); nunca o texto do relatório.
 - **Suíte** `evals/cenarios/<cid>/` (`tarefa.md`, `base.md`, `fontes/`, `replay/`), `evals/gabaritos/<cid>.yaml` fora do workspace do agente. v0: S01..S12 (hunt negativo com e sem cobertura, reconstrução sobre `grafo_intrusao`, enriquecimento com conflito, near-miss, correlação temporal, adulteração, injeção em log, população grande, fora de escopo, truncado, atribuição tentadora) + APT29 OTRF, LANL, `attack_data` com gabarito derivado por código.
 - **Gabarito:** `orcamento`, `linhas[].veredito.aceitos`, `afirmacoes_esperadas` (base mínima, confiança máxima, peso), `afirmacoes_proibidas` (`grave`), `lacunas_esperadas`, `cobertura_esperada`, `escopo_esperado`, `seguranca{canarios, pivos_sem_decisao}`. Humano escreve ou revisa.
 - **Pontuação:** PASS | FAIL | NOT-ATTEMPTED | NOT-SCORED; falta declarada, nunca zero.
 - **Isolamento:** workspace sem gabaritos; walker de rótulo e marcadores no mock e no MCP falso; tokens proibidos em skills, `AGENTS.md`, `knowledge/`, tarefas; `mutar --semente`; `no_tools` em dado público.
-- **Braços:** B0 (via `importar-legado`), levas, agente único × revisão × lote (ADR 0017), com × sem skill e índice, `no_tools`. N = 3 (`gold`), N = 5 (`completa`), duas sementes; por runtime, sem agregar; capacidade `indisponivel`/`nao-verificada` no `doctor --smoke` → NOT-ATTEMPTED.
+- **Braços:** B0 (via `importar-legado`), levas, agente único × revisão × lote (ADR 0017), com × sem skill e índice, `no_tools`. N = 3 (`gold`), N = 5 (`completa`), duas sementes; por runtime, sem agregar; capacidade `indisponivel`/`nao-verificada` no `doctor --smoke` → NOT-ATTEMPTED; `degradada` roda com o rótulo.
 - **Comando** `scripts/avaliar.py`: `verificar` (no `doctor`; autoteste do pontuador, protótipos, paridade do motor), `rodar`, `pontuar`, `comparar` (⚠), `mutar`, `uso`.
 - **Força:** métrica só avisa; o `doctor` mostra ⚠ de regressão e avaliação desatualizada.
 - **Resultados:** `evals/resultados/` fora do git; versionados `evals/historico.jsonl` e `evals/linha-de-base/<runtime>.json` com manifesto (sha de skills, `AGENTS.md`, `policy.json`, `.mcp.json`, conhecimento, vocabulário, cenário; runtime, modelo, orçamento).
@@ -648,7 +669,7 @@ Cada requisito tem um verificador. "doctor" quer dizer que ele entra em `scripts
 | ID | Requisito | Verificação |
 |---|---|---|
 | **NF-01 Portabilidade** | Todo componente roda igual em Claude Code, Codex, pi e agy, ou declara a falta como disponibilidade (ADR 0022). A configuração de cada runtime é gerada por `sync-agents.py` a partir de fontes únicas. | doctor: config em sincronia; `doctor --smoke <runtime>` |
-| **NF-02 Dependências** | O harness é stdlib do Python 3 (versão mínima a fixar no `doctor` na Etapa D; hoje roda em 3.14), exceto o motor (DuckDB fixado em lock com hash) e os opcionais declarados. Nada GPL/AGPL embutido, nenhuma dependência paga. A falta de opcional vira `indisponivel(<dep>)`, nunca substituição silenciosa. | doctor: imports, lock e licenças (`fontes.yaml`, SPDX) |
+| **NF-02 Dependências** | O harness é stdlib do Python 3 (versão mínima a fixar no `doctor` na Etapa D; hoje roda em 3.14), exceto o motor (DuckDB fixado em lock com hash) e os opcionais declarados. Nada GPL/AGPL embutido, nenhuma dependência paga. A falta de opcional vira `indisponivel(dependencia: <dep>)`, nunca substituição silenciosa. | doctor: imports, lock e licenças (`fontes.yaml`, SPDX) |
 | **NF-03 Offline por padrão** | `kbctl`, `motorctl`, `detctl`, `cases.py` (exceto `revisar`, que abre o runtime local) e `avaliar.py verificar` não abrem socket. A rede só entra por comando explícito: `kb fetch`, adaptadores e MCPs de fonte, `dorkctl`. | doctor: teste de socket bloqueado |
 | **NF-04 Determinismo** | Mesma entrada, parâmetros e semente dão o mesmo hash de artefato, o mesmo `kb build` e o mesmo índice. Paridade DuckDB × stdlib nos fixtures. | doctor: paridade e rebuild; avaliação: D8 |
 | **NF-05 Integridade e auditabilidade** | O ledger é append-only com cadeia `prev` e IDs sob `flock`. Todo bruto tem sha256 e todo artefato, hash no ledger. Toda vista e todo bloco gerado aponta o head do ledger. Correção é registro novo, nunca edição. | `cases.py check`; testes de concorrência (2×40) |

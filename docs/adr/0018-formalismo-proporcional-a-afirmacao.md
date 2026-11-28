@@ -21,3 +21,9 @@ Em caso aberto, isso aparece como lista do que falta. Ao concluir, é erro, que 
 - **Modo por modalidade:** rejeitado; a modalidade não prevê o risco da afirmação.
 - **Tudo obrigatório sempre:** rejeitado; a fricção faria o especialista contornar o harness.
 - **Modo declarado que relaxa a conclusão:** rejeitado; viraria o atalho padrão.
+
+## Emendas (Etapa B, 2026-11-27)
+
+- A "lista do que falta" é o nível N3. As recusas na gravação (N2) continuam valendo, com override. Ver [`contratos.md` §6.2](../specs/th-harness-evolution/contratos.md).
+- A contestação é obrigatória só para atribuição. `malicioso-confirmado` exige atestação, que pode ser uma revisão isolada ou uma `decisao{tipo: atestacao}`. Ver [`contratos.md` §6.4](../specs/th-harness-evolution/contratos.md).
+- `formalismo: leve` também reduz os gatilhos do `proximo` a parada, escalada e negativa sem cobertura. Ver [`contratos.md` §6.7](../specs/th-harness-evolution/contratos.md).

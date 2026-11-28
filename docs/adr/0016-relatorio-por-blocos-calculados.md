@@ -17,3 +17,7 @@ O relatório de um caso é um esqueleto comum, e o código escolhe os blocos pel
 - Bloco obrigatório sem dado sai como `Não avaliado: <motivo>`; nunca vazio nem "N/A".
 - Hunt negativo tem bloco gerado com frase negativa, controle, receita, `not_covered` e ficha de hunt reaproveitável.
 - Exportações (Navigator, Attack Flow 2.0, STIX 2.1, MISP) têm perda documentada e nunca são publicadas sozinhas.
+
+## Emendas (Etapa B, 2026-11-27)
+
+- O esqueleto comum ganha `escrever:conclusao`. As unidades verificáveis do grounding são as dos blocos `escrever:`. Ver [`contratos.md` §6.9](../specs/th-harness-evolution/contratos.md).

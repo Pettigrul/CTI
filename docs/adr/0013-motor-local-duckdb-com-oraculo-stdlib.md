@@ -19,3 +19,7 @@ O harness processa logs fornecidos e a segunda fase das consultas ao SIEM fora d
 - `parcial(truncado)` só quando o cálculo viu entrada cortada; mostrar o top-N de um cálculo completo é recorte de exibição.
 - A forma nativa `duckdb-sql` aceita só um `SELECT`, e materializar é a operação registrada `op.subconjunto`.
 - Não há MCP na primeira entrega. Se vier, é casca fina sobre a biblioteca.
+
+## Emendas (Etapa B, 2026-11-27)
+
+- `L-D` tem dois executores, `duckdb` e `stdlib`; `L-F` é classe de técnica. A forma é `indisponivel(dependencia: <dep>)`. Ver [`contratos.md` §6.10](../specs/th-harness-evolution/contratos.md).

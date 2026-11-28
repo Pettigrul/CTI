@@ -19,3 +19,8 @@ O harness precisa falar com logs fornecidos, um SIEM simulado, o Google SecOps e
 - `parcial(truncado)` sustenta existência, mas não ausência nem contagem exata (refinamento da R-V1).
 - O mock simula perfis de plataforma e de principal (sem permissão, cota, truncamento) e responde a plano nativo por cassete.
 - Fronteira de observação e principal vêm da configuração da fonte, não do adaptador.
+
+## Emendas (Etapa B, 2026-11-27)
+
+- A cobertura `verificada` exige qualquer controle do ADR 0010 (`positivo`, `positivo-de-classe`, `relaxado`, `declarado`), não só o positivo. Ver [`contratos.md` §6.6](../specs/th-harness-evolution/contratos.md).
+- `superficie` fica só para a superfície de API da fonte; a posição do universo investigado é a `fronteira`. Ver [`contratos.md` §6.12](../specs/th-harness-evolution/contratos.md).

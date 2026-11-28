@@ -17,3 +17,7 @@ As técnicas analíticas do harness (stacking, baseline, beacon, sequência, jun
 - Sinal opaco é lead. O LLM só executa as técnicas de julgamento, e o código verifica o artefato.
 - Ordem, correlação e causalidade são bases distintas, e o rastreamento só se propaga por mecanismo.
 - Dependência e ordem avisam e marcam o resultado, sem bloquear (ADR 0006). As ferramentas declaram as técnicas que implementam, e o índice é gerado.
+
+## Emendas (Etapa B, 2026-11-27)
+
+- A marca `pre_requisito_ausente(<id>)` vai em `resultado.avisos[]`, e a disponibilidade lê `depende_de`. Ver [`contratos.md` §6.13](../specs/th-harness-evolution/contratos.md).

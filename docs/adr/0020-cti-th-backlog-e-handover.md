@@ -22,3 +22,8 @@ O desfecho da linha é datado, com `revisar_quando` e `consumo_cti`, e volta por
 
 - PIR, SIR e EEI ficam na sobreposição de ambiente, fora do git. Sem eles, tudo funciona.
 - Uma atribuição vinda do MISP não eleva a base de afirmação do caso.
+
+## Emendas (Etapa B, 2026-11-27)
+
+- O abstract usa `fronteira ∈ {interna, canal-cliente, externa}`, e não `superficie`. Ver [`contratos.md` §6.12](../specs/th-harness-evolution/contratos.md).
+- No MISP não entra afirmação com override. `nivel ∈ {report, dashboard, codigo, regra}`. O estado do handover muda por `transicao`. Ver [`contratos.md` §6.11](../specs/th-harness-evolution/contratos.md).

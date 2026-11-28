@@ -20,7 +20,7 @@ Diretiva na íntegra: [`diretiva-2026-11-27.md`](diretiva-2026-11-27.md).
 
 ## 3. Etapa corrente
 
-**Etapa A concluída (2026-11-27).** Todos os tickets de decisão estão fechados; resta aberto só o 31 (teste real no agy, agora o `hook-pre-tool` do ADR 0022). **Próxima: Etapa B.**
+**Etapas A e B concluídas (2026-11-27).** Todos os tickets de decisão estão fechados (resta o 31, teste real no agy, que virou o `hook-pre-tool` do ADR 0022). A spec e [`contratos.md`](contratos.md) estão consolidados e são normativos. **Próxima: Etapa C** (issues de implementação a partir de `contratos.md` §7).
 
 | Ticket | Estado | Observação |
 |---|---|---|
@@ -63,12 +63,13 @@ Cada premissa aponta para o ticket que a assumiu.
 
 ## 5. Próximos passos
 
-1. Etapa A fechada. A névoa do mapa foi dissolvida (ver o mapa, "Ainda não especificado").
-2. Etapa B: consolidar a spec (coerência entre seções, NFRs, índice de comandos novos: `cases.py disponivel|relacionados|promover|backlog|pacote|revisar|render|relatorio|proximo`, `kbctl`, `motorctl`, `detctl`, `doctor --smoke`).
-3. Etapa C: issues de implementação por leva, na ordem das dependências (ledger → kbctl → motor/fundação → sonda → proximo → render/relatorio → skills leva 0/1).
-4. Toda decisão nova segue o ADR 0006.
+1. **Etapa C:** decompor `contratos.md` §7 (RF-01 a RF-28) em issues de implementação, uma por entrega incremental, com dependências nativas no GitHub, a mudança correspondente no `AGENTS.md` (`contratos.md` §8), testes e aceite. Ordem: vocabulário e ledger → `cases.py` núcleo → kbctl → fonte → motor (fundação) → sonda → grafo → ciclo → disponibilidade → check/grounding → relatório → agentes → entre casos → CTI↔TH → detecção → skills → avaliação. Marcar o que pode correr em paralelo.
+2. Premissas abertas para revisão do operador: as P-xx de cada resolução (lista no §4 e nos comentários dos tickets).
+3. Toda decisão nova segue o ADR 0006 e entra em `contratos.md` §6 se mexer em contrato.
 
 ## 6. Problemas encontrados
+
+- **Glossário truncado (corrigido na Etapa B).** Nos tickets 19, 24 e 27, scripts usaram `open(p,"w").write(open(p).read()+…)`: o `open` de escrita esvazia o arquivo antes da leitura, e cada commit deixou só a seção nova. Achado pela revisão de coerência e restaurado a partir do commit c0e0e3a mais as seções posteriores (107 termos). Regra: ler o arquivo numa variável antes de abri-lo para escrita.
 
 - `GITHUB_TOKEN` inválido no ambiente (ver §2). Não bloqueia.
 - Push por SSH falha (sem chave no agente). Use HTTPS com a credencial do `gh` (comando no §7).
@@ -82,3 +83,4 @@ Cada premissa aponta para o ticket que a assumiu.
 - 2026-11-27 — Pesquisas 35 e 36 concluídas. Resolvidos 37 (ADR 0007, C15, grafo de intrusão), 13 (ADR 0008, ledger; o protótipo achou colisão do campo `tipo`), 21 (ADR 0009, rascunho de subagente; número do ADR corrigido de 0008 para 0009; cartão ganhou `latencia_tipica`) e 17 (ADR 0010, sonda; o protótipo corrigiu `sem-campo` × `populacao-parcial`). Comentários "Herdado" postados nos dependentes.
 - 2026-11-27 — Resolvidos 15 (ADR 0011), 18 (ADR 0012), 25 (ADR 0015, protótipo de grounding) e 28 (ADR 0018). Depois 23 (ADR 0019, índice entre casos; protótipo sobre os 6 casos reais imprimiu só contagens: 204 entidades, 21 em mais de um caso), 20 (ADR 0014; frase de modo leve corrigida), 22 (ADR 0020), 19 (ADR 0017; R-A1 restringida ao que o ADR 0018 exige), 24 (ADR 0016; handover e TLP alinhados), 16 (ADR 0013; protótipo reexecutado sem DuckDB) e 34 (ADR 0022). Falha de script no 16 fez o fechamento sair antes do commit; corrigido no commit seguinte, sem perda.
 - 2026-11-27 — Resolvido 27 (ADR 0021). Etapa A concluída. Névoa do mapa registrada como dissolvida. ROADMAP H-5 e H-6 marcados como decididos.
+- 2026-11-27 — Etapa B. `contratos.md` (arquivos, campos obrigatórios do ledger, comandos, vocabulário, força das regras N0–N4, RF-01..RF-28, mudanças no `AGENTS.md` por entrega) e spec §16 (NF-01..NF-16). Revisão de coerência independente: 55 achados (7 bloqueantes), todos tratados. Ficou registrada em [`revisao-coerencia-etapa-b.md`](revisao-coerencia-etapa-b.md). Decisões de consolidação em `contratos.md` §6, e emendas em 16 ADRs. Catálogo C1–C15 com IDs estáveis na spec §2. Glossário restaurado.

@@ -24,3 +24,8 @@ Perfis de sessão `interno`/`externo`, sandbox de rede do shell, contêiner sem 
 
 - O `cases.py check` aponta incoerência epistêmica (R-V1 a R-V11) e a recusa só para fechar um caso como `concluido`. Mesmo ali, o especialista pode registrar no `case.md` um override justificado, que fica visível no relatório. O `check` nunca impede coleta nem investigação.
 - O ADR 0005 continua valendo como mapa de onde cada regra mora. O que muda é a força padrão: entre `deny`, `ask` e aviso, o padrão é o mais leve que preserve rastreabilidade.
+
+## Emendas (Etapa B, 2026-11-27)
+
+- O `cases.py add` também recusa (nível N2: R-V5, R-V6, R-G1, negativa sem cobertura, R-X1, R-V8), mas sempre com override. A recusa vira confirmação, não trava. Ver [`contratos.md` §6.2](../specs/th-harness-evolution/contratos.md).
+- O override é `decisao{tipo: override}` no ledger, e não registro no `case.md`. Ver [`contratos.md` §6.3](../specs/th-harness-evolution/contratos.md).

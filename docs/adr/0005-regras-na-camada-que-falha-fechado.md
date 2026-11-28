@@ -18,3 +18,7 @@ O `guard.py` era o gate comum dos quatro runtimes, mas o hook falha aberto no Co
 - O agy ganha `disabledTools`, o Codex ganha `approval_mode = "prompt"`, o Claude ganha `onFailure: "block"` e sandbox, e o pi intercepta `bash`.
 - Nenhum `deny` depende só do hook. Toda regra vale também para capacidades `experimental`.
 - O pivô de interno para externo passa pelo estado do caso, e não pelo contexto.
+
+## Emendas (Etapa B, 2026-11-27)
+
+- `indisponivel(runtime)` vale só para `deny` e restrições permanentes; o resto é `degradada` (ADR 0022). As consequências sobre contêiner do pi, `urlscan` só `private` e `onFailure: "block"` foram revistas pelo ADR 0006. Ver [`contratos.md` §6.5](../specs/th-harness-evolution/contratos.md).

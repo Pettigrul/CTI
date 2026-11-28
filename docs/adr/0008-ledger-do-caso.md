@@ -20,3 +20,7 @@ O estado estruturado de um caso (linhas, hipóteses, passos, resultados, evidên
 - Brutos de telemetria interna e `work/` ficam fora do git por padrão até a decisão do banco sobre dado de SIEM no repositório (Q-05). O hash fica no ledger.
 - Caso sem ledger é legado. `cases.py importar-legado` converte o `evidence-log.md`.
 - O campo `tipo` do caso continua como rótulo administrativo, sem taxonomia.
+
+## Emendas (Etapa B, 2026-11-27)
+
+- O override é `decisao{tipo: override, regras[]}`, e o registro gravado aponta para ela. Os campos obrigatórios de cada tipo estão em `contratos.md` §2. Ver [`contratos.md` §6.3](../specs/th-harness-evolution/contratos.md).

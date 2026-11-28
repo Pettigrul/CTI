@@ -22,3 +22,7 @@ Afirmação sobre o caso atual derivada de outro caso tem teto `provavel` (R-X1)
 
 - O protótipo sobre os seis casos reais achou 21 entidades em mais de um caso e mostrou que, sem o papel `ativo-proprio`, o domínio do próprio banco vira falso cruzamento.
 - O `cases.py status` passa a marcar o texto livre do caso como dado.
+
+## Emendas (Etapa B, 2026-11-27)
+
+- O campo é `papel_entidade`. `ativo-proprio` vem do inventário e da base de autorização; os demais, da `avaliacao` das afirmações. Ver [`contratos.md` §6.13](../specs/th-harness-evolution/contratos.md).
