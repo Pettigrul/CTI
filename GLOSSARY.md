@@ -307,3 +307,7 @@ _Evite_: frase (como unidade de verificação)
 **Seção gerada**:
 Bloco do relatório entre marcadores `<!-- gerado:<nome> -->` produzido do ledger (cobertura, matrizes, IOCs, overrides). O `check` confere que está atualizado e não o verifica como texto livre.
 
+**Formalismo proporcional**:
+O princípio de que o que o `check` exige ao concluir depende do tipo de afirmação (positiva, negativa, causal, veredito, atribuição, escopo), e não da modalidade nem de um modo declarado.
+_Evite_: modo leve (como dispensa de regra)
+

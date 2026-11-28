@@ -274,7 +274,28 @@ _Pendente: [Arquitetura de agentes: especialização, paralelismo, autocrítica 
 
 ### Modo leve e modo completo
 
-_Pendente: [Modo leve e modo completo: quando o formalismo é obrigatório](https://github.com/Pettigrul/CTI/issues/28)._
+Decisão: [Modo leve e modo completo: quando o formalismo é obrigatório](https://github.com/Pettigrul/CTI/issues/28), [ADR 0018](../adr/0018-formalismo-proporcional-a-afirmacao.md).
+
+**Contrato.**
+- **Sempre:** caso com base de autorização, `ledger.jsonl`, autocaptura, rótulo, lacuna explícita; G-1 a G-3 ao concluir.
+- **Por afirmação, ao concluir:**
+  - negativa → cobertura `verificada` (G-5);
+  - causal → `relacao-comprovada` com chave `ativa` (G-4);
+  - veredito de hipótese → pré-registro e alternativa testada (R-V7, R-V8);
+  - `malicioso-confirmado` → atestação por outro (R-V10);
+  - atribuição → ACH, duas fontes e contestação (G-6);
+  - C15 → pendências do escopo fechado (R-G6);
+  - ICD 203 → Key Assumptions Check.
+- **Descritor completo da linha** (raciocínio, fronteiras, denominador, motivadores) só para veredito de hipótese, negativa ou C15. **Hipótese-objeto** só para C1 ou veredito.
+- **Força:**
+  - caso aberto → lista do que falta (aviso);
+  - `concluido` → erro, com `--override`;
+  - `formalismo: leve` no frontmatter só silencia avisos de caso aberto e reduz os gatilhos do `proximo` a parada, escalada e negativa sem cobertura.
+
+**Aceite (Etapa D).**
+- Um caso de enriquecimento com afirmação positiva fecha só com o mínimo.
+- O mesmo caso com uma frase "nenhum host comprometido" sem sonda é recusado ao concluir e passa com override.
+- `formalismo: leve` não altera o resultado do `check` em `concluido`.
 
 ## 10. Skills e conhecimento
 
