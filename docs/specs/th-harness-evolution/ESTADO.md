@@ -35,7 +35,10 @@ Diretiva na íntegra: [`diretiva-2026-11-27.md`](diretiva-2026-11-27.md).
 | [Representação do estado da investigação](https://github.com/Pettigrul/CTI/issues/13) | fechado | ADR 0008 (`ledger.jsonl`); spec §5; protótipo `prototipos/ledger/` |
 | [Conhecimento especializado e como chega ao agente](https://github.com/Pettigrul/CTI/issues/21) | fechado | ADR 0009 (`knowledge/`, `kbctl`); spec §10; rascunho por subagente revisado |
 | [Consciência de telemetria: cobertura, qualidade e suficiência](https://github.com/Pettigrul/CTI/issues/17) | fechado | ADR 0010 (sonda de cobertura); spec §8; protótipo `prototipos/cobertura/` |
-| [Catálogo de técnicas analíticas e de correlação](https://github.com/Pettigrul/CTI/issues/15) | em andamento | rascunho por subagente em `scratchpad/res-15.md`; ADR livre: 0011 |
+| [Catálogo de técnicas analíticas e de correlação](https://github.com/Pettigrul/CTI/issues/15) | fechado | ADR 0011 (31 técnicas, `knowledge/curado/tecnicas.yaml`); spec §7; rascunho por subagente revisado (Denominador fundido com o de #17) |
+| [Ciclo investigativo adaptativo](https://github.com/Pettigrul/CTI/issues/18) | fechado | ADR 0012 (`cases.py proximo`, gatilhos); spec §9; protótipo `prototipos/ciclo/` |
+| [Grounding](https://github.com/Pettigrul/CTI/issues/25) | fechado | ADR 0015 (G-1..G-9); spec §12; protótipo `prototipos/grounding/` (7/7 falhas, 0 falso positivo depois de unidade = parágrafo) |
+| Motor (16), Skills (20), Relatórios (24), Agentes (19) | em andamento | rascunhos por subagente em `scratchpad/res-{16,20,24,19}.md`. **ADRs reservados:** 0013 motor, 0014 skills, 0016 relatórios, 0017 agentes. Próximo livre: 0018 |
 
 Os demais tickets abertos estão no mapa. A fronteira se consulta com a query de `docs/agents/issue-tracker.md` §"Wayfinding operations".
 
