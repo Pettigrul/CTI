@@ -167,7 +167,31 @@ Decisão: [Contrato de fonte de telemetria com descoberta de capacidades](https:
 
 ## 7. Técnicas analíticas
 
-_Pendente: [Catálogo de técnicas analíticas e de correlação](https://github.com/Pettigrul/CTI/issues/15)._
+Decisão: [Catálogo de técnicas analíticas e de correlação](https://github.com/Pettigrul/CTI/issues/15), [ADR 0011](../adr/0011-catalogo-de-tecnicas.md).
+
+**Contrato.**
+- **Arquivo:** `knowledge/curado/tecnicas.yaml` (ADR 0009), validado por schema e servido pelo `kbctl`.
+  - Cada entrada traz `id` (`<familia>.<slug>`, estável; o prefixo é a família), `recebe`, `devolve`, `parametros` com faixas, `denominador`, `aprendizado`, `corte_minimo`, `base_maxima`, `executores`, `depende_de`, `serve_a`, `armadilhas`, `controle`, `onda` e `ciclo`. A família `cobertura` (`cobertura.sonda`) tem a semântica definida na §8.
+  - A seção `estrategias` traz o vocabulário aberto de estratégias.
+- **Executores:** `L-D` (local determinístico, a referência); `L-F` (local com dependência opcional; sem ela, `indisponivel`); `N:S`/`N:D` (nativo transparente ou opaco, com o limite do destino registrado); `LLM+V` (só julgamento, com o artefato verificado por código).
+- **Operações e receitas:** as operações (`op.*`) são do motor. As receitas de domínio citam os IDs e moram no conhecimento.
+- **Referências invertidas:** a ferramenta declara `implementa: [<id>@<versao>]`. A seção de técnicas de cada capacidade é gerada de `serve_a`.
+- **Saída (ledger, ADR 0008):** o `passo` cita `tecnica: <id>@<versao>`, e a ferramenta grava um `resultado` (`execucao`, `cobertura` nunca acima da pior entrada, `observacao`, `insuficiente(motivo)`, `transparencia`) e um `artefato` com sha256 (`executor`, `parametros`, `semente`, `versao_nucleo`, `ordem_entrada`, `threads`, `denominador`, `aprendizado`, `itens[≤N]{chave, escore, subescores, ev_refs, base}`, `n_total`, `corte`, `podados{motivo: n}`).
+- **R-T1:** contagem, raridade, novidade e desvio sem denominador, ou sem o aprendizado aplicável, saem `insuficiente` e não sustentam afirmação de raro ou novo.
+- **R-T2:** entrada `parcial(truncado)` não sustenta contagem, prevalência, first seen, baseline nem ausência.
+- **R-T3:** `precede` (`correlacao-temporal`) só vale acima da tolerância de relógio. Abaixo dela, a ordem é `indeterminada`. Entidade compartilhada é `correlacao-entidade`. Só chave do catálogo dá `relacao-comprovada`.
+- **R-T4:** o rastreamento só se propaga por mecanismo. As pistas são fronteira contada e não seguida. Orçamento, poda e contadores ficam no motor.
+- **R-T5:** sinal opaco sustenta só `hipotese`, até ser reproduzido por núcleo transparente ou confirmado por um passo.
+- **R-T6:** o LLM não calcula, não conta, não ordena nem fixa limiar fora da faixa. Na ACH, o código calcula a diagnosticidade e a vencedora (a de menos inconsistências).
+- **R-T7:** o determinismo é registrado. Parâmetro mudado depois de ver o resultado gera nova execução, e a anterior é mantida.
+- **Sem bloqueio:** dependência e ordem viram aviso e a marca `pre_requisito_ausente` (ADR 0006). O `check` só recusa `concluido`, e aceita override.
+
+**Aceite (Etapa D).**
+- O `doctor` falha com schema inválido, com ID declarado que não existe e com técnica `estavel` sem fixtures positiva e negativa.
+- Cada técnica com `onda: 1` detecta o controle positivo, não dispara no negativo, repete o top-N em dois runs e devolve `insuficiente` com MAD = 0, entrada truncada e cold start.
+- Com dois relógios defasados, a `sequencia.ordenada` devolve `indeterminada` dentro da tolerância, `precede` sem chave, `relacao-comprovada` com chave, e zero aresta causal sem mecanismo.
+- No protótipo de grafo, a `grafo.rastreio-frente` respeita o orçamento, conta os podados e não segue as pistas.
+- O índice técnica × ferramenta × capacidade é gerado.
 
 ## 8. Consciência de telemetria
 

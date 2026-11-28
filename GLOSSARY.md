@@ -265,10 +265,23 @@ A técnica `cobertura.sonda`, que mede por consultas agregadas se a telemetria t
 A prova de que a consulta acharia o comportamento se ele estivesse lá: `positivo` (evento conhecido achado pela mesma consulta), `positivo-de-classe` (eventos da mesma classe achados sem o valor discriminante), `relaxado` (a consulta sem o predicado discriminante devolve a população) ou `declarado` (atestado pelo especialista).
 
 **Denominador**:
-As entidades esperadas no escopo, contra as quais a população coberta é medida: `inventario`, `declarado` ou `proxy-baseline`. O proxy não permite cobertura **verificada**.
+A população ou o total contra o qual uma contagem foi feita, com a fonte e a janela: `inventario`, `declarado`, `proxy-baseline` (entidades vistas num período anterior) ou linhas lidas. Sem ele, "raro", "novo" e "coberto" não são afirmações, e o proxy não permite cobertura **verificada**.
 
 **Janela efetiva**:
 A parte da janela pedida que a fonte de fato pode mostrar, cortada pela latência de ingestão e pela retenção.
 
 **Subescopo verificado**:
 A parte do escopo em que a cobertura é **verificada**. Só ali um resultado vazio é **não observado no escopo**.
+
+## Técnicas analíticas
+
+**Catálogo de técnicas**:
+O conjunto versionado das **técnicas analíticas**, com o executor, o denominador, o aprendizado, a base máxima e as capacidades que cada uma serve. Estar no catálogo não garante que a técnica esteja disponível.
+
+**Receita analítica**:
+Parametrização de **técnicas analíticas** com **conhecimento especializado** para um comportamento de domínio, como password spray ou MFA fatigue. Não é técnica nem capacidade.
+_Evite_: analítica (como entrada do catálogo), caso de uso
+
+**Sinal opaco**:
+Resultado de técnica cujo algoritmo não é publicado (UEBA curada, Anomaly do Datadog). Entra como alerta observado, e o que diz sobre a atividade é **hipótese**.
+_Evite_: detecção (para o sinal opaco)
