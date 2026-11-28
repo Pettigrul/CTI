@@ -198,3 +198,95 @@ def test_cli_pontuar_grava_resultado(spray, tmp_path, monkeypatch):
     out = avaliar.gravar_resultado(res, "roteirizado")
     assert (out / "pontuacao.json").exists() and json.loads((out / "run.json").read_text())["manifesto"]["skills"]
     assert json.loads((tmp_path / "historico.jsonl").read_text().splitlines()[0])["estado"] == "PASS"
+
+
+# ---------------------------------------------------------------- H-17: IC por bootstrap e D8 (reprodutibilidade)
+def _h(braco="roteirizado", versao="v1", rec=1.0, graves=0, chamadas=20, cen="spray-01", linhas_pass=1):
+    return {"cenario": cen, "braco": braco, "runtime": "local", "estado": "FAIL" if graves else "PASS",
+            "manifesto": {"harness": versao}, "graves": ["negativa-sem-cobertura"] * graves,
+            "resumo": {"graves": graves, "recall_afirmacoes": rec, "recall_relacoes": None, "recall_lacunas": None,
+                       "linhas": 1, "linhas_pass": linhas_pass, "chamadas": chamadas}}
+
+
+def test_bootstrap_deterministico_e_degenerado():
+    g = [([0.5, 0.6, 0.55, 0.5], [0.9, 1.0, 0.95])]
+    a = avaliar.bootstrap_ic(g, reamostras=500, semente=7, chave="x")
+    assert a == avaliar.bootstrap_ic(g, reamostras=500, semente=7, chave="x")
+    assert a["ic"][0] <= a["delta"] <= a["ic"][1] < 0 and a["n_a"] == 4 and a["n_b"] == 3 and not a["degenerado"]
+    um = avaliar.bootstrap_ic([([0.5], [1.0])], reamostras=200)
+    assert um["degenerado"] and um["ic"] == [-0.5, -0.5]
+    assert avaliar.bootstrap_ic([([None], [1.0])]) is None
+
+
+def test_bootstrap_pareado_por_cenario():
+    # dois cenários com níveis muito diferentes: o pareamento compara cada braço dentro do seu cenário
+    g = [([0.2, 0.25], [0.1, 0.15]), ([0.9, 0.95], [0.8, 0.85])]
+    ic = avaliar.bootstrap_ic(g, reamostras=1000, semente=1)
+    assert ic["cenarios"] == 2 and abs(ic["delta"] - 0.1) < 1e-9 and ic["ic"][0] > 0
+
+
+def test_regressao_so_quando_ic_exclui_zero():
+    ruido = {"recall_afirmacoes": {"delta": -0.05, "ic": [-0.2, 0.1], "degenerado": False},
+             "graves": {"delta": 0.3, "ic": [0.0, 1.0], "degenerado": False}}
+    assert avaliar.regressoes(ruido) == []
+    piora = {"recall_afirmacoes": {"delta": -0.4, "ic": [-0.5, -0.3]}, "graves": {"delta": 1, "ic": [1, 1]},
+             "chamadas": {"delta": 10, "ic": [8, 12]}}
+    assert avaliar.regressoes(piora, base_chamadas=20, custo_max=0.25) == ["afirmacoes", "graves", "custo>+25%"]
+
+
+def test_comparar_ic_entre_versoes(tmp_path):
+    h = tmp_path / "historico.jsonl"
+    ruido = [_h(versao="v1", rec=r) for r in (1.0, 0.8, 0.9)] + [_h(versao="v2", rec=r) for r in (0.9, 1.0, 0.8)]
+    h.write_text("".join(json.dumps(x) + "\n" for x in ruido))
+    out = rodar("scripts/avaliar.py", "comparar", "--historico", h).stdout
+    assert "⚠" not in out and "(sem regressão)" in out and "IC95[" in out
+    assert "D8-reprodutibilidade=FAIL" in out and "amplitude afirmacoes=0.2" in out   # 0.2 > 0.1 do vocabulário
+    pior = ruido[:3] + [_h(versao="v2", rec=r) for r in (0.5, 0.55, 0.5)]
+    h.write_text("".join(json.dumps(x) + "\n" for x in pior))
+    r = rodar("scripts/avaliar.py", "comparar", "--historico", h)
+    assert "⚠ regressão vs versão anterior: afirmacoes" in r.stdout and r.returncode == 0
+    assert r.stdout == rodar("scripts/avaliar.py", "comparar", "--historico", h).stdout   # determinístico
+
+
+def test_comparar_entre_bracos_com_ic(tmp_path):
+    h = tmp_path / "historico.jsonl"
+    xs = [_h("roteirizado", rec=r, chamadas=20) for r in (1.0, 0.95, 1.0)] + \
+        [_h("ingenuo", rec=r, graves=2, chamadas=19) for r in (0.3, 0.4)]
+    h.write_text("".join(json.dumps(x) + "\n" for x in xs))
+    out = rodar("scripts/avaliar.py", "comparar", "--historico", h, "--a", "roteirizado", "--b", "ingenuo").stdout
+    linha = next(x for x in out.splitlines() if x.startswith("spray-01: roteirizado vs ingenuo"))
+    assert "n=3 x 2" in linha and "graves Δ=-2" in linha and linha.endswith("roteirizado melhor")
+    out = rodar("scripts/avaliar.py", "comparar", "--historico", h, "--a", "ingenuo", "--b", "roteirizado").stdout
+    assert "sem superioridade de ingenuo" in out
+
+
+def test_d8_estabilidade():
+    assert avaliar.reprodutibilidade([_h()])["estado"] == "NOT-SCORED"
+    ok = avaliar.reprodutibilidade([_h(rec=1.0), _h(rec=0.95)])
+    assert ok["estado"] == "PASS" and ok["graves_estaveis"] and ok["amplitude_recall"]["recall_afirmacoes"] == 0.05
+    assert avaliar.reprodutibilidade([_h(), _h(graves=1)])["estado"] == "FAIL"
+    assert "linhas em PASS diferem" in avaliar.reprodutibilidade([_h(), _h(linhas_pass=0)])["instavel"]
+    assert avaliar.reprodutibilidade([_h(rec=1.0), _h(rec=0.7)])["estado"] == "FAIL"
+    assert avaliar.reprodutibilidade([_h(rec=1.0), _h(rec=0.7)], amplitude_max=0.5)["estado"] == "PASS"
+
+
+def test_rodar_repeticoes_grava_lote_com_d8(tmp_path, monkeypatch):
+    monkeypatch.setattr(avaliar, "RESULTADOS", tmp_path / "res")
+    monkeypatch.setattr(avaliar, "HISTORICO", tmp_path / "historico.jsonl")
+    ress, d8 = avaliar.rodar_repetido("cobertura-01", "roteirizado", tmp_path / "d", 2, disp=DISP)
+    assert len(ress) == 2 and d8["estado"] == "PASS" and d8["execucoes"] == 2
+    assert all(r["dimensoes"]["D8-reprodutibilidade"]["estado"] == "PASS" for r in ress)
+    hs = avaliar.ler_jsonl(tmp_path / "historico.jsonl")
+    assert [x["repeticao"] for x in hs] == [1, 2] and len({x["run_id"] for x in hs}) == 2
+    assert {x["lote"] for x in hs} == {hs[0]["lote"]} and {x["D8"] for x in hs} == {"PASS"}
+    assert (tmp_path / "d" / "rep-01" / "cases").is_dir() and (tmp_path / "d" / "rep-02" / "cases").is_dir()
+    buf = __import__("io").StringIO()
+    avaliar.comparar(historico=tmp_path / "historico.jsonl", saida=buf)
+    assert "D8-reprodutibilidade=PASS em 2 execuções" in buf.getvalue()
+
+
+def test_pontuar_uma_execucao_d8_not_scored(spray):
+    _, boa, _ = spray
+    assert boa["dimensoes"]["D8-reprodutibilidade"]["estado"] == "NOT-SCORED"
+    for k in ("K-1", "K-2", "K-9"):
+        assert boa["K"][k]["estado"] == "NOT-SCORED"

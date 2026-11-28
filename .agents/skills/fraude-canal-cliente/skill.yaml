@@ -1,5 +1,5 @@
 # Ficha da skill (ADR 0014; issue 20, decisão 8). Composição: lado externo (C10) + telemetria do app próprio.
-# Sem cartão nem ameaça curada de fraude no canal (golpe do Pix, central falsa, mão fantasma, mula): o método está aqui.
+# Cartões de apoio: golpe-pix-central-falsa, mao-fantasma, conta-mula (H-15), além de trojan-bancario-br e phishing-de-marca.
 eixo: composicao
 leva: 2
 composicao: fraude-canal-cliente
@@ -13,7 +13,7 @@ serve:
   - {capacidade: C14, maturidade: experimental}
 usa:
   tecnicas: [sequencia.ordenada@1.0, correlacao.mecanismo@1.0, raridade.prevalencia@1.0, raridade.first-seen@1.0]
-  cartoes: [trojan-bancario-br, phishing-de-marca]
+  cartoes: [golpe-pix-central-falsa, mao-fantasma, conta-mula, trojan-bancario-br, phishing-de-marca]
   ameacas: [grandoreiro, casbaneiro, mispadu-malteiro, astaroth]
 requer: [ferramenta:motorctl, dado:telemetria-no-caso, ferramenta:dorkctl-ou-mcp-ti]
 evals: evals/

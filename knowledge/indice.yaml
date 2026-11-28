@@ -13,4 +13,4 @@ entradas:
   - {cmd: "kbctl capacidade <Cn>", para: "skills e técnicas que servem a C1–C15"}
   - {cmd: "kbctl regras [R-xx]", para: "regras com nível N0–N4"}
   - {cmd: "kbctl termo <termo> | lol <bin> | estado", para: "glossário, LOLBAS/GTFOBins, o que está compilado"}
-cartoes: [password-spray-credential-stuffing, mfa-fatigue, powershell-abuso, lsass-dump, movimento-lateral, persistencia-servico-tarefa-runkey, kerberoasting, beaconing-c2, tunelamento-dns, exfiltracao-http-cloud, conta-privilegiada-cloud, trojan-bancario-br, phishing-de-marca]
+cartoes: [password-spray-credential-stuffing, mfa-fatigue, powershell-abuso, lsass-dump, movimento-lateral, persistencia-servico-tarefa-runkey, kerberoasting, beaconing-c2, tunelamento-dns, exfiltracao-http-cloud, conta-privilegiada-cloud, trojan-bancario-br, phishing-de-marca, golpe-pix-central-falsa, mao-fantasma, conta-mula]

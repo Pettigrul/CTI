@@ -93,6 +93,7 @@ skills:
 
 avaliacao:
   custo_max: 0.25
+  amplitude_recall_max: 0.1
 
 handover:
   nivel: [report, dashboard, codigo, regra]

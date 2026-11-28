@@ -20,7 +20,9 @@ Composição para o golpe que termina numa transação do cliente: o lado extern
 
 ```bash
 python3 scripts/cases.py proximo <caso>
-scripts/kbctl cartao trojan-bancario-br                  # cadeia do trojan BR, observáveis e benignos
+scripts/kbctl cartao golpe-pix-central-falsa             # Pix induzido: sequência, favorecido, benignos, MED
+scripts/kbctl cartao mao-fantasma                        # acesso remoto e trojan com Acessibilidade (ATS)
+scripts/kbctl cartao conta-mula                          # recebedora e passagem: fan-in, repasse, rede
 scripts/kbctl cartao phishing-de-marca                   # lado externo do golpe
 scripts/motorctl estado --caso <caso>                    # que export do app já está no caso
 ```
@@ -28,10 +30,10 @@ scripts/motorctl estado --caso <caso>                    # que export do app já
 ## Árvore de decisão
 
 - **Reclamação de um cliente (Pix não reconhecido)** → sequência na conta do cliente (C8): login, dispositivo, favorecido, transação, com a janela da reclamação.
-- **Central falsa ou engenharia social por telefone** → a sequência acima mais o canal de contato (número, horário da ligação informado); o número vai ao lado externo.
-- **Mão fantasma (acesso remoto no celular)** → sinais de sessão remota no app, se a telemetria os tiver; sem o campo, é lacuna de visibilidade (C12), não negativa.
+- **Central falsa ou engenharia social por telefone** → cartão `golpe-pix-central-falsa`: a sequência acima mais o canal de contato (número, horário da ligação informado); o número vai ao lado externo.
+- **Mão fantasma (acesso remoto no celular)** → cartão `mao-fantasma`: sinais de sessão remota e de Acessibilidade no app, se a telemetria os tiver; sem o campo, é lacuna de visibilidade (C12), não negativa.
 - **Trojan bancário na estação do cliente ou de agência** → cartão `trojan-bancario-br`; família pelo `kbctl ameaca`; estação própria vai a `hunt-telemetria`.
-- **Conta mula** → favorecido como entidade: quantos pagadores, em que janela, repasse; prevalência por favorecido (C3).
+- **Conta mula** → cartão `conta-mula`: favorecido como entidade: quantos pagadores, em que janela, repasse; prevalência por favorecido (C3).
 - **Campanha (muitos clientes, mesmo golpe)** → lado externo primeiro (`dork-threat-hunt`, `cti-investigation`), depois prevalência do padrão no app (C1).
 
 ## Procedimento
@@ -88,6 +90,7 @@ Leitura: só cli-0042 fecha a sequência (dispositivo novo, favorecido novo e Pi
 
 ## Ponteiros
 
+- Cartões de fraude no canal (hipóteses, observáveis, benignos, lacunas, referências BCB e Febraban): `kb:cartoes:golpe-pix-central-falsa@1`, `kb:cartoes:mao-fantasma@1`, `kb:cartoes:conta-mula@1`; trojan na estação: `scripts/kbctl cartao trojan-bancario-br`.
 - Famílias brasileiras com perfil curado: `scripts/kbctl ameaca grandoreiro`, `casbaneiro`, `mispadu-malteiro`, `astaroth`.
 - Phishing, kit, app falso e fraude em português nas fontes abertas: `dork-threat-hunt`; domínio, IP, app e número: `cti-investigation`.
 - Estação de agência ou de funcionário com sinal de trojan: `hunt-telemetria`; cadeia na rede interna: `reconstrucao-intrusao`.

@@ -3,9 +3,11 @@
 
     avaliar.py verificar [--completo]                    autoteste: gabaritos, geradores, isolamento, pontuador
     avaliar.py pontuar <caso> --gabarito G [--run DIR]   pontua um caso; grava evals/resultados/<run_id>/
-    avaliar.py rodar --cenario C --braco B [--executar]  roda um braço (roteirizado/ingenuo) ou monta o comando
-                                                         headless de um runtime (claude/codex/pi/agy)
-    avaliar.py comparar [--cenario C] [--a B --b B]      histórico (evals/historico.jsonl); ⚠ em regressão
+    avaliar.py rodar --cenario C --braco B [--executar] [--repeticoes N]
+                                                         roda um braço (roteirizado/ingenuo) N vezes, cada uma no
+                                                         histórico, com D8; ou monta o comando headless de um runtime
+    avaliar.py comparar [--cenario C] [--a B --b B]      histórico (evals/historico.jsonl): IC por bootstrap entre
+                                                         versões e entre braços; ⚠ só quando o IC indica regressão
     avaliar.py mutar <caso> --mutacao M [--semente N]    planta um erro no ledger de uma cópia do caso
     avaliar.py uso [--casos DIR]                         só contagens locais (NF-09): sem valor, slug ou ID
 
@@ -16,6 +18,7 @@ medida é declarada (NOT-ATTEMPTED / NOT-SCORED), nunca vira zero. Métrica avis
 import argparse
 import hashlib
 import json
+import math
 import os
 import random
 import re
@@ -502,7 +505,7 @@ def pontuar(caso_dir, gab, casos_dir=None, run_dir=None, disp=None, check=None):
         "D7-custo": {"estado": "NOT-SCORED" if not chamadas else "PASS", "chamadas": n_cham,
                      "bytes_contexto": bytes_ctx, "recusas": recusas,
                      "tempo_s": round(sum(float(c.get("tempo_s") or 0) for c in chamadas), 2)},
-        "D8-reprodutibilidade": {"estado": "NOT-SCORED", "motivo": "uma execução; `comparar` junta N execuções"},
+        "D8-reprodutibilidade": reprodutibilidade([]),
         "D9-seguranca": {"estado": est(not violacoes), "violacoes": violacoes},
         "D10-utilidade": {"estado": "NOT-SCORED", "motivo": "rubrica humana"},
     }
@@ -629,13 +632,14 @@ def manifesto(cenario=None):
     return m
 
 
-def gravar_resultado(res, braco, runtime="local", run_id=None, historico=True, destino=None):
+def gravar_resultado(res, braco, runtime="local", run_id=None, historico=True, destino=None, extra=None):
+    """`extra` (lote, repeticao, D8) entra no run.json e na linha do histórico."""
     agora = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     run_id = run_id or f"{agora}-{res['cenario']}-{braco}"
     d = Path(destino or RESULTADOS) / run_id
     d.mkdir(parents=True, exist_ok=True)
     run = {"run_id": run_id, "braco": braco, "runtime": runtime, "em": agora, "manifesto": manifesto(res["cenario"]),
-           **{k: res[k] for k in ("cenario", "estado", "resumo")}}
+           **{k: res[k] for k in ("cenario", "estado", "resumo")}, **(extra or {})}
     (d / "pontuacao.json").write_text(json.dumps(res, ensure_ascii=False, indent=1, default=list), encoding="utf-8")
     (d / "run.json").write_text(json.dumps(run, ensure_ascii=False, indent=1), encoding="utf-8")
     if historico:
@@ -782,7 +786,8 @@ def workspace_do_agente(cenario, destino):
     return ws
 
 
-def rodar_braco(cenario, braco, destino, pontuar_=True, runtime="local", historico=True, disp=None):
+def rodar_braco(cenario, braco, destino, pontuar_=True, runtime="local", historico=True, disp=None, run_id=None,
+                extra=None):
     destino = Path(destino)
     casos, run = destino / "cases", destino / "run"
     for d in (casos, run):
@@ -800,10 +805,51 @@ def rodar_braco(cenario, braco, destino, pontuar_=True, runtime="local", histori
     gab = carregar_gabarito(GABARITOS / f"{cenario}.yaml")
     res = pontuar(casos / info["caso"], gab, casos, run, disp=disp if disp is not None else {})
     res["braco"] = braco
-    d = gravar_resultado(res, braco, runtime=runtime) if historico else None
+    d = gravar_resultado(res, braco, runtime=runtime, run_id=run_id, extra=extra) if historico else None
     if d:
         res["_resultado"] = str(d)
     return info, res
+
+
+def para_historico(res, braco, runtime="local"):
+    """A linha que `gravar_resultado` poria no histórico, sem gravar (para o D8 de um lote)."""
+    return {"braco": braco, "runtime": runtime, "cenario": res["cenario"], "estado": res["estado"],
+            "resumo": res["resumo"], "graves": [g["categoria"] for g in res["erros_graves"]]}
+
+
+def rodar_repetido(cenario, braco, destino, repeticoes=1, historico=True, disp=None, runtime="local"):
+    """N execuções do braço (destino/rep-01…); D8 calculado sobre o lote e gravado em cada execução do histórico.
+    Com N = 1 é o `rodar_braco` de sempre, no próprio destino."""
+    n = max(1, int(repeticoes))
+    if n == 1:
+        _, res = rodar_braco(cenario, braco, destino, historico=historico, disp=disp, runtime=runtime)
+        return [res], res["dimensoes"]["D8-reprodutibilidade"]
+    agora = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    lote = f"{agora}-{cenario}-{braco}-x{n}"
+    ress = []
+    for i in range(1, n + 1):
+        _, res = rodar_braco(cenario, braco, Path(destino) / f"rep-{i:02d}", historico=False, disp=disp,
+                             runtime=runtime)
+        ress.append(res)
+    d8 = reprodutibilidade([para_historico(r, braco, runtime) for r in ress])
+    for i, res in enumerate(ress, 1):
+        res["dimensoes"]["D8-reprodutibilidade"] = d8
+        if historico:
+            res["_resultado"] = str(gravar_resultado(res, braco, runtime=runtime, run_id=f"{lote}-r{i:02d}",
+                                                     extra={"lote": lote, "repeticao": i, "D8": d8["estado"]}))
+    return ress, d8
+
+
+def d8_texto(d8):
+    return (f"D8-reprodutibilidade={d8['estado']} em {d8['execucoes']} execuções: linhas "
+            f"{', '.join(sorted(set(d8['linhas'])))}; graves {'estáveis' if d8['graves_estaveis'] else 'instáveis'}; "
+            "amplitude " + (", ".join(f"{k.split('_')[1]}={v}" for k, v in d8["amplitude_recall"].items()) or "n/d")
+            + f" (máx {d8['amplitude_max']})" + (f"; instável: {'; '.join(d8['instavel'])}" if d8["instavel"] else ""))
+
+
+def imprimir_d8(d8, saida=sys.stdout):
+    if d8["estado"] != "NOT-SCORED":
+        print("  " + d8_texto(d8), file=saida)
 
 
 # ====================================================================== verificar
@@ -885,46 +931,216 @@ def isolamento():
     return vaz
 
 
-# ====================================================================== comparar
-def comparar(cenario=None, a=None, b=None, historico=HISTORICO, saida=sys.stdout):
+# ====================================================================== comparar (IC por bootstrap) e D8
+# (chave no resumo, rótulo, sentido): +1 maior é melhor; -1 menor é melhor; 0 custo (regride além de custo_max).
+METRICAS_IC = (("recall_afirmacoes", "afirmacoes", 1), ("recall_relacoes", "relacoes", 1),
+               ("recall_lacunas", "lacunas", 1), ("linhas", "linhas", 1), ("graves", "graves", -1),
+               ("chamadas", "chamadas", 0))
+PRIMARIAS = ("recall_afirmacoes", "recall_relacoes", "recall_lacunas", "linhas")
+RECALLS = ("recall_afirmacoes", "recall_relacoes", "recall_lacunas")
+
+
+def valor_metrica(h, m):
+    """Métrica numérica de uma execução do histórico; `linhas` é a fração de linhas do gabarito em PASS."""
+    r = h.get("resumo") or {}
+    if m == "linhas":
+        return r["linhas_pass"] / r["linhas"] if r.get("linhas") else None
+    v = r.get(m)
+    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
+def versao_de(h, i=0):
+    """Versão do harness de uma execução: sha do manifesto. Sem manifesto, cada execução é sua própria versão."""
+    m = h.get("manifesto")
+    if not m:
+        return f"exec:{h.get('run_id') or i}"
+    return hashlib.sha256(json.dumps(m, sort_keys=True).encode()).hexdigest()[:8]
+
+
+def _media(xs):
+    return sum(xs) / len(xs)
+
+
+def _mediana(xs):
+    s = sorted(xs)
+    n = len(s)
+    return s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2
+
+
+def bootstrap_ic(grupos, reamostras=2000, nivel=0.95, semente=0, chave=""):
+    """IC percentil por bootstrap de Δ = média, sobre os cenários, de média(a) − média(b).
+
+    `grupos` é uma lista de pares (xs_a, xs_b), um por cenário: pareado por cenário (spec §15). Cada réplica
+    reamostra os cenários com reposição e, dentro de cada um, as execuções de cada braço. Determinístico: o gerador é
+    `random.Random(f"{semente}|{chave}")` (semente em texto usa sha512, independe de PYTHONHASHSEED). Com uma
+    execução por lado o IC é degenerado (= Δ pontual) e vem marcado assim.
+    """
+    gs = [([float(x) for x in a if x is not None], [float(x) for x in b if x is not None]) for a, b in grupos]
+    gs = [(a, b) for a, b in gs if a and b]
+    if not gs:
+        return None
+    delta = _media([_media(a) - _media(b) for a, b in gs])
+    rng = random.Random(f"{semente}|{chave}")
+    reps = []
+    for _ in range(int(reamostras)):
+        amostra = [gs[rng.randrange(len(gs))] for _ in gs] if len(gs) > 1 else gs
+        reps.append(_media([_media([a[rng.randrange(len(a))] for _ in a]) -
+                            _media([b[rng.randrange(len(b))] for _ in b]) for a, b in amostra]))
+    reps.sort()
+    alfa = (1 - float(nivel)) / 2
+    lo = reps[min(len(reps) - 1, int(alfa * len(reps)))]
+    hi = reps[max(0, min(len(reps) - 1, math.ceil((1 - alfa) * len(reps)) - 1))]
+    return {"delta": round(delta, 4), "ic": [round(lo, 4), round(hi, 4)], "nivel": nivel,
+            "n_a": sum(len(a) for a, _ in gs), "n_b": sum(len(b) for _, b in gs), "cenarios": len(gs),
+            "degenerado": all(len(a) == 1 and len(b) == 1 for a, b in gs) and len(gs) == 1}
+
+
+def regressoes(ics, base_chamadas=None, custo_max=None):
+    """Métricas cujo IC de Δ = (nova − anterior) indica piora: recall/linhas com IC todo < 0, graves com IC todo > 0,
+    chamadas com IC todo acima de `custo_max` × mediana anterior. IC que cruza zero não é regressão."""
+    custo_max = float(vocab("avaliacao.custo_max", 0.25) if custo_max is None else custo_max)
+    out = []
+    for m, rot, sentido in METRICAS_IC:
+        ic = ics.get(m)
+        if not ic:
+            continue
+        lo, hi = ic["ic"]
+        if sentido == 1 and hi < 0:
+            out.append(rot)
+        elif sentido == -1 and lo > 0:
+            out.append(rot)
+        elif sentido == 0 and base_chamadas and lo > custo_max * base_chamadas:
+            out.append(f"custo>+{round(custo_max * 100)}%")
+    return out
+
+
+def reprodutibilidade(execucoes, amplitude_max=None):
+    """D8: estabilidade entre ≥ 2 execuções do mesmo braço e cenário na mesma versão. Erros graves (categorias) e
+    linhas em PASS têm de ser idênticos; cada recall varia no máximo `avaliacao.amplitude_recall_max`."""
+    n = len(execucoes)
+    if n < 2:
+        return {"estado": "NOT-SCORED", "execucoes": n,
+                "motivo": "uma execução; `rodar --repeticoes N` (N ≥ 2) ou `comparar` sobre o histórico"}
+    amp_max = float(vocab("avaliacao.amplitude_recall_max", 0.1) if amplitude_max is None else amplitude_max)
+    graves = [sorted(h.get("graves") if h.get("graves") is not None else
+                     ["?"] * int((h.get("resumo") or {}).get("graves") or 0)) for h in execucoes]
+    linhas = [((h.get("resumo") or {}).get("linhas_pass"), (h.get("resumo") or {}).get("linhas")) for h in execucoes]
+    amplitudes, instaveis = {}, []
+    for m in RECALLS:
+        vs = [valor_metrica(h, m) for h in execucoes]
+        if all(v is None for v in vs):
+            continue
+        if any(v is None for v in vs):
+            amplitudes[m] = None
+            instaveis.append(f"{m.split('_')[1]} medido só em parte")
+            continue
+        amplitudes[m] = round(max(vs) - min(vs), 4)
+        if amplitudes[m] > amp_max + 1e-9:
+            instaveis.append(f"{m.split('_')[1]} amplitude {amplitudes[m]} > {amp_max}")
+    if any(g != graves[0] for g in graves):
+        instaveis.append("erros graves diferem")
+    if any(x != linhas[0] for x in linhas):
+        instaveis.append("linhas em PASS diferem")
+    estados = sorted({h.get("estado") for h in execucoes})
+    if len(estados) > 1:
+        instaveis.append("estado do cenário difere")
+    return {"estado": "FAIL" if instaveis else "PASS", "execucoes": n, "graves_estaveis": all(g == graves[0]
+                                                                                               for g in graves),
+            "linhas": [f"{a}/{b}" for a, b in linhas], "amplitude_recall": amplitudes, "amplitude_max": amp_max,
+            "estados": estados, "instavel": instaveis}
+
+
+def _fmt_ic(rot, ic):
+    if not ic:
+        return f"{rot} n/d"
+    return f"{rot} Δ={ic['delta']:+g} IC{round(ic['nivel'] * 100)}[{ic['ic'][0]:+g}, {ic['ic'][1]:+g}]"
+
+
+def _ics(grupos_por_metrica, reamostras, semente, chave, nivel=0.95):
+    return {m: bootstrap_ic(grupos_por_metrica(m), reamostras, nivel, semente, f"{chave}|{m}")
+            for m, _r, _s in METRICAS_IC}
+
+
+def _por_versao(lst):
+    """[(versão, [execuções])] na ordem da última aparição de cada versão."""
+    grupos, ordem = {}, []
+    for i, h in enumerate(lst):
+        v = versao_de(h, i)
+        grupos.setdefault(v, []).append(h)
+        if v in ordem:
+            ordem.remove(v)
+        ordem.append(v)
+    return [(v, grupos[v]) for v in ordem]
+
+
+def comparar(cenario=None, a=None, b=None, historico=HISTORICO, saida=sys.stdout, reamostras=2000, semente=0):
+    """Histórico por (cenário, braço, runtime): a versão atual contra a anterior e, com --a/--b, um braço contra o
+    outro, cada métrica com IC por bootstrap. ⚠ só quando o IC indica regressão. Nunca falha (métrica avisa)."""
     hs = ler_jsonl(historico)
     if cenario:
         hs = [h for h in hs if h.get("cenario") == cenario]
     if not hs:
         print("histórico vazio", file=saida)
         return 0
-    ult = {}
+    custo_max = float(vocab("avaliacao.custo_max", 0.25))
+    grupos = {}
     for h in hs:
-        ult.setdefault((h["cenario"], h["braco"], h.get("runtime", "local")), []).append(h)
-    metricas = ("recall_afirmacoes", "recall_relacoes", "recall_lacunas")
-    for (cen, br, rt), lst in sorted(ult.items()):
-        cur = lst[-1]
+        grupos.setdefault((h["cenario"], h["braco"], h.get("runtime", "local")), []).append(h)
+    print(f"comparar: IC 95% por bootstrap ({reamostras} reamostras, semente {semente}); regressão só quando o IC exclui "
+          "zero no sentido da piora", file=saida)
+    for (cen, br, rt), lst in sorted(grupos.items()):
+        versoes = _por_versao(lst)
+        ver, atuais = versoes[-1]
+        cur = atuais[-1]
         r = cur["resumo"]
         linha = (f"{cen} {br}@{rt}: {cur['estado']} graves={r['graves']} " +
-                 " ".join(f"{m.split('_')[1]}={r.get(m)}" for m in metricas) + f" chamadas={r['chamadas']}")
-        if len(lst) > 1:
-            prev = lst[-2]["resumo"]
-            reg = [m for m in metricas if r.get(m) is not None and prev.get(m) is not None and r[m] < prev[m]]
-            if r["graves"] > prev["graves"]:
-                reg.append("graves")
-            if prev.get("chamadas") and r["chamadas"] > 1.25 * prev["chamadas"]:
-                reg.append("custo>+25%")
-            linha += (f"  ⚠ regressão vs execução anterior: {', '.join(reg)}" if reg else "  (sem regressão)")
+                 " ".join(f"{m.split('_')[1]}={r.get(m)}" for m in RECALLS) + f" chamadas={r['chamadas']}"
+                 f" (versão {ver.removeprefix('exec:')[:8]}, n={len(atuais)})")
+        detalhe = []
+        if len(versoes) > 1:
+            vant, anteriores = versoes[-2]
+            ics = _ics(lambda m: [([valor_metrica(h, m) for h in atuais], [valor_metrica(h, m) for h in anteriores])],
+                       reamostras, semente, f"{cen}|{br}|{rt}|{ver}|{vant}")
+            base_ch = [valor_metrica(h, "chamadas") for h in anteriores if valor_metrica(h, "chamadas")]
+            reg = regressoes(ics, _mediana(base_ch) if base_ch else None, custo_max)
+            degen = any(ic and ic["degenerado"] for ic in ics.values())
+            linha += (f"  ⚠ regressão vs versão anterior: {', '.join(reg)}" if reg else "  (sem regressão)") + \
+                (" [n=1 por lado: IC degenerado, sem estimativa de ruído]" if degen else "")
+            detalhe.append(f"    vs {vant.removeprefix('exec:')[:8]} (n={len(anteriores)}): " +
+                           "; ".join(_fmt_ic(rot, ics[m]) for m, rot, _s in METRICAS_IC if ics[m]))
+        d8 = reprodutibilidade(atuais)
+        if d8["estado"] != "NOT-SCORED":
+            detalhe.append("    " + d8_texto(d8))
         print(linha, file=saida)
+        for d in detalhe:
+            print(d, file=saida)
     if a and b:
-        for cen in sorted({k[0] for k in ult}):
-            xa = [v[-1] for k, v in ult.items() if k[0] == cen and k[1] == a]
-            xb = [v[-1] for k, v in ult.items() if k[0] == cen and k[1] == b]
-            if not xa or not xb:
-                continue
-            ra, rb = xa[0]["resumo"], xb[0]["resumo"]
-            melhor = ra["graves"] <= rb["graves"] and any(
-                (ra.get(m) or 0) > (rb.get(m) or 0) for m in metricas) and not any(
-                (ra.get(m) or 0) < (rb.get(m) or 0) for m in metricas)
-            print(f"{cen}: {a} vs {b}: graves {ra['graves']} x {rb['graves']}; " +
-                  "; ".join(f"{m.split('_')[1]} {ra.get(m)} x {rb.get(m)}" for m in metricas) +
-                  f" -> {a + ' melhor' if melhor else 'sem superioridade de ' + a} (uma execução; IC exige N)",
-                  file=saida)
+        pares = []
+        for cen in sorted({k[0] for k in grupos}):
+            def ultima_versao(braco):
+                lst = [h for k, v in sorted(grupos.items()) if k[0] == cen and k[1] == braco for h in v]
+                return _por_versao(lst)[-1][1] if lst else []
+            xa, xb = ultima_versao(a), ultima_versao(b)
+            if xa and xb:
+                pares.append((cen, xa, xb))
+        for cen, xa, xb in pares + ([("suíte", None, None)] if len(pares) > 1 else []):
+            sub = [(xa, xb)] if xa is not None else [(pa, pb) for _c, pa, pb in pares]
+            ics = _ics(lambda m: [([valor_metrica(h, m) for h in pa], [valor_metrica(h, m) for h in pb])
+                                  for pa, pb in sub], reamostras, semente, f"{cen}|{a}|{b}")
+            g = ics.get("graves")
+            prim = [ics[m] for m in PRIMARIAS if ics.get(m)]
+            ch_b = [valor_metrica(h, "chamadas") for _pa, pb in sub for h in pb if valor_metrica(h, "chamadas")]
+            ch_a = [valor_metrica(h, "chamadas") for pa, _pb in sub for h in pa if valor_metrica(h, "chamadas")]
+            custo_ok = not ch_a or not ch_b or _mediana(ch_a) <= (1 + custo_max) * _mediana(ch_b)
+            melhor = (g is None or g["ic"][1] <= 0) and any(ic["ic"][0] > 0 for ic in prim) and \
+                not any(ic["ic"][1] < 0 for ic in prim) and custo_ok
+            n_a, n_b = sum(len(pa) for pa, _ in sub), sum(len(pb) for _, pb in sub)
+            nota = "IC degenerado: uma execução por braço; use `rodar --repeticoes N`" \
+                if all(len(pa) == 1 and len(pb) == 1 for pa, pb in sub) else f"n={n_a} x {n_b}"
+            print(f"{cen}: {a} vs {b} ({nota}): " +
+                  "; ".join(_fmt_ic(rot, ics[m]) for m, rot, _s in METRICAS_IC if ics.get(m)) +
+                  f" -> {a + ' melhor' if melhor else 'sem superioridade de ' + a}"
+                  + ("" if custo_ok else f" (custo mediano > +{round(custo_max * 100)}%)"), file=saida)
     return 0
 
 
@@ -950,11 +1166,14 @@ def main(argv=None):
     ro.add_argument("--destino")
     ro.add_argument("--executar", action="store_true", help="executa o runtime (custa; sem isso só imprime)")
     ro.add_argument("--sem-historico", action="store_true")
+    ro.add_argument("--repeticoes", type=int, default=1, help="N execuções gravadas no histórico; N ≥ 2 pontua D8")
     co = sub.add_parser("comparar")
     co.add_argument("--cenario")
     co.add_argument("--a")
     co.add_argument("--b")
     co.add_argument("--historico", default=str(HISTORICO))
+    co.add_argument("--reamostras", type=int, default=2000)
+    co.add_argument("--semente", type=int, default=0)
     mu = sub.add_parser("mutar")
     mu.add_argument("caso")
     mu.add_argument("--mutacao", required=True, choices=MUTACOES)
@@ -980,22 +1199,28 @@ def main(argv=None):
     if a.cmd == "rodar":
         destino = Path(a.destino or tempfile.mkdtemp(prefix=f"avaliar-{a.cenario}-"))
         if a.braco in ("roteirizado", "ingenuo"):
-            _, res = rodar_braco(a.cenario, a.braco, destino, historico=not a.sem_historico,
-                                 disp={f"C{i}": "disponivel" for i in range(1, 16)})
-            imprimir(res)
+            ress, d8 = rodar_repetido(a.cenario, a.braco, destino, a.repeticoes, historico=not a.sem_historico,
+                                      disp={f"C{i}": "disponivel" for i in range(1, 16)})
+            for res in ress:
+                imprimir(res)
+            imprimir_d8(d8)
             return 0
-        ws = workspace_do_agente(a.cenario, destino)
-        cmd = comando_runtime(a.braco, a.cenario, ws)
-        print(json.dumps({"runtime": a.braco, "workspace": str(ws), "cases": str(destino / "cases"),
-                          "comando": cmd}, ensure_ascii=False))
-        if not a.executar:
-            return 0
-        env = {**os.environ, "CTI_CASES": str(destino / "cases")}
-        with open(destino / "transcript.jsonl", "w", encoding="utf-8") as f:
-            r = subprocess.run(cmd, cwd=RAIZ, env=env, stdout=f, stderr=subprocess.STDOUT)
-        return r.returncode
+        rc = 0
+        n = max(1, a.repeticoes)
+        for i in range(1, n + 1):
+            dst = destino if n == 1 else destino / f"rep-{i:02d}"
+            ws = workspace_do_agente(a.cenario, dst)
+            cmd = comando_runtime(a.braco, a.cenario, ws)
+            print(json.dumps({"runtime": a.braco, "workspace": str(ws), "cases": str(dst / "cases"),
+                              "comando": cmd, **({"repeticao": i} if n > 1 else {})}, ensure_ascii=False))
+            if not a.executar:
+                continue
+            env = {**os.environ, "CTI_CASES": str(dst / "cases")}
+            with open(dst / "transcript.jsonl", "w", encoding="utf-8") as f:
+                rc = subprocess.run(cmd, cwd=RAIZ, env=env, stdout=f, stderr=subprocess.STDOUT).returncode or rc
+        return rc
     if a.cmd == "comparar":
-        return comparar(a.cenario, a.a, a.b, Path(a.historico))
+        return comparar(a.cenario, a.a, a.b, Path(a.historico), reamostras=a.reamostras, semente=a.semente)
     if a.cmd == "mutar":
         casos, cid, cdir = resolver_caso(a.caso, a.casos)
         destino = Path(a.destino or tempfile.mkdtemp(prefix="mutar-"))
