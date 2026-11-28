@@ -272,6 +272,10 @@ Decisão: [Ciclo investigativo adaptativo: hipóteses, pivôs, refinamento e par
 
 _Pendente: [Arquitetura de agentes: especialização, paralelismo, autocrítica e validação independente](https://github.com/Pettigrul/CTI/issues/19)._
 
+### Modo leve e modo completo
+
+_Pendente: [Modo leve e modo completo: quando o formalismo é obrigatório](https://github.com/Pettigrul/CTI/issues/28)._
+
 ## 10. Skills e conhecimento
 
 ### Conhecimento
@@ -318,7 +322,39 @@ _Pendente: [Interoperabilidade CTI↔TH](https://github.com/Pettigrul/CTI/issues
 
 ## 12. Relatórios, artefatos e grounding
 
-_Pendente: [Relatórios e artefatos investigativos por modalidade](https://github.com/Pettigrul/CTI/issues/24), [Grounding](https://github.com/Pettigrul/CTI/issues/25)._
+### Grounding
+
+Decisão: [Grounding: o que é uma afirmação e como o check a verifica](https://github.com/Pettigrul/CTI/issues/25), [ADR 0015](../adr/0015-grounding-do-relatorio.md). Protótipo: [`prototipos/grounding/`](th-harness-evolution/prototipos/grounding/).
+
+**Contrato.**
+- **Unidade verificável:** item de lista, linha de tabela ou parágrafo que tenha rótulo de confiança, ou que esteja em Resumo executivo, IOCs, Achados, Conclusão ou Veredito.
+  - Ficam isentas Ações recomendadas (só aviso) e as seções geradas.
+- **Regras:**
+  - G-1: tem referência (ID do ledger, `kb:` ou URL).
+  - G-2: o ID existe, está vigente e o hash confere.
+  - G-3: o rótulo não passa da confiança citada; `Confirmado` exige observação; `kb:` não sustenta sozinho.
+  - G-4: verbo causal só com `relacao-comprovada`.
+  - G-5: negativa só com cobertura `verificada` (subescopo e janela); fora disso, o texto diz "ausência de evidência".
+  - G-6: atribuição só com ACH e duas fontes independentes.
+  - G-7: contagens batem com as vistas.
+  - G-8: override citado aparece com ⚠.
+  - G-9: ICD 203 só com palavra e faixa coerentes.
+- **Léxicos** de verbo causal e de negativa: versionados no vocabulário.
+- **Força das regras:**
+  - caso aberto: aviso;
+  - `concluido`: erro; `--override "<justificativa>"` grava `decisao` e gera o apêndice "Afirmações não verificadas automaticamente";
+  - legado: só G-1 e G-2, contra o `evidence-log.md`.
+- **Seções geradas:** entre `<!-- gerado:<nome> -->` (cobertura, ATT&CK, ACH, IOCs, overrides, parada). O `check` confere que estão atualizadas.
+- **Nível semântico:** `check --semantico N` usa um verificador isolado (frase + bruto citado) e grava o resultado como `artefato`. É métrica, não gate.
+
+**Aceite (Etapa D).**
+- O `check` reproduz o protótipo: as 7 falhas plantadas detectadas, 0 falso positivo.
+- `--override` grava `decisao` e gera o apêndice.
+- O caso legado passa com avisos.
+
+### Relatórios e artefatos
+
+_Pendente: [Relatórios e artefatos investigativos por modalidade](https://github.com/Pettigrul/CTI/issues/24)._
 
 ## 13. Engenharia de detecção
 

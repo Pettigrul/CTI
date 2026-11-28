@@ -298,3 +298,12 @@ A gravação de `prediz` e `refuta_se` de uma hipótese antes do primeiro passo 
 O plano de uma linha: escopo, fontes, hipóteses e orçamento por classe de ação. Não é uma sequência de passos.
 _Evite_: roteiro, playbook (para o plano da linha)
 
+## Grounding
+
+**Unidade verificável**:
+Item de lista, linha de tabela ou parágrafo do relatório que carrega rótulo de confiança ou está numa seção de afirmação (resumo, IOCs, achados, conclusão). É o que o `check` confere contra o **ledger do caso**.
+_Evite_: frase (como unidade de verificação)
+
+**Seção gerada**:
+Bloco do relatório entre marcadores `<!-- gerado:<nome> -->` produzido do ledger (cobertura, matrizes, IOCs, overrides). O `check` confere que está atualizado e não o verifica como texto livre.
+
