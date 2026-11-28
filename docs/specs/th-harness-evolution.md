@@ -503,7 +503,28 @@ Decisão: [Grounding: o que é uma afirmação e como o check a verifica](https:
 
 ### Relatórios e artefatos
 
-_Pendente: [Relatórios e artefatos investigativos por modalidade](https://github.com/Pettigrul/CTI/issues/24)._
+Decisão: [Relatórios e artefatos investigativos por modalidade](https://github.com/Pettigrul/CTI/issues/24), [ADR 0016](../adr/0016-relatorio-por-blocos-calculados.md).
+
+**Contrato.**
+- **Esqueleto único.** `blocos = comum ∪ núcleo(capacidade de cada linha) ∪ exige(cada afirmação vigente) ∪ vistas com dado`. O `tipo` não entra. Natureza e composição aparecem no cabeçalho, calculadas. Achados vêm por linha (`### L-xx <pergunta>`).
+- **Comum:** `cabecalho`, `escrever:resumo`, `linhas` (com parada), `consultas`, `cobertura`, `escrever:acoes`, `overrides`.
+- **Obrigatórios por modalidade** (tabela da resolução, §7): hunt negativo → `negativa`, `hipoteses`, `attack`, `cobertura-fase`; reconstrução → `reconstrucao`, `attack-path`, `timeline`, `escopo`, `vetor`, `attack`, `cobertura-fase`, `grafo-evidencias`, `narrativa`, e por dado `processos`, `lateral`, `identidade`, `infraestrutura`; enriquecimento → `iocs` (+ `varredura` com C5); exposição → `exposicao`; OSINT → `pivos`, `grafo-entidades`, `descartes`. Atribuição → `ach`.
+- **Sem dado, sem seção.** Bloco obrigatório sem dado sai `Não avaliado: <motivo>` [G-id]. Ausente em aberto = aviso; em `concluido` = erro com `--override` (ADR 0006).
+- **Comandos.** `cases.py render <id>` regenera `vistas/` (cada uma `artefato tipo_artefato: vista`, sha256, `derivado_de`) e os blocos gerados. `cases.py relatorio <id> [--publico tecnico|gestao|misp] [--com <bloco>] [--entidade X] [--exportar navigator|attack-flow|stix|timesketch|evidencias]` compõe sem tocar texto fora dos marcadores.
+- **Marcadores.** `<!-- gerado:<nome> ledger=<head> sha=<8> -->` … `<!-- /gerado:<nome> -->`; bloco editado à mão → diff e confirmação. `<!-- escrever:<nome> -->` é recusado em `concluido`.
+- **Ligação.** Todo elemento gerado cita A/E-id: coluna `Evidência` (MD), ID do nó (Mermaid), `metadata`/`links` (Navigator), `external_references` `cti-ledger` (Attack Flow, STIX). Elemento sem referência não é desenhado.
+- **Narrativa (R-G7).** Unidade = frase; cita nó, aresta ou E-id; verbo causal só em `relacao-comprovada`; pista e lacuna rotuladas. Verificador isolado grava `artefato verificacao.narrativa` (métrica).
+- **Hunt negativo.** Bloco `negativa` gerado: frase do vocabulário (subescopo e janela efetiva ou "ausência de evidência"), controle ("teríamos visto?"), receita reexecutável, `not_covered`, handover de lacuna e ficha de hunt com `revisar_quando`.
+- **Públicos.** Técnico = `relatorio.md` + `vistas/` + pacote de evidências; gestão = `relatorio-gestao.md` só projeção; handover por destino com nível PEAK; MISP = `vistas/misp-evento.json` só com afirmações `observado`/`relacao-comprovada`, `confirmado`/`provavel`, sem override (ADR 0020). TLP = o mais restrito entre caso e citações; baixar exige `decisao tlp_representacao`; nenhum export leva `raw/interno` ou `raw/telemetria`.
+- **Navigator:** v4.5, ATT&CK v20.1, uma semântica por camada, legenda obrigatória, não avaliada sem score.
+
+**Aceite (Etapa D).**
+- Sobre fixtures sintéticas, o `relatorio` gera três entregáveis (hunt negativo, enriquecimento, dossiê do cenário `grafo_intrusao`) com os blocos da tabela e nenhum outro obrigatório.
+- Caso misto recebe a união; mudar o `tipo` não muda os blocos.
+- Bloco sem dado sai `Não avaliado`; `escrever:` em `concluido` falha; bloco gerado desatualizado é apontado.
+- Todo nó, linha e célula gerados têm A/E-id; o export Navigator abre sem célula em branco nas técnicas caçadas.
+- A narrativa do cenário passa no R-G7 determinístico, e uma frase causal plantada sobre pista é detectada.
+- `--publico misp` em TLP:RED sem `decisao` não gera o arquivo.
 
 ## 13. Engenharia de detecção
 

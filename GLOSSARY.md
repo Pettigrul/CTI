@@ -1,13 +1,14 @@
 
 
-## Agentes
+## Relatórios
 
-**Revisão independente**:
-Contestação ou verificação feita por um papel que não investigou, em contexto isolado ou sequencial limpo, a partir de um **pacote de revisão** com hash registrado. Objeta ou rebaixa; não decide.
-_Evite_: autocrítica, autorrevisão (para a revisão no mesmo contexto)
+**Matriz de varredura**:
+O núcleo de resultado de **Varrer indicadores** (C5): indicador × fonte × janela → hit, sem hit, sem visibilidade ou não executado. Impede que "não executado" vire "limpo".
 
-**Pacote de revisão**:
-JSON canônico gerado pelo código com a tese, as hipóteses e as evidências citadas, sem raciocínio, `julgamento` nem confiança do investigador, gravado como `artefato` antes da revisão.
+**Ficha de hunt**:
+O registro reaproveitável de uma **linha de investigação** testada: hipótese, consultas efetivas, cobertura no teste, veredito e quando revisitar. Exportada pelo relatório para outros casos. É o resultado de uma execução, não uma **receita analítica**.
+_Evite_: playbook, receita (para a ficha)
 
-**Executor de lote**:
-Subagente que executa passos já gravados pelo investigador e só produz registros por autocaptura. Não cria passo, não pivota e não afirma.
+**Nota de handover**:
+Representação gerada para um destino (SOC, IR, detecção, dono da telemetria, dono do ativo, MISP), com nível (report, dashboard, código, regra), dono, prazo e a **afirmação** que a motiva.
+_Evite_: ação recomendada (para a nota)
