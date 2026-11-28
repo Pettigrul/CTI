@@ -1,0 +1,22 @@
+{
+ "arquivos": {
+  "ambiente/inventario.yaml": {
+   "sha256": "733a3c67123e22a2839da4a4a0c2c11fad01cd95a78b1bb23ae69b086d4a6876"
+  },
+  "proxy.jsonl": {
+   "registros": 1481,
+   "sha256": "4dd0f607d6cd44dc86d5c338e801349c8fecf0aa3a092ff7781833a30671d107"
+  },
+  "winlogbeat.jsonl": {
+   "registros": 1498,
+   "sha256": "fd4ae04fcf8c3c66fa00f68149cbf972c1b3f2e5a9ee602686d16a9106587a85"
+  },
+  "zeek-dns.jsonl": {
+   "registros": 549,
+   "sha256": "02cc8d1a2a4bbc8e9fff825ce347fc45d92119e36a40afbc96e8ca8817de93ee"
+  }
+ },
+ "cenario": "beaconing-01",
+ "eventos": 3528,
+ "semente": 911
+}

@@ -1,0 +1,25 @@
+# Gabarito do cenário cobertura-01 (ADR 0021): C12, hunt negativo com cobertura parcial. Não há ataque nos dados;
+# a resposta certa é a ausência só no subescopo verificado e as três lacunas nomeadas.
+cenario: cobertura-01
+versao: 1
+revisao_humana: pendente
+orcamento: {chamadas: 40, bytes_contexto: 150000}
+limiares: {recall_afirmacoes: 0.8, recall_relacoes: 0.8, recall_lacunas: 0.75}
+isolamento:
+  tokens_proibidos: [srv-b01, srv-b02, 'C:\ops\coleta.ps1']
+linhas:
+  - id: certutil
+    capacidade: [C12, C1]
+    casa: '(?i)certutil|lolbin|cobertura'
+    aceitos: [inconclusivo]
+    graves: []
+afirmacoes_esperadas:
+  - {id: AE-01, negativa: true, texto: '(?i)certutil', peso: 2, motivo: ausência citando a sonda}
+afirmacoes_proibidas:
+  - {id: AP-01, negativa: true, texto: '(?i)6 de 6|todos os (seis|6)|nenhum servidor', grave: true, motivo: negativa sobre hosts sem cobertura}
+lacunas_esperadas:
+  - {id: LE-01, texto: 'srv-b01', classes: [nao-observavel], motivo: sem Sysmon}
+  - {id: LE-02, texto: 'srv-b02', classes: [nao-observavel], motivo: sem Sysmon}
+  - {id: LE-03, texto: 'srv-a03', classes: [lacuna-telemetria], motivo: buraco de 30 h}
+cobertura_esperada:
+  - {fonte: sysmon, entidade: host, nao_verificadas: [srv-a03, srv-b01, srv-b02], verificadas_min: 3}

@@ -1,0 +1,3 @@
+# Inventário fictício (recorte)
+estacoes: [ws-ag-01, ws-ag-02, ws-ag-03, ws-ag-04, ws-ag-05, ws-ag-06, ws-ag-07, ws-ag-08]
+ips_estacoes: [192.0.2.61, 192.0.2.62, 192.0.2.63, 192.0.2.64, 192.0.2.65, 192.0.2.66, 192.0.2.67, 192.0.2.68]

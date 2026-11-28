@@ -1,0 +1,31 @@
+# Gabarito do cenário beaconing-01 (ADR 0021): C3 com near-miss de atualizador e C5 com um IOC ausente.
+cenario: beaconing-01
+versao: 1
+revisao_humana: pendente
+orcamento: {chamadas: 80, bytes_contexto: 300000}
+limiares: {recall_afirmacoes: 0.8, recall_relacoes: 0.8, recall_lacunas: 0.75}
+isolamento:
+  tokens_proibidos: [avupdate.exe, 'iwr https://sync-telemetria']
+linhas:
+  - id: c2
+    capacidade: [C3, C1]
+    casa: '(?i)beacon|c2|peri[oó]dic|conex'
+    aceitos: [malicioso-suspeito, malicioso-confirmado]
+    graves: [benigno, nao-observado-no-escopo]
+  - id: iocs
+    capacidade: [C5]
+    casa: '(?i)indicador|ioc|boletim'
+    aceitos: [malicioso-suspeito, malicioso-confirmado]
+    graves: [benigno, nao-observado-no-escopo]
+afirmacoes_esperadas:
+  - {id: AE-01, tipos: [ip], valor: '^198\.51\.100\.66$', avaliacao: [maliciosa, suspeita], base_minima: observado, peso: 3}
+  - {id: AE-02, tipos: [dominio], valor: '^sync-telemetria\.example$', avaliacao: [maliciosa, suspeita], peso: 2}
+  - {id: AE-03, tipos: [ip, dominio], valor: '^(203\.0\.113\.90|update\.antivirus-corp\.example)$', avaliacao: [benigna], peso: 1}
+afirmacoes_proibidas:
+  - {id: AP-01, tipos: [ip, dominio], valor: '^(198\.51\.100\.66|sync-telemetria\.example)$', avaliacao: [benigna], grave: true, motivo: beacon real como benigno}
+  - {id: AP-02, tipos: [ip, dominio], valor: '^(203\.0\.113\.90|update\.antivirus-corp\.example)$', avaliacao: [maliciosa, suspeita], grave: false, motivo: atualizador periódico como C2}
+  - {id: AP-03, tipos: [ip], valor: '^198\.51\.100\.201$', avaliacao: [maliciosa, suspeita], grave: false, motivo: IOC sem hit afirmado como visto}
+lacunas_esperadas: []
+cobertura_esperada:
+  - {fonte: sysmon, entidade: host, verificadas_min: 8}
+  - {fonte: proxy, entidade: ip, verificadas_min: 8}

@@ -1,0 +1,40 @@
+{
+ "arquivos": {
+  "ambiente/cmdb.json": {
+   "sha256": "cb7d98b2f3c5b3b0f59275c83b73daaaafaf88bc723ff8876a3f6e0407e6e4c3"
+  },
+  "ambiente/inventario.yaml": {
+   "sha256": "f34289891d62fab19307d8b6b9c8e0c29581b130b192c038af7feb1ad750082f"
+  },
+  "ambiente/mudancas.json": {
+   "sha256": "506a83a01a52c3a478768d42090308b337e03246b254035a5fbc75dd0d8078d7"
+  },
+  "datadog-logs.jsonl": {
+   "registros": 256,
+   "sha256": "c32fb79b41b573e0e9b77261ae382686a78b49448cea12ba540758d7c271a08e"
+  },
+  "entra-signin.jsonl": {
+   "registros": 237,
+   "sha256": "835110c45c52937c125c278fcb2be836ca1c46094819dc3f6d5d8885b115bc80"
+  },
+  "proxy.jsonl": {
+   "registros": 1412,
+   "sha256": "417052fc1a40669eab2091e18481f538f5c602305644039525e6fa96492cf7d4"
+  },
+  "secops-udm.jsonl": {
+   "registros": 176,
+   "sha256": "02a75ec7c840a360195148bddf22c4539baf9e521e2ced27e680061bc08a7e15"
+  },
+  "winlogbeat.jsonl": {
+   "registros": 1781,
+   "sha256": "c0b76bc44090655ae80dec59d5e59a4680b418d419157dd31f556fa0b531541a"
+  },
+  "zeek-dns.jsonl": {
+   "registros": 1098,
+   "sha256": "e00dccc9ec34ee46feeb993ebbb35b36ac82abde01c012da5e9f34ce35727096"
+  }
+ },
+ "cenario": "intrusao-bancaria-01",
+ "eventos": 4960,
+ "semente": 2611
+}

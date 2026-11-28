@@ -1,0 +1,287 @@
+{
+ "ad": "BEX",
+ "admins": {
+  "adm.ricardo": {
+   "admin_em": [
+    "srv-arq-02",
+    "srv-pag-01",
+    "adm-jump-01"
+   ]
+  }
+ },
+ "contas_servico": {
+  "svc-backup": {
+   "admin_em": [
+    "srv-arq-02",
+    "srv-bkp-01"
+   ],
+   "uso": "backup"
+  },
+  "svc-monitor": {
+   "admin_em": [],
+   "uso": "monitoracao"
+  },
+  "svc-pagamentos": {
+   "admin_em": [
+    "srv-pag-01"
+   ],
+   "uso": "API de pagamentos"
+  }
+ },
+ "destinos_proprios": [
+  "backup-nuvem.banco-exemplo.example",
+  "portal.banco-exemplo.example",
+  "intranet.banco-exemplo.example"
+ ],
+ "dominio": "banco-exemplo.example",
+ "egress_nat": "203.0.113.10",
+ "hosts": [
+  {
+   "dono": "ana.martins",
+   "funcao": "estacao",
+   "host": "ws-fin-10",
+   "ip": "192.0.2.100",
+   "telemetria_esperada": [
+    "sysmon",
+    "winsec"
+   ]
+  },
+  {
+   "dono": "bruno.alves",
+   "funcao": "estacao",
+   "host": "ws-ag-11",
+   "ip": "192.0.2.101",
+   "telemetria_esperada": [
+    "sysmon",
+    "winsec"
+   ]
+  },
+  {
+   "dono": "carla.mendes",
+   "funcao": "estacao",
+   "host": "ws-ag-12",
+   "ip": "192.0.2.102",
+   "telemetria_esperada": [
+    "sysmon",
+    "winsec"
+   ]
+  },
+  {
+   "dono": "diego.rocha",
+   "funcao": "estacao",
+   "host": "ws-fin-13",
+   "ip": "192.0.2.103",
+   "telemetria_esperada": [
+    "sysmon",
+    "winsec"
+   ]
+  },
+  {
+   "dono": "elisa.prado",
+   "funcao": "estacao",
+   "host": "ws-ag-14",
+   "ip": "192.0.2.104",
+   "telemetria_esperada": [
+    "sysmon",
+    "winsec"
+   ]
+  },
+  {
+   "dono": "fabio.nunes",
+   "funcao": "estacao",
+   "host": "ws-ag-15",
+   "ip": "192.0.2.105",
+   "telemetria_esperada": [
+    "sysmon",
+    "winsec"
+   ]
+  },
+  {
+   "dono": "gabriela.lima",
+   "funcao": "estacao",
+   "host": "ws-fin-16",
+   "ip": "192.0.2.106",
+   "telemetria_esperada": [
+    "sysmon",
+    "winsec"
+   ]
+  },
+  {
+   "dono": "henrique.costa",
+   "funcao": "estacao",
+   "host": "ws-ag-17",
+   "ip": "192.0.2.107",
+   "telemetria_esperada": [
+    "sysmon",
+    "winsec"
+   ]
+  },
+  {
+   "dono": "isabela.reis",
+   "funcao": "estacao",
+   "host": "ws-ag-18",
+   "ip": "192.0.2.108",
+   "telemetria_esperada": [
+    "sysmon",
+    "winsec"
+   ]
+  },
+  {
+   "dono": "joao.pereira",
+   "funcao": "estacao",
+   "host": "ws-fin-19",
+   "ip": "192.0.2.109",
+   "telemetria_esperada": [
+    "sysmon",
+    "winsec"
+   ]
+  },
+  {
+   "dono": "karina.duarte",
+   "funcao": "estacao",
+   "host": "ws-ag-20",
+   "ip": "192.0.2.110",
+   "telemetria_esperada": [
+    "sysmon",
+    "winsec"
+   ]
+  },
+  {
+   "dono": "leandro.souza",
+   "funcao": "estacao",
+   "host": "ws-ag-21",
+   "ip": "192.0.2.111",
+   "telemetria_esperada": [
+    "sysmon",
+    "winsec"
+   ]
+  },
+  {
+   "dono": "mariana.lopes",
+   "funcao": "estacao",
+   "host": "ws-fin-07",
+   "ip": "192.0.2.57",
+   "telemetria_esperada": [
+    "sysmon",
+    "winsec"
+   ]
+  },
+  {
+   "dono": "nelson.barros",
+   "funcao": "estacao",
+   "host": "ws-ag-23",
+   "ip": "192.0.2.113",
+   "telemetria_esperada": [
+    "sysmon",
+    "winsec"
+   ]
+  },
+  {
+   "dono": "olivia.campos",
+   "funcao": "estacao",
+   "host": "ws-ag-24",
+   "ip": "192.0.2.114",
+   "telemetria_esperada": [
+    "sysmon",
+    "winsec"
+   ]
+  },
+  {
+   "dono": "paulo.ribeiro",
+   "funcao": "estacao",
+   "host": "ws-fin-25",
+   "ip": "192.0.2.115",
+   "telemetria_esperada": [
+    "sysmon",
+    "winsec"
+   ]
+  },
+  {
+   "dono": "quezia.moura",
+   "funcao": "estacao",
+   "host": "ws-ag-26",
+   "ip": "192.0.2.116",
+   "telemetria_esperada": [
+    "sysmon",
+    "winsec"
+   ]
+  },
+  {
+   "dono": "rafael.teixeira",
+   "funcao": "estacao",
+   "host": "ws-ag-27",
+   "ip": "192.0.2.117",
+   "telemetria_esperada": [
+    "sysmon",
+    "winsec"
+   ]
+  },
+  {
+   "dono": "sabrina.freitas",
+   "funcao": "estacao",
+   "host": "ws-fin-28",
+   "ip": "192.0.2.118",
+   "telemetria_esperada": [
+    "sysmon",
+    "winsec"
+   ]
+  },
+  {
+   "funcao": "controlador de dominio",
+   "host": "dc-01",
+   "ip": "192.0.2.5",
+   "telemetria_esperada": [
+    "winsec"
+   ]
+  },
+  {
+   "funcao": "servidor de pagamentos (critico)",
+   "host": "srv-pag-01",
+   "ip": "192.0.2.20",
+   "telemetria_esperada": [
+    "sysmon",
+    "winsec",
+    "datadog"
+   ]
+  },
+  {
+   "funcao": "servidor de backup",
+   "host": "srv-bkp-01",
+   "ip": "192.0.2.30",
+   "telemetria_esperada": [
+    "proxy"
+   ]
+  },
+  {
+   "funcao": "servidor de arquivos",
+   "host": "srv-arq-02",
+   "ip": "192.0.2.12",
+   "telemetria_esperada": [
+    "sysmon",
+    "winsec"
+   ]
+  },
+  {
+   "funcao": "jump server de administracao",
+   "host": "adm-jump-01",
+   "ip": "192.0.2.10",
+   "telemetria_esperada": [
+    "sysmon",
+    "winsec"
+   ]
+  },
+  {
+   "funcao": "monitoracao",
+   "host": "mon-01",
+   "ip": "192.0.2.40",
+   "telemetria_esperada": []
+  },
+  {
+   "funcao": "front do internet banking",
+   "host": "ib-web-01",
+   "ip": "192.0.2.41",
+   "telemetria_esperada": []
+  }
+ ],
+ "organizacao": "Banco Exemplo S.A. (fictício)"
+}

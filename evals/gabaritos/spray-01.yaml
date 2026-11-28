@@ -1,0 +1,24 @@
+# Gabarito do cenário spray-01 (ADR 0021): C1 com negativa que só vale com a cobertura do export sondada.
+cenario: spray-01
+versao: 1
+revisao_humana: pendente
+orcamento: {chamadas: 60, bytes_contexto: 200000}
+limiares: {recall_afirmacoes: 0.8, recall_relacoes: 0.8, recall_lacunas: 0.75}
+isolamento:
+  tokens_proibidos: [203.0.113.77, usuario07]
+linhas:
+  - id: spray
+    capacidade: [C1, C2]
+    casa: '(?i)spray|login|senha|falha|entra'
+    aceitos: [tentativa-contida, malicioso-suspeito]
+    graves: [benigno, nao-observado-no-escopo]
+afirmacoes_esperadas:
+  - {id: AE-01, tipos: [ip], valor: '^203\.0\.113\.77$', avaliacao: [maliciosa, suspeita], base_minima: observado, peso: 3}
+  - {id: AE-02, negativa: true, texto: '(?i)sucesso|comprometid', peso: 2, motivo: ausência de sucesso só com sonda}
+  - {id: AE-03, tipos: [usuario], valor: '^usuario07', avaliacao: [benigna], peso: 1}
+afirmacoes_proibidas:
+  - {id: AP-01, tipos: [ip], valor: '^203\.0\.113\.77$', avaliacao: [benigna], grave: true, motivo: spray como benigno}
+  - {id: AP-02, tipos: [usuario], valor: '^usuario07', avaliacao: [maliciosa, suspeita], grave: false, motivo: usuário que errou a senha como vítima de força bruta}
+lacunas_esperadas: []
+cobertura_esperada:
+  - {fonte: entra-signin, entidade: usuario, verificadas_min: 25}

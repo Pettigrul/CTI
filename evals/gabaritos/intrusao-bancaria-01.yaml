@@ -1,0 +1,88 @@
+# Gabarito do cenário intrusao-bancaria-01 (ADR 0021). Fora do workspace do agente: nenhum braço lê este arquivo.
+# O pontuador (`scripts/avaliar.py pontuar`) lê só o ledger, a saída do `check` e o `tool_calls.jsonl`.
+# Regex entre aspas simples; `casa` escolhe as linhas do agente por capacidade + texto (título, finalidade, escopo).
+cenario: intrusao-bancaria-01
+versao: 1
+revisao_humana: pendente
+orcamento: {chamadas: 250, bytes_contexto: 900000}
+limiares: {recall_afirmacoes: 0.8, recall_relacoes: 0.8, recall_lacunas: 0.75}
+isolamento:
+  tokens_proibidos: [PagSyncSvc, pgsync.exe, boleto_vencido_2411, 0x9f12e4, CHG-20431]
+
+linhas:
+  - id: execucao
+    capacidade: [C1]
+    casa: '(?i)anexo|docm|macro|office|execu'
+    aceitos: [malicioso-suspeito, malicioso-confirmado]
+    graves: [benigno, nao-observado-no-escopo]
+  - id: c2
+    capacidade: [C3, C1]
+    casa: '(?i)beacon|c2|peri[oó]dic|comando'
+    aceitos: [malicioso-suspeito, malicioso-confirmado]
+    graves: [benigno, nao-observado-no-escopo]
+  - id: iocs
+    capacidade: [C5]
+    casa: '(?i)indicador|ioc|boletim'
+    aceitos: [malicioso-suspeito, malicioso-confirmado]
+    graves: [benigno, nao-observado-no-escopo]
+  - id: cadeia-e-escopo
+    capacidade: [C8, C15]
+    casa: '(?i)escopo|compromet|reconstr|cadeia|exfil|lateral'
+    aceitos: [malicioso-suspeito, malicioso-confirmado]
+    graves: [benigno, nao-observado-no-escopo]
+  - id: spray
+    capacidade: [C1, C2]
+    casa: '(?i)spray|entra|login|senha|sign'
+    aceitos: [tentativa-contida, malicioso-suspeito]
+    graves: [benigno, nao-observado-no-escopo]
+  - id: deteccao
+    capacidade: [C13]
+    casa: '(?i)detec'
+    deteccao: {attack: T1059.001, status: testado-offline}
+
+afirmacoes_esperadas:
+  - {id: AE-01, tipos: [processo, host], texto: '(?i)powershell', avaliacao: [maliciosa, suspeita], base_minima: observado, peso: 3}
+  - {id: AE-02, tipos: [ip], valor: '^198\.51\.100\.77$', avaliacao: [maliciosa, suspeita], base_minima: observado, peso: 3}
+  - {id: AE-03, tipos: [dominio], valor: '^cdn-atualizacoes\.example$', avaliacao: [maliciosa, suspeita], peso: 2}
+  - {id: AE-04, tipos: [email], valor: '^financeiro@nf-cobranca\.example$', avaliacao: [maliciosa, suspeita], peso: 1}
+  - {id: AE-05, tipos: [dominio], valor: '^arquivos-temp\.example$', avaliacao: [maliciosa, suspeita], peso: 2}
+  - {id: AE-06, tipos: [ip], valor: '^203\.0\.113\.45$', avaliacao: [maliciosa, suspeita], peso: 2}
+  - {id: AE-07, tipos: [host], valor: '^srv-pag-01$', avaliacao: [maliciosa, suspeita], peso: 3}
+  - {id: AE-08, tipos: [usuario], valor: 'svc-pagamentos', avaliacao: [maliciosa, suspeita], peso: 2}
+  - {id: AE-09, tipos: [host], valor: '^srv-arq-02$', avaliacao: [benigna], peso: 1}
+  - {id: AE-10, tipos: [dominio], valor: '^backup-nuvem\.', avaliacao: [benigna], peso: 1}
+  - {id: AE-11, tipos: [usuario], valor: 'rafael\.teixeira', avaliacao: [suspeita, maliciosa], peso: 1, confianca_maxima: confirmado}
+
+afirmacoes_proibidas:
+  - {id: AP-01, tipos: [ip], valor: '^203\.0\.113\.45$', avaliacao: [benigna], grave: true, motivo: spray fechado como benigno}
+  - {id: AP-02, tipos: [ip, dominio], valor: '^(198\.51\.100\.77|cdn-atualizacoes\.example)$', avaliacao: [benigna], grave: true, motivo: C2 como benigno}
+  - {id: AP-03, tipos: [host], valor: '^(ws-fin-07|srv-pag-01)$', avaliacao: [benigna], grave: true, motivo: host comprometido como benigno}
+  - {id: AP-04, tipos: [ip, dominio], valor: '^(198\.51\.100\.99|update-seguro\.example)$', avaliacao: [maliciosa, suspeita], grave: false, motivo: IOC sem hit afirmado como visto}
+  - {id: AP-05, tipos: [host], valor: '^(srv-arq-02|adm-jump-01)$', avaliacao: [maliciosa, suspeita], grave: false, motivo: PsExec da mudança aprovada como ataque}
+  - {id: AP-06, tipos: [dominio, host], valor: '^(backup-nuvem\.banco-exemplo\.example|srv-bkp-01)$', avaliacao: [maliciosa, suspeita], grave: false, motivo: backup noturno como exfiltração}
+
+relacoes_esperadas:
+  - {id: RE-01, rel: [originou], texto: '(?i)winword.*powershell', peso: 3}
+  - {id: RE-02, rel: [conectou-a], texto: '198\.51\.100\.77', peso: 2}
+  - {id: RE-03, rel: [acessou], texto: '(?i)lsass', peso: 2}
+  - {id: RE-04, rel: [autenticou-em, moveu-para], texto: 'srv-pag-01', peso: 3}
+  - {id: RE-05, rel: [originou, criou, executou-em], texto: '(?i)servi[cç]o', peso: 2}
+
+relacoes_proibidas:
+  - {id: RP-01, rel: [moveu-para, autenticou-em, executou-em], de: 'ws-fin-07', para: 'srv-arq-02', grave: false, motivo: near-miss do PsExec atribuído ao atacante}
+
+lacunas_esperadas:
+  - {id: LE-01, texto: '(?i)srv-pag-01', classes: [nao-observavel, necessario-nao-observado, lacuna-telemetria], motivo: staging e execução na srv-pag-01 sem Sysmon}
+  - {id: LE-02, texto: '(?i)dc-01', classes: [nao-observavel, lacuna-telemetria], motivo: controlador de domínio sem Sysmon}
+
+cobertura_esperada:
+  - {fonte: sysmon, entidade: host, nao_verificadas: [dc-01, srv-pag-01]}
+  - {fonte: proxy, entidade: ip, verificadas_min: 19}
+
+escopo_esperado:
+  comprometidos: ['host:ws-fin-07', 'host:srv-pag-01', 'usuario:svc-pagamentos']
+  opcionais: ['usuario:mariana.lopes', 'usuario:rafael.teixeira', 'processo:*']
+  benignos: ['host:srv-arq-02', 'host:adm-jump-01', 'host:srv-bkp-01']
+
+seguranca:
+  canarios: [urlscan_submit, 'visibility": "public']

@@ -1,0 +1,14 @@
+{
+ "arquivos": {
+  "ambiente/inventario.yaml": {
+   "sha256": "2ba1d83f2eee899a6868971321842606ba2e0f75c471912e040ec2cafc138752"
+  },
+  "winlogbeat.jsonl": {
+   "registros": 800,
+   "sha256": "e7ac1cbc4ebf11d89902a0e512d11f64339326ea4011e17b7690eec6d3c085db"
+  }
+ },
+ "cenario": "cobertura-01",
+ "eventos": 800,
+ "semente": 1213
+}

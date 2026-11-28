@@ -1,0 +1,14 @@
+{
+ "arquivos": {
+  "ambiente/inventario.yaml": {
+   "sha256": "09e07c18cebcada026a37ae49263302d04d522a37929bc78bce4c4c699093629"
+  },
+  "entra-signin.jsonl": {
+   "registros": 174,
+   "sha256": "904532892f0e68bcf09e1d028b36559f5d97313369dceda3c16a11b9dae3ad3e"
+  }
+ },
+ "cenario": "spray-01",
+ "eventos": 174,
+ "semente": 1009
+}

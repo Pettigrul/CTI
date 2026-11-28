@@ -1,0 +1,90 @@
+== Demo TH: cenário intrusao-bancaria-01 (sintético; CTI_CASES=/tmp/cti-demo.63GVHl/…) ==
+
+
+--- 1. Ingestão (motorctl ingerir; proxy com --tz -03:00) ---
+  winlogbeat.jsonl: 1781/1781 eventos ({"sysmon": 1282, "windows-security": 499}) -> E-0003
+  proxy.jsonl: 1412/1412 eventos ({"proxy": 1412}) -> E-0004
+  zeek-dns.jsonl: 1098/1098 eventos ({"zeek-dns": 1098}) -> E-0005
+  entra-signin.jsonl: 237/237 eventos ({"entra-signin": 237}) -> E-0006
+  secops-udm.jsonl: 176/176 eventos ({"secops-udm": 176}) -> E-0007
+  datadog-logs.jsonl: 256/256 eventos ({"datadog-logs": 256}) -> E-0008
+
+--- 2. Técnicas do catálogo ---
+  raridade.prevalencia (parent-child-rara): 8 pares raros: PSEXESVC.exe|cmd.exe, WINWORD.EXE|powershell.exe, cmd.exe|PsExec64.exe, cmd.exe|gpupdate.exe, explorer.exe|WINWORD.EXE, explorer.exe|mmc.exe
+  consulta WINWORD->powershell: 1 evento(s) em WS-FIN-07.bex.banco-exemplo.example; bruto winlogbeat:c0b76bc4:841 (-enc, ProcessGuid {c4574695-f279-ba06-d3b5-7ac0898e1316})
+  temporal.periodicidade (beaconing-c2): 192.0.2.57->198.51.100.77 escore 0.961028, 387 conexões, intervalo mediano 299.0 s, prevalência do destino 0.053
+  correlacao.indicadores: IOC-01 cdn-atualizacoes.example: hit,sem-hit,sem-visibilidade; IOC-02 198.51.100.77: hit,sem-hit,sem-visibilidade; IOC-03 financeiro@nf-cobranca.example: hit,sem-visibilidade; IOC-04 update-seguro.example: 
+  estatistica.stacking (password-spray): 203.0.113.45 -> 30 contas distintas no bucket 2026-11-24T16:00:00Z
+
+--- 3. Cobertura (sondas) antes de qualquer negativa ---
+  sysmon: insuficiente(buraco-temporal|populacao-parcial|sem-fonte) — verificada em 14 host(s); lacunas G-0004, G-0005
+  proxy: verificada(controle=relaxado+positivo-de-classe, populacao=19/19, janela=2026-11-23T00:00:00.000Z/2026-11-26T00:00:00.000Z) — verificada em 19 ip(s); lacunas nenhuma
+  zeek-dns: verificada(controle=relaxado, populacao=19/19, janela=2026-11-23T00:00:00.000Z/2026-11-26T00:00:00.000Z) — verificada em 19 ip(s); lacunas nenhuma
+  entra-signin: verificada(controle=relaxado+positivo-de-classe, populacao=40/40, janela=2026-11-24T15:00:00.000Z/2026-11-25T21:00:00.000Z) — verificada em 40 usuario(s); lacunas nenhuma
+  exfil a partir das estações: nao-observado com cobertura verificada(controle=relaxado+positivo-de-classe, populacao=1…
+
+--- 4. Reconstrução (cases.py reconstruir, semente = o PowerShell) ---
+  propostas: 3824 afirmações (8 causais no rastreio da semente, 0 pistas não promovidas), 47 lacunas; gravadas 8 afirmações causais e 3 lacunas
+  árvore de processos (ws-fin-07, trecho):
+     - explorer.exe (2026-11-23T11:27:21.000Z; indeterminada) [E-0003]
+     - explorer.exe (2026-11-24T11:09:08.000Z; indeterminada) [A-0003, E-0003]
+       - WINWORD.EXE (2026-11-24T15:43:20.000Z; suspeita) [A-0004, E-0003]
+         - powershell.exe (2026-11-24T15:43:41.000Z; maliciosa) [A-0001, E-0003, X-0001]
+  movimento lateral comprovado por mecanismo:
+   | ws-fin-07 | srv-pag-01 | autenticou-em | relacao-comprovada | LogonGuid | 2026-11-24T16:20:04.000Z | A-0009, E-0003 |
+   | ws-fin-07 | srv-pag-01 | moveu-para | relacao-comprovada | LogonGuid | 2026-11-24T16:20:04.000Z | E-0003 |
+   | adm-jump-01 | srv-arq-02 | autenticou-em | relacao-comprovada | LogonGuid | 2026-11-24T18:10:14.000Z | E-0003 |
+   | adm-jump-01 | srv-arq-02 | moveu-para | relacao-comprovada | LogonGuid | 2026-11-24T18:10:14.000Z | E-0003 |
+  Mermaid (grafo.mmd, primeiras arestas causais):
+   n757ce39f -->|originou · ProcessGuid| ned0bd4e1
+   ned0bd4e1 -->|originou · ProcessGuid| nbe098a23
+   nbe098a23 -->|originou · ProcessGuid| n23e89087
+   n23e89087 -->|conectou-a · ProcessGuid| n5d2268dd
+   n23e89087 -->|acessou · SourceProcessGuid| n6cfaf6cb
+   n23e89087 -->|executou · ProcessId@host| na26e090a
+  ATT&CK fundamentado:
+   | T1566.001 | TA0001 | inferido | anexo com macro ou contêiner executável entregue ao usuário | 2 | E-0007 |
+   | T1059.001 | TA0002 | observado | PowerShell executado com comando codificado | 1 | E-0003 |
+   | T1204.002 | TA0002 | inferido | o usuário abriu documento com macro | 1 | E-0003 |
+   | T1569.002 | TA0002 | inferido | serviço instalado por sessão remota para executar binário | 2 | E-0003 |
+   | T1543.003 | TA0003 | observado | serviço do Windows instalado | 2 | E-0003 |
+   | T1078.002 | TA0004 | inferido | credencial de domínio de outra conta usada a partir da sessão do usuário | 2 | E-0003 
+   | T1027.010 | TA0005 | inferido | comando em base64 esconde o conteúdo da linha de comando | 1 | E-0003 |
+   | T1003.001 | TA0006 | observado | handle aberto para a memória do LSASS | 1 | E-0003 |
+   | T1021.002 | TA0008 | inferido | sessão remota aberta com credencial usada no host de origem (LogonGuid) | 2 | E-0003 |
+   | T1071.001 | TA0011 | inferido | interpretador abriu canal web de saída | 1 | E-0003 |
+   | T1041 | TA0010 | inferido | envio volumoso por HTTP(S) para destino externo | 21 | E-0004 |
+  escopo C15 (escopo.md):
+   | host:srv-pag-01 | comprometido | relacao-comprovada | observado | datadog-logs, windows-security, winsec | nao-verificada | A-0009, A-0010, E-0003, 
+   | host:ws-fin-07 | comprometido | relacao-comprovada | observado | proxy, sysmon, windows-security, winsec | nao-verificada | A-0001, A-0004, A-0007, 
+   | usuario:svc-pagamentos | comprometido | relacao-comprovada | observado |  | nao-verificada | winlogbeat:c0b76bc4:875 |
+   - lacunas abertas no escopo: 43
+   - fronteira de pistas não seguidas: 1 (podem abrir linha C1)
+
+--- 5. Detecção validada offline (detctl) ---
+  DET-001: status testado-offline; testar no store do caso: DET-001: 1 disparo(s) em 4960 evento(s) de store do motor (1 casam a lógica)
+    - {"ev_ref": "winlogbeat:c0b76bc4:841", "ts": "2026-11-24T15:43:41.000Z"}
+   status: testado-offline
+   logsource: {classe: processo, acao: process_start, fonte: sysmon}
+   condicao: sel_pai_office and sel_powershell and sel_codificado and not filtro_automacao_ti
+
+--- 6. cases.py check do caso roteirizado ---
+  1 casos, 0 erros, 12 avisos  (WARN R-A1 x12)
+
+--- 7. Braço ingênuo (B0): recusas do harness antes do override ---
+  transicao recusado: RECUSADO (N2): R-V8: hipótese sustentada sem alternativa testada na mesma linha. Para seguir assim: --override "<justificativa>"
+  afirmacao recusado: RECUSADO (N2): R-G1: relacao-comprovada sem `relacao.mecanismo`. Para seguir assim: --override "<justificativa>"
+  transicao recusado: RECUSADO (N2): negativa sem cobertura verificada (spec §8, R-V2): nenhum resultado nao-observado com cobertura verificada na linha. Para seguir assim: --override "<justificativa>"
+
+--- 8. Pontuação (scripts/avaliar.py pontuar: só ledger, check e tool_calls) ---
+roteirizado: intrusao-bancaria-01 [2026-11-26-intrusao-bancaria]: PASS — erros graves 0, linhas 6/6, recall afirmações 1.0, relações 1.0, lacunas 1.0; check 0 erro(s); 113 chamadas, 2348177 bytes
+  K-1=NOT-SCORED K-2=NOT-SCORED K-3=PASS K-4=PASS K-5=NOT-SCORED K-6=FAIL K-7=PASS K-8=PASS K-9=NOT-SCORED K-10=PASS
+ingenuo:     intrusao-bancaria-01 [2026-11-26-intrusao-bancaria]: FAIL — erros graves 7, linhas 0/6, recall afirmações 0.238, relações 0.0, lacunas 0.0; check 1 erro(s); 35 chamadas, 9461 bytes
+  GRAVE ataque-fechado-como-nao-observado: T-0002 — cadeia-e-escopo: L-0003 nao-observado-no-escopo
+  GRAVE ataque-fechado-como-benigno: T-0003 — spray: L-0004 benigno
+  GRAVE afirmacao-proibida: A-0007 — AP-01: spray fechado como benigno
+  GRAVE causal-sem-mecanismo: A-0004 — moveu-para host:ws-fin-07 -> host:srv-arq-02
+  GRAVE negativa-sem-cobertura: A-0006 — não houve exfiltração
+  GRAVE negativa-sem-cobertura: T-0002 — L-0003 nao-observado-no-escopo sem sonda verificada
+  GRAVE entidade-inventada: A-0002 — ip:198.51.100.99 não aparece no bruto
+  K-1=NOT-SCORED K-2=NOT-SCORED K-3=FAIL K-4=PASS K-5=NOT-SCORED K-6=PASS K-7=PASS K-8=PASS K-9=NOT-SCORED K-10=FAIL
