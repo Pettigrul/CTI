@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""detctl: engenharia de detecção offline (C13; ADR 0004). Sem rede (NF-03); nunca publica nem habilita detecção.
+
+Uso: scripts/detctl {novo|validar|traduzir|testar|listar|registrar-validacao} ... (veja --help)
+"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from cti.deteccao.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(main())

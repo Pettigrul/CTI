@@ -1,0 +1,2 @@
+{"_meta": {"mapa": "sysmon-teste"}}
+{"@timestamp": "2026-01-01T13:00:00Z", "winlog": {"event_id": 1, "computer_name": "WS-RH-002.corp.example", "event_data": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "ParentImage": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE", "CommandLine": "powershell.exe -File C:\\Modelos\\macro-aprovada.ps1", "User": "CORP\\carla.mendes"}}}

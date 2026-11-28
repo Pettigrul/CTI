@@ -1,0 +1,15 @@
+# Mapa de dados mínimo do Sysmon (winlogbeat) só para a fixture nativa do DET-001.
+fonte: sysmon
+versao: "1.0"
+relogio: {campos: ["@timestamp"], tz_padrao: UTC}
+classificacao:
+  - quando: {winlog.event_id: 1}
+    classe: processo
+    acao: process_start
+campos:
+  host: [winlog.computer_name]
+  usuario: [winlog.event_data.User]
+  processo.nome: [{caminho: winlog.event_data.Image, basename: true}]
+  processo.caminho: [winlog.event_data.Image]
+  processo.linha_comando: [winlog.event_data.CommandLine]
+  processo.pai_nome: [{caminho: winlog.event_data.ParentImage, basename: true}]

@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "condition": "a >= 10",
+      "name": "Password spray - dez ou mais usuários com falha de logon a partir de um IP em 10 minutos",
+      "notifications": [],
+      "status": "high"
+    }
+  ],
+  "isEnabled": false,
+  "message": "Password spray - dez ou mais usuários com falha de logon a partir de um IP em 10 minutos\n\nGerado pelo detctl a partir de DET-002 (caso 2026-01-01-teste; origem A-0001; autor agente:investigador; lógica 8e3be7a45f511880). Forma desabilitada: o harness nunca publica.",
+  "name": "[DET-002] Password spray - dez ou mais usuários com falha de logon a partir de um IP em 10 minutos",
+  "options": {
+    "detectionMethod": "threshold",
+    "evaluationWindow": 600,
+    "keepAlive": 3600,
+    "maxSignalDuration": 86400
+  },
+  "queries": [
+    {
+      "aggregation": "cardinality",
+      "distinctFields": [
+        "@usr.name"
+      ],
+      "groupByFields": [
+        "@network.client.ip"
+      ],
+      "name": "a",
+      "query": "@evt.category:authentication AND @evt.outcome:failure AND @usr.name:* AND -(@error.message:senha_expirada)"
+    }
+  ],
+  "tags": [
+    "det:DET-002",
+    "severity:alto",
+    "source:detctl",
+    "tactic:credential-access",
+    "technique:T1110.003"
+  ],
+  "type": "log_detection"
+}

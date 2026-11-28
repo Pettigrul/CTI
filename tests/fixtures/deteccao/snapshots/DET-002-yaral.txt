@@ -1,0 +1,27 @@
+rule det_002_password_spray {
+  meta:
+    author = "agente:investigador"
+    description = "Password spray - dez ou mais usuários com falha de logon a partir de um IP em 10 minutos"
+    det_id = "DET-002"
+    caso = "2026-01-01-teste"
+    origem = "A-0001"
+    mitre_attack_tactic = "credential-access"
+    mitre_attack_technique = "T1110.003"
+    severity = "HIGH"
+    logica_sha256 = "8e3be7a45f511880"
+    gerado_por = "detctl (forma nativa desabilitada; o harness nunca publica)"
+
+  events:
+    $e.metadata.event_type = "USER_LOGIN"
+    $e.security_result.action = "BLOCK"
+    $e.target.user.userid != ""
+    not ($e.security_result.description = "senha_expirada" nocase)
+    $e.principal.ip = $src_ip
+    $e.target.user.userid = $usuario
+
+  match:
+    $src_ip over 10m
+
+  condition:
+    #usuario >= 10
+}

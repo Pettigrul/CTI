@@ -1,0 +1,1 @@
+@evt.category:authentication AND @evt.outcome:failure AND @usr.name:* AND -(@error.message:senha_expirada)

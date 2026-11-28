@@ -1,0 +1,132 @@
+# Tradução de campo normalizado (scripts/cti/evento.py, CAMPOS) para UDM (Google SecOps) e para atributo Datadog.
+# Usado pelo detctl no gate G3 (campos contra o catálogo do alvo) e pelos tradutores do G4 (ADR 0004).
+#
+# - `udm.caminho` é o caminho do campo no evento UDM; `transforma: basename` quer dizer que o campo normalizado
+#   é o nome do arquivo e o UDM só guarda o caminho completo (a tradução casa o fim do caminho).
+# - `datadog.origem`: `padrao-datadog` (atributo padrão da Datadog) ou `convencao-local` (depende do pipeline do
+#   operador; vai para `pendente_online`).
+# - A existência do caminho no `udm.proto` não é verificada offline: sem o catálogo compilado (P-26.1), o G3 marca
+#   `catalogo_udm: nao-verificado(sem-udm-proto)`.
+# - Se `knowledge/curado/mapas/secops-udm.yaml` ou `datadog-logs.yaml` existirem, o G3 confere esta tabela contra
+#   eles e deriva dali o que faltar aqui. Na comparação, o índice de campo repetido do mapa (`principal.ip.0`) e o
+#   prefixo `attributes.` do Datadog são removidos, porque YARA-L e a busca de logs não os usam.
+# - Divergência conhecida: no USER_LOGIN o mapa secops-udm lê `usuario` de principal.user; aqui (por_acao) a conta
+#   que entra é target.user, como no UDM. O G3 avisa.
+versao: "1"
+
+campos:
+  host: {tipo: texto, udm: {caminho: principal.hostname}, datadog: {atributo: host, origem: padrao-datadog}}
+  usuario: {tipo: texto, udm: {caminho: principal.user.userid}, datadog: {atributo: "@usr.name", origem: padrao-datadog}}
+  usuario.alvo: {tipo: texto, udm: {caminho: target.user.userid}, datadog: {atributo: "@target.usr.name", origem: convencao-local}}
+  dominio_ad: {tipo: texto, udm: {caminho: principal.administrative_domain}, datadog: {atributo: "@usr.domain", origem: convencao-local}}
+  sessao: {tipo: texto, udm: {caminho: network.session_id}, datadog: {atributo: "@session_id", origem: convencao-local}}
+  logon_tipo: {tipo: texto, udm: {caminho: extensions.auth.mechanism}, datadog: {atributo: "@logon.type", origem: convencao-local}}
+  processo.nome: {tipo: texto, udm: {caminho: target.process.file.full_path, transforma: basename}, datadog: {atributo: "@process.name", origem: convencao-local}}
+  processo.caminho: {tipo: texto, udm: {caminho: target.process.file.full_path}, datadog: {atributo: "@process.executable", origem: convencao-local}}
+  processo.linha_comando: {tipo: texto, udm: {caminho: target.process.command_line}, datadog: {atributo: "@process.command_line", origem: convencao-local}}
+  processo.pid: {tipo: texto, udm: {caminho: target.process.pid}, datadog: {atributo: "@process.pid", origem: convencao-local}}
+  processo.guid: {tipo: texto, udm: {caminho: target.process.product_specific_process_id}, datadog: {atributo: "@process.guid", origem: convencao-local}}
+  processo.pai_nome: {tipo: texto, udm: {caminho: principal.process.file.full_path, transforma: basename}, datadog: {atributo: "@process.parent.name", origem: convencao-local}}
+  processo.pai_linha_comando: {tipo: texto, udm: {caminho: principal.process.command_line}, datadog: {atributo: "@process.parent.command_line", origem: convencao-local}}
+  processo.pai_guid: {tipo: texto, udm: {caminho: principal.process.product_specific_process_id}, datadog: {atributo: "@process.parent.guid", origem: convencao-local}}
+  processo.pai_pid: {tipo: texto, udm: {caminho: principal.process.pid}, datadog: {atributo: "@process.parent.pid", origem: convencao-local}}
+  processo.hash: {tipo: texto, udm: {caminho: target.process.file.sha256}, datadog: {atributo: "@process.hash.sha256", origem: convencao-local}}
+  src_ip: {tipo: ip, udm: {caminho: principal.ip}, datadog: {atributo: "@network.client.ip", origem: padrao-datadog}}
+  src_porta: {tipo: numero, udm: {caminho: principal.port}, datadog: {atributo: "@network.client.port", origem: padrao-datadog}}
+  dst_ip: {tipo: ip, udm: {caminho: target.ip}, datadog: {atributo: "@network.destination.ip", origem: padrao-datadog}}
+  dst_porta: {tipo: numero, udm: {caminho: target.port}, datadog: {atributo: "@network.destination.port", origem: padrao-datadog}}
+  protocolo: {tipo: texto, udm: {caminho: network.ip_protocol}, datadog: {atributo: "@network.protocol", origem: convencao-local}}
+  bytes_out: {tipo: numero, udm: {caminho: network.sent_bytes}, datadog: {atributo: "@network.bytes_written", origem: padrao-datadog}}
+  bytes_in: {tipo: numero, udm: {caminho: network.received_bytes}, datadog: {atributo: "@network.bytes_read", origem: padrao-datadog}}
+  dominio: {tipo: texto, udm: {caminho: target.hostname}, datadog: {atributo: "@dns.question.name", origem: padrao-datadog}}
+  url: {tipo: texto, udm: {caminho: target.url}, datadog: {atributo: "@http.url", origem: padrao-datadog}}
+  http.metodo: {tipo: texto, udm: {caminho: network.http.method}, datadog: {atributo: "@http.method", origem: padrao-datadog}}
+  http.status: {tipo: numero, udm: {caminho: network.http.response_code}, datadog: {atributo: "@http.status_code", origem: padrao-datadog}}
+  user_agent: {tipo: texto, udm: {caminho: network.http.user_agent}, datadog: {atributo: "@http.useragent", origem: padrao-datadog}}
+  arquivo.caminho: {tipo: texto, udm: {caminho: target.file.full_path}, datadog: {atributo: "@file.path", origem: convencao-local}}
+  arquivo.hash: {tipo: texto, udm: {caminho: target.file.sha256}, datadog: {atributo: "@file.hash.sha256", origem: convencao-local}}
+  registro.chave: {tipo: texto, udm: {caminho: target.registry.registry_key}, datadog: {atributo: "@registry.key", origem: convencao-local}}
+  registro.valor: {tipo: texto, udm: {caminho: target.registry.registry_value_data}, datadog: {atributo: "@registry.value", origem: convencao-local}}
+  cloud.servico: {tipo: texto, udm: {caminho: target.application}, datadog: {atributo: "@cloud.service", origem: convencao-local}}
+  cloud.operacao: {tipo: texto, udm: {caminho: metadata.product_event_type}, datadog: {atributo: "@evt.name", origem: padrao-datadog}}
+  cloud.conta: {tipo: texto, udm: {caminho: target.resource.attribute.cloud.project.name}, datadog: {atributo: "@cloud.account.id", origem: convencao-local}}
+  cloud.regiao: {tipo: texto, udm: {caminho: target.resource.attribute.cloud.availability_zone}, datadog: {atributo: "@cloud.region", origem: convencao-local}}
+  geo.pais: {tipo: texto, udm: {caminho: principal.ip_geo_artifact.location.country_or_region}, datadog: {atributo: "@network.client.geoip.country.iso_code", origem: padrao-datadog}}
+  app.nome: {tipo: texto, udm: {caminho: target.application}, datadog: {atributo: service, origem: padrao-datadog}}
+  email.de: {tipo: texto, udm: {caminho: network.email.from}, datadog: {atributo: "@email.from", origem: convencao-local}}
+  email.assunto: {tipo: texto, udm: {caminho: network.email.subject}, datadog: {atributo: "@email.subject", origem: convencao-local}}
+  alerta.nome: {tipo: texto, udm: {caminho: security_result.rule_name}, datadog: {atributo: "@signal.rule.name", origem: convencao-local}}
+  tecnica_attack: {tipo: texto, udm: {caminho: security_result.attack_details.techniques.id}, datadog: {atributo: "@threat.technique.id", origem: convencao-local}}
+  status_codigo: {tipo: texto, udm: {caminho: security_result.category_details}, datadog: {atributo: "@evt.status_code", origem: convencao-local}}
+  motivo_falha: {tipo: texto, udm: {caminho: security_result.description}, datadog: {atributo: "@error.message", origem: padrao-datadog}}
+
+# Campos que a detecção precisa e que ainda não estão em evento.CAMPOS. O G3 aceita com aviso
+# (`extensao-local`); a inclusão em CAMPOS é pedido de mudança na fundação.
+extensoes:
+  processo.alvo_nome: {tipo: texto, udm: {caminho: target.process.file.full_path, transforma: basename}, datadog: {atributo: "@target.process.name", origem: convencao-local}}
+  processo.alvo_caminho: {tipo: texto, udm: {caminho: target.process.file.full_path}, datadog: {atributo: "@target.process.executable", origem: convencao-local}}
+
+# O papel do campo no UDM muda com o tipo de evento: no PROCESS_OPEN o processo normalizado é quem acessa
+# (principal), e no USER_LOGIN o usuário é a conta que entra (target). Chave: <classe>.<acao>.
+por_acao:
+  processo.process_access:
+    processo.nome: {udm: {caminho: principal.process.file.full_path, transforma: basename}}
+    processo.caminho: {udm: {caminho: principal.process.file.full_path}}
+    processo.linha_comando: {udm: {caminho: principal.process.command_line}}
+    processo.pid: {udm: {caminho: principal.process.pid}}
+  processo.remote_thread:
+    processo.nome: {udm: {caminho: principal.process.file.full_path, transforma: basename}}
+    processo.caminho: {udm: {caminho: principal.process.file.full_path}}
+  autenticacao.logon:
+    usuario: {udm: {caminho: target.user.userid}}
+    host: {udm: {caminho: target.hostname}}
+  autenticacao.logon_falha:
+    usuario: {udm: {caminho: target.user.userid}}
+    host: {udm: {caminho: target.hostname}}
+  autenticacao.logon_explicito:
+    usuario: {udm: {caminho: target.user.userid}}
+    host: {udm: {caminho: target.hostname}}
+  dns.consulta:
+    dominio: {udm: {caminho: network.dns.questions.name}}
+
+# Restrição de tipo de evento por classe (usada quando a regra não fixa a ação).
+classes:
+  processo: {udm: [PROCESS_LAUNCH, PROCESS_OPEN, PROCESS_TERMINATION, PROCESS_MODULE_LOAD, PROCESS_INJECTION], datadog: {"@evt.category": process}}
+  autenticacao: {udm: [USER_LOGIN, USER_LOGOUT], datadog: {"@evt.category": authentication}}
+  rede: {udm: [NETWORK_CONNECTION, NETWORK_FLOW], datadog: {"@evt.category": network}}
+  dns: {udm: [NETWORK_DNS], datadog: {"@evt.category": dns}}
+  http: {udm: [NETWORK_HTTP], datadog: {"@evt.category": web}}
+  arquivo: {udm: [FILE_CREATION, FILE_MODIFICATION, FILE_DELETION, FILE_READ], datadog: {"@evt.category": file}}
+  registro: {udm: [REGISTRY_CREATION, REGISTRY_MODIFICATION, REGISTRY_DELETION], datadog: {"@evt.category": registry}}
+
+# Ação normalizada -> restrições equivalentes. Chave: <classe>.<acao>.
+acoes:
+  processo.process_start: {udm: {metadata.event_type: PROCESS_LAUNCH}, datadog: {"@evt.name": process_start}}
+  processo.process_end: {udm: {metadata.event_type: PROCESS_TERMINATION}, datadog: {"@evt.name": process_end}}
+  processo.image_load: {udm: {metadata.event_type: PROCESS_MODULE_LOAD}, datadog: {"@evt.name": image_load}}
+  processo.remote_thread: {udm: {metadata.event_type: PROCESS_INJECTION}, datadog: {"@evt.name": remote_thread}}
+  processo.process_access: {udm: {metadata.event_type: PROCESS_OPEN}, datadog: {"@evt.name": process_access}}
+  autenticacao.logon: {udm: {metadata.event_type: USER_LOGIN, security_result.action: ALLOW}, datadog: {"@evt.category": authentication, "@evt.outcome": success}}
+  autenticacao.logon_falha: {udm: {metadata.event_type: USER_LOGIN, security_result.action: BLOCK}, datadog: {"@evt.category": authentication, "@evt.outcome": failure}}
+  autenticacao.logon_explicito: {udm: {metadata.event_type: USER_LOGIN}, datadog: {"@evt.name": logon_explicito}}
+  autenticacao.logoff: {udm: {metadata.event_type: USER_LOGOUT}, datadog: {"@evt.name": logoff}}
+  rede.conexao: {udm: {metadata.event_type: NETWORK_CONNECTION}, datadog: {"@evt.name": conexao}}
+  dns.consulta: {udm: {metadata.event_type: NETWORK_DNS}, datadog: {"@evt.category": dns}}
+  http.requisicao: {udm: {metadata.event_type: NETWORK_HTTP}, datadog: {"@evt.category": web}}
+  arquivo.criado: {udm: {metadata.event_type: FILE_CREATION}, datadog: {"@evt.name": criado}}
+  arquivo.modificado: {udm: {metadata.event_type: FILE_MODIFICATION}, datadog: {"@evt.name": modificado}}
+  arquivo.apagado: {udm: {metadata.event_type: FILE_DELETION}, datadog: {"@evt.name": apagado}}
+  registro.valor_definido: {udm: {metadata.event_type: REGISTRY_MODIFICATION}, datadog: {"@evt.name": valor_definido}}
+  registro.chave_criada: {udm: {metadata.event_type: REGISTRY_CREATION}, datadog: {"@evt.name": chave_criada}}
+
+# Resultado normalizado -> restrição equivalente.
+resultados:
+  sucesso: {udm: {security_result.action: ALLOW}, datadog: {"@evt.outcome": success}}
+  falha: {udm: {security_result.action: BLOCK}, datadog: {"@evt.outcome": failure}}
+
+# logsource.fonte -> log_type do SecOps e source do Datadog. Fonte fora da tabela não vira restrição (aviso no G3).
+fontes:
+  sysmon: {udm: WINDOWS_SYSMON, datadog: windows.events}
+  wineventlog: {udm: WINEVTLOG, datadog: windows.events}
+  azure_ad: {udm: AZURE_AD, datadog: azure.activedirectory}
+  okta: {udm: OKTA, datadog: okta}

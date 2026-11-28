@@ -1,0 +1,26 @@
+# Regra de exemplo (dados sintéticos): PowerShell com comando codificado filho de aplicativo do Office.
+id: DET-001
+titulo: PowerShell com comando codificado iniciado por aplicativo do Office
+tipo: regra
+status: candidato
+nivel: alto
+autor: agente:investigador
+origem: {caso: 2026-01-01-teste, afirmacoes: [A-0001], evidencias: []}
+attack: {tatica: execution, tecnicas: [T1059.001]}
+logsource: {classe: processo, acao: process_start, fonte: sysmon}
+alvos: [yaral, datadog]
+deteccao:
+  selecoes:
+    sel_pai_office:
+      processo.pai_nome: [winword.exe, excel.exe, powerpnt.exe, outlook.exe, mspub.exe]
+    sel_powershell:
+      processo.nome: [powershell.exe, pwsh.exe]
+    sel_codificado:
+      processo.linha_comando|contains: [" -enc ", " -e ", " -ec ", " -en ", " -encodedcommand "]
+    filtro_estacoes_automacao:
+      host|startswith: ti-auto-
+  condicao: sel_pai_office and sel_powershell and sel_codificado and not filtro_estacoes_automacao
+falsos_positivos:
+  - estações de automação da TI que geram relatórios por macro (filtro_estacoes_automacao)
+  - add-in corporativo que chama PowerShell codificado
+nativo: {yaral: {enabled: false}, datadog: {enabled: false}}

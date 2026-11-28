@@ -1,0 +1,25 @@
+# Regra de exemplo (dados sintéticos): criação de serviço em host remoto.
+id: DET-004
+titulo: Criação de serviço em host remoto via sc.exe ou New-Service
+tipo: regra
+status: candidato
+nivel: alto
+autor: agente:investigador
+origem: {caso: 2026-01-01-teste, afirmacoes: [A-0001]}
+attack: {tatica: [persistence, lateral-movement], tecnicas: [T1543.003, T1021.002]}
+logsource: {classe: processo, acao: process_start}
+deteccao:
+  selecoes:
+    sel_sc_remoto:
+      processo.nome: sc.exe
+      processo.linha_comando|contains|all: ['\\', ' create ', 'binpath=']
+    sel_ps_remoto:
+      processo.nome: [powershell.exe, pwsh.exe]
+      processo.linha_comando|contains|all: ['New-Service', '-ComputerName']
+    filtro_conta_implantacao:
+      usuario: [svc_sccm, svc_deploy]
+  condicao: 1 of sel_* and not filtro_conta_implantacao
+falsos_positivos:
+  - ferramenta de distribuição de software (SCCM) operando com conta de serviço (filtro_conta_implantacao)
+  - administrador instalando serviço por manutenção planejada
+nativo: {yaral: {enabled: false}, datadog: {enabled: false}}

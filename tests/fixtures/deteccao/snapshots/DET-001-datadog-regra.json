@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "condition": "a > 0",
+      "name": "PowerShell com comando codificado iniciado por aplicativo do Office",
+      "notifications": [],
+      "status": "high"
+    }
+  ],
+  "isEnabled": false,
+  "message": "PowerShell com comando codificado iniciado por aplicativo do Office\n\nGerado pelo detctl a partir de DET-001 (caso 2026-01-01-teste; origem A-0001; autor agente:investigador; lógica 190d46330621a682). Forma desabilitada: o harness nunca publica.",
+  "name": "[DET-001] PowerShell com comando codificado iniciado por aplicativo do Office",
+  "options": {
+    "detectionMethod": "threshold",
+    "evaluationWindow": 0,
+    "keepAlive": 3600,
+    "maxSignalDuration": 86400
+  },
+  "queries": [
+    {
+      "aggregation": "count",
+      "distinctFields": [],
+      "groupByFields": [],
+      "name": "a",
+      "query": "source:windows.events AND @evt.name:process_start AND (@process.parent.name:winword.exe OR @process.parent.name:excel.exe OR @process.parent.name:powerpnt.exe OR @process.parent.name:outlook.exe OR @process.parent.name:mspub.exe) AND (@process.name:powershell.exe OR @process.name:pwsh.exe) AND (@process.command_line:*\\ \\-enc\\ * OR @process.command_line:*\\ \\-e\\ * OR @process.command_line:*\\ \\-ec\\ * OR @process.command_line:*\\ \\-en\\ * OR @process.command_line:*\\ \\-encodedcommand\\ *) AND -(host:ti\\-auto\\-*)"
+    }
+  ],
+  "tags": [
+    "det:DET-001",
+    "severity:alto",
+    "source:detctl",
+    "tactic:execution",
+    "technique:T1059.001"
+  ],
+  "type": "log_detection"
+}

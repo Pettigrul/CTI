@@ -1,0 +1,1 @@
+{"ts": "2026-01-04T03:00:00Z", "fonte": "sysmon", "classe": "processo", "acao": "process_start", "resultado": null, "campos": {"host": "ws-ti-011", "usuario": "svc_sccm", "processo.nome": "sc.exe", "processo.linha_comando": "sc.exe \\\\ws-fin-020 create CcmAgent binPath= C:\\Windows\\ccmsetup\\ccmexec.exe", "processo.pai_nome": "cmd.exe"}, "entidades": []}

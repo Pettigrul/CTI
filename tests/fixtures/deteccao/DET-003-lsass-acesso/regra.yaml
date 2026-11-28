@@ -1,0 +1,24 @@
+# Regra de exemplo (dados sintéticos): acesso à memória do lsass por processo fora do sistema.
+id: DET-003
+titulo: Acesso ao processo lsass.exe por executável fora dos diretórios do sistema
+tipo: regra
+status: candidato
+nivel: critico
+autor: agente:investigador
+origem: {caso: 2026-01-01-teste, afirmacoes: [A-0001]}
+attack: {tatica: credential-access, tecnicas: [T1003.001]}
+logsource: {classe: processo, acao: process_access, fonte: sysmon}
+alvos: [yaral, datadog]
+deteccao:
+  selecoes:
+    sel_alvo_lsass:
+      processo.alvo_nome: lsass.exe
+    filtro_sistema:
+      processo.caminho|startswith: ['C:\Windows\System32\', 'C:\Windows\SysWOW64\']
+    filtro_edr:
+      processo.caminho: 'C:\Program Files\ContosoEDR\agente.exe'
+  condicao: sel_alvo_lsass and not 1 of filtro_*
+falsos_positivos:
+  - agente de EDR ou antivírus fora de Program Files padrão
+  - ferramenta de diagnóstico da Microsoft executada pela TI (procdump autorizado)
+nativo: {yaral: {enabled: false}, datadog: {enabled: false}}

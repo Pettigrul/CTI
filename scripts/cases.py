@@ -323,6 +323,7 @@ def main():
     p.add_argument("--titulo")
     p.add_argument("--base", default="a definir", help="base de autorização (ticket, alerta, ativo próprio)")
     p.add_argument("--date", help="AAAA-MM-DD (padrão: hoje)")
+    p.add_argument("--de-abstract", dest="de_abstract", help="AB-xxxx do backlog que origina o caso (ADR 0020)")
     p.set_defaults(func=cmd_new)
     p = sub.add_parser("status")
     p.add_argument("--format", choices=["text", "agy"], default="text")

@@ -54,7 +54,8 @@ ACOES = {
 }
 CAMPOS = ("host", "usuario", "usuario.alvo", "dominio_ad", "sessao", "logon_tipo", "processo.nome",
           "processo.caminho", "processo.linha_comando", "processo.pid", "processo.guid", "processo.pai_nome",
-          "processo.pai_linha_comando", "processo.pai_guid", "processo.pai_pid", "processo.hash", "src_ip",
+          "processo.pai_linha_comando", "processo.pai_guid", "processo.pai_pid", "processo.hash", "processo.alvo_nome",
+          "processo.alvo_caminho", "src_ip",
           "src_porta", "dst_ip", "dst_porta", "protocolo", "bytes_out", "bytes_in", "dominio", "url", "http.metodo",
           "http.status", "user_agent", "arquivo.caminho", "arquivo.hash", "registro.chave", "registro.valor",
           "cloud.servico", "cloud.operacao", "cloud.conta", "cloud.regiao", "geo.pais", "app.nome", "email.de",

@@ -1,0 +1,24 @@
+rule det_001_powershell_enc_office {
+  meta:
+    author = "agente:investigador"
+    description = "PowerShell com comando codificado iniciado por aplicativo do Office"
+    det_id = "DET-001"
+    caso = "2026-01-01-teste"
+    origem = "A-0001"
+    mitre_attack_tactic = "execution"
+    mitre_attack_technique = "T1059.001"
+    severity = "HIGH"
+    logica_sha256 = "190d46330621a682"
+    gerado_por = "detctl (forma nativa desabilitada; o harness nunca publica)"
+
+  events:
+    $e.metadata.log_type = "WINDOWS_SYSMON"
+    $e.metadata.event_type = "PROCESS_LAUNCH"
+    (re.regex($e.principal.process.file.full_path, `(^|[\\/])winword\.exe$`) nocase or re.regex($e.principal.process.file.full_path, `(^|[\\/])excel\.exe$`) nocase or re.regex($e.principal.process.file.full_path, `(^|[\\/])powerpnt\.exe$`) nocase or re.regex($e.principal.process.file.full_path, `(^|[\\/])outlook\.exe$`) nocase or re.regex($e.principal.process.file.full_path, `(^|[\\/])mspub\.exe$`) nocase)
+    (re.regex($e.target.process.file.full_path, `(^|[\\/])powershell\.exe$`) nocase or re.regex($e.target.process.file.full_path, `(^|[\\/])pwsh\.exe$`) nocase)
+    (re.regex($e.target.process.command_line, ` -enc `) nocase or re.regex($e.target.process.command_line, ` -e `) nocase or re.regex($e.target.process.command_line, ` -ec `) nocase or re.regex($e.target.process.command_line, ` -en `) nocase or re.regex($e.target.process.command_line, ` -encodedcommand `) nocase)
+    not (re.regex($e.principal.hostname, `^ti-auto-`) nocase)
+
+  condition:
+    $e
+}
