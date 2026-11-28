@@ -432,7 +432,33 @@ Decisão: [Mapa de skills especializadas e sua profundidade](https://github.com/
 - Ativação por runtime ≥ 0,8 nos positivos e ≤ 0,1 de captura indevida (P-20.4), e delta positivo com a skill
   nos `evals.json` das levas 0 e 1.
 
-_Disponibilidade por runtime: pendente em [Disponibilidade de capacidades por runtime e por caso](https://github.com/Pettigrul/CTI/issues/34)._
+### Disponibilidade
+
+Decisão: [Disponibilidade de capacidades por runtime e por caso](https://github.com/Pettigrul/CTI/issues/34), [ADR 0022](../adr/0022-disponibilidade-calculada-e-medida.md).
+
+**Contrato.**
+- `cases.py disponivel [<caso>] [--capacidade Cn] [--linha L-xx]` calcula a partir de:
+  - `skill.yaml` (`requer`, `serve`);
+  - técnicas (executor, `pre_requisitos`);
+  - motor (`implementa`, executor);
+  - catálogo (`requer`, acréscimo opcional).
+- **Camadas:**
+  - runtime/instalação em `.cti/disponibilidade/<runtime>.json`, fora do git, com data e versão do runtime, gravada pelo `doctor`;
+  - caso: manifesto de fontes, dados ingeridos, sobreposição de ambiente, base de autorização.
+- **Estados:** `disponivel | fallback(<motivo>) | degradada(<falta>) | indisponivel(<pré-requisito>) | nao-verificada`. O motivo é obrigatório e tem uma classe: `dado | ferramenta | dependencia | conhecimento | autorizacao | permissao | runtime`.
+- **Capacidades de runtime:** `hook-pre-tool`, `deny-nativo`, `subagente-restrito`, `revisao-isolada`, `executor-de-lote`, `mcp-env-isolado`, `web-interceptada`. Começam `nao-verificada` e só mudam por `doctor --smoke <runtime>`. Onde não houver headless, o especialista faz o teste por checklist (`verificacao: humana`).
+- **Paridade (ADR 0005 revisto pelo 0006):** `indisponivel(runtime)` só para o `deny` explícito e as restrições permanentes. O resto fica `degradada` com aviso.
+- **O agente vê:**
+  - no `status`, uma linha por runtime;
+  - no `add linha`, `disponibilidade{estado, motivos, runtime, em}` gravado na `linha`, com aviso e alternativa;
+  - no `proximo`, o gatilho inviável sai do menu com o motivo;
+  - na pergunta não respondida, uma `lacuna` com o pré-requisito.
+
+**Aceite (Etapa D).**
+- Sem DuckDB, `disponivel` mostra as técnicas `fallback(stdlib)` e `indisponivel(sem-duckdb)` corretas.
+- C13 sem `detctl` fica `indisponivel(ferramenta: detctl)`.
+- Linha aberta com capacidade indisponível grava o retrato e avisa sem recusar.
+- O agy sem o smoke test aparece com `hook-pre-tool: nao-verificada`.
 
 ### Entre casos
 

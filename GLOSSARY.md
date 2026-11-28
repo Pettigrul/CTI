@@ -16,14 +16,24 @@ _Evite_: ação recomendada (para a nota)
 ## Motor
 
 **Motor local**:
-o executor de **operações sobre dados** e **técnicas analíticas** sobre logs do caso (DuckDB embutido, ou o executor stdlib de referência), sem rede, chamado por biblioteca ou por `motorctl`.
+O executor de **operações sobre dados** e **técnicas analíticas** sobre logs do caso (DuckDB embutido, ou o executor stdlib de referência), sem rede, chamado por biblioteca ou por `motorctl`.
 _Evite_: SIEM local, banco do caso.
 
 **Store de trabalho**:
-o banco `cases/<id>/work/motor.duckdb`, fora do git e descartável, que o **motor local** reconstrói a partir de `raw/telemetria/` e do **ledger do caso**. Nunca é fonte de verdade.
+O banco `cases/<id>/work/motor.duckdb`, fora do git e descartável, que o **motor local** reconstrói a partir de `raw/telemetria/` e do **ledger do caso**. Nunca é fonte de verdade.
 
 **Ponteiro de evento** (`ev_ref`):
-o identificador estável `<sha12>:<pos>` de um registro do **store de trabalho**, que aponta para o arquivo bruto e a posição dentro dele. É por ele que afirmação e relatório citam o evento bruto.
+O identificador estável `<sha12>:<pos>` de um registro do **store de trabalho**, que aponta para o arquivo bruto e a posição dentro dele. É por ele que afirmação e relatório citam o evento bruto.
 
 **Recorte de exibição**:
-a parte de um resultado completo que não volta ao contexto por causa dos tetos, declarada como `omitidos`. Diferente de `parcial(truncado)`, não limita o que o cálculo sustenta.
+A parte de um resultado completo que não volta ao contexto por causa dos tetos, declarada como `omitidos`. Diferente de `parcial(truncado)`, não limita o que o cálculo sustenta.
+
+## Disponibilidade
+
+**Disponibilidade**:
+O estado calculado de uma capacidade, técnica ou skill num runtime e num caso (`disponivel`, `fallback`, `degradada`, `indisponivel`, `nao-verificada`), sempre com o pré-requisito que o explica. Não é cobertura.
+_Evite_: suporte, "tem" (para capacidade)
+
+**Teste de fumaça**:
+Execução curta pelo `doctor --smoke` que exercita uma capacidade de runtime (hook, deny nativo, subagente restrito, revisão isolada) e só então a tira de `nao-verificada`.
+

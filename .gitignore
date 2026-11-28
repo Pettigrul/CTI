@@ -34,3 +34,6 @@ vendor/misp-docker/.secrets/
 
 # Índice entre casos (gerado, ADR 0019)
 cases/.indice/
+
+# Disponibilidade medida por runtime (gerada pelo doctor, ADR 0022)
+.cti/
