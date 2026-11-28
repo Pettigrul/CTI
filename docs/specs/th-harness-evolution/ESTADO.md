@@ -38,7 +38,15 @@ Diretiva na íntegra: [`diretiva-2026-11-27.md`](diretiva-2026-11-27.md).
 | [Catálogo de técnicas analíticas e de correlação](https://github.com/Pettigrul/CTI/issues/15) | fechado | ADR 0011 (31 técnicas, `knowledge/curado/tecnicas.yaml`); spec §7; rascunho por subagente revisado (Denominador fundido com o de #17) |
 | [Ciclo investigativo adaptativo](https://github.com/Pettigrul/CTI/issues/18) | fechado | ADR 0012 (`cases.py proximo`, gatilhos); spec §9; protótipo `prototipos/ciclo/` |
 | [Grounding](https://github.com/Pettigrul/CTI/issues/25) | fechado | ADR 0015 (G-1..G-9); spec §12; protótipo `prototipos/grounding/` (7/7 falhas, 0 falso positivo depois de unidade = parágrafo) |
-| Motor (16), Skills (20), Relatórios (24), Agentes (19) | em andamento | rascunhos por subagente em `scratchpad/res-{16,20,24,19}.md`. **ADRs reservados:** 0013 motor, 0014 skills, 0016 relatórios, 0017 agentes. Próximo livre: 0018 |
+| [Modo leve e modo completo](https://github.com/Pettigrul/CTI/issues/28) | fechado | ADR 0018 (formalismo proporcional à afirmação); spec §9 |
+| [Motor de processamento e análise de logs](https://github.com/Pettigrul/CTI/issues/16) | fechado | ADR 0013 (DuckDB embutido + oráculo stdlib); spec §6; protótipo `prototipos/motor/` (paridade nos hashes) |
+| [Mapa de skills especializadas e sua profundidade](https://github.com/Pettigrul/CTI/issues/20) | fechado | ADR 0014 (14 skills em dois eixos); spec §10; emenda no 21 (`kbctl capacidade`, `analitica`) |
+| [Arquitetura de agentes](https://github.com/Pettigrul/CTI/issues/19) | fechado | ADR 0017 (agente único, revisão isolada); spec §9; R-A1 alinhada ao ADR 0018 |
+| [Interoperabilidade CTI↔TH](https://github.com/Pettigrul/CTI/issues/22) | fechado | ADR 0020 (backlog de abstracts, handover); spec §11 |
+| [Conhecimento entre casos](https://github.com/Pettigrul/CTI/issues/23) | fechado | ADR 0019 (índice estruturado fora do git); spec §10; protótipo `prototipos/entre_casos/` (só contagens) |
+| [Relatórios e artefatos investigativos por modalidade](https://github.com/Pettigrul/CTI/issues/24) | fechado | ADR 0016 (blocos calculados); spec §12; handover e TLP alinhados aos ADRs 0019/0020 |
+| [Disponibilidade de capacidades por runtime e por caso](https://github.com/Pettigrul/CTI/issues/34) | fechado | ADR 0022 (calculada e medida por `doctor --smoke`); spec §10 |
+| [Como medir que o harness faz huntings melhores](https://github.com/Pettigrul/CTI/issues/27) | em andamento | rascunho por subagente em `scratchpad/res-27.md`; **ADR 0021 reservado**. Próximo livre: 0023 |
 
 Os demais tickets abertos estão no mapa. A fronteira se consulta com a query de `docs/agents/issue-tracker.md` §"Wayfinding operations".
 
@@ -55,10 +63,10 @@ Cada premissa aponta para o ticket que a assumiu.
 
 ## 5. Próximos passos
 
-1. Revisar e publicar o Catálogo de técnicas (15, ADR 0011); depois o Motor de logs (16), que ele desbloqueia.
-2. Seguir a fronteira: Ciclo (18), Skills (20), CTI↔TH (22), Entre casos (23), Relatórios (24), Grounding (25), Medir (27), Modo leve (28); depois Agentes (19) e Disponibilidade (34).
-3. Toda decisão nova segue o ADR 0006: dado malformado é recusado; regra epistêmica pede `override` justificado, nunca trava.
-4. Depois do mapa: Etapas B a F (spec consolidada e NFRs, issues de implementação, implementação, revisão, avaliação).
+1. Revisar e publicar Como medir (27, ADR 0021). Com ele fecha a Etapa A, exceto o 31, que espera teste no agy (agora o `hook-pre-tool` do ADR 0022).
+2. Etapa B: consolidar a spec (coerência entre seções, NFRs, índice de comandos novos: `cases.py disponivel|relacionados|promover|backlog|pacote|revisar|render|relatorio|proximo`, `kbctl`, `motorctl`, `detctl`, `doctor --smoke`).
+3. Etapa C: issues de implementação por leva, na ordem das dependências (ledger → kbctl → motor/fundação → sonda → proximo → render/relatorio → skills leva 0/1).
+4. Toda decisão nova segue o ADR 0006.
 
 ## 6. Problemas encontrados
 
@@ -72,4 +80,4 @@ Cada premissa aponta para o ticket que a assumiu.
 - 2026-11-27 — Resolvidos 26 (ADR 0004) e 29 (ADR 0005), com rascunho por subagente revisado. Etapa D antecipada no que já estava decidido: guard falha fechado, deny fora do hook nos 4 runtimes, urlscan só `private` no servidor; `tests/test_guard.py` (11 testes) entra no `doctor`; `doctor` OK. Issues 30, 32 e 33 fechadas. `.codex/hooks.json` e `.codex/hooks/` apareceram não versionados (criados às 20:21, não por esta sessão); não foram tocados.
 - 2026-11-27 — Operador: "não quero travas; uso por especialista em ambiente controlado". ADR 0006 revê o 0005: guard sem fail-closed (falha e argumento fora do padrão viram `ask`), urlscan volta a aceitar as três visibilidades com padrão `private` e confirmação nas outras, perfis e sandbox opcionais. Memória `no-guardrail-locks` gravada.
 - 2026-11-27 — Pesquisas 35 e 36 concluídas. Resolvidos 37 (ADR 0007, C15, grafo de intrusão), 13 (ADR 0008, ledger; o protótipo achou colisão do campo `tipo`), 21 (ADR 0009, rascunho de subagente; número do ADR corrigido de 0008 para 0009; cartão ganhou `latencia_tipica`) e 17 (ADR 0010, sonda; o protótipo corrigiu `sem-campo` × `populacao-parcial`). Comentários "Herdado" postados nos dependentes.
-
+- 2026-11-27 — Resolvidos 15 (ADR 0011), 18 (ADR 0012), 25 (ADR 0015, protótipo de grounding) e 28 (ADR 0018). Depois 23 (ADR 0019, índice entre casos; protótipo sobre os 6 casos reais imprimiu só contagens: 204 entidades, 21 em mais de um caso), 20 (ADR 0014; frase de modo leve corrigida), 22 (ADR 0020), 19 (ADR 0017; R-A1 restringida ao que o ADR 0018 exige), 24 (ADR 0016; handover e TLP alinhados), 16 (ADR 0013; protótipo reexecutado sem DuckDB) e 34 (ADR 0022). Falha de script no 16 fez o fechamento sair antes do commit; corrigido no commit seguinte, sem perda.
