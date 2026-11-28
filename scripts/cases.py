@@ -163,6 +163,9 @@ def check_case(path, secrets=()):
                 e, w = mod.checar(path, meta, led, status == "concluido")
                 errors += e
                 warnings += w
+    elif reports:
+        from cti import grounding
+        warnings += grounding.checar_legado(path)[1]
     if status in OPEN and is_placeholder(section(body, "Próximo passo")):
         errors.append("caso aberto sem 'Próximo passo'")
     if status == "concluido":
@@ -197,6 +200,11 @@ def check_case(path, secrets=()):
 
 
 def cmd_check(args):
+    if args.override:
+        from cti import grounding
+        for p in case_dirs(args.ids):
+            if Ledger(p).existe():
+                grounding.registrar_override(p, args.override)
     errors, warnings, secrets = [], [], own_secrets()
     for path in case_dirs(args.ids):
         e, w = check_case(path, secrets)
@@ -330,6 +338,7 @@ def main():
     p.set_defaults(func=cmd_status)
     p = sub.add_parser("check")
     p.add_argument("ids", nargs="*")
+    p.add_argument("--override", help="justificativa: grava decisao de override das violações N3 atuais")
     p.set_defaults(func=cmd_check)
     sub.add_parser("index").set_defaults(func=cmd_index)
     _registrar_nucleo(sub)
