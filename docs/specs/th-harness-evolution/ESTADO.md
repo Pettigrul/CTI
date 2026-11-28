@@ -20,7 +20,22 @@ Diretiva na íntegra: [`diretiva-2026-11-27.md`](diretiva-2026-11-27.md).
 
 ## 3. Etapa corrente
 
-**Etapas A e B concluídas (2026-11-27).** Todos os tickets de decisão estão fechados (resta o 31, teste real no agy, que virou o `hook-pre-tool` do ADR 0022). A spec e [`contratos.md`](contratos.md) estão consolidados e são normativos. **Próxima: Etapa C** (issues de implementação a partir de `contratos.md` §7).
+**Etapas A, B e D concluídas (2026-11-28).** A Etapa C (uma issue por entrega) foi dispensada pela diretiva de implementação de 2026-11-28: a implementação correu numa issue única, [Etapa D](https://github.com/Pettigrul/CTI/issues/38), atualizada por entrega. O que existe e como demonstrar está no §3.1; os gaps que ficaram estão no `docs/ROADMAP.md` (H-12 em diante). O ticket 31 (teste real no agy) segue aberto como `hook-pre-tool`/H-8.
+
+### 3.1 O que a Etapa D entregou
+
+| Entrega | Onde | Demonstração |
+|---|---|---|
+| Fundação: ledger append-only (flock, cadeia `prev`, N1/N2 com `--override`), vocabulário, evento normalizado, filtro comum estrito | `scripts/cti/`, `cases.py add\|evidencia\|render\|ledger\|importar-legado` | `tests/test_ledger.py` |
+| Motor de logs (stdlib e DuckDB com paridade), 13 mapas, COUNT-FIRST, envelope de dado não confiável | `scripts/motorctl`, `scripts/cti/motor/` | `motorctl ingerir\|perfil\|consulta\|bruto` |
+| 31 técnicas no catálogo, todas executáveis, e 14 receitas | `knowledge/curado/tecnicas.yaml`, `scripts/cti/motor/tecnicas/` | `motorctl tecnica`, `kbctl analitica` |
+| Fontes SIEM só leitura (SecOps, Datadog, arquivo, mock) e sonda de cobertura | `scripts/fonte`, `scripts/cti/fonte/`, `scripts/cti/sonda.py` | testes contra mock; `fonte sonda` |
+| Reconstrução de intrusão (21 chaves, grafo, árvore, lateral, identidade, ATT&CK, escopo C15, Mermaid) | `cases.py reconstruir`, `scripts/cti/reconstrucao/` | `--propor` com semente |
+| Detecção offline (gates G1–G6, YARA-L e Datadog desabilitados) | `scripts/detctl` | `testado-offline` no demo |
+| Ciclo, grounding, relatório por blocos, revisão isolada, ACH | `cases.py proximo\|check\|relatorio\|pacote\|revisar\|ach` | — |
+| Conhecimento, índice entre casos, backlog e handover, disponibilidade | `scripts/kbctl`, `cases.py entre-casos\|backlog\|disponivel` | — |
+| 14 skills com ficha e validador; bloco gerado no `AGENTS.md` | `.agents/skills/`, `scripts/skills_check.py` | `doctor` |
+| Avaliação por gabarito (4 cenários, braço roteirizado e ingênuo, mutações) | `scripts/avaliar.py`, `evals/` | `bash evals/demo.sh` (≈36 s): roteirizado PASS com 0 erro grave; ingênuo FAIL com 7 erros graves |
 
 | Ticket | Estado | Observação |
 |---|---|---|
@@ -71,6 +86,8 @@ Cada premissa aponta para o ticket que a assumiu.
 
 - **Glossário truncado (corrigido na Etapa B).** Nos tickets 19, 24 e 27, scripts usaram `open(p,"w").write(open(p).read()+…)`: o `open` de escrita esvazia o arquivo antes da leitura, e cada commit deixou só a seção nova. Achado pela revisão de coerência e restaurado a partir do commit c0e0e3a mais as seções posteriores (107 termos). Regra: ler o arquivo numa variável antes de abri-lo para escrita.
 
+- **Bugs achados pela avaliação ponta a ponta (corrigidos na Etapa D, commit 8a68ad9).** Filtro com chave desconhecida contava o store inteiro em silêncio; `reconstruir` quebrava com lacuna de janela em texto; `--propor` ignorava a semente (2,3 MB numa chamada); 4697 caía em `outro`; 1102 com dois nomes; nome de fonte `winsec` fixo; `cobertura` verificada aceita por declaração em `--params`; léxico de negativa sem "ausência de evidência". Cada um tem teste em `tests/test_regressoes.py` ou `tests/test_ledger.py`.
+- **Teste da extensão do pi desatualizado pelo ADR 0006** (esperava negar urlscan público; agora pede confirmação). Corrigido.
 - `GITHUB_TOKEN` inválido no ambiente (ver §2). Não bloqueia.
 - Push por SSH falha (sem chave no agente). Use HTTPS com a credencial do `gh` (comando no §7).
 
@@ -84,3 +101,4 @@ Cada premissa aponta para o ticket que a assumiu.
 - 2026-11-27 — Resolvidos 15 (ADR 0011), 18 (ADR 0012), 25 (ADR 0015, protótipo de grounding) e 28 (ADR 0018). Depois 23 (ADR 0019, índice entre casos; protótipo sobre os 6 casos reais imprimiu só contagens: 204 entidades, 21 em mais de um caso), 20 (ADR 0014; frase de modo leve corrigida), 22 (ADR 0020), 19 (ADR 0017; R-A1 restringida ao que o ADR 0018 exige), 24 (ADR 0016; handover e TLP alinhados), 16 (ADR 0013; protótipo reexecutado sem DuckDB) e 34 (ADR 0022). Falha de script no 16 fez o fechamento sair antes do commit; corrigido no commit seguinte, sem perda.
 - 2026-11-27 — Resolvido 27 (ADR 0021). Etapa A concluída. Névoa do mapa registrada como dissolvida. ROADMAP H-5 e H-6 marcados como decididos.
 - 2026-11-27 — Etapa B. `contratos.md` (arquivos, campos obrigatórios do ledger, comandos, vocabulário, força das regras N0–N4, RF-01..RF-28, mudanças no `AGENTS.md` por entrega) e spec §16 (NF-01..NF-16). Revisão de coerência independente: 55 achados (7 bloqueantes), todos tratados. Ficou registrada em [`revisao-coerencia-etapa-b.md`](revisao-coerencia-etapa-b.md). Decisões de consolidação em `contratos.md` §6, e emendas em 16 ADRs. Catálogo C1–C15 com IDs estáveis na spec §2. Glossário restaurado.
+- 2026-11-28 — Diretiva de implementação ("chega de planejamento"). Etapa C dispensada; Etapa D numa issue única (38). Fundação escrita na sessão principal; motor, técnicas, fontes, reconstrução, detecção, ciclo/relatório, conhecimento, skills e avaliação por subagentes em paralelo, integrados e revisados aqui. Limite de uso derrubou 6 agentes no meio; retomados sem perda. A avaliação ponta a ponta achou 7 bugs em ferramentas de outros agentes, corrigidos com regressão. Suíte: 481 passed, 17 skipped; paridade DuckDB 157 passed; `doctor` OK.

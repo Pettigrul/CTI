@@ -24,7 +24,8 @@ const ctx = (answer) => ({ cwd: root, hasUI: answer !== undefined, ui: { select:
 
 const cases = [
   ["destrutiva negada", { toolName: "mcp__misp__delete_event", input: {} }, "Sim", true],
-  ["urlscan público negado", { toolName: "mcp__cti_extra__urlscan_submit", input: { url: "x", visibility: "public" } }, "Sim", true],
+  ["urlscan público confirmado", { toolName: "mcp__cti_extra__urlscan_submit", input: { url: "x", visibility: "public" } }, "Sim", false],
+  ["urlscan público recusado", { toolName: "mcp__cti_extra__urlscan_submit", input: { url: "x", visibility: "public" } }, "Não", true],
   ["urlscan privado aprovado", { toolName: "mcp__cti_extra__urlscan_submit", input: { url: "x", visibility: "private" } }, "Sim", false],
   ["urlscan privado recusado", { toolName: "mcp__cti_extra__urlscan_submit", input: { url: "x" } }, "Não", true],
   ["escrita MISP sem UI", { toolName: "mcp__misp__create_event", input: {} }, undefined, true],
