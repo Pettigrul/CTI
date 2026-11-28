@@ -99,7 +99,38 @@ guard=$(echo '{"tool_name":"mcp__cti-extra__urlscan_submit","tool_input":{"visib
 echo "$guard" | grep -q '"permissionDecision": "ask"' && ok "guard.py pede confirmação para urlscan público" || fail "guard.py não pediu confirmação para urlscan público"
 guard=$(echo 'entrada inválida' | python3 scripts/guard.py --format claude 2>/dev/null)
 echo "$guard" | grep -q '"permissionDecision": "ask"' && ok "guard.py pede confirmação quando falha" || fail "guard.py não pediu confirmação com entrada inválida"
-if out=$(python3 -m pytest -q tests 2>&1); then ok "testes do harness: $(echo "$out" | tail -1)"; else fail "testes do harness: $(echo "$out" | tail -3)"; fi
+if [ "${1:-}" = "--quick" ]; then
+  if out=$(python3 -m pytest -q tests/test_guard.py tests/test_ledger.py 2>&1); then ok "testes rápidos (guard, ledger): $(echo "$out" | tail -1)"; else fail "testes rápidos: $(echo "$out" | tail -3)"; fi
+else
+  if out=$(python3 -m pytest -q tests 2>&1); then ok "testes do harness: $(echo "$out" | tail -1)"; else fail "testes do harness: $(echo "$out" | tail -3)"; fi
+  if [ -x scripts/motor/.venv/bin/python ]; then
+    if out=$(scripts/motor/.venv/bin/python -m pytest -q tests/test_motor_*.py tests/test_tecnicas_*.py 2>&1); then ok "motor com DuckDB (paridade): $(echo "$out" | tail -1)"; else fail "motor com DuckDB: $(echo "$out" | tail -3)"; fi
+  fi
+fi
+
+echo "== Harness de TH (motor, conhecimento, skills, disponibilidade)"
+python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' && ok "Python $(python3 -c 'import platform; print(platform.python_version())') (mínimo 3.11)" || fail "Python abaixo de 3.11"
+if [ -x scripts/motor/.venv/bin/python ] && scripts/motor/.venv/bin/python -c 'import duckdb' 2>/dev/null; then
+  ok "DuckDB $(scripts/motor/.venv/bin/python -c 'import duckdb; print(duckdb.__version__)') no venv do motor"
+else
+  warn "DuckDB ausente: motor em fallback(dependencia: duckdb); rode (cd scripts/motor && uv sync)"
+fi
+for t in scripts/motorctl scripts/kbctl scripts/detctl scripts/fonte; do
+  "$t" -h >/dev/null 2>&1 && ok "$t" || fail "$t -h falhou"
+done
+if out=$(scripts/kbctl kb diff 2>&1); then ok "catálogo de conhecimento reconstrói igual (kb diff)"; else fail "kb diff: $(echo "$out" | tail -3)"; fi
+if [ -f scripts/skills_check.py ]; then
+  if out=$(python3 scripts/skills_check.py 2>&1); then ok "skills: $(echo "$out" | tail -1)"; else fail "skills: $(echo "$out" | tail -5)"; fi
+fi
+if out=$(python3 - <<'PY' 2>&1
+import sys
+sys.path.insert(0, "scripts")
+from cti import disponibilidade as D
+for r in D.RUNTIMES:
+    D.medir(r)
+print(f"{len(D.RUNTIMES)} runtimes medidos em .cti/disponibilidade/")
+PY
+); then ok "disponibilidade: $out"; else warn "disponibilidade: $(echo "$out" | tail -2)"; fi
 if command -v agy >/dev/null; then
   agy plugin validate .agents/plugins/cti 2>&1 | grep -q 'Validation passed' && ok "agy plugin validate" || fail "agy plugin validate .agents/plugins/cti"
 fi
