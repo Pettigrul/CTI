@@ -1,0 +1,103 @@
+# Perfis do adaptador `mock` (scripts/cti/fonte/mock.py; RF-10, ROADMAP H-12; ADR 0003).
+# O mock gera telemetria sintética e determinística (semente) em UDM (mapa secops-udm) e simula o ambiente da fonte:
+# cada perfil sobrepõe a `base` e reproduz um motivo de `insuficiente(...)` da sonda ou um estado de execução.
+# Dados: hosts <host>.corp.example, IPs de documentação (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24), domínios
+# .example. Nenhum campo de rótulo (gabarito, veredito): o mock recusa filtro sobre eles.
+#
+# Parâmetros (todos sobreponíveis por --config '{"perfil": "<nome>", "<parametro>": ...}'):
+#   inicio, horas            janela dos dados (início ISO UTC, duração em horas)
+#   hosts                    inventário (denominador da sonda); sem_fonte: hosts do inventário sem nenhum evento
+#   intervalo_min            [mín, máx] minutos entre eventos de um host
+#   max_linhas               teto de linhas da superfície `busca` (truncamento por teto)
+#   latencia_horas           as últimas N horas da janela ainda não foram ingeridas
+#   retido_desde_horas       só há dado a partir de início + N horas (o resto saiu da retenção)
+#   buracos                  [{host, de_h, ate_h}]: intervalo sem eventos do host (horas desde o início)
+#   nao_registra             campos normalizados que a fonte não registra (somem do dado e do schema)
+#   nulos                    [{host, campo, fracao}]: fração dos eventos do host sem o campo (população parcial)
+#   adulterar                [{host, h}]: limpeza de log (SYSTEM_AUDIT_LOG_WIPE) no host, h horas após o início
+#   sem_permissao            "*" (principal sem leitura) ou lista de hosts ocultos pela restrição de leitura
+#   falha                    cota | timeout | auth-recusada | erro: a chamada falha com esse estado
+#   credencial               ausente: o mock se comporta como fonte sem credencial no ambiente
+#   catalogo                 sem-permissao: o principal não lista o catálogo (descrever)
+# `espera` documenta o que o perfil produz; os testes (tests/test_fonte_mock.py) conferem cada um. A sonda de
+# referência: entidade host, janela dos dados, requisito processo/process_start com processo.linha_comando e
+# processo.hash, controle declarado. Um host afetado em dez fica no limiar de população (0,9): sai só o motivo dele;
+# quando o motivo atinge todos os hosts (sem-campo, sem-permissao), a população também sai parcial (0 de 10).
+versao: "1.0"
+base:
+  inicio: "2026-11-20T00:00:00Z"
+  horas: 24
+  semente: 7
+  dominio: corp.example
+  hosts: [wks-001, wks-002, wks-003, wks-004, wks-005, wks-006, wks-007, wks-008, wks-009, wks-010]
+  intervalo_min: [10, 40]
+  max_linhas: 1000
+  mapa: secops-udm
+  plataforma_simulada: google-secops
+perfis:
+  completo:
+    descricao: fonte saudável, população inteira, sem buraco
+    espera: {execucao: completo, sonda: verificada}
+  truncado:
+    descricao: teto de 5 linhas na superfície de busca
+    max_linhas: 5
+    espera: {execucao: parcial(truncado), sonda: verificada}
+  latencia:
+    descricao: as 6 h finais da janela ainda não foram ingeridas
+    latencia_horas: 6
+    espera: {execucao: completo, sonda: insuficiente(buraco-temporal)}
+  retencao:
+    descricao: só há dado a partir de 8 h depois do início da janela
+    retido_desde_horas: 8
+    espera: {execucao: completo, sonda: insuficiente(fora-da-retencao)}
+  buraco:
+    descricao: wks-004 fica 7 h sem enviar eventos
+    buracos:
+      - {host: wks-004, de_h: 6, ate_h: 13}
+    espera: {execucao: completo, sonda: insuficiente(buraco-temporal)}
+  sem-fonte:
+    descricao: wks-010 está no inventário e não envia a fonte
+    sem_fonte: [wks-010]
+    espera: {execucao: completo, sonda: insuficiente(sem-fonte)}
+  sem-campo:
+    descricao: a fonte não registra o hash do processo
+    nao_registra: [processo.hash]
+    espera: {execucao: completo, sonda: insuficiente(populacao-parcial|sem-campo), filtro_no_campo: nao-executado(validacao)}
+  populacao-parcial:
+    descricao: wks-005 envia metade dos eventos de processo sem linha de comando
+    nulos:
+      - {host: wks-005, campo: processo.linha_comando, fracao: 0.5}
+    espera: {execucao: completo, sonda: insuficiente(populacao-parcial)}
+  adulterada:
+    descricao: log limpo em wks-003 às 12 h
+    adulterar:
+      - {host: wks-003, h: 12}
+    espera: {execucao: completo, sonda: insuficiente(adulterada)}
+  sem-permissao:
+    descricao: o principal não tem leitura sobre a fonte (403)
+    sem_permissao: "*"
+    espera: {execucao: parcial(sem-permissao), sonda: insuficiente(populacao-parcial|sem-permissao)}
+  restricao-parcial:
+    descricao: restrição de leitura oculta wks-002 do principal
+    sem_permissao: [wks-002]
+    espera: {execucao: parcial(sem-permissao), sonda: insuficiente(sem-permissao)}
+  cota:
+    descricao: cota de consultas esgotada (429)
+    falha: cota
+    espera: {execucao: parcial(cota), sonda: lacuna}
+  timeout:
+    descricao: a consulta estoura o tempo
+    falha: timeout
+    espera: {execucao: parcial(timeout), sonda: lacuna}
+  auth-recusada:
+    descricao: a credencial existe e é recusada (401)
+    falha: auth-recusada
+    espera: {execucao: falhou(sem-credencial), sonda: lacuna}
+  sem-credencial:
+    descricao: nenhuma credencial no ambiente
+    credencial: ausente
+    espera: {execucao: nao-executado(sem-credencial), sonda: lacuna}
+  catalogo-sem-permissao:
+    descricao: papel viewer, sem permissão para listar o catálogo de tipos de log
+    catalogo: sem-permissao
+    espera: {execucao: completo, sonda: verificada, catalogo: sem-permissao}

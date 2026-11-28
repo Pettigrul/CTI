@@ -290,6 +290,18 @@ campos:
   tecnica_attack: [security_result.0.attack_details.techniques.0.id]
   status_codigo: [security_result.0.action]
   motivo_falha: [security_result.0.description, security_result.0.action_details]
+# Tipos dos caminhos UDM que a tradução da forma comum (scripts/cti/fonte/traducao.py) precisa conhecer: numérico
+# compara sem aspas e presença vira `!= 0`; enum compara sem `nocase` (valor em maiúsculas) e presença vira
+# `!= <valor não definido>`. Caminho fora daqui é texto. Origem: lista de campos UDM (2026-11-28, nao-verificado).
+traducao:
+  numericos: [principal.port, target.port, network.sent_bytes, network.received_bytes, network.http.response_code]
+  enumerados:
+    metadata.event_type: EVENTTYPE_UNSPECIFIED
+    security_result.action: UNKNOWN_ACTION
+    network.ip_protocol: UNKNOWN_IP_PROTOCOL
+    network.application_protocol: UNKNOWN_APPLICATION_PROTOCOL
+    extensions.auth.type: AUTHTYPE_UNSPECIFIED
+    extensions.auth.mechanism: MECHANISM_UNSPECIFIED
 entidades:
   - {tipo: host, papel: observador, campo: host}
   - {tipo: usuario, papel: principal, campo: usuario}

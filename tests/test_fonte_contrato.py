@@ -123,7 +123,8 @@ def test_plano_normalizado():
 
 @pytest.mark.parametrize("nome,consulta,trecho", [
     ("secops", "rule x {\n meta:\n events:\n  $e.metadata.event_type = \"X\"\n condition:\n  $e\n}", "regra YARA-L"),
-    ("secops", '{"filtro": {"classe": "processo"}}', "forma nativa"),
+    ("secops", '{"filtro": {"campos": {"processo.nome": "~^pwsh"}}}', "sem tradução exata"),
+    ("datadog", '{"filtro": {"campos": {"processo.linha_comando": "x"}}}', "não é produzido pelo mapa"),
     ("secops", 'principal.hostname = "a', "aspas"),
     ("datadog", "@usr.id:(ana OR bruno", "parênteses"),
 ])

@@ -27,6 +27,7 @@ scripts/kbctl campos udm --validar <campo>              # existe? parecidos?
 ## Árvore de decisão
 
 - **Quero eventos** (lista curta para ler) → busca UDM: filtro de predicados, sem prefixo `$e.`, com janela absoluta.
+- **Já tenho o filtro comum** (o mesmo do motor ou do mock: `classe`, `acao`, `resultado`, `entidade`, `campos`) → passe `{"filtro": …}`: o adaptador traduz pelo mapa `secops-udm` e a `consulta_efetiva` mostra o UDM gerado; avisos `tradução:` dizem onde a semântica alarga (campo repetido). O que não traduz com exatidão (regex sobre basename, classe `outro` sem ação, agregação) é erro de validação: escreva a busca nativa.
 - **Quero contar, agrupar ou ranquear** (stacking, prevalência, volume por host) → estatística: filtro + `match:` + `outcome:` (+ `order:`, `limit:`).
 - **Quero saber se a fonte existe e tem campo** → sonda: estatística por `metadata.log_type` e `metadata.event_type` (exemplos `sonda-*` em `knowledge/curado/yaral/exemplos.yaml`), pelo `fonte sonda`.
 - **Recebi uma regra YARA-L** → reescreva como busca ou estatística; para virar detecção, `engenharia-deteccao` traduz offline.

@@ -9,6 +9,7 @@ Mede, sobre eventos normalizados (`cti.evento`), se um "não encontrado" valeria
                     no manifesto ou medida pela ingestão (borda sem dado acima do limiar de buraco)
   parsing           rejeitados/lidos, quando informado
   adulteração       marcador de limpeza de log (ex.: SYSTEM_AUDIT_LOG_WIPE → `log_limpo`) ou salto de sequência
+  permissão         entidades que o principal não lê (`sem_permissao` do manifesto: lista ou "*") → `sem-permissao`
 e exige um **controle** (`positivo`, `positivo-de-classe`, `relaxado`, `declarado`) para `verificada`.
 
 Saída por subescopo: `verificada` (o único onde o zero é negativa), `nao-observavel`, `lacuna` e, à parte,
@@ -174,6 +175,10 @@ def sondar(eventos, escopo, manifesto=None, controle=None, limiares=None, agora=
     nao_reg = set(manifesto.get("nao_registra") or [])
     sem_campo = [c for c in campos_req if c in nao_reg or (registrados is not None and c not in registrados)]
 
+    # ---- entidades que o principal não lê (restrição de leitura declarada pela fonte)
+    sem_perm = manifesto.get("sem_permissao")
+    sem_perm = "*" if sem_perm == "*" else {normalizar_valor(tipo, x) or str(x) for x in (sem_perm or [])}
+
     # ---- intervalo típico declarado
     tipico_s = float(manifesto["intervalo_tipico_min"]) * 60 if manifesto.get("intervalo_tipico_min") else None
     seq = manifesto.get("campo_sequencial")
@@ -195,6 +200,9 @@ def sondar(eventos, escopo, manifesto=None, controle=None, limiares=None, agora=
     for k in esperados:
         evs = sorted(por_ent.get(k, []), key=lambda e: e["ts"])
         motivos = []
+        if sem_perm == "*" or k in sem_perm:
+            estado_ent[k] = ("lacuna", [("sem-permissao", {"metodo": "restrição de leitura declarada pela fonte"})])
+            continue
         if sem_campo:
             estado_ent[k] = ("nao-observavel", [("sem-campo", {"campos": sem_campo})])
             continue

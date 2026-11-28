@@ -27,6 +27,7 @@ scripts/kbctl campos datadog --validar attributes.<atributo>
 ## Árvore de decisão
 
 - **Quero eventos** (lista curta) → busca (`dd-logs-search`): texto nativo com janela absoluta; paginação por cursor até o teto de linhas.
+- **Já tenho o filtro comum** (o mesmo do motor ou do mock) → passe `{"filtro": …}` (com `dialeto` e `corpo` para agregar): o adaptador traduz pelo mapa `datadog-logs` e a `consulta_efetiva` mostra o `query`. O aviso `tradução:` de maiúsculas é real: o Datadog distingue caixa e a forma comum não. Regex que não vira curinga (classe `[a-z]`, `\d`, `+` sobre literal) é erro de validação: escreva a busca nativa.
 - **Quero contar, agrupar ou ranquear** → agregação (`dd-logs-aggregate`): JSON com `texto` (o filtro) e `corpo` (`compute`, `group_by` com `facet` e `limit`).
 - **Quero saber se a fonte existe e cobre a janela** → sonda por host e série (exemplos `sonda-*` em `knowledge/curado/datadog/exemplos.yaml`), pelo `fonte sonda`.
 - **A consulta precisa de DDSQL** → fora da v1 do adaptador: exporte e use `logs-fornecidos`, ou registre a lacuna.

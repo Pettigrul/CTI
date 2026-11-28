@@ -7,7 +7,8 @@ Escrito a partir da documentação pública e testado só contra servidor mock l
   agregacao POST /api/v2/logs/analytics/aggregate  Logs Aggregate: COUNT-FIRST (`count` total) e agregação nativa
                                                    (`dd-logs-aggregate`, `group_by` exige facet, ≤ 10.000 buckets)
   descoberta GET /api/v1/logs/config/indexes       índices, retenção, `daily_limit`, `is_rate_limited`
-`POST` aqui é leitura: as duas rotas de busca não alteram nada, e a allowlist recusa qualquer outra (regras,
+A forma comum (`{"filtro": …}`, com `corpo` opcional para agregar) é traduzida para a sintaxe de busca pelo mapa
+`datadog-logs` (`traducao.py`); o `query` traduzido é a `consulta_efetiva`. `POST` aqui é leitura: as duas rotas de busca não alteram nada, e a allowlist recusa qualquer outra (regras,
 monitores, dashboards, pipelines, índices, signals: N0). O Datadog não tem validador de busca para principal só de
 leitura (validar regra exige `security_monitoring_rules_write`), então a validação é só local.
 
@@ -20,7 +21,7 @@ Configuração (só pelo ambiente; nada disto entra em `cases/`):
 import json
 import os
 
-from .base import Fonte, _coleta, checar_balanceado
+from .base import Fonte, _coleta, checar_balanceado, traduzir_comum
 from .http import Cliente, classificar, mensagem_erro
 
 DOC = {
@@ -115,8 +116,16 @@ class FonteDatadog(Fonte):
 
     # ------------------------------------------------------------ validar
     def _validar(self, c, v):
-        if c.get("forma") != "nativa":
-            v["erros"].append("adaptador datadog v1 aceita só a forma nativa (busca de logs ou corpo de agregação)")
+        if c.get("forma") == "comum":
+            if isinstance(c.get("corpo"), dict) and "filter" in c["corpo"]:
+                v["erros"].append("forma comum com `corpo.filter`: o filtro vai em `filtro` (o adaptador troca "
+                                  "`corpo.filter` pelo filtro traduzido)")
+                v["consulta_efetiva"] = str(c)[:2000]
+                return
+            if not traduzir_comum(self, c, v, "datadog"):
+                return
+        elif c.get("forma") != "nativa":
+            v["erros"].append(f"forma de consulta desconhecida: {c.get('forma')!r} (nativa ou comum)")
             v["consulta_efetiva"] = str(c)[:2000]
             return
         dialeto = c.get("dialeto") or ("dd-logs-aggregate" if c.get("corpo") else "dd-logs-search")

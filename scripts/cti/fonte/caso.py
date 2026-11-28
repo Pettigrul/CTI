@@ -5,7 +5,7 @@ segredo vêm do ambiente (`AGENTS.md`, Segredos), e a validação recusa qualque
 
     fontes:
       - nome: sysmon-wks              # rótulo da fonte no caso (vira `evidencia.fonte`)
-        adaptador: arquivo            # arquivo | secops | datadog
+        adaptador: arquivo            # arquivo | mock | secops | datadog
         config: {caminho: raw/export/sysmon.jsonl, mapa: secops-udm}   # parâmetros não secretos do adaptador
         fronteira: interna            # interna | canal-cliente | externa
         principal: leitor-siem        # rótulo de papel, nunca o usuário
@@ -20,6 +20,7 @@ segredo vêm do ambiente (`AGENTS.md`, Segredos), e a validação recusa qualque
         campos: [host, processo.linha_comando]   # campos normalizados que a fonte registra
         nao_registra: [processo.hash]            # sem-campo (R-V4) só quando declarado aqui ou no cartão
         campo_sequencial: nativo.winlog.record_id   # opcional: salto de RecordID = adulterada (P-17.5)
+        sem_permissao: [wks-099]      # opcional: entidades que o principal não lê ("*" = todas) → sem-permissao
 """
 import csv
 import json
@@ -28,10 +29,10 @@ from pathlib import Path
 
 from .. import knowledge_dir, miniyaml
 
-ADAPTADORES = ("arquivo", "secops", "datadog")
+ADAPTADORES = ("arquivo", "mock", "secops", "datadog")
 CHAVES = {"nome", "adaptador", "config", "fronteira", "principal", "retencao_dias", "latencia_horas",
           "intervalo_tipico_min", "populacao_esperada", "campos", "nao_registra", "campo_sequencial",
-          "marcadores_adulteracao", "parsing", "descricao", "mapa"}
+          "marcadores_adulteracao", "parsing", "descricao", "mapa", "sem_permissao"}
 FRONTEIRAS = ("interna", "canal-cliente", "externa")
 DENOMINADORES = ("inventario", "declarado", "proxy-baseline")
 SEGREDO_RX = re.compile(r"(token|secret|segredo|senha|password|passwd|api[_-]?key|app[_-]?key|application[_-]?key|"
@@ -95,6 +96,8 @@ def validar(dados):
         for k in ("campos", "nao_registra"):
             if f.get(k) is not None and not isinstance(f[k], list):
                 erros.append(f"{onde}.{k}: deve ser lista")
+        if f.get("sem_permissao") is not None and f["sem_permissao"] != "*" and not isinstance(f["sem_permissao"], list):
+            erros.append(f"{onde}.sem_permissao: deve ser lista de entidades ou \"*\"")
         pop = f.get("populacao_esperada")
         if pop is not None:
             if not isinstance(pop, dict) or not pop.get("entidade"):

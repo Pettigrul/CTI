@@ -8,9 +8,14 @@
   fonte sonda     --caso C --passo P --fonte F --escopo JSON [--controle relaxado|JSON] [--avalia P-…]
   fonte fontes    --caso C                                        lista e valida cases/<id>/fontes.yaml
 
-<fonte> é um adaptador (arquivo, secops, datadog) ou o `nome` de uma fonte em cases/<id>/fontes.yaml.
-Q é texto nativo (UDM Search, busca de logs do Datadog) ou JSON ({"filtro": …} para arquivo; {"dialeto":
-"dd-logs-aggregate", "corpo": …}). Credencial só pelo ambiente (SECOPS_*, DD_*); nunca por argumento.
+<fonte> é um adaptador (arquivo, mock, secops, datadog) ou o `nome` de uma fonte em cases/<id>/fontes.yaml.
+  mock     SIEM simulado com perfis de ambiente: --perfil completo|truncado|latencia|retencao|buraco|sem-fonte|
+           sem-campo|populacao-parcial|adulterada|sem-permissao|restricao-parcial|cota|timeout|auth-recusada|
+           sem-credencial|catalogo-sem-permissao (knowledge/curado/fonte/mock-perfis.yaml; `descrever mock` lista)
+Q é texto nativo (UDM Search, busca de logs do Datadog), JSON {"dialeto": "dd-logs-aggregate", "texto", "corpo"}, ou
+a forma comum {"filtro": {classe, acao, fonte, resultado, ts_de, ts_ate, entidade, campos}} em qualquer adaptador:
+arquivo e mock a avaliam localmente; secops e datadog a traduzem pelo mapa (a tradução sai em consulta_efetiva, e o
+que não traduz com exatidão é erro de validação). Credencial só pelo ambiente (SECOPS_*, DD_*); nunca por argumento.
 Códigos de saída: 0 ok, 1 consulta inválida ou erro de uso, 3 recusa N0 (endpoint fora da allowlist).
 """
 import argparse
@@ -25,8 +30,9 @@ import cti  # noqa: E402
 from cti import fonte as F  # noqa: E402
 from cti import sonda as S  # noqa: E402
 from cti.fonte import caso as FC  # noqa: E402
-from cti.fonte.base import carregar_mapa, normalizar_janela, seguro, tetos  # noqa: E402
-from cti.ledger import Recusado, registrar_evidencia  # noqa: E402
+from cti.fonte.base import TIPAGEM, carregar_mapa, normalizar_janela, seguro, tetos  # noqa: E402
+from cti.fonte.mock import FalhaLeitura  # noqa: E402
+from cti.ledger import Ledger, Recusado, registrar_evidencia  # noqa: E402
 
 
 def sair(obj, codigo=0):
@@ -60,7 +66,7 @@ def adaptador(nome, args, cdir):
     seg = FC._segredos(cfg)
     if seg:
         sair({"erro": f"credencial não vai por argumento ({', '.join(seg)}): use o ambiente"}, 1)
-    for k in ("caminho", "mapa"):
+    for k in ("caminho", "mapa", "perfil"):
         if getattr(args, k, None):
             cfg[k] = getattr(args, k)
     if getattr(args, "gcloud", False):
@@ -136,9 +142,17 @@ def _eventos(a, cdir, f, entrada, escopo, janela):
         filtro.update({"ts_de": janela["de"], "ts_ate": janela["ate"]})
         return list(store.eventos(cdir, filtro)), _evidencias_motor(cdir), "motor"
     if not hasattr(f, "eventos"):
-        sair({"erro": f"sonda pela fonte só no adaptador arquivo (v1); {f.nome}: exporte os eventos e ingira no "
-                      "motor, ou use uma fonte arquivo"}, 1)
-    evs = f.eventos(janela, None)
+        sair({"erro": f"sonda pela fonte só nos adaptadores arquivo e mock (v1); {f.nome}: exporte os eventos e "
+                      "ingira no motor, ou use uma fonte arquivo"}, 1)
+    try:
+        evs = f.eventos(janela, None)
+    except FalhaLeitura as e:
+        execucao, _, motivo = TIPAGEM.get(e.estado, TIPAGEM["erro"])
+        led = Ledger(cdir)
+        g = f._lacuna(led, led.por_id()[a.passo].get("linha"), a.passo, {"janela": janela}, {"superficie": None},
+                      motivo or execucao, e.detalhe, e.estado)
+        sair({"erro": f"leitura da fonte para a sonda falhou ({execucao}): {e.detalhe}", "execucao": execucao,
+              "lacuna": g}, 1)
     bruto, ext = f._bruto({}, {})
     e = registrar_evidencia(cdir, fonte=f.rotulo, consulta=json.dumps({"operacao": "sonda", "janela": janela}),
                             conteudo=bruto, ext=ext, classe="telemetria", resumo=f"{f.rotulo} lido para sonda",
@@ -163,7 +177,8 @@ def cmd_sonda(a):
         controle = json.loads(a.controle) if a.controle.strip()[:1] in "[{" else a.controle
     limiares = json.loads(a.limiares) if a.limiares else None
     evs, evid, origem = _eventos(a, cdir, f, entrada, escopo, janela)
-    r = S.sondar(evs, escopo, entrada or {}, controle, limiares, agora=a.agora)
+    manifesto = {**(f.manifesto_sonda() if hasattr(f, "manifesto_sonda") else {}), **(entrada or {})}
+    r = S.sondar(evs, escopo, manifesto, controle, limiares, agora=a.agora)
     g = S.registrar(cdir, a.passo, r, avalia=a.avalia, evidencias=evid,
                     parametros={"escopo": escopo, "controle": controle, "limiares": limiares, "origem": origem})
     sub = r["subescopos"]
@@ -197,6 +212,7 @@ def main():
         sp.add_argument("--caminho", help="arquivo ou diretório (adaptador arquivo)")
         sp.add_argument("--mapa", help="mapa de dados (knowledge/curado/mapas/<mapa>.yaml)")
         sp.add_argument("--gcloud", action="store_true", help="secops: token via `gcloud auth print-access-token`")
+        sp.add_argument("--perfil", help="mock: perfil de ambiente (knowledge/curado/fonte/mock-perfis.yaml)")
 
     s = sub.add_parser("descrever")
     comuns(s)
@@ -224,7 +240,7 @@ def main():
             s.set_defaults(fn=lambda a: cmd_executar(a, amostrar=True))
     s = sub.add_parser("sonda")
     comuns(s, fonte_pos=False)
-    s.add_argument("--fonte", required=True, help="nome da fonte em fontes.yaml (ou adaptador arquivo)")
+    s.add_argument("--fonte", required=True, help="nome da fonte em fontes.yaml (ou adaptador arquivo ou mock)")
     s.add_argument("--passo", required=True, help="passo da sonda")
     s.add_argument("--avalia", help="passo cuja cobertura a sonda avalia (padrão: o próprio --passo)")
     s.add_argument("--escopo", required=True, help='JSON {entidade, janela, requisito{filtro, campos}, ...}')

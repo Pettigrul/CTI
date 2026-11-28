@@ -10,6 +10,8 @@ Escrito a partir da documentação pública e testado só contra servidor mock l
                GET  /{v}/{instance}                   `entitlement.dataRetentionDuration` (só v1alpha)
                GET  /{v}/{instance}:findUdmFieldValues  lookup de valores (só leitura)
 Regras YARA-L (`rule … { meta: events: condition: }`) são recusadas: o harness não cria, testa nem publica regra.
+A forma comum (`{"filtro": …}`) é traduzida para UDM Search pelo mapa `secops-udm` (`traducao.py`); o texto traduzido
+é a `consulta_efetiva`, e o que não tem tradução exata é erro de validação.
 
 Configuração (só pelo ambiente; nada disto entra em `cases/`):
   SECOPS_ACCESS_TOKEN   token OAuth de acesso (ou `gcloud=True`, que roda `gcloud auth print-access-token`)
@@ -23,7 +25,7 @@ import os
 import re
 import subprocess
 
-from .base import Fonte, _coleta, checar_balanceado, dias
+from .base import Fonte, _coleta, checar_balanceado, dias, traduzir_comum
 from .http import Cliente, classificar, mensagem_erro
 
 DOC = {
@@ -176,11 +178,12 @@ class FonteSecOps(Fonte):
 
     # ------------------------------------------------------------ validar
     def _validar(self, c, v):
+        if c.get("forma") == "comum" and not traduzir_comum(self, c, v, "secops"):
+            return
         texto = (c.get("texto") or "").strip()
         v["consulta_efetiva"] = texto[:4000]
-        if c.get("forma") != "nativa":
-            v["erros"].append("adaptador secops v1 aceita só a forma nativa (texto UDM Search ou stats YARA-L 2.0 "
-                              "de busca)")
+        if c.get("forma") not in ("nativa", "comum"):
+            v["erros"].append(f"forma de consulta desconhecida: {c.get('forma')!r} (nativa ou comum)")
             return
         if not texto:
             v["erros"].append("consulta vazia")

@@ -102,6 +102,29 @@ def carregar_mapa(nome, caso_dir=None):
     raise FileNotFoundError(f"mapa de dados inexistente: {nome}")
 
 
+def traduzir_comum(fonte, c, v, plataforma):
+    """Forma comum -> texto nativo em `c["texto"]` (janela estreitada por ts_de/ts_ate). Grava `v["traducao"]` e as
+    ressalvas em `v["avisos"]`; o que não traduz vira erro de validação. Devolve False se não traduziu."""
+    from .traducao import NaoTraduzivel, traduzir
+    try:
+        mapa = fonte._mapa()
+        if not mapa:
+            raise NaoTraduzivel(f"{fonte.nome} sem mapa de dados: a forma comum precisa do mapa para traduzir")
+        t = traduzir(c, mapa, plataforma)
+    except (NaoTraduzivel, FileNotFoundError, ConsultaInvalida) as e:
+        v["erros"].append(f"forma comum sem tradução exata para {plataforma}: {e}")
+        v["consulta_efetiva"] = json.dumps({"filtro": c.get("filtro")}, ensure_ascii=False, sort_keys=True,
+                                           default=str)[:2000]
+        return False
+    c["texto"] = t["texto"]
+    if t["janela"]:
+        c["janela"] = t["janela"]
+    v["traducao"] = {"de": "comum", "para": plataforma, "mapa": t["mapa"], "filtro": t["filtro"],
+                     "consulta": t["texto"], "ressalvas": t["ressalvas"], "notas": t["notas"]}
+    v["avisos"].extend(f"tradução: {r}" for r in t["ressalvas"])
+    return True
+
+
 def _coleta(**kw):
     c = {"estado": "ok", "n": None, "exato": True, "registros": [], "linhas": None, "truncado": False, "detalhe": "",
          "avisos": [], "cota": None}
@@ -266,6 +289,7 @@ class Fonte:
         try:
             c = normalizar_consulta(consulta, janela, max_linhas)
             v = self.validar(c)
+            c = v.get("consulta") or c  # o plano validado (janela completada, forma comum traduzida)
         except ConsultaInvalida as e:
             c, v = {}, {"ok": False, "erros": [str(e)], "avisos": [], "superficie": None,
                         "consulta_efetiva": str(consulta)[:2000]}
@@ -317,7 +341,8 @@ class Fonte:
         chamadas = len(self.cliente.trocas) if self.cliente else 1
         envelope = {"passo": passo, "superficie": v.get("superficie"), "plataforma": self.plataforma,
                     "adaptador": self.nome, "adaptador_versao": self.versao, "operacao": operacao,
-                    "parametros": {"dialeto": v.get("dialeto"), "max_linhas": teto, "contar": bool(cont)},
+                    "parametros": {"dialeto": v.get("dialeto"), "max_linhas": teto, "contar": bool(cont),
+                                   **({"forma_comum": v["traducao"]} if v.get("traducao") else {})},
                     "janela": c.get("janela"), "principal": self.principal, "fronteira": self.fronteira,
                     "n_registros": n_dev, "n_linhas": n_dev, "linhas_totais": n_total, "truncado": truncado,
                     "execucao": execucao, "cota": cota, "chamadas": chamadas,
