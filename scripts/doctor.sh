@@ -2,9 +2,17 @@
 # Verificação do harness. Rode no início da sessão e antes de declarar qualquer mudança pronta.
 #   bash scripts/doctor.sh          tudo
 #   bash scripts/doctor.sh --quick  sem a suíte de testes
+#   bash scripts/doctor.sh --smoke <runtime> [--plano]
+#        teste de fumaça das capacidades de runtime (ADR 0022). Abre o runtime em headless com a conta de LLM
+#        do operador e servidores MCP falsos (scripts/smoke/stub_mcp.py); --plano só mostra os comandos.
 # Sai com 1 se algum FAIL. WARN não bloqueia.
 set -uo pipefail
 cd "$(dirname "$0")/.."
+if [ "${1:-}" = "--smoke" ]; then
+  [ -n "${2:-}" ] || { echo "uso: doctor.sh --smoke <claude|codex|pi|agy> [--plano]"; exit 2; }
+  echo "== Smoke de runtime: $2 (usa a sessão de LLM do runtime; servidores MCP trocados por stub)"
+  PYTHONPATH=scripts exec python3 -m cti.smoke "$2" ${3:+"$3"}
+fi
 fails=0
 ok()   { printf '  \033[32mPASS\033[0m %s\n' "$*"; }
 warn() { printf '  \033[33mWARN\033[0m %s\n' "$*"; }

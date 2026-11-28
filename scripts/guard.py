@@ -121,8 +121,26 @@ def fail_ask(fmt, err):
     return claude_ask(reason)
 
 
+def rastrear(fmt, server, tool, decision):
+    """Rastro opcional para o `doctor --smoke` (CTI_GUARD_TRACE=<arquivo>): prova que o runtime chamou o hook."""
+    import os
+    destino = os.environ.get("CTI_GUARD_TRACE")
+    if destino:
+        try:
+            with open(destino, "a", encoding="utf-8") as fh:
+                fh.write(json.dumps({"formato": fmt, "servidor": server, "tool": tool, "decisao": decision}) + "\n")
+        except OSError:
+            pass
+
+
 def main():
     fmt = fmt_arg()
+    import os
+    if os.environ.get("CTI_GUARD_AUSENTE"):
+        # `doctor --smoke`, sonda deny-nativo: o guard se comporta como ausente para provar o deny da config.
+        if fmt in ("pi", "agy"):
+            print(json.dumps({"decision": "pass" if fmt == "pi" else "ask", "reason": "guard ausente (smoke)"}))
+        return 0
     try:
         load_policy()
         return run(fmt)
@@ -135,17 +153,20 @@ def run(fmt):
         event = json.loads(sys.argv[-1])
         server, tool = split_mcp_name(event.get("tool", ""))
         decision, reason = decide(server, tool, event.get("input") or {})
+        rastrear(fmt, server, tool, decision)
         print(json.dumps({"decision": decision, "reason": reason}))
         return 0
     event = json.load(sys.stdin)
     if fmt == "agy":
         server, tool, args = agy_identify(event)
         decision, reason = decide(server, tool, args)
+        rastrear(fmt, server, tool, decision)
         mapped = {"deny": "deny", "ask": "force_ask", "pass": "ask"}[decision]
         print(json.dumps({"decision": mapped, "reason": reason or "tool MCP: confirme"}))
         return 0
     server, tool = split_mcp_name(event.get("tool_name", ""))
     decision, reason = decide(server, tool, event.get("tool_input") or {})
+    rastrear(fmt, server, tool, decision)
     if decision == "deny":
         print(reason, file=sys.stderr)
         return 2
