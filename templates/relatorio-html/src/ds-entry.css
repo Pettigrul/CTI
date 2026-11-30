@@ -1,0 +1,26 @@
+/* Entrada do build do relatório HTML: tokens do BV DS (claro, escuro, densidades) e fontes OFL embutidas.
+ * GERA templates/relatorio-html/ds.css com scripts/build-relatorio-html.sh. Não edite o ds.css. */
+@import "../../../design-system/dist/tokens/css/tokens.css";
+
+@font-face {
+  font-family: "BV Leve Textos Fallback";
+  src: url("../../../design-system/fonts/ofl/inter/Inter-BV-435.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+  size-adjust: 101.42%; ascent-override: 87.76%; descent-override: 21.69%; line-gap-override: 8.87%;
+}
+@font-face {
+  font-family: "BV Leve Textos Fallback";
+  src: url("../../../design-system/fonts/ofl/inter/Inter-BV-620.woff2") format("woff2");
+  font-weight: 500 800; font-style: normal; font-display: swap;
+  size-adjust: 102.47%; ascent-override: 86.86%; descent-override: 21.47%; line-gap-override: 8.78%;
+}
+@font-face {
+  font-family: "BV Leve Titulos Fallback";
+  src: url("../../../design-system/fonts/ofl/poppins/Poppins-Medium.woff2") format("woff2");
+  font-weight: 400 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono Ajustada";
+  src: url("../../../design-system/fonts/ofl/jetbrains-mono/JetBrainsMono-Variable.woff2") format("woff2");
+  font-weight: 100 800; font-style: normal; font-display: swap;
+}

@@ -33,15 +33,27 @@ ORDEM = ["cabecalho", "resumo", "linhas", "achados", "iocs", "varredura", "expos
          "descartes", *POR_DADO, "attack", "cobertura-fase", "narrativa", "deteccoes", "consultas", "cobertura",
          "conclusao", "acoes", "overrides"]
 ESCREVER = {
-    "resumo": ("## Resumo executivo", "_2–4 frases: veredito, severidade e confiança, cada afirmação com rótulo "
-               "(Confirmado/Provável/Não verificado) e ID citado (A-xxxx, E-xxxx)._"),
-    "achados": ("### Achados — {linha}", "_Achados da linha {linha}: um por item, com rótulo e ID citado._"),
-    "conclusao": ("## Conclusão", "_Resposta à pergunta do caso, com rótulo e IDs. Negativa só com cobertura "
-                  "verificada; senão, escreva “ausência de evidência”._"),
-    "acoes": ("## Ações recomendadas", "_Bloqueio, takedown, reset, escalar ao SOC/CSIRT, exportar indicadores validados._"),
-    "narrativa": ("## Narrativa", "_Uma frase por fato, cada uma citando nó, aresta ou E-id; verbo causal só sobre "
-                  "relacao-comprovada; pista e lacuna rotuladas._"),
+    "resumo": ("## Resumo executivo", "_Resumo executivo em 2 a 4 parágrafos corridos (cerca de 150 a 300 palavras), "
+               "para quem decide sem ler o resto: a pergunta do caso e por que ela importa para o banco; o veredito, "
+               "a severidade e o impacto; a confiança geral e o que a sustenta, com rótulo (Confirmado/Provável/Não "
+               "verificado) e IDs citados (A-xxxx, E-xxxx); a lacuna que mais pesa e a ação mais urgente._"),
+    "achados": ("### Achados — {linha}", "_Achados da linha {linha} em prosa, um parágrafo por achado (3 a 6 frases "
+                "cada): o que foi observado, em qual fonte e consulta (E-xxxx), como isso foi interpretado e por quê, "
+                "qual alternativa benigna foi considerada e descartada, e o rótulo de confiança da afirmação (A-xxxx)._"),
+    "conclusao": ("## Conclusão", "_Conclusão em 2 a 3 parágrafos (cerca de 120 a 250 palavras): responda à "
+                  "pergunta do caso de forma direta, encadeie o raciocínio que leva do dado à conclusão citando os "
+                  "IDs, diga o que muda para o banco e o que continua em aberto. Negativa só com cobertura verificada; "
+                  "senão, escreva “ausência de evidência” e nomeie a lacuna (G-xxxx)._"),
+    "acoes": ("## Ações recomendadas", "_Ações numeradas por prioridade. Para cada uma: o que fazer, quem executa "
+              "(SOC, CSIRT, Fraude, Jurídico, TI), em que prazo, qual afirmação a justifica (A-xxxx) e como saber "
+              "que funcionou. Inclua bloqueio, takedown, reset, hunt de continuidade e indicadores a exportar._"),
+    "narrativa": ("## Narrativa", "_Narrativa do incidente em ordem cronológica, em parágrafos: uma frase por fato, "
+                  "cada uma citando nó, aresta ou E-id; verbo causal só sobre relacao-comprovada; pista e lacuna "
+                  "rotuladas. Feche com o que a narrativa ainda não explica._"),
 }
+# Mínimo de palavras e se o bloco precisa citar IDs. Abaixo disso, `cases.py relatorio` avisa (não bloqueia).
+ESCRITA_MINIMA = {"resumo": (120, True), "conclusao": (100, True), "achados": (60, True), "acoes": (40, True),
+                  "narrativa": (80, True)}
 TITULOS = {"linhas": "Linhas de investigação", "iocs": "IOCs analisados", "varredura": "Varredura de indicadores",
            "exposicao": "Exposição", "hipoteses": "Hipóteses", "ach": "ACH — hipóteses concorrentes",
            "negativa": "Hunt negativo", "reconstrucao": "Reconstrução", "attack-path": "Caminho de ataque",
@@ -766,6 +778,27 @@ def compor_texto(c, existente=None, sobrescrever=False):
     return texto, avisos
 
 
+def avisos_escrita(texto):
+    """Blocos `escrever:` já escritos mas curtos ou sem ID citado. Só aviso: o especialista decide."""
+    out = []
+    for nome, corpo_b in blocos_escritos(texto).items():
+        if vazio(corpo_b):
+            continue
+        base = "achados" if nome.startswith("achados-") else nome
+        if base not in ESCRITA_MINIMA:
+            continue
+        minimo, ids = ESCRITA_MINIMA[base]
+        limpo = re.sub(r"<!--.*?-->", " ", corpo_b, flags=re.S)
+        palavras = len(re.findall(r"[\wÀ-ÿ]+", limpo))
+        if palavras < minimo:
+            out.append(f"escrita: bloco escrever:{nome} tem {palavras} palavras (recomendado ≥ {minimo}); um "
+                       "relatório curto perde o raciocínio. Guia: ciclo-investigativo/references/escrita-relatorio.md")
+        if ids and not re.search(r"\b[LHPXEAGTDCR]-\d{4}\b", limpo):
+            out.append(f"escrita: bloco escrever:{nome} não cita nenhum ID do ledger (A-, E-, G-...); cada afirmação "
+                       "do texto deve apontar para o registro que a sustenta")
+    return out
+
+
 def blocos_escritos(texto):
     return {s["nome"]: corpo(s) for s in segmentos(texto or "") if s["tipo"] == "escrever"}
 
@@ -836,7 +869,7 @@ def exportar(c, formato):
     raise ValueError(f"exportação {formato!r} não implementada nesta entrega (há: evidencias, navigator, misp)")
 
 
-def compor(caso_dir, publico=None, entidade=None, exportar_fmt=None, sobrescrever=False):
+def compor(caso_dir, publico=None, entidade=None, exportar_fmt=None, sobrescrever=False, html=True):
     """Compõe os entregáveis. Devolve (escritos, avisos)."""
     caso_dir = Path(caso_dir)
     c = Ctx(caso_dir, publico=bool(publico), entidade=entidade)
@@ -858,7 +891,9 @@ def compor(caso_dir, publico=None, entidade=None, exportar_fmt=None, sobrescreve
         base_esc = blocos_escritos(existente)
         texto = "\n\n".join(_render_item(c, it, base_esc.get(it["nome"])) for it in plano(c)) + "\n"
         destino.write_text(texto, encoding="utf-8")
-        return [nome], avisos
+        escritos.append(nome)
+        _html(c, texto, destino.with_suffix(".html"), escritos, avisos, html)
+        return escritos, avisos
     texto, av = compor_texto(c, existente, sobrescrever)
     avisos += av
     if texto is not None:
@@ -866,4 +901,22 @@ def compor(caso_dir, publico=None, entidade=None, exportar_fmt=None, sobrescreve
         escritos.append("relatorio.md")
     (caso_dir / "relatorio-gestao.md").write_text(gestao(c, texto or existente or ""), encoding="utf-8")
     escritos.append("relatorio-gestao.md")
+    _html(c, texto or existente or "", tecnico.with_suffix(".html"), escritos, avisos, html)
+    avisos += avisos_escrita(texto or existente or "")
     return escritos, avisos
+
+
+def _html(c, texto, destino, escritos, avisos, ativo=True):
+    """Versão HTML ao lado do markdown. Falha vira aviso: o markdown continua sendo o entregável oficial."""
+    if not ativo:
+        return
+    try:
+        from . import relatorio_html
+        relatorio_html.de_caso(c, texto, destino)
+        escritos.append(destino.name)
+        faltam = [n for n in ("ds.css", "marca.json") if not (relatorio_html.ASSETS / n).exists()]
+        if faltam:
+            avisos.append(f"relatório HTML sem o design system ({', '.join(faltam)} ausente em templates/relatorio-html/, "
+                          "fora do git): rode scripts/build-relatorio-html.sh com o design-system/ local")
+    except Exception as e:  # noqa: BLE001 - o HTML nunca derruba o relatório
+        avisos.append(f"relatório HTML não gerado ({type(e).__name__}: {e}); o markdown está completo")

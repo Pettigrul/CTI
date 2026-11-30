@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ciclo de vida dos casos em cases/<id>/ (somente stdlib).
 
-  new <slug>                 cria cases/AAAA-MM-DD-<slug>/ a partir de templates/case/, com ledger
+  new <slug> [--projeto p]   cria cases/AAAA-MM-DD-<slug>/ (ou projetos/<p>/casos/...) a partir de templates/case/
   status                     casos não encerrados com o próximo passo (rotina de início)
   check [id...]              estrutura, ledger e regras epistêmicas; sai com 1 se houver erro
   index                      regenera cases/INDEX.md (e o índice entre casos)
@@ -16,6 +16,7 @@ scripts/cti/comandos/.
 import argparse
 import csv
 import json
+import os
 import datetime as dt
 import re
 import sys
@@ -83,8 +84,8 @@ def is_placeholder(text):
 
 def case_dirs(ids=None):
     if ids:
-        return [CASES / i for i in ids]
-    return sorted(p for p in CASES.iterdir() if p.is_dir() and not p.name.startswith(".")) if CASES.exists() else []
+        return [cti.caso_path(i) for i in ids]
+    return cti.todos_casos()
 
 
 def cmd_new(args):
@@ -93,9 +94,16 @@ def cmd_new(args):
     if args.tipo not in TIPOS or args.tlp not in TLPS:
         sys.exit(f"tipo ∈ {sorted(TIPOS)}; tlp ∈ {sorted(TLPS)}")
     case_id = f"{args.date or today()}-{args.slug}"
-    dest = CASES / case_id
-    if dest.exists():
-        sys.exit(f"{dest} já existe; não sobrescrevo.")
+    base_dir = CASES
+    if args.projeto:
+        proj = cti.projetos_dir() / args.projeto
+        if not (proj / "projeto.md").exists():
+            sys.exit(f"projeto não encontrado: {args.projeto}. Crie com: python3 scripts/cases.py projeto novo "
+                     f"{args.projeto} --titulo \"...\" --base \"...\"")
+        base_dir = proj / "casos"
+    dest = base_dir / case_id
+    if dest.exists() or cti.caso_path(case_id).exists():
+        sys.exit(f"{case_id} já existe; não sobrescrevo.")
     dest.mkdir(parents=True)
     dest.chmod(0o700)
     values = {"{{ID}}": case_id, "{{TITULO}}": args.titulo or args.slug, "{{TIPO}}": args.tipo,
@@ -104,6 +112,8 @@ def cmd_new(args):
         text = tpl.read_text(encoding="utf-8")
         for key, value in values.items():
             text = text.replace(key, value)
+        if tpl.name == "case.md" and args.projeto:
+            text = text.replace("\nbase_autorizacao:", f"\nprojeto: {args.projeto}\nbase_autorizacao:", 1)
         (dest / tpl.name).write_text(text, encoding="utf-8")
     led = Ledger(dest)
     led.path.touch()
@@ -122,7 +132,8 @@ def cmd_status(_args):
         meta, body = read_case(path)
         if meta.get("status") in OPEN:
             nxt = section(body, "Próximo passo").splitlines()
-            rows.append(f"- {path.name} [{meta.get('status')}] → {nxt[0] if nxt else '(sem próximo passo)'}")
+            proj = f" (projeto {meta['projeto']})" if meta.get("projeto") else ""
+            rows.append(f"- {path.name}{proj} [{meta.get('status')}] → {nxt[0] if nxt else '(sem próximo passo)'}")
     for mod in plugins.modulos():
         if hasattr(mod, "status_linhas"):
             rows += mod.status_linhas()
@@ -210,6 +221,15 @@ def cmd_check(args):
         e, w = check_case(path, secrets)
         errors += e
         warnings += w
+    if not args.ids:  # arquivos do próprio projeto (fora de casos/): mesma varredura de credencial
+        for proj in sorted(p for p in cti.projetos_dir().glob("*") if (p / "projeto.md").exists()):
+            for f in [proj / "projeto.md", proj / "memoria.md", proj / "fatos.jsonl", *proj.glob("relatorios/*")]:
+                if f.is_file() and f.suffix in TEXT_SUFFIXES:
+                    text = f.read_text(encoding="utf-8", errors="ignore")
+                    leaked = [k for k, v in secrets if v in text]
+                    if leaked or SECRET_RX.search(text):
+                        errors.append(f"projeto {proj.name}: credencial em {f.name}: "
+                                      f"{', '.join(leaked) or 'prefixo conhecido'}")
     for w in warnings:
         print(f"WARN {w}")
     for e in errors:
@@ -224,7 +244,8 @@ def cmd_index(_args):
     for path in case_dirs():
         if (path / "case.md").exists():
             m, _ = read_case(path)
-            lines.append(f"| [{path.name}]({path.name}/case.md) | {m.get('tipo', '')} | {m.get('status', '')} | "
+            rel = Path(os.path.relpath(path / "case.md", CASES)).as_posix()
+            lines.append(f"| [{path.name}]({rel}) | {m.get('tipo', '')} | {m.get('status', '')} | "
                          f"{m.get('tlp', '').upper()} | {m.get('atualizado', '')} | {m.get('titulo', '')} |")
     (CASES / "INDEX.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("cases/INDEX.md atualizado")
@@ -332,6 +353,7 @@ def main():
     p.add_argument("--base", default="a definir", help="base de autorização (ticket, alerta, ativo próprio)")
     p.add_argument("--date", help="AAAA-MM-DD (padrão: hoje)")
     p.add_argument("--de-abstract", dest="de_abstract", help="AB-xxxx do backlog que origina o caso (ADR 0020)")
+    p.add_argument("--projeto", help="slug do projeto: o caso nasce em projetos/<projeto>/casos/ (cases.py projeto novo)")
     p.set_defaults(func=cmd_new)
     p = sub.add_parser("status")
     p.add_argument("--format", choices=["text", "agy"], default="text")

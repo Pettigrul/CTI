@@ -52,6 +52,7 @@ scripts/kbctl capacidade <Cn>                          # pergunta, desfecho, suf
    Concluído quando toda objeção tiver resposta gravada; na atribuição, quando a rodada for de contexto isolado ou sequencial limpo.
 6. **Encerre.** Grave a `transicao` da linha para `encerrada(desfecho)` com escopo, janela, fontes com cobertura e `revisar_quando`; ou `suspensa(motivo)`. Gere o relatório e escreva só os blocos `escrever:`:
    `python3 scripts/cases.py relatorio <caso>`, depois `python3 scripts/cases.py check <caso>` e `python3 scripts/cases.py index`.
+   Escreva os blocos em prosa completa, com o raciocínio e os IDs, seguindo `references/escrita-relatorio.md`; o comando grava também `relatorio.html` (visual, interativo, uso interno).
    Concluído quando o `check` sair sem erro, cada frase do relatório citar um ID do ledger, `kb:` ou URL, e o `case.md` disser a outra sessão o que fazer.
 
 ## Interpretação

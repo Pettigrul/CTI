@@ -17,7 +17,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from .. import caso_path, casos_dir, forma_estado, knowledge_dir, miniyaml
+from .. import caso_path, casos_dir, forma_estado, knowledge_dir, miniyaml, todos_casos
 from ..evento import normalizar_valor
 from ..ledger import Ledger, Recusado
 
@@ -305,7 +305,7 @@ def ler_indice():
     p = indice_path()
     if not p.exists():
         return None
-    return [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
+    return [json.loads(x) for x in p.read_text(encoding="utf-8").split("\n") if x.strip()]  # não splitlines: U+2028 é válido dentro do JSON
 
 
 # ---------- relacionados ----------
@@ -316,8 +316,7 @@ def relacionados(caso_dir, entidade=None, incluir_restritos=False, hoje=None):
     indice = ler_indice()
     aviso_indice = None
     if indice is None:
-        dirs = sorted(p for p in casos_dir().iterdir() if p.is_dir() and not p.name.startswith("."))
-        indice = construir(dirs)
+        indice = construir(todos_casos())
         aviso_indice = "índice ausente: calculado agora (rode `cases.py index` para gravar)"
     proprio_caso = [e for e in indice if e["caso"] == caso_dir.name] or entradas_caso(caso_dir)
     if entidade:
@@ -441,7 +440,7 @@ def promover(alvo, destino, verificacao="nao-verificado", autor=None, override=N
     m = CITACAO_RX.match(alvo)
     if not m:
         raise SystemExit("use <caso>/<id>, ex.: 2026-01-01-teste/A-0001")
-    caso = casos_dir() / m.group(1)
+    caso = caso_path(m.group(1))
     if not (caso / "case.md").exists():
         raise SystemExit(f"caso não encontrado: {m.group(1)}")
     if verificacao not in ("nao-verificado", "doc", "fixture", "humana"):
@@ -508,7 +507,7 @@ def checar(caso_dir, meta, led, concluir):
             m = CITACAO_RX.match(str(ref))
             if not m or m.group(1) == caso_dir.name:
                 continue
-            origem = casos_dir() / m.group(1)
+            origem = caso_path(m.group(1))
             pre = f"R-X1: {a['id']} cita {ref}"
             if not (origem / "case.md").exists():
                 avisos.append(f"{pre}: caso de origem inexistente")

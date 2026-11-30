@@ -67,7 +67,7 @@ def indice(caso_dir):
 def _jsonl(p):
     if not p.exists():
         return []
-    return [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
+    return [json.loads(x) for x in p.read_text(encoding="utf-8").split("\n") if x.strip()]  # não splitlines: U+2028 é válido dentro do JSON
 
 
 def ingestoes(caso_dir):

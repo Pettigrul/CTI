@@ -49,8 +49,7 @@ def test_regeneracao_preserva_escrever_e_texto_fora(caso):
     gerar(caso)
     p = caso / "relatorio.md"
     md = p.read_text()
-    md = md.replace("_2–4 frases: veredito, severidade e confiança, cada afirmação com rótulo (Confirmado/Provável/Não "
-                    "verificado) e ID citado (A-xxxx, E-xxxx)._", f"Texto do analista [{ids['A']}].")
+    md = md.replace(R.ESCREVER["resumo"][1], f"Texto do analista [{ids['A']}].")
     md += "\nNota livre do especialista fora dos marcadores.\n"
     p.write_text(md)
     led = Ledger(caso)

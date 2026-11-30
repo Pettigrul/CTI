@@ -19,6 +19,7 @@ def casos(tmp_path, monkeypatch):
     d = tmp_path / "cases"
     d.mkdir()
     monkeypatch.setenv("CTI_CASES", str(d))
+    monkeypatch.setenv("CTI_PROJETOS", str(tmp_path / "projetos"))
     monkeypatch.setenv("CTI_ESTADO", str(tmp_path / ".cti"))
     return d
 

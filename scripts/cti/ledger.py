@@ -105,7 +105,7 @@ class Ledger:
     def ler(self):
         if not self.path.exists():
             return []
-        return [json.loads(x) for x in self.path.read_text(encoding="utf-8").splitlines() if x.strip()]
+        return [json.loads(x) for x in self.path.read_text(encoding="utf-8").split("\n") if x.strip()]  # não splitlines: U+2028 é válido dentro do JSON
 
     def head(self):
         regs = self.ler()
@@ -288,7 +288,7 @@ class Ledger:
             fcntl.flock(f, fcntl.LOCK_EX)
             try:
                 f.seek(0)
-                regs = [json.loads(x) for x in f.read().splitlines() if x.strip()]
+                regs = [json.loads(x) for x in f.read().split("\n") if x.strip()]  # não splitlines: U+2028 é válido dentro do JSON
                 ids = {r["id"] for r in regs}
                 self._validar_refs(tipo, corpo, ids)
                 vig = self.estado(regs)

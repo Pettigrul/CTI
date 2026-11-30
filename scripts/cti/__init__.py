@@ -1,7 +1,8 @@
 """Biblioteca do harness de CTI/TH. Só stdlib (NF-02); o motor DuckDB é opcional e declarado.
 
 Caminhos podem ser redirecionados por ambiente, o que os testes usam para nunca tocar `cases/` real:
-  CTI_CASES      diretório de casos (padrão: <raiz>/cases)
+  CTI_CASES      diretório de casos avulsos (padrão: <raiz>/cases)
+  CTI_PROJETOS   diretório de projetos (padrão: vizinho de CTI_CASES, isto é, <raiz>/projetos); cada projeto guarda seus casos em <projeto>/casos/
   CTI_KNOWLEDGE  diretório de conhecimento (padrão: <raiz>/knowledge)
   CTI_ESTADO     diretório de estado local (padrão: <raiz>/.cti)
 """
@@ -18,6 +19,31 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def casos_dir():
     return Path(os.environ.get("CTI_CASES", ROOT / "cases"))
+
+
+def projetos_dir():
+    """Vizinho de casos_dir(): um CTI_CASES temporário (testes, avaliação) nunca enxerga os projetos reais."""
+    return Path(os.environ.get("CTI_PROJETOS") or casos_dir().parent / "projetos")
+
+
+def _subdirs(d):
+    return sorted(p for p in d.iterdir() if p.is_dir() and not p.name.startswith(".")) if d.is_dir() else []
+
+
+def todos_casos():
+    """Casos avulsos (cases/<id>) e casos de projeto (projetos/<p>/casos/<id>), ordenados pelo id."""
+    dirs = _subdirs(casos_dir())
+    for proj in _subdirs(projetos_dir()):
+        dirs += _subdirs(proj / "casos")
+    return sorted(dirs, key=lambda p: p.name)
+
+
+def projeto_de(caso_dir):
+    """Slug do projeto que contém o caso, ou None para caso avulso."""
+    caso_dir = Path(caso_dir).resolve()
+    if caso_dir.parent.name == "casos" and caso_dir.parent.parent.parent == projetos_dir().resolve():
+        return caso_dir.parent.parent.name
+    return None
 
 
 def knowledge_dir():
@@ -59,7 +85,12 @@ def caso_path(caso):
     p = Path(caso)
     if p.is_dir() and (p / "case.md").exists() or (p.is_absolute() and p.is_dir()):
         return p
-    return casos_dir() / str(caso)
+    avulso = casos_dir() / str(caso)
+    if not avulso.exists() and "/" not in str(caso):
+        for proj in _subdirs(projetos_dir()):
+            if (proj / "casos" / str(caso)).is_dir():
+                return proj / "casos" / str(caso)
+    return avulso
 
 
 ESTADO_RX = re.compile(r"^(?P<estado>[a-z-]+)(\((?P<motivo>.*)\))?$")

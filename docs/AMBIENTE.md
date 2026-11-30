@@ -72,6 +72,26 @@ Pedido: *"investiga esse domínio, parece phishing: pagbank-seguro.com.br"*
 6. Entrega o relatório: resumo executivo, tabela de IOCs, achados, lacunas (fontes sem
    key configurada), ações recomendadas.
 
+### Projetos e memória entre casos
+
+Uma investigação maior (o incidente X, a campanha Y) vira um **projeto** em `projetos/<slug>/`, e cada análise dentro
+dele é um caso normal em `projetos/<slug>/casos/<id>/`, com o seu ledger. Antes de uma análise nova o agente pergunta,
+uma vez, se ela entra num projeto aberto, num projeto novo (e com que nome) ou fica avulsa.
+
+A memória tem três camadas, todas em arquivo texto versionável e com o SQLite só como índice derivado:
+
+| Camada | Onde | O que guarda |
+|---|---|---|
+| Episódica | `casos/<id>/ledger.jsonl` | o que foi feito, coletado e afirmado, com ID |
+| Semântica | `fatos.jsonl` + grafo no `.memoria.db` | fatos, lições e decisões do projeto (append-only, com origem `caso/ID`, confiança, validade e `substitui`); entidades e relações de todos os casos |
+| Resumo | `memoria.md` | o que a IA lê antes de analisar: casos, entidades recorrentes, fatos vigentes, hipóteses e lacunas abertas, conflitos de avaliação (blocos `gerado:`) e contexto e lições (blocos `escrever:`) |
+
+O `.memoria.db` (fora do git, `0600`) tem `nos`, `arestas` (com caso, registro, confiança e origem de cada relação),
+`casos` e `docs` (FTS5, `unicode61 remove_diacritics`). É reconstruído sozinho quando algum ledger, `case.md` ou
+`fatos.jsonl` muda, e pode ser apagado sem perda. Comandos: `cases.py projeto novo|listar|contexto|lembrar|buscar|grafo|consolidar|mover`;
+o grafo sai em texto, JSON ou Mermaid (`--formato mermaid`). O TLP de `memoria.md` é o mais restritivo entre o
+projeto e os seus casos.
+
 ## 3. Inventário de MCP servers
 
 | Servidor | O que faz | Como roda | Precisa de |

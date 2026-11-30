@@ -41,8 +41,25 @@ cases/*/work/
 cases/*/raw/telemetria/
 cases/*/raw/interno/
 cases/*/artefatos/
+# Relatório HTML: derivado do markdown (cases.py relatorio), ~1 MB, embute o material de marca do design system
+cases/*/*.html
+projetos/*/casos/*/*.html
+projetos/*/relatorios/*.html
+# Projetos: o índice SQLite é derivado (reconstruível); os brutos dos casos seguem a regra de cases/
+projetos/*/.memoria.db
+projetos/*/.memoria.db.tmp
+projetos/*/casos/*/work/
+projetos/*/casos/*/raw/telemetria/
+projetos/*/casos/*/raw/interno/
+projetos/*/casos/*/artefatos/
 knowledge/cache/
 knowledge/ambiente/
 
 # Resto da instância MISP local (dados de root, fora do harness). Apague com sudo e tire esta linha.
 vendor/misp-docker/
+
+# Design system do BV: material de marca e fonte BV Leve, uso interno, não distribuir. O ds.css e o marca.json são gerados
+# dele por scripts/build-relatorio-html.sh.
+design-system/
+templates/relatorio-html/ds.css
+templates/relatorio-html/marca.json
